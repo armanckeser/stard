@@ -139,8 +139,8 @@ function ComposePage() {
   return (
     <div className="space-y-5">
       <div className="space-y-1">
-        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Profile</h1>
-        <p className="text-sm text-muted-foreground">Your top four, your reviews and your Lists, as cards for your GitHub README.</p>
+        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Profile README</h1>
+        <p className="text-sm text-muted-foreground">Your top four, your reviews and your Lists, as cards for your GitHub profile README.</p>
       </div>
 
       <Tabs value={pane} onValueChange={(value) => setPane(value as typeof pane)} className="lg:hidden">

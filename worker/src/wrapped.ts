@@ -249,8 +249,12 @@ function yearPage(login: string, stats: WrappedStats): string {
   );
 }
 
+// A real card on the landing page, so people see what they get before typing a name.
+const EXAMPLE_LOGIN = "armanckeser";
+const example = `<h2>Example</h2><a href="/wrapped/${EXAMPLE_LOGIN}"><img class="card" src="/api/card/wrapped.svg?user=${EXAMPLE_LOGIN}" width="1200" height="630" loading="lazy" alt="${EXAMPLE_LOGIN}'s ${WRAPPED_YEAR} in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive"></a>`;
+
 const landingMeta = (path: string): Meta => ({
-  title: `Your ${WRAPPED_YEAR} in GitHub stars · Stard`,
+  title: `GitHub Wrapped ${WRAPPED_YEAR} for your stars · Stard`,
   description: intro,
   path,
   image: `${SITE_ORIGIN}/og.jpg`,
@@ -271,7 +275,7 @@ export async function wrappedPage(url: URL, deps: WrappedDeps): Promise<Response
     // The "Make yours" box sends ?user=; a typed "@name" works too.
     const asked = (url.searchParams.get("user") ?? "").trim().replace(/^@/, "");
     if (LOGIN.test(asked)) return Response.redirect(`${url.origin}/wrapped/${asked}`, 302);
-    const body = `<h1>Your ${WRAPPED_YEAR} in GitHub stars</h1><p class="lead">${escapeXml(intro)} Public stars only, no sign-in.</p>${makeYours(asked)}`;
+    const body = `<h1>GitHub Wrapped ${WRAPPED_YEAR}, for your stars</h1><p class="lead">${escapeXml(intro)} Public stars only, no sign-in.</p>${makeYours(asked)}${example}`;
     return html(page(landingMeta("/wrapped"), body), 200);
   }
   const login = typed.replace(/^@/, "");
