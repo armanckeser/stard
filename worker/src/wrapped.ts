@@ -1,6 +1,6 @@
-import { WRAPPED_FONTS, escapeXml, wrappedCard, wrappedNoteCard } from "../../server/cards.ts";
+import { WRAPPED_FONTS, compact, escapeXml, wrappedCard, wrappedNoteCard } from "../../server/cards.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
-import { WRAPPED_YEAR, alivePercent, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge, type WrappedStats } from "../../server/wrapped.ts";
+import { WRAPPED_YEAR, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge, type WrappedStats } from "../../server/wrapped.ts";
 import { gql } from "./battle.ts";
 import { LOGIN, avatarData, svg } from "./cards.ts";
 import { DAY, HOUR, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
@@ -155,23 +155,32 @@ h1{font-size:clamp(26px,5vw,40px);line-height:1.15;letter-spacing:-0.8px;margin:
 h2{font-size:18px;margin:32px 0 8px}
 .lead{font-size:19px;margin:0 0 20px;color:#c5cad0}
 .muted{color:#8b949e}
+.example{display:block;margin-top:24px}
 .card{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #262b31}
 .next{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 8px}
 .button{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:8px;font-weight:700;text-decoration:none;border:1px solid #262b31;color:#f2f0eb;background:#161a1f}
 .button.primary{background:#2f9e7a;border-color:#2f9e7a;color:#fff;font-size:18px}
 .button.star{background:#f5c84b;border-color:#f5c84b;color:#14171a}
-.share{display:flex;flex-wrap:wrap;gap:8px}
-.copy{display:flex;gap:8px}
-.copy input{flex:1;min-width:0;padding:10px 12px;border-radius:8px;border:1px solid #262b31;background:#161a1f;color:#f2f0eb;font:14px ui-monospace,SFMono-Regular,Menlo,monospace}
+.share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.icon{padding:12px;width:48px;height:48px;justify-content:center}
+.icon svg{width:22px;height:22px;fill:currentColor}
+.find{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin:16px 0;padding:16px;border:1px solid #262b31;border-radius:12px;background:#161a1f;color:#f2f0eb;text-decoration:none}
+.find img{width:48px;height:48px;border-radius:10px;grid-row:span 2}
+.find small{color:#8b949e;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.find b{font-size:20px;overflow-wrap:anywhere}
+.grow{grid-column:1/-1;display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700;white-space:nowrap}
+.grow i{flex:1;height:4px;border-radius:2px;background:linear-gradient(90deg,#3a4048,#f5c84b)}
+.grow .now{color:#f5c84b;font-size:22px}
 form{display:flex;gap:8px;flex-wrap:wrap}
+.next + form{margin-top:32px}
 form input{flex:1;min-width:180px;padding:12px;border-radius:8px;border:1px solid #262b31;background:#161a1f;color:#f2f0eb;font:inherit}
 button{cursor:pointer;font:inherit}
-.copy button,form button{padding:10px 16px;border-radius:8px;border:1px solid #262b31;background:#161a1f;color:#f2f0eb;font-weight:700}
+form button{padding:10px 16px;border-radius:8px;border:1px solid #262b31;background:#161a1f;color:#f2f0eb;font-weight:700}
 footer{margin-top:40px;color:#8b949e;font-size:14px}
 `;
 
-// Copies the README snippet; the page works without it, the box can be selected by hand.
-const COPY_SCRIPT = `document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){var i=document.getElementById(b.dataset.copy);i.select();navigator.clipboard&&navigator.clipboard.writeText(i.value);b.textContent="Copied";});});`;
+// Copies the README snippet; the share links work without it.
+const COPY_SCRIPT = `document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.copy).then(function(){b.title="Copied";b.style.borderColor="#2f9e7a";});});});`;
 
 type Meta = { title: string; description: string; path: string; image: string; alt: string };
 
@@ -206,9 +215,21 @@ function html(body: string, status: number): Response {
 }
 
 const makeYours = (value = "") =>
-  `<h2>Make yours</h2><form action="/wrapped" method="get"><input name="user" value="${escapeXml(value)}" placeholder="GitHub username" aria-label="GitHub username" autocapitalize="off" autocomplete="off" spellcheck="false" required><button type="submit">See my year</button></form>`;
+  `<form action="/wrapped" method="get"><input name="user" value="${escapeXml(value)}" placeholder="GitHub username" aria-label="GitHub username" autocapitalize="off" autocomplete="off" spellcheck="false" required><button type="submit">See my year</button></form>`;
 
 const intro = `Every Wrapped sums up commits. This one sums up what you starred: how many repos, your top languages, the month you starred most, the earliest find, and how many are still alive.`;
+
+const X_LOGO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zm-1.3 19.5h2.04L6.49 3.24H4.3z"/></svg>`;
+const BLUESKY_LOGO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8C10.9 8.7 8 4.7 5.2 2.8 2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.6.6 6.5.8 2.7 3.7 3.7 6.4 3.4-3.9.6-7.4 2-2.8 7.1 5 5.2 6.9-1.1 7.8-4.3.9 3.2 2 9.3 7.7 4.3 4.3-4.3 1.2-6.5-2.7-7.1 2.7.3 5.6-.6 6.4-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3.2C16 4.7 13.1 8.7 12 10.8z"/></svg>`;
+const COPY_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8zM4 7h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v11h11V9z"/></svg>`;
+
+/** The earliest find as a tile: how old the repo was when starred, and its stars now. */
+function earlyFindTile(find: NonNullable<WrappedStats["earlyFind"]>): string {
+  const owner = find.fullName.split("/")[0] ?? "";
+  const age = find.daysOld === 0 ? "★ on day 1" : `★ at day ${find.daysOld}`;
+  return `<a class="find" href="https://github.com/${escapeXml(find.fullName)}"><img src="https://github.com/${escapeXml(owner)}.png?size=96" alt="" width="48" height="48" loading="lazy"><small>Earliest find</small><b>${escapeXml(find.fullName)}</b>` +
+    `<span class="grow"><span>${age}</span><i></i><span class="now">${compact(find.stars)} ★ now</span></span></a>`;
+}
 
 /** The page for a typed username's year, with the card and everything to share it. */
 function yearPage(login: string, stats: WrappedStats): string {
@@ -219,23 +240,17 @@ function yearPage(login: string, stats: WrappedStats): string {
   const post = `My ${stats.year} in GitHub stars: ${line} Yours: ${pageUrl.replace("https://", "")}`;
   const snippet = `[![${stats.year} in stars](${svgUrl})](${pageUrl})`;
   const shown = countText(stats);
-  const alive = alivePercent(stats);
   // The organizer reads someone's latest 500 stars, so a bigger year is "your stars".
   const sortText = stats.count > 0 && stats.count <= 500 && !stats.capped ? `Now sort these ${shown} stars into Lists →` : "Now sort your stars into Lists →";
-  const facts = [
-    stats.earlyFind ? `Earliest find: ${stats.earlyFind.fullName}, starred at ${stats.earlyFind.daysOld} ${stats.earlyFind.daysOld === 1 ? "day" : "days"} old.` : "",
-    alive !== null ? `${alive}% are still alive, pushed to in the last 90 days.` : "",
-  ].filter(Boolean).join(" ");
   const body =
     `<h1>${escapeXml(login)}'s ${stats.year} in GitHub stars${stats.soFar ? " so far" : ""}</h1>` +
-    `<p class="lead">${escapeXml(`${line} ${facts}`.trim())}</p>` +
     `<img class="card" src="/api/card/wrapped.svg?user=${escapeXml(login)}" width="1200" height="630" alt="${escapeXml(`${login}'s ${stats.year} in GitHub stars: ${line}`)}">` +
+    `<div class="share">` +
+    `<a class="button icon" href="https://x.com/intent/tweet?text=${encodeURIComponent(post)}" aria-label="Post on X" title="Post on X">${X_LOGO}</a>` +
+    `<a class="button icon" href="https://bsky.app/intent/compose?text=${encodeURIComponent(post)}" aria-label="Post on Bluesky" title="Post on Bluesky">${BLUESKY_LOGO}</a>` +
+    `<button type="button" class="button" data-copy="${escapeXml(snippet)}" title="Copy the Markdown for your profile README">${COPY_ICON} README</button></div>` +
+    (stats.earlyFind ? earlyFindTile(stats.earlyFind) : "") +
     `<div class="next"><a class="button primary" href="/organize?user=${escapeXml(login)}">${escapeXml(sortText)}</a><a class="button" href="/run?me=${escapeXml(login)}">Or play a card battle with them</a></div>` +
-    `<p class="muted">Stard sorts your stars into GitHub Lists and flags the dead ones. No sign-in to look; a token to write Lists.</p>` +
-    `<h2>Share it</h2><div class="share">` +
-    `<a class="button" href="https://x.com/intent/tweet?text=${encodeURIComponent(post)}">Post on X</a>` +
-    `<a class="button" href="https://bsky.app/intent/compose?text=${encodeURIComponent(post)}">Post on Bluesky</a></div>` +
-    `<h2>Put it in your README</h2><div class="copy"><input id="snippet" readonly value="${escapeXml(snippet)}" aria-label="README snippet"><button type="button" data-copy="snippet">Copy</button></div>` +
     makeYours();
   return page(
     {
@@ -251,7 +266,7 @@ function yearPage(login: string, stats: WrappedStats): string {
 
 // A real card on the landing page, so people see what they get before typing a name.
 const EXAMPLE_LOGIN = "armanckeser";
-const example = `<h2>Example</h2><a href="/wrapped/${EXAMPLE_LOGIN}"><img class="card" src="/api/card/wrapped.svg?user=${EXAMPLE_LOGIN}" width="1200" height="630" loading="lazy" alt="${EXAMPLE_LOGIN}'s ${WRAPPED_YEAR} in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive"></a>`;
+const example = `<a class="example" href="/wrapped/${EXAMPLE_LOGIN}"><img class="card" src="/api/card/wrapped.svg?user=${EXAMPLE_LOGIN}" width="1200" height="630" loading="lazy" alt="${EXAMPLE_LOGIN}'s ${WRAPPED_YEAR} in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive"></a>`;
 
 const landingMeta = (path: string): Meta => ({
   title: `GitHub Wrapped ${WRAPPED_YEAR} for your stars · Stard`,
@@ -275,7 +290,7 @@ export async function wrappedPage(url: URL, deps: WrappedDeps): Promise<Response
     // The "Make yours" box sends ?user=; a typed "@name" works too.
     const asked = (url.searchParams.get("user") ?? "").trim().replace(/^@/, "");
     if (LOGIN.test(asked)) return Response.redirect(`${url.origin}/wrapped/${asked}`, 302);
-    const body = `<h1>GitHub Wrapped ${WRAPPED_YEAR}, for your stars</h1><p class="lead">${escapeXml(intro)} Public stars only, no sign-in.</p>${makeYours(asked)}${example}`;
+    const body = `<h1>GitHub Wrapped ${WRAPPED_YEAR}, for your stars</h1><p class="lead">Your year in stars, on one card. Any username, no sign-in.</p>${makeYours(asked)}${example}`;
     return html(page(landingMeta("/wrapped"), body), 200);
   }
   const login = typed.replace(/^@/, "");
