@@ -32,8 +32,8 @@ export const PAGE_HEADS = {
     description: "Every repo you starred becomes a card. Build a team and fight other teams: 5 wins finishes a run, 3 losses ends one. Type any GitHub username, no sign-in.",
   },
   "compose.html": {
-    title: "Profile cards from your GitHub stars · Stard",
-    description: "Put your top four repos, short reviews and your GitHub Lists on your profile README as cards. Type a GitHub username, no sign-in.",
+    title: "GitHub profile README cards from your stars · Stard",
+    description: "Cards for your GitHub profile README: your top four repos, short reviews and your Lists. Copy the Markdown into your profile repo. Type a GitHub username, no sign-in.",
   },
   "explore.html": {
     title: "Charts of your GitHub stars · Stard",

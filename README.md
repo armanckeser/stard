@@ -92,7 +92,7 @@ Every repo you've starred is a card. Build a team and beat other developers. [Pl
 - Cards that share a language or topic make a set, ticked off like a pull request's checks. After rounds 2 and 4 you pick one of three boosts.
 - 5 wins finishes a run, 3 losses ends one.
 
-## Profile cards
+## Profile README cards
 
 <p align="center">
   <a href="https://stard.armanckeser.com/compose"><img src="img/stard-top4.svg" alt="octocat's top four repos on GitHub: astral-sh/uv, immich-app/immich, BurntSushi/ripgrep, sveltejs/svelte" width="880" /></a>
@@ -128,7 +128,7 @@ Three ways to make one:
 - **With your agent.** `npx skills add armanckeser/stard`, then ask Claude Code or Codex to "make my Stard profile". The agent asks which repos are your favorites and why, and writes the README with you. The **Profile** screen has a copy-paste prompt for agents without skills.
 - **On your own machine.** `npx github-stars-organizer` runs the full app on localhost with your [GitHub CLI](https://cli.github.com/) login (`gh auth login`). Ratings and notes you already keep there become your reviews.
 
-## Your 2026 in stars
+## GitHub Wrapped 2026, for your stars
 
 <p align="center">
   <a href="https://stard.armanckeser.com/wrapped/armanckeser"><img src="https://stard.armanckeser.com/api/card/wrapped.svg?user=armanckeser" alt="armanckeser's 2026 in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive" width="880" /></a>
