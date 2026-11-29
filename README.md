@@ -1,27 +1,36 @@
 <h1 align="center">Stard</h1>
 
-<p align="center"><b>Organize your GitHub stars, or play a card battle with them</b></p>
+<p align="center"><b>Make your GitHub stars useful</b></p>
 
-<p align="center">Free and open source. Self-host the organizer or run with npx; play in the browser with no sign-in.</p>
+<p align="center">Type any GitHub username. No sign-in.</p>
+
+<p align="center">
+  <a href="https://stard.armanckeser.com/"><img src="img/hub.gif" alt="Typing a GitHub username on the Stard home page: the search box moves up, the character appears, and four rooms fill in: the 2026 Wrapped card, the character with three creatures on the arena, a top-four card for the profile README, and the user's Lists" width="880" /></a>
+</p>
 
 <table align="center">
   <tr>
-    <th width="50%"><a href="#organize-your-stars">Organize your stars</a></th>
-    <th width="50%"><a href="#play-with-them">Play with them</a></th>
+    <th width="25%"><a href="#github-wrapped-2026-for-your-stars">Wrapped</a></th>
+    <th width="25%"><a href="#play-with-them">Play</a></th>
+    <th width="25%"><a href="#profile-readme-cards">README cards</a></th>
+    <th width="25%"><a href="#organize-your-stars">Organize</a></th>
   </tr>
   <tr>
-    <td>Sort your stars into GitHub Lists, add tags, notes and ratings, and spot the dead repos. Runs on your machine with <code>npx</code> or self-hosted with Docker.</td>
-    <td>Every repo you starred becomes a card. Build a team and beat other developers. Type any GitHub username, no sign-in.</td>
+    <td>Your year in stars on one card, and the class you star like.</td>
+    <td>Every repo you starred becomes a card. Build a team and beat other developers.</td>
+    <td>Your top four, reviews and Lists as cards for your GitHub profile.</td>
+    <td>Sort stars into GitHub Lists, add tags and notes, and spot dead repos. Runs with <code>npx</code> or Docker.</td>
   </tr>
   <tr>
-    <td align="center"><a href="#organize-your-stars"><img src="https://img.shields.io/badge/Organize_your_stars-2f6feb?style=for-the-badge" alt="Organize your stars" height="36"></a></td>
-    <td align="center"><a href="https://stard.armanckeser.com/run"><img src="https://img.shields.io/badge/Play_with_your_username-2f9e7a?style=for-the-badge" alt="Play with your username" height="36"></a></td>
+    <td align="center"><a href="https://stard.armanckeser.com/wrapped">See my year</a></td>
+    <td align="center"><a href="https://stard.armanckeser.com/run">Play</a></td>
+    <td align="center"><a href="https://stard.armanckeser.com/compose">Make my cards</a></td>
+    <td align="center"><a href="#option-a-npx-recommended">Install</a></td>
   </tr>
 </table>
 
 <p align="center">
-  <a href="https://stard.armanckeser.com/organize">Organizer demo</a> ·
-  <a href="https://stard.armanckeser.com/compose">Make your profile</a> ·
+  <a href="https://stard.armanckeser.com/">Open Stard</a> ·
   <a href="https://stard.armanckeser.com/guides/">Guides</a> ·
   <a href="https://www.npmjs.com/package/github-stars-organizer">npm</a> ·
   <a href="AGENT-API.md">Agent API</a> ·
