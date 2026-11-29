@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useLiveQuery } from "@tanstack/react-db";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronRight, Download, FileText, Lock, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -31,7 +31,13 @@ import {
   type Section,
 } from "@/lib/published-list";
 
-export const Route = createFileRoute("/compose")({ component: ComposePage });
+export const Route = createFileRoute("/compose")({
+  component: ComposePage,
+  // The hub's "Compose my README" names whose stars to start from.
+  validateSearch: (search: Record<string, unknown>): { user?: string } => ({
+    user: typeof search.user === "string" && validLogin(search.user) ? search.user.trim() : undefined,
+  }),
+});
 
 const SUBHEAD = "text-xs font-medium uppercase tracking-wider text-muted-foreground";
 
@@ -126,6 +132,24 @@ function ComposePage() {
       setLoadingStars(false);
     }
   }
+
+  // Opened from the hub with ?user=: that person's stars, loaded once.
+  const asked = Route.useSearch().user;
+  useEffect(() => {
+    if (!DEMO || !asked || asked.toLowerCase() === (demoUser.current ?? "").toLowerCase()) return;
+    setLoadingStars(true);
+    loadUserStars(asked, setLoadStatus)
+      .then(() => {
+        demoUser.current = asked;
+        setShown(asked);
+        setLoadStatus("");
+        startOver();
+      })
+      .catch((error: unknown) => setLoadStatus(error instanceof Error ? error.message : "Couldn't read those stars."))
+      .finally(() => setLoadingStars(false));
+    // Runs once, for the address the page was opened with.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function download() {
     const url = URL.createObjectURL(new Blob([composed.markdown], { type: "text/markdown" }));

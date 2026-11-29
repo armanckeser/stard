@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as RunRouteImport } from './routes/run'
 import { Route as OrganizeRouteImport } from './routes/organize'
+import { Route as HubRouteImport } from './routes/hub'
 import { Route as GameRouteImport } from './routes/game'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as ComposeRouteImport } from './routes/compose'
@@ -33,6 +34,11 @@ const RunRoute = RunRouteImport.update({
 const OrganizeRoute = OrganizeRouteImport.update({
   id: '/organize',
   path: '/organize',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HubRoute = HubRouteImport.update({
+  id: '/hub',
+  path: '/hub',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GameRoute = GameRouteImport.update({
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/compose': typeof ComposeRoute
   '/explore': typeof ExploreRoute
   '/game': typeof GameRoute
+  '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/compose': typeof ComposeRoute
   '/explore': typeof ExploreRoute
   '/game': typeof GameRoute
+  '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/compose': typeof ComposeRoute
   '/explore': typeof ExploreRoute
   '/game': typeof GameRoute
+  '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/compose'
     | '/explore'
     | '/game'
+    | '/hub'
     | '/organize'
     | '/run'
     | '/team'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/compose'
     | '/explore'
     | '/game'
+    | '/hub'
     | '/organize'
     | '/run'
     | '/team'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/compose'
     | '/explore'
     | '/game'
+    | '/hub'
     | '/organize'
     | '/run'
     | '/team'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   ComposeRoute: typeof ComposeRoute
   ExploreRoute: typeof ExploreRoute
   GameRoute: typeof GameRoute
+  HubRoute: typeof HubRoute
   OrganizeRoute: typeof OrganizeRoute
   RunRoute: typeof RunRoute
   TeamRoute: typeof TeamRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/organize'
       fullPath: '/organize'
       preLoaderRoute: typeof OrganizeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hub': {
+      id: '/hub'
+      path: '/hub'
+      fullPath: '/hub'
+      preLoaderRoute: typeof HubRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/game': {
@@ -242,6 +262,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComposeRoute: ComposeRoute,
   ExploreRoute: ExploreRoute,
   GameRoute: GameRoute,
+  HubRoute: HubRoute,
   OrganizeRoute: OrganizeRoute,
   RunRoute: RunRoute,
   TeamRoute: TeamRoute,

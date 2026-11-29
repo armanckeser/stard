@@ -83,6 +83,13 @@ describe("the Wrapped card", () => {
     expect(github.usersRead.length).toBe(10);
   });
 
+  test("answers the year as data for the hub", async () => {
+    const { status, text } = await callWorker(`/api/wrapped/stats?user=${HOST}`);
+    expect(status).toBe(200);
+    expect(JSON.parse(text)).toMatchObject({ login: HOST, stats: { year: 2026, count: 3 } });
+    expect((await callWorker(`/api/wrapped/stats?user=${NOBODY}`)).status).toBe(404);
+  });
+
   test("says when to come back while GitHub's points are low, and keeps nothing", async () => {
     pointsLeft = 20;
     // Any reply tells the Worker how many points are left.

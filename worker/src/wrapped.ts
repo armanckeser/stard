@@ -21,6 +21,7 @@ import { image, png } from "./share.ts";
 
 export const WRAPPED_PAGE_PATH = /^\/wrapped(?:\/([^/]*))?\/?$/;
 export const WRAPPED_CARD_PATH = /^\/api\/card\/wrapped\.(svg|png)$/;
+export const WRAPPED_STATS_PATH = /^\/api\/wrapped\/stats$/;
 
 /** At most this many pages of 100 stars are read; a year with more is shown as "1,000+". */
 export const MAX_PAGES = 10;
@@ -122,6 +123,16 @@ function busyNote(until: number, now: number): string {
 async function picture(kind: string, drawing: string, status: number): Promise<Response> {
   const cacheSeconds = status >= 500 ? 0 : 3600;
   return kind === "svg" ? svg(drawing, status, cacheSeconds) : image(await png(drawing), status, cacheSeconds);
+}
+
+/** Someone's year as data, for the home page's hub: the numbers the card draws, and the star type. */
+export async function wrappedStatsResponse(url: URL, deps: WrappedDeps): Promise<Response> {
+  const login = url.searchParams.get("user") ?? "";
+  if (!LOGIN.test(login)) return Response.json({ error: "Not a GitHub username." }, { status: 400 });
+  const year = await wrappedOf(login, url.origin, deps);
+  if (year.kind === "ok") return Response.json({ login: year.login, stats: year.stats }, { headers: { "Cache-Control": "public, max-age=300" } });
+  const status = year.kind === "missing" ? 404 : year.kind === "refused" ? 403 : year.kind === "busy" ? 503 : 502;
+  return Response.json({ error: year.kind }, { status, headers: { "Cache-Control": "no-store" } });
 }
 
 /** The card, as SVG for a README or PNG for a link preview. */
