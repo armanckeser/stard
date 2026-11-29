@@ -206,7 +206,7 @@ function page(meta: Meta, body: string): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeXml(meta.title)}</title><meta name="description" content="${escapeXml(meta.description)}"><link rel="canonical" href="${SITE_ORIGIN}${escapeXml(meta.path)}">${tags}
 <link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap">
-<style>${STYLE}</style></head><body><main><header><a href="/">★ stard</a><a class="button star" href="${REPO_URL}">★ Star stard on GitHub</a></header>${body}
+<style>${STYLE}</style></head><body><main><header><a href="/wrapped">★ stard</a><a class="button star" href="${REPO_URL}">★ Star stard on GitHub</a></header>${body}
 <footer>Public stars only, read from GitHub once a day. Months are counted in UTC. Stard is free and open source: <a href="${REPO_URL}">${REPO_URL.replace("https://", "")}</a></footer>
 </main><script>${COPY_SCRIPT}</script></body></html>`;
 }

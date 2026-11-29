@@ -54,7 +54,7 @@ The Markdown, one card per paragraph:
 
 </details>
 
-Made with [Stard](https://stard.armanckeser.com/)
+Made with [Stard](https://stard.armanckeser.com/compose)
 ```
 
 Rules for an agent writing a profile:
