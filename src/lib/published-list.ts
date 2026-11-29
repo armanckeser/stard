@@ -65,7 +65,8 @@ export type Composed = {
 export const APP_URL = `${SITE_ORIGIN}/`;
 export const REPO_URL = "https://github.com/armanckeser/stard";
 export const CARD_ORIGIN: string = (import.meta.env?.VITE_CARD_ORIGIN as string | undefined) ?? SITE_ORIGIN;
-export const CREDIT_LINE = `Made with [Stard](${APP_URL})`;
+// Under a profile README: whoever clicks it wants to make one, so it opens the page that does.
+export const CREDIT_LINE = `Made with [Stard](${APP_URL}compose)`;
 export const DEFAULT_RATING_MIN = 4;
 export const DEFAULT_OPTIONS: Options = { repos: true, notes: true, language: false, stars: false, credit: true };
 export const TOP_FOUR = 4;
