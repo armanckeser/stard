@@ -23,6 +23,10 @@ export function appPages(routeFiles) {
 
 /** Titles and descriptions for the pages people search for; the rest keep the front page's. */
 export const PAGE_HEADS = {
+  "hub.html": {
+    title: "Stard: GitHub Wrapped, profile README cards, Lists and a card game from your stars",
+    description: "Type a GitHub username: see your 2026 Wrapped, make profile README cards, sort your stars into Lists, or play a card battle with them. No sign-in.",
+  },
   "organize.html": {
     title: "Organize your GitHub stars into Lists · Stard",
     description: "Sort your GitHub stars into Lists with tags, notes and 1 to 5 ratings, and see which starred repos are dead. Free and open source: run with npx or self-host with Docker.",

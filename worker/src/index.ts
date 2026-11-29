@@ -16,7 +16,7 @@ import { TEAM_PICTURE_PATH, teamPictureResponse } from "./team-picture.ts";
 import { d1FactsStore } from "./repo-facts.ts";
 import { repoPages } from "./repo-page.ts";
 import { d1TeamLinks } from "./team-links.ts";
-import { WRAPPED_CARD_PATH, wrappedCardResponse, wrappedPage, type WrappedDeps } from "./wrapped.ts";
+import { WRAPPED_CARD_PATH, WRAPPED_STATS_PATH, wrappedCardResponse, wrappedPage, wrappedStatsResponse, type WrappedDeps } from "./wrapped.ts";
 
 // BATTLE_KEY signs the teams in a battle's opening post (worker/src/game.ts), a run's token (worker/src/run.ts)
 // and a finished run's team (worker/src/team.ts):
@@ -169,6 +169,7 @@ export default {
 
     const wrapped = WRAPPED_CARD_PATH.exec(url.pathname);
     if (wrapped) return wrappedCardResponse(wrapped[1], url, wrappedDeps());
+    if (WRAPPED_STATS_PATH.test(url.pathname)) return wrappedStatsResponse(url, wrappedDeps());
 
     if (TEAM_PICTURE_PATH.test(url.pathname)) return teamPictureResponse(url, env.BATTLE_KEY, optOuts, (work) => context.waitUntil(work), links);
 

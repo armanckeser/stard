@@ -40,6 +40,8 @@ import {
 } from "@/components/repo-table/registry";
 
 export const searchSchema = z.object({
+  // Whose stars to show: read once by DemoUserForm when the page opens.
+  user: z.string().optional(),
   sort: z.string().optional(),
   group: z.string().optional(),
   search: z.string().optional(),
@@ -55,9 +57,9 @@ export const searchSchema = z.object({
   lists: z.string().optional(),
 });
 
-// The demo's bare address opens on Play, the game the site leads with. Only when a visit
-// starts there: the stars table stays one tap away, and a card's ?user= link, /organize or
-// any other page a visit starts on leads to the stars.
+// The demo's bare address opens on the hub (/hub), which leads to every tool. Only when a
+// visit starts there: the stars table stays one tap away, and a card's ?user= link,
+// /organize or any other page a visit starts on leads to the stars.
 const startedOnHome = DEMO && window.location.pathname === import.meta.env.BASE_URL && window.location.search === "";
 let landed = false;
 
@@ -67,7 +69,7 @@ export const Route = createFileRoute("/")({
   beforeLoad: () => {
     const first = !landed;
     landed = true;
-    if (startedOnHome && first) throw redirect({ to: "/run" });
+    if (startedOnHome && first) throw redirect({ to: "/hub" });
   },
 });
 

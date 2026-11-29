@@ -2,7 +2,7 @@ import { createRootRoute, Outlet, Link, useRouterState } from "@tanstack/react-r
 import { useLiveQuery } from "@tanstack/react-db";
 import { useEffect, useState } from "react";
 import { listCollection, listItemCollection, repoCollection, type StarList } from "../lib/collections";
-import { Star, Compass, ListTree, Plus, Menu, Info, History, FileText, Swords, Gamepad2 } from "lucide-react";
+import { Star, Compass, ListTree, Plus, Menu, Info, History, FileText, Swords, Gamepad2, House } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
@@ -48,6 +48,7 @@ function RootLayout() {
   const navigation = (
     <>
       <div className="rounded-lg p-3 space-y-0.5">
+        <NavLink to="/hub" icon={<House className="w-4 h-4" />} label="Home" />
         <NavLink to="/" icon={<Star className="w-4 h-4" />} label="All Stars" />
         <NavLink to="/explore" icon={<Compass className="w-4 h-4" />} label="Explore" />
         <NavLink to="/compose" icon={<FileText className="w-4 h-4" />} label="Profile" />
