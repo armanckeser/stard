@@ -22,6 +22,7 @@
 <p align="center">
   <a href="https://stard.armanckeser.com/organize">Organizer demo</a> ·
   <a href="https://stard.armanckeser.com/compose">Make your profile</a> ·
+  <a href="https://stard.armanckeser.com/guides/">Guides</a> ·
   <a href="https://www.npmjs.com/package/github-stars-organizer">npm</a> ·
   <a href="AGENT-API.md">Agent API</a> ·
   <a href="#option-b-self-host-with-docker">Self-host</a>
