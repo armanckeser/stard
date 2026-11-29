@@ -727,6 +727,16 @@ export function wrappedCard(login: string, avatar: string | null, stats: Wrapped
   const shown = countText(stats);
   let body = wrappedHeader(login, avatar, stats.year, stats.soFar);
 
+  // The class the year's stars lean toward, as a pill under the mark.
+  if (stats.starType) {
+    const klass = CLASSES[stats.starType.klass];
+    const text = `${klass.label} · ${stats.starType.fact}`.toUpperCase();
+    const width = Math.round(text.length * 12.4 + 32);
+    const right = SHARE_WIDTH - MARGIN;
+    body += `<rect x="${right - width}" y="116" width="${width}" height="36" rx="18" fill="${klass.color}"/>`;
+    body += `<text x="${right - width / 2}" y="140" text-anchor="middle" font-size="16" letter-spacing="2" fill="#ffffff">${escapeXml(text)}</text>`;
+  }
+
   // The count, as large as fits the left half.
   const countSize = Math.min(168, Math.floor(470 / (shown.length * 0.62)));
   body += `<text x="${MARGIN - 4}" y="318" font-size="${countSize}" letter-spacing="${(-countSize * 0.04).toFixed(1)}" fill="${TEXT}">${escapeXml(shown)}</text>`;

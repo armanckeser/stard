@@ -134,7 +134,7 @@ Three ways to make one:
   <a href="https://stard.armanckeser.com/wrapped/armanckeser"><img src="https://stard.armanckeser.com/api/card/wrapped.svg?user=armanckeser" alt="armanckeser's 2026 in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive" width="880" /></a>
 </p>
 
-Every year-in-review sums up commits. This one sums up what you starred. Open `https://stard.armanckeser.com/wrapped/<username>`: no sign-in, public stars only.
+Every year-in-review sums up commits. This one sums up what you starred, and names the game class you star like: Scout, Collector, Veteran and the rest. Open `https://stard.armanckeser.com/wrapped/<username>`: no sign-in, public stars only.
 
 - How many repos you starred this year, and the month you starred most.
 - Your top three languages.
