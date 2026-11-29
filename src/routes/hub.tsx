@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { Figure } from "@/components/battle/figure";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,6 +14,8 @@ import type { WrappedStats } from "../../server/wrapped";
 // before anything has loaded.
 
 const LAST_LOGIN = "stard.hub.login";
+const EXAMPLES = ["sindresorhus", "torvalds", "gaearon"];
+const Lineup3D = lazy(() => import("@/components/battle/lineup3d"));
 
 function remembered(): string | undefined {
   try {
@@ -45,28 +47,43 @@ function HubPage() {
   const login = search.user ?? remembered();
   const [typed, setTyped] = useState(login ?? "");
 
-  useEffect(() => {
-    if (login) remember(login);
-  }, [login]);
+  // Only a name typed here is remembered: a shared link or an example is someone else's hub.
+  function go(name: string, own: boolean) {
+    if (own) remember(name);
+    setTyped(name);
+    // The search box glides from the middle of the page to the top as the hub builds.
+    void navigate({ to: "/hub", search: { user: name }, viewTransition: true });
+  }
 
   function open(event: React.FormEvent) {
     event.preventDefault();
     const name = typed.trim().replace(/^@/, "");
-    if (validLogin(name)) void navigate({ to: "/hub", search: { user: name } });
+    if (validLogin(name)) go(name, true);
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-4">
+    <div className={`mx-auto max-w-5xl space-y-4 ${login ? "" : "flex min-h-[70dvh] flex-col justify-center"}`}>
       {!login && (
-        <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Your GitHub stars, four ways</h1>
-          <p className="text-muted-foreground">Type a GitHub username. No sign-in.</p>
+        <div className="space-y-2 text-center">
+          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">See what your GitHub stars add up to</h1>
+          <p className="mx-auto max-w-md text-muted-foreground">Your year in stars, a deck for the card game, cards for your profile README, and your stars sorted into Lists.</p>
         </div>
       )}
-      <form onSubmit={open} className="flex gap-2">
-        <Input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="GitHub username" aria-label="GitHub username" autoCapitalize="off" autoComplete="off" spellCheck={false} className="h-11 text-base" />
-        <Button type="submit" className="h-11" disabled={!validLogin(typed.trim().replace(/^@/, ""))}>{login ? "Open" : "Open my hub"}</Button>
+      <form onSubmit={open} className="mx-auto flex w-full max-w-xl gap-2" style={{ viewTransitionName: "hub-search" }}>
+        <Input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Your GitHub username" aria-label="GitHub username" autoCapitalize="off" autoComplete="off" spellCheck={false} className="h-12 text-base" />
+        <Button type="submit" className="h-12 px-5" disabled={!validLogin(typed.trim().replace(/^@/, ""))}>Go</Button>
       </form>
+      {!login && (
+        <p className="text-center text-sm text-muted-foreground">
+          No sign-in. Or try{" "}
+          {EXAMPLES.map((name, i) => (
+            <span key={name}>
+              <button type="button" className="font-medium text-foreground underline-offset-4 hover:underline" onClick={() => go(name, false)}>{name}</button>
+              {i < EXAMPLES.length - 1 ? ", " : ""}
+            </span>
+          ))}
+        </p>
+      )}
       {login && <Hub key={login.toLowerCase()} login={login} />}
     </div>
   );
@@ -143,21 +160,26 @@ function Hub({ login }: { login: string }) {
           <img src={`${CARD_ORIGIN}/api/card/wrapped.svg?user=${encodeURIComponent(login)}`} alt={`${login}'s year in GitHub stars`} onLoad={() => setWrappedDrawn(true)} className={wrappedDrawn ? "hub-in w-full rounded-lg" : "hidden"} />
         </Room>
 
-        <Room title="Play" actions={<><Link className="hub-button hub-go" to="/run" search={{ me: login }}>Play a run</Link><Link className="hub-button" to="/battle" search={{ a: login }}>Battle a friend</Link></>}>
-          {player.state === "reading" && <Waiting height="h-28" line="Dealing your cards" />}
-          {player.state === "failed" && <p className="text-sm text-muted-foreground">Your cards couldn't be read. Play still works.</p>}
+        <Room title="Play" actions={<><Link className="hub-button hub-go" to="/run" search={{ me: login }}>Play</Link><Link className="hub-button" to="/battle" search={{ a: login }}>Battle a friend</Link></>}>
+          <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-[#080b0f]">
+            <Suspense fallback={null}>
+              <Lineup3D look={look} cards={strongest} />
+            </Suspense>
+            {player.state === "reading" && <p className="absolute inset-x-0 bottom-2 text-center text-xs text-white/70">Dealing your cards…</p>}
+            {player.state === "failed" && <p className="absolute inset-x-0 bottom-2 text-center text-xs text-white/70">Your cards couldn't be read. Play still works.</p>}
+          </div>
           {strongest.length > 0 && (
-            <div className="hub-in space-y-2">
-              <div className="grid grid-cols-3 gap-2">
-                {strongest.map((card) => (
-                  <div key={card.fullName} className="min-w-0 rounded-lg bg-muted/40 p-2.5">
-                    {card.avatarUrl && <img src={card.avatarUrl} alt="" className="mb-1.5 size-9 rounded-md" />}
+            <div className="hub-in grid grid-cols-3 gap-2 text-center">
+              {[strongest[1], strongest[0], strongest[2]].map((card, i) =>
+                card ? (
+                  <div key={card.fullName} className="min-w-0">
                     <p className="truncate text-sm font-semibold">{card.fullName.split("/")[1]}</p>
                     <p className="text-xs text-muted-foreground">Lv {card.level} · {card.type}</p>
                   </div>
-                ))}
-              </div>
-              <p className="text-sm text-muted-foreground">{team.length} cards from your stars</p>
+                ) : (
+                  <div key={i} />
+                ),
+              )}
             </div>
           )}
         </Room>
