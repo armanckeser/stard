@@ -13,6 +13,10 @@ const DAY_MS = 86_400_000;
 export const EARLY_DAYS = 30;
 /** A repo pushed to within this many days, and not archived, is still alive. */
 export const ALIVE_DAYS = 90;
+/** A smallest find has more stars than this, so a friend's test repo isn't one. */
+export const SMALL_FLOOR = 15;
+/** Fewer stars than this in the year, and no star type is named: too few to say. */
+export const TYPE_MIN = 10;
 
 /** One starred repo, as `starredRepositories { edges { starredAt node { ... } } }` answers it. */
 export type StarEdge = {
@@ -29,6 +33,35 @@ export type StarEdge = {
 
 export type WrappedLanguage = { name: string; color: string | null; count: number };
 export type EarlyFind = { fullName: string; stars: number; daysOld: number };
+/** The oldest repo starred in the year, and the year it was made. */
+export type OldestDig = { fullName: string; stars: number; made: number };
+/** The repo with the fewest stars starred in the year, above SMALL_FLOOR. */
+export type SmallFind = { fullName: string; stars: number };
+
+/** The game's classes (server/character.ts) a year of stars can lean toward. */
+export const STAR_TYPES = ["scout", "veteran", "specialist", "collector", "archivist", "maintainer"] as const;
+export type StarTypeId = (typeof STAR_TYPES)[number];
+/** The class someone stars like, and the fact that earned it: "19 languages". */
+export type StarType = { klass: StarTypeId; fact: string };
+
+/**
+ * Where each class's measure sits for a typical starrer (the median) and a strong one
+ * (the top tenth), from 96 real accounts' 2026 stars sampled on 2026-11-28. A year's
+ * type is the class it beats typical by most, in steps of typical-to-strong. Measures:
+ * scout, the share of stars on repos under 1,000 stars; veteran, on repos 8+ years old;
+ * specialist, the top language's share; collector, languages per √stars (a plain count
+ * grows with how much someone stars); archivist, the share archived or quiet for
+ * ALIVE_DAYS; maintainer, the share on their own repos (set at 2% and 12%: in the
+ * sample one or two self-stars already reached the top tenth).
+ */
+const TYPICAL: Record<StarTypeId, [typical: number, strong: number]> = {
+  scout: [0.5, 0.77],
+  veteran: [0.06, 0.18],
+  specialist: [0.3, 0.5],
+  collector: [1.5, 1.87],
+  archivist: [0.18, 0.41],
+  maintainer: [0.02, 0.12],
+};
 
 export type WrappedStats = {
   year: number;
@@ -48,6 +81,10 @@ export type WrappedStats = {
   earlyFind: EarlyFind | null;
   /** How many of the year's stars were pushed in the last ALIVE_DAYS and aren't archived. */
   alive: number;
+  /** Absent on a year read before these were counted. */
+  oldestDig?: OldestDig | null;
+  smallFind?: SmallFind | null;
+  starType?: StarType | null;
 };
 
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -63,8 +100,9 @@ export const reachedBefore = (edges: StarEdge[], year: number) => edges.some((ed
  *   now: The time now (epoch ms), for "so far" and for whether a repo is still alive.
  *   capped: True when there were more stars in the year than were read.
  *   year: The year to sum up.
+ *   login: Whose stars these are, for stars on their own repos; "" counts none.
  */
-export function wrappedStats(edges: StarEdge[], now: number, capped = false, year = WRAPPED_YEAR): WrappedStats {
+export function wrappedStats(edges: StarEdge[], now: number, capped = false, year = WRAPPED_YEAR, login = ""): WrappedStats {
   const start = Date.UTC(year, 0, 1);
   const end = Date.UTC(year + 1, 0, 1);
   const inYear = edges.filter((edge) => {
@@ -96,7 +134,53 @@ export function wrappedStats(edges: StarEdge[], now: number, capped = false, yea
 
   const alive = inYear.filter(({ node }) => !node.isArchived && node.pushedAt !== null && now - Date.parse(node.pushedAt) <= ALIVE_DAYS * DAY_MS).length;
 
-  return { year, count: inYear.length, capped, soFar: now < end, months, busiest, languages, earlyFind, alive };
+  let oldestDig: OldestDig | null = null;
+  let oldestAt = Infinity;
+  let smallFind: SmallFind | null = null;
+  for (const { node } of inYear) {
+    const made = Date.parse(node.createdAt);
+    if (made < oldestAt) {
+      oldestAt = made;
+      oldestDig = { fullName: node.nameWithOwner, stars: node.stargazerCount, made: new Date(made).getUTCFullYear() };
+    }
+    if (node.stargazerCount > SMALL_FLOOR && (!smallFind || node.stargazerCount < smallFind.stars)) smallFind = { fullName: node.nameWithOwner, stars: node.stargazerCount };
+  }
+
+  return { year, count: inYear.length, capped, soFar: now < end, months, busiest, languages, earlyFind, alive, oldestDig, smallFind, starType: starTypeOf(inYear, byLanguage, alive, now, login) };
+}
+
+const percent = (part: number, whole: number) => `${Math.round((part / whole) * 100)}%`;
+
+/** The class a year's stars lean toward most (see TYPICAL), or null with too few stars to say. */
+function starTypeOf(inYear: StarEdge[], byLanguage: Map<string, WrappedLanguage>, alive: number, now: number, login: string): StarType | null {
+  const n = inYear.length;
+  if (n < TYPE_MIN) return null;
+  const count = (test: (node: StarEdge["node"]) => boolean) => inYear.filter(({ node }) => test(node)).length;
+  const small = count((node) => node.stargazerCount < 1000);
+  const old = count((node) => now - Date.parse(node.createdAt) >= 8 * 365.25 * DAY_MS);
+  const own = login ? count((node) => node.nameWithOwner.split("/")[0].toLowerCase() === login.toLowerCase()) : 0;
+  const top = [...byLanguage.values()].sort((x, y) => y.count - x.count)[0];
+  const kinds = byLanguage.size;
+  const quiet = n - alive;
+  const measures: Record<StarTypeId, [measure: number, fact: string]> = {
+    scout: [small / n, `${percent(small, n)} under 1,000 stars`],
+    veteran: [old / n, `${percent(old, n)} are 8+ years old`],
+    specialist: [top ? top.count / n : 0, top ? `${percent(top.count, n)} ${top.name}` : ""],
+    collector: [kinds / Math.sqrt(n), `${kinds} languages`],
+    archivist: [quiet / n, `${percent(quiet, n)} gone quiet`],
+    maintainer: [own / n, `${own} of your own repos`],
+  };
+  let best: StarType | null = null;
+  let bestScore = -Infinity;
+  for (const klass of STAR_TYPES) {
+    const [typical, strong] = TYPICAL[klass];
+    const score = (measures[klass][0] - typical) / (strong - typical);
+    if (score > bestScore) {
+      bestScore = score;
+      best = { klass, fact: measures[klass][1] };
+    }
+  }
+  return best;
 }
 
 /** "1,000+" for a capped count, else the count with a thousands comma. */

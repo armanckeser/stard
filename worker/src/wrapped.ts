@@ -1,3 +1,4 @@
+import { CLASSES } from "../../server/character.ts";
 import { WRAPPED_FONTS, compact, escapeXml, wrappedCard, wrappedNoteCard } from "../../server/cards.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
 import { WRAPPED_YEAR, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge, type WrappedStats } from "../../server/wrapped.ts";
@@ -82,7 +83,7 @@ const noStore = (body: unknown, status: number) => Response.json(body, { status,
 async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Promise<Outcome> {
   // Before the cache, so nothing read before the account asked is served after.
   if (deps.blocked?.has(login.toLowerCase())) return { kind: "refused" };
-  const key = cacheKeyFor(new URL(`/api/wrapped/stats?user=${login}`, origin), true);
+  const key = cacheKeyFor(new URL(`/api/wrapped/stats?v=2&user=${login}`, origin), true);
   const reply = await readThrough(
     key,
     async () => {
@@ -93,7 +94,7 @@ async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Prom
         const read = await readYear(deps.token, login);
         if (!read) return Response.json({ missing: true }, { status: 404 });
         const avatar = await avatarData(read.avatarUrl);
-        return Response.json({ login: read.login, avatar, stats: wrappedStats(read.edges, deps.now, read.capped) });
+        return Response.json({ login: read.login, avatar, stats: wrappedStats(read.edges, deps.now, read.capped, WRAPPED_YEAR, read.login) });
       } catch (error) {
         console.error(error);
         return noStore({ failed: true }, 502);
@@ -164,6 +165,9 @@ h2{font-size:18px;margin:32px 0 8px}
 .share{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .icon{padding:12px;width:48px;height:48px;justify-content:center}
 .icon svg{width:22px;height:22px;fill:currentColor}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:16px 0}
+.finds .find{margin:0}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
 .find{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin:16px 0;padding:16px;border:1px solid #262b31;border-radius:12px;background:#161a1f;color:#f2f0eb;text-decoration:none}
 .find img{width:48px;height:48px;border-radius:10px;grid-row:span 2}
 .find small{color:#8b949e;font-size:12px;letter-spacing:1px;text-transform:uppercase}
@@ -217,18 +221,39 @@ function html(body: string, status: number): Response {
 const makeYours = (value = "") =>
   `<form action="/wrapped" method="get"><input name="user" value="${escapeXml(value)}" placeholder="GitHub username" aria-label="GitHub username" autocapitalize="off" autocomplete="off" spellcheck="false" required><button type="submit">See my year</button></form>`;
 
-const intro = `Every Wrapped sums up commits. This one sums up what you starred: how many repos, your top languages, the month you starred most, the earliest find, and how many are still alive.`;
+const intro = `Every Wrapped sums up commits. This one sums up what you starred: how many repos, your top languages, your earliest, oldest and smallest finds, and the game class you star like.`;
 
 const X_LOGO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zm-1.3 19.5h2.04L6.49 3.24H4.3z"/></svg>`;
 const BLUESKY_LOGO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8C10.9 8.7 8 4.7 5.2 2.8 2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.6.6 6.5.8 2.7 3.7 3.7 6.4 3.4-3.9.6-7.4 2-2.8 7.1 5 5.2 6.9-1.1 7.8-4.3.9 3.2 2 9.3 7.7 4.3 4.3-4.3 1.2-6.5-2.7-7.1 2.7.3 5.6-.6 6.4-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3.2C16 4.7 13.1 8.7 12 10.8z"/></svg>`;
 const COPY_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8zM4 7h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v11h11V9z"/></svg>`;
 
-/** The earliest find as a tile: how old the repo was when starred, and its stars now. */
-function earlyFindTile(find: NonNullable<WrappedStats["earlyFind"]>): string {
-  const owner = find.fullName.split("/")[0] ?? "";
-  const age = find.daysOld === 0 ? "★ on day 1" : `★ at day ${find.daysOld}`;
-  return `<a class="find" href="https://github.com/${escapeXml(find.fullName)}"><img src="https://github.com/${escapeXml(owner)}.png?size=96" alt="" width="48" height="48" loading="lazy"><small>Earliest find</small><b>${escapeXml(find.fullName)}</b>` +
-    `<span class="grow"><span>${age}</span><i></i><span class="now">${compact(find.stars)} ★ now</span></span></a>`;
+/** A starred repo as a tile: its owner's face, a label, its name, and one line under them. */
+function repoTile(label: string, fullName: string, line: string): string {
+  const owner = fullName.split("/")[0] ?? "";
+  return `<a class="find" href="https://github.com/${escapeXml(fullName)}"><img src="https://github.com/${escapeXml(owner)}.png?size=96" alt="" width="48" height="48" loading="lazy"><small>${label}</small><b>${escapeXml(fullName)}</b>${line}</a>`;
+}
+
+/** The year's finds: the earliest, the oldest repo, and the smallest. */
+function findTiles(stats: WrappedStats): string {
+  const tiles: string[] = [];
+  const early = stats.earlyFind;
+  if (early) {
+    const age = early.daysOld === 0 ? "★ on day 1" : `★ at day ${early.daysOld}`;
+    tiles.push(repoTile("Earliest find", early.fullName, `<span class="grow"><span>${age}</span><i></i><span class="now">${compact(early.stars)} ★ now</span></span>`));
+  }
+  const oldest = stats.oldestDig;
+  if (oldest) tiles.push(repoTile("Oldest dig", oldest.fullName, `<span class="grow"><span>made ${oldest.made}</span><i></i><span class="now">★ ${stats.year}</span></span>`));
+  const small = stats.smallFind;
+  if (small && small.fullName !== early?.fullName) tiles.push(repoTile("Smallest find", small.fullName, `<span class="grow"><span class="now">${compact(small.stars)} ★</span></span>`));
+  return tiles.length ? `<div class="finds">${tiles.join("")}</div>` : "";
+}
+
+/** Into the card game, as the class the year's stars lean toward when there is one. */
+function playButton(login: string, stats: WrappedStats): string {
+  const type = stats.starType;
+  if (!type) return `<a class="button" href="/run?me=${escapeXml(login)}">Or play a card battle with them</a>`;
+  const klass = CLASSES[type.klass];
+  return `<a class="button" href="/run?me=${escapeXml(login)}&amp;class=${type.klass}"><span class="dot" style="background:${klass.color}"></span>Play as a ${klass.label} →</a>`;
 }
 
 /** The page for a typed username's year, with the card and everything to share it. */
@@ -249,8 +274,8 @@ function yearPage(login: string, stats: WrappedStats): string {
     `<a class="button icon" href="https://x.com/intent/tweet?text=${encodeURIComponent(post)}" aria-label="Post on X" title="Post on X">${X_LOGO}</a>` +
     `<a class="button icon" href="https://bsky.app/intent/compose?text=${encodeURIComponent(post)}" aria-label="Post on Bluesky" title="Post on Bluesky">${BLUESKY_LOGO}</a>` +
     `<button type="button" class="button" data-copy="${escapeXml(snippet)}" title="Copy the Markdown for your profile README">${COPY_ICON} README</button></div>` +
-    (stats.earlyFind ? earlyFindTile(stats.earlyFind) : "") +
-    `<div class="next"><a class="button primary" href="/organize?user=${escapeXml(login)}">${escapeXml(sortText)}</a><a class="button" href="/run?me=${escapeXml(login)}">Or play a card battle with them</a></div>` +
+    findTiles(stats) +
+    `<div class="next"><a class="button primary" href="/organize?user=${escapeXml(login)}">${escapeXml(sortText)}</a>${playButton(login, stats)}</div>` +
     makeYours();
   return page(
     {

@@ -93,3 +93,37 @@ test("the summary line names the count, the top language and the busiest month",
   const stats = wrappedStats([edge("2026-03-02T00:00:00Z"), edge("2026-03-03T00:00:00Z")], NOW);
   expect(summaryLine(stats)).toBe("2 repos, mostly Rust, peak in March.");
 });
+
+describe("the year's finds and star type", () => {
+  const day = (i: number) => `2026-03-${String(i + 1).padStart(2, "0")}T00:00:00Z`;
+
+  test("the oldest dig is the repo made first, and the smallest find skips repos with 15 stars or fewer", () => {
+    const stats = wrappedStats(
+      [
+        edge(day(0), { nameWithOwner: "greendale/old", createdAt: "2011-05-01T00:00:00Z" }),
+        edge(day(1), { nameWithOwner: "greendale/friend", stargazerCount: 15 }),
+        edge(day(2), { nameWithOwner: "greendale/tiny", stargazerCount: 16 }),
+      ],
+      NOW,
+    );
+    expect(stats.oldestDig).toEqual({ fullName: "greendale/old", stars: 100, made: 2011 });
+    expect(stats.smallFind).toEqual({ fullName: "greendale/tiny", stars: 16 });
+  });
+
+  test("names no star type under ten stars", () => {
+    expect(wrappedStats([edge(day(0))], NOW).starType).toBeNull();
+  });
+
+  test("many languages make a Collector", () => {
+    const langs = ["Rust", "Go", "C", "Zig", "Lua", "Ruby", "Elixir", "Haskell", "OCaml", "Nim"];
+    const stats = wrappedStats(langs.map((name, i) => edge(day(i), { stargazerCount: 5000, primaryLanguage: { name, color: null } })), NOW);
+    expect(stats.starType).toEqual({ klass: "collector", fact: "10 languages" });
+  });
+
+  test("small repos make a Scout, and stars on your own repos make a Maintainer", () => {
+    const small = Array.from({ length: 10 }, (_, i) => edge(day(i), { stargazerCount: 40, primaryLanguage: { name: ["Rust", "Go", "C"][i % 3], color: null } }));
+    expect(wrappedStats(small, NOW).starType?.klass).toBe("scout");
+    const own = Array.from({ length: 10 }, (_, i) => edge(day(i), { nameWithOwner: `annie/repo-${i}`, stargazerCount: 5000 }));
+    expect(wrappedStats(own, NOW, false, 2026, "Annie").starType).toEqual({ klass: "maintainer", fact: "10 of your own repos" });
+  });
+});

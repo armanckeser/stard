@@ -27,7 +27,8 @@ import { playLevel } from "@/lib/level";
 import { LOSSES_TO_END, NEW_TALLY, REROLL_COST, ROUND_GOLD, WINS_TO_FINISH, WIN_GOLD, costOf, newRunSeed, rangeOf, type Player, type RunFighter, type Unit } from "@/lib/run";
 import { NO_RUN, idOf, offerAt, runReducer, sceneOf, type Fought } from "@/lib/run-state";
 import { BOOST_ROUNDS } from "../../server/run/boosts";
-import { CLASSES } from "../../server/character";
+import { CLASSES, isClass, type ClassId } from "../../server/character";
+import { pickFor } from "@/lib/choices";
 import { cardsOf, emptyBench, type Roster } from "../../server/run/roster";
 import { boardLimit } from "../../server/run/rules";
 import { cellOf, type Side } from "../../server/run/types";
@@ -38,8 +39,10 @@ import { cellOf, type Side } from "../../server/run/types";
 
 export const Route = createFileRoute("/run")({
   component: RunPage,
-  validateSearch: (search: Record<string, unknown>): { me?: string; against?: string; name?: string } => ({
+  validateSearch: (search: Record<string, unknown>): { me?: string; against?: string; name?: string; class?: ClassId } => ({
     me: typeof search.me === "string" ? search.me : undefined,
+    // The class a Wrapped page found someone stars like ("Play as a Collector"): picked for their runs.
+    class: typeof search.class === "string" && isClass(search.class) && search.class !== "rookie" ? search.class : undefined,
     // A finished run's team from its share link (/team): every round is played against that team.
     against: typeof search.against === "string" ? search.against : undefined,
     // The friend a challenge named (/team?to=). It only fills in the form: whoever opened the link may be someone else.
@@ -154,6 +157,10 @@ function useFullscreen(): [boolean, ((element: HTMLElement | null) => void), (()
 function RunPage() {
   const search = Route.useSearch();
   const [login, setLogin] = useState(search.me ?? search.name ?? demoUser.current ?? "");
+  // Once, before anything is dealt: the class from a Wrapped link becomes the pick for that login.
+  useState(() => {
+    if (search.class && search.me && validLogin(search.me)) pickFor(search.me.trim(), { klass: search.class });
+  });
   const [state, dispatch] = useReducer(runReducer, NO_RUN);
   const { phase, seed, selected, viewing } = state;
   const { player, run, round, fight } = sceneOf(phase);
