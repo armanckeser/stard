@@ -85,6 +85,11 @@ function HubPage() {
         </p>
       )}
       {login && <Hub key={login.toLowerCase()} login={login} />}
+      <p className="text-center text-sm text-muted-foreground">
+        Guides: <a href="/guides/github-wrapped-stars/" className="underline-offset-4 hover:underline">GitHub Wrapped 2026</a>
+        {" · "}<a href="/guides/github-profile-readme-cards/" className="underline-offset-4 hover:underline">profile README cards</a>
+        {" · "}<a href="/guides/" className="underline-offset-4 hover:underline">all guides</a>
+      </p>
     </div>
   );
 }
