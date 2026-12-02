@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub star history: see a repo's stars over time · Stard</title>
+<meta name="description" content="See any GitHub repo's star history as a chart with star-history.com, or count stars per month yourself with one gh command. Also: your own starring over time.">
+<link rel="canonical" href="https://stard.armanckeser.com/guides/github-star-history/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitHub star history">
+<meta property="og:description" content="See any GitHub repo's star history as a chart with star-history.com, or count stars per month yourself with one gh command. Also: your own starring over time.">
+<meta property="og:url" content="https://stard.armanckeser.com/guides/github-star-history/">
+<meta property="og:image" content="https://stard.armanckeser.com/og.jpg">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/guides/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GitHub star history","datePublished":"2026-12-02","author":{"@type":"Person","name":"Armanc Keser","url":"https://github.com/armanckeser"},"publisher":{"@type":"Organization","name":"Stard","url":"https://stard.armanckeser.com/"}}</script>
+</head>
+<body>
+<nav class="top"><a href="/">Stard</a><a href="/guides/">Guides</a></nav>
+<main>
+<article>
+<h1>GitHub star history</h1>
+<p class="lede">Two questions share this name: how a repo gained stars over time, and how your own starring changed over the years.</p>
+<h2>A repo's stars over time, as a chart</h2>
+<p><a href="https://star-history.com">star-history.com</a> draws the curve for any public repo and can compare several. The project is open source: <a href="https://github.com/star-history/star-history">star-history/star-history</a>.</p>
+<h2>A repo's stars per month, from the terminal</h2>
+<p>The stargazers API returns each star's date when you ask for <code>star+json</code>. This counts stars per month:</p>
+<pre><code>gh api -H "Accept: application/vnd.github.star+json" \
+  "repos/armanckeser/stard/stargazers?per_page=100" --paginate \
+  --jq '.[].starred_at[:7]' | sort | uniq -c</code></pre>
+<p>Run on 2026-12-02 for stard, the last lines read 52 stars in October 2026, 21 in November and 1 so far in December.</p>
+<h2>Your own starring over time</h2>
+<p>The same header works on your own stars:</p>
+<pre><code>gh api -H "Accept: application/vnd.github.star+json" "user/starred?per_page=100" --paginate \
+  --jq '.[].starred_at[:4]' | sort | uniq -c</code></pre>
+<p>That prints how many repos you starred each year. For this year as a card, try <a href="/wrapped">Wrapped</a>: busiest month, top languages and your earliest find.</p>
+</article>
+<aside class="cta">
+<h2>See your year in stars</h2><a class="button" href="/wrapped">Open Wrapped</a><a class="button alt" href="https://github.com/armanckeser/stard">Stard on GitHub</a>
+</aside>
+</main>
+<footer>More guides: <a href="/guides/export-github-stars/">export your stars</a> · <a href="/guides/most-starred-github-repos-2026/">most starred repos 2026</a></footer>
+</body>
+</html>

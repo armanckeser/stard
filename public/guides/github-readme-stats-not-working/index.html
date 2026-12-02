@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub readme stats not working? Why the card is broken and what to use now · Stard</title>
+<meta name="description" content="Your github-readme-stats card shows a broken image or an error? The public Vercel deployment is paused. Here are the working fixes: a maintained instance, a GitHub Action, or your own deployment.">
+<link rel="canonical" href="https://stard.armanckeser.com/guides/github-readme-stats-not-working/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitHub readme stats not working">
+<meta property="og:description" content="Your github-readme-stats card shows a broken image or an error? The public Vercel deployment is paused. Here are the working fixes: a maintained instance, a GitHub Action, or your own deployment.">
+<meta property="og:url" content="https://stard.armanckeser.com/guides/github-readme-stats-not-working/">
+<meta property="og:image" content="https://stard.armanckeser.com/og.jpg">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/guides/guides.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GitHub readme stats not working","datePublished":"2026-12-02","author":{"@type":"Person","name":"Armanc Keser","url":"https://github.com/armanckeser"},"publisher":{"@type":"Organization","name":"Stard","url":"https://stard.armanckeser.com/"}}</script>
+</head>
+<body>
+<nav class="top"><a href="/">Stard</a><a href="/guides/">Guides</a></nav>
+<main>
+<article>
+<h1>GitHub readme stats not working</h1>
+<p class="lede">If the stats card on your profile shows a broken image, the cause is usually not your README. The public deployment at github-readme-stats.vercel.app answers 503 today, so every README that points at the card breaks together.</p>
+<h2>What happened</h2>
+<p>The project's public Vercel deployment was paused by the project owner over cost and rate limits (<a href="https://github.com/anuraghazra/github-readme-stats/issues/4737">issue #4737</a>, <a href="https://github.com/anuraghazra/github-readme-stats/issues/3851">#3851</a>). We checked on 2026-12-02: the default URL still returns 503.</p>
+<h2>Fix 1: switch the domain</h2>
+<p>The maintainers' community fork, <a href="https://github.com/stats-organization/github-stats-extended">stats-organization/github-stats-extended</a>, runs a public instance with the same style. Keep your query string and change the host:</p>
+<pre><code>https://github-readme-stats.vercel.app/api?username=octocat
+https://github-stats-extended.vercel.app/api?username=octocat</code></pre>
+<p>The second URL answered with an SVG when we tested.</p>
+<h2>Fix 2: a GitHub Action, no server</h2>
+<p><a href="https://github.com/stats-organization/github-readme-stats-action">github-readme-stats-action</a> draws the cards inside your own repo on a schedule, so your README points at a file you own. <a href="https://github.com/cicirello/user-statistician">user-statistician</a> and <a href="https://github.com/lowlighter/metrics">lowlighter/metrics</a> work the same way.</p>
+<h2>Fix 3: your own deployment</h2>
+<p>Deploy the original project to your own Vercel account with your own token. Your instance gets a separate API quota and can show private stats.</p>
+<h2>The error messages, decoded</h2>
+<ul>
+<li><b>Broken image or 503:</b> the host is down or paused. Switch hosts (fix 1 or 2).</li>
+<li><b>"Maximum retries exceeded":</b> the shared instance ran out of GitHub API quota.</li>
+<li><b>"API rate limit already exceeded for user ID":</b> same cause, reported by GitHub.</li>
+<li><b>Old numbers:</b> the card is cached; the original project caches the stats card for 24 hours.</li>
+</ul>
+<h2>Cards that show something other than stats</h2>
+<p>Stard draws cards from what you star: your top four repos, your reviews, your Lists, and a Wrapped card for your year. Stard is a hosted service too, so a Stard card is only as available as Stard.</p>
+</article>
+<aside class="cta">
+<h2>Make cards from your stars</h2><a class="button" href="/compose">Open the profile composer</a><a class="button alt" href="https://github.com/armanckeser/stard">Stard on GitHub</a>
+</aside>
+</main>
+<footer>More guides: <a href="/guides/github-profile-readme-cards/">profile README cards</a> · <a href="/guides/github-profile-readme-examples/">profile README examples</a></footer>
+</body>
+</html>
