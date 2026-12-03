@@ -7,6 +7,7 @@ import { callWorker, memoryCaches } from "./worker-host.test-helper.ts";
 
 vi.mock("@resvg/resvg-wasm/index_bg.wasm", () => ({ default: new Uint8Array() }));
 vi.mock("./SpaceGrotesk-Bold.ttf", () => ({ default: new ArrayBuffer(0) }));
+vi.mock("./ArchivoBlack-Regular.ttf", () => ({ default: new ArrayBuffer(0) }));
 
 const SITE_PAGE = "<!doctype html><html><head><title>Stard</title></head><body></body></html>";
 
@@ -39,7 +40,7 @@ describe("a Wrapped page", () => {
   test("shows the year with the tags a link preview reads, and leads to the organizer", async () => {
     const { status, text } = await callWorker(`/wrapped/${HOST}`);
     expect(status).toBe(200);
-    expect(text).toContain(`<meta property="og:image" content="https://stard.armanckeser.com/api/card/wrapped.png?user=${HOST}">`);
+    expect(text).toContain(`<meta property="og:image" content="https://stard.armanckeser.com/api/card/wrapped/poster.png?user=${HOST}">`);
     expect(text).toContain('<meta name="twitter:card" content="summary_large_image">');
     expect(text).toContain("3 repos, mostly JavaScript, peak in August.");
     expect(text).toContain(`href="/organize?user=${HOST}">Now sort these 3 stars into Lists`);

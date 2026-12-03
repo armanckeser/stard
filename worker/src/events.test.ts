@@ -7,6 +7,7 @@ import { callWorker, memoryDataset } from "./worker-host.test-helper.ts";
 // The share picture's assets are bundled by wrangler and can't load in Node; nothing here draws a picture.
 vi.mock("@resvg/resvg-wasm/index_bg.wasm", () => ({ default: new Uint8Array() }));
 vi.mock("./SpaceGrotesk-Bold.ttf", () => ({ default: new ArrayBuffer(0) }));
+vi.mock("./ArchivoBlack-Regular.ttf", () => ({ default: new ArrayBuffer(0) }));
 
 afterEach(() => vi.unstubAllGlobals());
 

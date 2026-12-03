@@ -15,6 +15,7 @@ import { callWorker, memoryCaches, memoryDataset } from "./worker-host.test-help
 // The share picture's assets are bundled by wrangler and can't load in Node; nothing here draws a picture.
 vi.mock("@resvg/resvg-wasm/index_bg.wasm", () => ({ default: new Uint8Array() }));
 vi.mock("./SpaceGrotesk-Bold.ttf", () => ({ default: new ArrayBuffer(0) }));
+vi.mock("./ArchivoBlack-Regular.ttf", () => ({ default: new ArrayBuffer(0) }));
 
 // A finished run's team: saved by the Worker after it replays the run, read back from
 // the share link's token, and played against from "Beat this team". GitHub is faked

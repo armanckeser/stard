@@ -1,7 +1,8 @@
-import { CLASSES } from "../../server/character.ts";
-import { WRAPPED_FONTS, compact, escapeXml, wrappedCard, wrappedNoteCard } from "../../server/cards.ts";
+import { WRAPPED_FONTS, escapeXml, wrappedCard, wrappedNoteCard } from "../../server/cards.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
 import { WRAPPED_YEAR, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge, type WrappedStats } from "../../server/wrapped.ts";
+import { deckData, historyTargets, type HistoryWeek } from "../../server/wrapped-deck.ts";
+import { posterSvg, slideSvg, slidesOf, type Deck, type SlideId } from "../../server/wrapped-slides.ts";
 import { gql } from "./battle.ts";
 import { LOGIN, avatarData, svg } from "./cards.ts";
 import { DAY, HOUR, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
@@ -12,7 +13,8 @@ import { image, png } from "./share.ts";
 // share it from. Public stars only, read with the Worker's token; no sign-in.
 //
 //   /wrapped                               a box to type a username in
-//   /wrapped/<login>                       the page: the card, share buttons, a README snippet
+//   /wrapped/<login>                       the page: the story deck, share buttons, a README snippet
+//   /api/card/wrapped/<slide>.png?user=    one 1080x1920 slide, or poster.png for link previews
 //   /api/card/wrapped.svg?user=<login>     the card, for a README
 //   /api/card/wrapped.png?user=<login>     the card, for link previews (they don't take SVG)
 //
@@ -22,6 +24,7 @@ import { image, png } from "./share.ts";
 export const WRAPPED_PAGE_PATH = /^\/wrapped(?:\/([^/]*))?\/?$/;
 export const WRAPPED_CARD_PATH = /^\/api\/card\/wrapped\.(svg|png)$/;
 export const WRAPPED_STATS_PATH = /^\/api\/wrapped\/stats$/;
+export const WRAPPED_SLIDE_PATH = /^\/api\/card\/wrapped\/(type|taste|called|card|poster)\.png$/;
 
 /** At most this many pages of 100 stars are read; a year with more is shown as "1,000+". */
 export const MAX_PAGES = 10;
@@ -38,6 +41,7 @@ type StarsPage = {
   user: {
     login: string;
     avatarUrl: string;
+    lists?: { totalCount: number };
     starredRepositories: {
       pageInfo: { hasNextPage: boolean; endCursor: string | null };
       edges: (StarEdge & { node: StarEdge["node"] & { isPrivate: boolean } })[];
@@ -47,15 +51,15 @@ type StarsPage = {
 
 /** One page of someone's stars, newest first. The login was checked against LOGIN, so the query keeps its shape. */
 const starsQuery = (login: string, after: string | null) => `query { user(login: ${JSON.stringify(login)}) {
-  login avatarUrl(size: 160)
+  login avatarUrl(size: 320) lists(first: 1) { totalCount }
   starredRepositories(first: 100, ${after ? `after: ${JSON.stringify(after)}, ` : ""}orderBy: { field: STARRED_AT, direction: DESC }) {
     pageInfo { hasNextPage endCursor }
-    edges { starredAt node { nameWithOwner isPrivate stargazerCount createdAt pushedAt isArchived primaryLanguage { name color } } }
+    edges { starredAt node { nameWithOwner isPrivate stargazerCount createdAt pushedAt isArchived primaryLanguage { name color } owner { login avatarUrl(size: 200) } } }
   }
 } }`;
 
 /** Someone's stars back to the start of `year`, or null when there is no such user. */
-export async function readYear(token: string, login: string, year = WRAPPED_YEAR): Promise<{ login: string; avatarUrl: string; edges: StarEdge[]; capped: boolean } | null> {
+export async function readYear(token: string, login: string, year = WRAPPED_YEAR): Promise<{ login: string; avatarUrl: string; lists: number; edges: StarEdge[]; capped: boolean } | null> {
   const edges: StarEdge[] = [];
   let after: string | null = null;
   for (let page = 0; ; page++) {
@@ -65,14 +69,14 @@ export async function readYear(token: string, login: string, year = WRAPPED_YEAR
     const read: NonNullable<StarsPage["user"]>["starredRepositories"] = user.starredRepositories;
     edges.push(...read.edges.filter((edge) => !edge.node.isPrivate));
     const done = !read.pageInfo.hasNextPage || reachedBefore(read.edges, year);
-    if (done || page === MAX_PAGES - 1) return { login: user.login, avatarUrl: user.avatarUrl, edges, capped: !done };
+    if (done || page === MAX_PAGES - 1) return { login: user.login, avatarUrl: user.avatarUrl, lists: user.lists?.totalCount ?? 0, edges, capped: !done };
     after = read.pageInfo.endCursor;
   }
 }
 
 /** What a Wrapped read came to: the year, no such user, GitHub busy until a time, or GitHub not answering. */
 type Outcome =
-  | { kind: "ok"; login: string; avatar: string | null; stats: WrappedStats }
+  | ({ kind: "ok" } & Deck)
   | { kind: "missing" }
   | { kind: "refused" }
   | { kind: "busy"; until: number }
@@ -84,7 +88,7 @@ const noStore = (body: unknown, status: number) => Response.json(body, { status,
 async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Promise<Outcome> {
   // Before the cache, so nothing read before the account asked is served after.
   if (deps.blocked?.has(login.toLowerCase())) return { kind: "refused" };
-  const key = cacheKeyFor(new URL(`/api/wrapped/stats?v=2&user=${login}`, origin), true);
+  const key = cacheKeyFor(new URL(`/api/wrapped/stats?v=3&user=${login}`, origin), true);
   const reply = await readThrough(
     key,
     async () => {
@@ -94,8 +98,11 @@ async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Prom
       try {
         const read = await readYear(deps.token, login);
         if (!read) return Response.json({ missing: true }, { status: 404 });
-        const avatar = await avatarData(read.avatarUrl);
-        return Response.json({ login: read.login, avatar, stats: wrappedStats(read.edges, deps.now, read.capped, WRAPPED_YEAR, read.login) });
+        const histories = await readHistories(deps.token, historyTargets(read.edges, read.login), new URL(origin), deps);
+        const deck = deckData(read.edges, read.login, histories, deps.now);
+        const [avatar, ...ownerAvatars] = await Promise.all([read.avatarUrl, ...deck.owners.map((o) => o.avatarUrl)].map(avatarData));
+        const body: Deck = { login: read.login, avatar, stats: wrappedStats(read.edges, deps.now, read.capped, WRAPPED_YEAR, read.login), deck, lists: read.lists, ownerAvatars };
+        return Response.json(body);
       } catch (error) {
         console.error(error);
         return noStore({ failed: true }, 502);
@@ -107,7 +114,50 @@ async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Prom
   if (reply.status === 404) return { kind: "missing" };
   if (reply.status === 503) return { kind: "busy", until: ((await reply.json()) as { busyUntil: number }).busyUntil };
   if (!reply.ok) return { kind: "failed" };
-  return { kind: "ok", ...((await reply.json()) as { login: string; avatar: string | null; stats: WrappedStats }) };
+  return { kind: "ok", ...((await reply.json()) as Deck) };
+}
+
+const HISTORY_LIFETIME = { fresh: DAY, keep: 7 * DAY };
+// GitHub's REST budget is separate from GraphQL's. Once a reply says it ran out, no
+// history is asked for until the reset, and the slides that need history are left out.
+let restPausedUntil = 0;
+
+/** A repo's weekly stargazer history (see server/wrapped-deck.ts), shared by everyone who starred it. */
+async function readHistory(token: string, repo: string, origin: URL, deps: WrappedDeps): Promise<HistoryWeek[] | null> {
+  const reply = await readThrough(
+    cacheKeyFor(new URL(`/api/wrapped/history?repo=${repo}`, origin), true),
+    async () => {
+      if (deps.now < restPausedUntil) return noStore({ paused: true }, 503);
+      try {
+        const response = await fetch(`https://api.github.com/repos/${repo}/stargazers/history`, {
+          headers: { Authorization: `bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "stars-demo-lists" },
+        });
+        if (response.status === 403 || response.status === 429) {
+          restPausedUntil = Number(response.headers.get("x-ratelimit-reset") ?? 0) * 1000 || deps.now + 10 * 60_000;
+          return noStore({ paused: true }, 503);
+        }
+        if (response.status !== 200) return noStore({ none: true }, 404);
+        return Response.json(await response.json());
+      } catch {
+        return noStore({ failed: true }, 502);
+      }
+    },
+    HISTORY_LIFETIME,
+    deps,
+  );
+  if (!reply.ok) return null;
+  const weeks = (await reply.json()) as unknown;
+  return Array.isArray(weeks) ? (weeks as HistoryWeek[]) : null;
+}
+
+async function readHistories(token: string, repos: string[], origin: URL, deps: WrappedDeps): Promise<Map<string, HistoryWeek[]>> {
+  const out = new Map<string, HistoryWeek[]>();
+  for (let i = 0; i < repos.length; i += 10) {
+    const batch = repos.slice(i, i + 10);
+    const read = await Promise.all(batch.map((repo) => readHistory(token, repo, origin, deps)));
+    batch.forEach((repo, j) => read[j] && out.set(repo, read[j]));
+  }
+  return out;
 }
 
 const REFUSED = "This account asked Stard not to read its stars.";
@@ -192,6 +242,11 @@ form input{flex:1;min-width:180px;padding:12px;border-radius:8px;border:1px soli
 button{cursor:pointer;font:inherit}
 form button{padding:10px 16px;border-radius:8px;border:1px solid #262b31;background:#161a1f;color:#f2f0eb;font-weight:700}
 footer{margin-top:40px;color:#8b949e;font-size:14px}
+.deck{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px 8px;padding:0 16px 8px}
+.slide{flex:0 0 min(100%,360px);scroll-snap-align:center;margin:0}
+.slide img{display:block;width:100%;height:auto;border-radius:12px}
+.slide figcaption{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.slide .button{padding:10px 14px}
 `;
 
 // Copies the README snippet; the share links work without it.
@@ -199,7 +254,7 @@ const COPY_SCRIPT = `document.querySelectorAll("[data-copy]").forEach(function(b
 
 type Meta = { title: string; description: string; path: string; image: string; alt: string };
 
-function page(meta: Meta, body: string): string {
+function page(meta: Meta, body: string, script = ""): string {
   const tags = [
     ["property", "og:type", "website"],
     ["property", "og:url", `${SITE_ORIGIN}${meta.path}`],
@@ -219,7 +274,7 @@ function page(meta: Meta, body: string): string {
 <link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap">
 <style>${STYLE}</style></head><body><main><header><a href="/wrapped">★ stard</a><a class="button star" href="${REPO_URL}">★ Star stard on GitHub</a></header>${body}
 <footer>Public stars only, read from GitHub once a day. Months are counted in UTC. Stard is free and open source: <a href="${REPO_URL}">${REPO_URL.replace("https://", "")}</a></footer>
-</main><script>${COPY_SCRIPT}</script></body></html>`;
+</main><script>${COPY_SCRIPT}${script}</script></body></html>`;
 }
 
 function html(body: string, status: number): Response {
@@ -232,43 +287,45 @@ function html(body: string, status: number): Response {
 const makeYours = (value = "") =>
   `<form action="/wrapped" method="get"><input name="user" value="${escapeXml(value)}" placeholder="GitHub username" aria-label="GitHub username" autocapitalize="off" autocomplete="off" spellcheck="false" required><button type="submit">See my year</button></form>`;
 
-const intro = `Every Wrapped sums up commits. This one sums up what you starred: how many repos, your top languages, your earliest, oldest and smallest finds, and the game class you star like.`;
+const intro = `Every Wrapped sums up commits. This one sums up what you starred: your star type, the picks that took off after you found them, the repo you called early, and your game card.`;
 
 const X_LOGO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zm-1.3 19.5h2.04L6.49 3.24H4.3z"/></svg>`;
 const BLUESKY_LOGO = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8C10.9 8.7 8 4.7 5.2 2.8 2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.6.6 6.5.8 2.7 3.7 3.7 6.4 3.4-3.9.6-7.4 2-2.8 7.1 5 5.2 6.9-1.1 7.8-4.3.9 3.2 2 9.3 7.7 4.3 4.3-4.3 1.2-6.5-2.7-7.1 2.7.3 5.6-.6 6.4-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3.2C16 4.7 13.1 8.7 12 10.8z"/></svg>`;
 const COPY_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8zM4 7h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zm0 2v11h11V9z"/></svg>`;
 
-/** A starred repo as a tile: its owner's face, a label, its name, and one line under them. */
-function repoTile(label: string, fullName: string, line: string): string {
-  const owner = fullName.split("/")[0] ?? "";
-  return `<a class="find" href="https://github.com/${escapeXml(fullName)}"><img src="https://github.com/${escapeXml(owner)}.png?size=96" alt="" width="48" height="48" loading="lazy"><small>${label}</small><b>${escapeXml(fullName)}</b>${line}</a>`;
-}
-
-/** The year's finds: the earliest, the oldest repo, and the smallest. */
-function findTiles(stats: WrappedStats): string {
-  const tiles: string[] = [];
-  const early = stats.earlyFind;
-  if (early) {
-    const age = early.daysOld === 0 ? "★ on day 1" : `★ at day ${early.daysOld}`;
-    tiles.push(repoTile("Earliest find", early.fullName, `<span class="grow"><span>${age}</span><i></i><span class="now">${compact(early.stars)} ★ now</span></span>`));
-  }
-  const oldest = stats.oldestDig;
-  if (oldest) tiles.push(repoTile("Oldest dig", oldest.fullName, `<span class="grow"><span>made ${oldest.made}</span><i></i><span class="now">★ ${stats.year}</span></span>`));
-  const small = stats.smallFind;
-  if (small && small.fullName !== early?.fullName) tiles.push(repoTile("Smallest find", small.fullName, `<span class="grow"><span class="now">${compact(small.stars)} ★</span></span>`));
-  return tiles.length ? `<div class="finds">${tiles.join("")}</div>` : "";
-}
-
 /** Into the card game, as the class the year's stars lean toward when there is one. */
-function playButton(login: string, stats: WrappedStats): string {
+function playHref(login: string, stats: WrappedStats): string {
   const type = stats.starType;
-  if (!type) return `<a class="button" href="/run?me=${escapeXml(login)}">Or play a card battle with them</a>`;
-  const klass = CLASSES[type.klass];
-  return `<a class="button" href="/run?me=${escapeXml(login)}&amp;class=${type.klass}"><span class="dot" style="background:${klass.color}"></span>Play as a ${klass.label} →</a>`;
+  return `/run?me=${escapeXml(login)}${type ? `&amp;class=${type.klass}` : ""}`;
 }
 
-/** The page for a typed username's year, with the card and everything to share it. */
-function yearPage(login: string, stats: WrappedStats): string {
+const SLIDE_NAMES: Record<SlideId, string> = { type: "star type", taste: "taste", called: "early call", card: "game card" };
+
+/** One slide as a PNG, or the link preview. */
+export async function wrappedSlideResponse(slide: string, url: URL, deps: WrappedDeps): Promise<Response> {
+  const login = url.searchParams.get("user") ?? "";
+  if (!LOGIN.test(login) || deps.blocked?.has(login.toLowerCase())) return new Response("No such slide.", { status: 404 });
+  return readThrough(
+    cacheKeyFor(new URL(`${url.pathname}?user=${login}`, url.origin), true),
+    async () => {
+      const year = await wrappedOf(login, url.origin, deps);
+      if (year.kind !== "ok") return new Response("No such slide.", { status: year.kind === "missing" ? 404 : 503, headers: { "Cache-Control": "no-store" } });
+      if (slide === "poster") return image(await png(posterSvg(year)), 200, 3600);
+      if (!slidesOf(year).includes(slide as SlideId)) return new Response("No such slide.", { status: 404 });
+      return image(await png(slideSvg(slide as SlideId, year)), 200, 3600);
+    },
+    CARD_LIFETIME,
+    deps,
+  );
+}
+
+// Saves or shares a slide: the phone's share sheet with the picture when the browser
+// can share files, else a download.
+const SHARE_SCRIPT = `document.querySelectorAll("[data-share]").forEach(function(b){b.addEventListener("click",async function(){var u=b.dataset.share,n=b.dataset.name;try{var blob=await (await fetch(u)).blob();var f=new File([blob],n,{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:b.dataset.text});return;}}catch(e){if(e&&e.name==="AbortError")return;}var a=document.createElement("a");a.href=u;a.download=n;document.body.appendChild(a);a.click();a.remove();});});`;
+
+/** The page for a typed username's year: the story deck and everything to share it. */
+function yearPage(d: Deck): string {
+  const { login, stats } = d;
   const path = `/wrapped/${login}`;
   const pageUrl = `${SITE_ORIGIN}${path}`;
   const svgUrl = `${SITE_ORIGIN}/api/card/wrapped.svg?user=${login}`;
@@ -278,25 +335,33 @@ function yearPage(login: string, stats: WrappedStats): string {
   const shown = countText(stats);
   // The organizer reads someone's latest 500 stars, so a bigger year is "your stars".
   const sortText = stats.count > 0 && stats.count <= 500 && !stats.capped ? `Now sort these ${shown} stars into Lists →` : "Now sort your stars into Lists →";
+  const slides = slidesOf(d)
+    .map((id, i) => {
+      const src = `/api/card/wrapped/${id}.png?user=${escapeXml(login)}`;
+      const name = `stard-${login}-${i + 1}-${id}.png`;
+      const play = id === "card" ? `<a class="button primary" href="${playHref(login, stats)}">Play your card ▶</a>` : "";
+      return `<figure class="slide"><img src="${src}" width="1080" height="1920" ${i ? 'loading="lazy" ' : ""}alt="${escapeXml(`${login}'s ${stats.year} in stars, slide ${i + 1}: ${SLIDE_NAMES[id]}`)}"><figcaption>${play}<button type="button" class="button" data-share="${src}" data-name="${escapeXml(name)}" data-text="${escapeXml(post)}">Share</button><a class="button" href="${src}" download="${escapeXml(name)}">Save PNG</a></figcaption></figure>`;
+    })
+    .join("");
   const body =
     `<h1>${escapeXml(login)}'s ${stats.year} in GitHub stars${stats.soFar ? " so far" : ""}</h1>` +
-    `<img class="card" src="/api/card/wrapped.svg?user=${escapeXml(login)}" width="1200" height="630" alt="${escapeXml(`${login}'s ${stats.year} in GitHub stars: ${line}`)}">` +
+    `<div class="deck">${slides}</div>` +
     `<div class="share">` +
     `<a class="button icon" href="https://x.com/intent/tweet?text=${encodeURIComponent(post)}" aria-label="Post on X" title="Post on X">${X_LOGO}</a>` +
     `<a class="button icon" href="https://bsky.app/intent/compose?text=${encodeURIComponent(post)}" aria-label="Post on Bluesky" title="Post on Bluesky">${BLUESKY_LOGO}</a>` +
     `<button type="button" class="button" data-copy="${escapeXml(snippet)}" title="Copy the Markdown for your profile README">${COPY_ICON} README</button></div>` +
-    findTiles(stats) +
-    `<div class="next"><a class="button primary" href="/organize?user=${escapeXml(login)}">${escapeXml(sortText)}</a>${playButton(login, stats)}</div>` +
+    `<div class="next"><a class="button primary" href="/organize?user=${escapeXml(login)}">${escapeXml(sortText)}</a></div>` +
     makeYours();
   return page(
     {
       title: `${login}'s ${stats.year} in GitHub stars · Stard`,
       description: `${line} ${intro}`,
       path,
-      image: `${SITE_ORIGIN}/api/card/wrapped.png?user=${login}`,
-      alt: `${login}'s ${stats.year} in GitHub stars: ${shown} repos, stars by month, top languages, earliest find and how many are still alive`,
+      image: `${SITE_ORIGIN}/api/card/wrapped/poster.png?user=${login}`,
+      alt: `${login}'s ${stats.year} in GitHub stars: ${shown} stars and the star type they add up to`,
     },
     body,
+    SHARE_SCRIPT,
   );
 }
 
@@ -338,5 +403,5 @@ export async function wrappedPage(url: URL, deps: WrappedDeps): Promise<Response
   if (year.kind === "failed") return html(notePage("GitHub didn't answer", "Try again in a minute.", login), 502);
   // One address per person: GitHub's spelling of the login.
   if (year.login !== login) return Response.redirect(`${url.origin}/wrapped/${year.login}`, 301);
-  return html(yearPage(year.login, year.stats), 200);
+  return html(yearPage(year), 200);
 }
