@@ -28,6 +28,9 @@ export const WRAPPED_SLIDE_PATH = /^\/api\/card\/wrapped\/(type|taste|called|car
 
 /** At most this many pages of 100 stars are read; a year with more is shown as "1,000+". */
 export const MAX_PAGES = 10;
+const SUBREQUESTS = 50;
+/** The user's avatar and the nine owners on the game card. */
+const AVATARS = 10;
 const STATS_LIFETIME = { fresh: DAY, keep: 7 * DAY };
 // A drawn card is kept a shorter while than the stats it is drawn from, so it catches up within the hour.
 const CARD_LIFETIME = { fresh: HOUR, keep: DAY };
@@ -59,7 +62,7 @@ const starsQuery = (login: string, after: string | null) => `query { user(login:
 } }`;
 
 /** Someone's stars back to the start of `year`, or null when there is no such user. */
-export async function readYear(token: string, login: string, year = WRAPPED_YEAR): Promise<{ login: string; avatarUrl: string; lists: number; edges: StarEdge[]; capped: boolean } | null> {
+export async function readYear(token: string, login: string, year = WRAPPED_YEAR): Promise<{ login: string; avatarUrl: string; lists: number; edges: StarEdge[]; capped: boolean; pages: number } | null> {
   const edges: StarEdge[] = [];
   let after: string | null = null;
   for (let page = 0; ; page++) {
@@ -69,7 +72,7 @@ export async function readYear(token: string, login: string, year = WRAPPED_YEAR
     const read: NonNullable<StarsPage["user"]>["starredRepositories"] = user.starredRepositories;
     edges.push(...read.edges.filter((edge) => !edge.node.isPrivate));
     const done = !read.pageInfo.hasNextPage || reachedBefore(read.edges, year);
-    if (done || page === MAX_PAGES - 1) return { login: user.login, avatarUrl: user.avatarUrl, lists: user.lists?.totalCount ?? 0, edges, capped: !done };
+    if (done || page === MAX_PAGES - 1) return { login: user.login, avatarUrl: user.avatarUrl, lists: user.lists?.totalCount ?? 0, edges, capped: !done, pages: page + 1 };
     after = read.pageInfo.endCursor;
   }
 }
@@ -98,7 +101,10 @@ async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Prom
       try {
         const read = await readYear(deps.token, login);
         if (!read) return Response.json({ missing: true }, { status: 404 });
-        const histories = await readHistories(deps.token, historyTargets(read.edges, read.login), new URL(origin), deps);
+        // Cloudflare allows a Worker 50 subrequests a visit: the star pages, the avatars and a
+        // few cache reads come first, and history gets what is left.
+        const room = Math.max(0, SUBREQUESTS - read.pages - AVATARS - 6);
+        const histories = await readHistories(deps.token, historyTargets(read.edges, read.login).slice(0, room), deps.now);
         const deck = deckData(read.edges, read.login, histories, deps.now);
         const [avatar, ...ownerAvatars] = await Promise.all([read.avatarUrl, ...deck.owners.map((o) => o.avatarUrl)].map(avatarData));
         const body: Deck = { login: read.login, avatar, stats: wrappedStats(read.edges, deps.now, read.capped, WRAPPED_YEAR, read.login), deck, lists: read.lists, ownerAvatars };
@@ -117,47 +123,29 @@ async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Prom
   return { kind: "ok", ...((await reply.json()) as Deck) };
 }
 
-const HISTORY_LIFETIME = { fresh: DAY, keep: 7 * DAY };
 // GitHub's REST budget is separate from GraphQL's. Once a reply says it ran out, no
 // history is asked for until the reset, and the slides that need history are left out.
 let restPausedUntil = 0;
 
-/** A repo's weekly stargazer history (see server/wrapped-deck.ts), shared by everyone who starred it. */
-async function readHistory(token: string, repo: string, origin: URL, deps: WrappedDeps): Promise<HistoryWeek[] | null> {
-  const reply = await readThrough(
-    cacheKeyFor(new URL(`/api/wrapped/history?repo=${repo}`, origin), true),
-    async () => {
-      if (deps.now < restPausedUntil) return noStore({ paused: true }, 503);
-      try {
-        const response = await fetch(`https://api.github.com/repos/${repo}/stargazers/history`, {
-          headers: { Authorization: `bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "stars-demo-lists" },
-        });
-        if (response.status === 403 || response.status === 429) {
-          restPausedUntil = Number(response.headers.get("x-ratelimit-reset") ?? 0) * 1000 || deps.now + 10 * 60_000;
-          return noStore({ paused: true }, 503);
-        }
-        if (response.status !== 200) return noStore({ none: true }, 404);
-        return Response.json(await response.json());
-      } catch {
-        return noStore({ failed: true }, 502);
-      }
-    },
-    HISTORY_LIFETIME,
-    deps,
-  );
-  if (!reply.ok) return null;
-  const weeks = (await reply.json()) as unknown;
-  return Array.isArray(weeks) ? (weeks as HistoryWeek[]) : null;
+/** A repo's weekly stargazer history (see server/wrapped-deck.ts), or null. */
+async function readHistory(token: string, repo: string, now: number): Promise<HistoryWeek[] | null> {
+  if (now < restPausedUntil) return null;
+  try {
+    const response = await fetch(`https://api.github.com/repos/${repo}/stargazers/history`, {
+      headers: { Authorization: `bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "stars-demo-lists" },
+    });
+    if (response.status === 403 || response.status === 429) restPausedUntil = Number(response.headers.get("x-ratelimit-reset") ?? 0) * 1000 || now + 10 * 60_000;
+    if (response.status !== 200) return null;
+    const weeks = (await response.json()) as unknown;
+    return Array.isArray(weeks) ? (weeks as HistoryWeek[]) : null;
+  } catch {
+    return null;
+  }
 }
 
-async function readHistories(token: string, repos: string[], origin: URL, deps: WrappedDeps): Promise<Map<string, HistoryWeek[]>> {
-  const out = new Map<string, HistoryWeek[]>();
-  for (let i = 0; i < repos.length; i += 10) {
-    const batch = repos.slice(i, i + 10);
-    const read = await Promise.all(batch.map((repo) => readHistory(token, repo, origin, deps)));
-    batch.forEach((repo, j) => read[j] && out.set(repo, read[j]));
-  }
-  return out;
+async function readHistories(token: string, repos: string[], now: number): Promise<Map<string, HistoryWeek[]>> {
+  const read = await Promise.all(repos.map((repo) => readHistory(token, repo, now)));
+  return new Map(repos.flatMap((repo, i) => (read[i] ? [[repo, read[i]] as const] : [])));
 }
 
 const REFUSED = "This account asked Stard not to read its stars.";
