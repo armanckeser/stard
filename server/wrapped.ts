@@ -28,6 +28,7 @@ export type StarEdge = {
     pushedAt: string | null;
     isArchived: boolean;
     primaryLanguage: { name: string; color: string | null } | null;
+    owner?: { login: string; avatarUrl: string };
   };
 };
 
@@ -42,7 +43,7 @@ export type SmallFind = { fullName: string; stars: number };
 export const STAR_TYPES = ["scout", "veteran", "specialist", "collector", "archivist", "maintainer"] as const;
 export type StarTypeId = (typeof STAR_TYPES)[number];
 /** The class someone stars like, and the fact that earned it: "19 languages". */
-export type StarType = { klass: StarTypeId; fact: string };
+export type StarType = { klass: StarTypeId; fact: string; line?: string };
 
 /**
  * Where each class's measure sits for a typical starrer (the median) and a strong one
@@ -162,13 +163,13 @@ function starTypeOf(inYear: StarEdge[], byLanguage: Map<string, WrappedLanguage>
   const top = [...byLanguage.values()].sort((x, y) => y.count - x.count)[0];
   const kinds = byLanguage.size;
   const quiet = n - alive;
-  const measures: Record<StarTypeId, [measure: number, fact: string]> = {
-    scout: [small / n, `${percent(small, n)} under 1,000 stars`],
-    veteran: [old / n, `${percent(old, n)} are 8+ years old`],
-    specialist: [top ? top.count / n : 0, top ? `${percent(top.count, n)} ${top.name}` : ""],
-    collector: [kinds / Math.sqrt(n), `${kinds} languages`],
-    archivist: [quiet / n, `${percent(quiet, n)} gone quiet`],
-    maintainer: [own / n, `${own} of your own repos`],
+  const measures: Record<StarTypeId, [measure: number, fact: string, line: string]> = {
+    scout: [small / n, `${percent(small, n)} under 1,000 stars`, `${percent(small, n)} of your stars went to repos under 1,000 stars. You get there first.`],
+    veteran: [old / n, `${percent(old, n)} are 8+ years old`, `${percent(old, n)} of your stars went to repos 8+ years old. Classics never miss.`],
+    specialist: [top ? top.count / n : 0, top ? `${percent(top.count, n)} ${top.name}` : "", top ? `${percent(top.count, n)} ${top.name}. You know what you like.` : ""],
+    collector: [kinds / Math.sqrt(n), `${kinds} languages`, `${n} stars in ${kinds} languages. Commitment is a ${WRAPPED_YEAR + 1} problem.`],
+    archivist: [quiet / n, `${percent(quiet, n)} gone quiet`, `${percent(quiet, n)} of your stars went to repos gone quiet. Somebody has to remember them.`],
+    maintainer: [own / n, `${own} of your own repos`, `${own} stars on your own repos. Self-belief is a feature.`],
   };
   let best: StarType | null = null;
   let bestScore = -Infinity;
@@ -177,7 +178,7 @@ function starTypeOf(inYear: StarEdge[], byLanguage: Map<string, WrappedLanguage>
     const score = (measures[klass][0] - typical) / (strong - typical);
     if (score > bestScore) {
       bestScore = score;
-      best = { klass, fact: measures[klass][1] };
+      best = { klass, fact: measures[klass][1], line: measures[klass][2] };
     }
   }
   return best;

@@ -119,7 +119,7 @@ export function nameLines(name: string): string[] {
   }
 }
 
-function star(cx: number, cy: number, r: number): string {
+export function star(cx: number, cy: number, r: number): string {
   const points: string[] = [];
   for (let i = 0; i < 10; i++) {
     const radius = i % 2 === 0 ? r : r * 0.42;

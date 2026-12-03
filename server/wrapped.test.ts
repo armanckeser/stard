@@ -117,13 +117,13 @@ describe("the year's finds and star type", () => {
   test("many languages make a Collector", () => {
     const langs = ["Rust", "Go", "C", "Zig", "Lua", "Ruby", "Elixir", "Haskell", "OCaml", "Nim"];
     const stats = wrappedStats(langs.map((name, i) => edge(day(i), { stargazerCount: 5000, primaryLanguage: { name, color: null } })), NOW);
-    expect(stats.starType).toEqual({ klass: "collector", fact: "10 languages" });
+    expect(stats.starType).toMatchObject({ klass: "collector", fact: "10 languages" });
   });
 
   test("small repos make a Scout, and stars on your own repos make a Maintainer", () => {
     const small = Array.from({ length: 10 }, (_, i) => edge(day(i), { stargazerCount: 40, primaryLanguage: { name: ["Rust", "Go", "C"][i % 3], color: null } }));
     expect(wrappedStats(small, NOW).starType?.klass).toBe("scout");
     const own = Array.from({ length: 10 }, (_, i) => edge(day(i), { nameWithOwner: `annie/repo-${i}`, stargazerCount: 5000 }));
-    expect(wrappedStats(own, NOW, false, 2026, "Annie").starType).toEqual({ klass: "maintainer", fact: "10 of your own repos" });
+    expect(wrappedStats(own, NOW, false, 2026, "Annie").starType).toMatchObject({ klass: "maintainer", fact: "10 of your own repos" });
   });
 });

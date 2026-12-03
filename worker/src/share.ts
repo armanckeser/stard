@@ -9,6 +9,7 @@ import { battle, instantSeed } from "../../server/battle.ts";
 import { NoSuchUser, battleDay, battleSides, evened, teamFor, withRunCards, type Team } from "./battle.ts";
 import { LOGIN, avatarData } from "./cards.ts";
 import font from "./SpaceGrotesk-Bold.ttf";
+import display from "./ArchivoBlack-Regular.ttf";
 
 // What a battle link looks like when it is shared (Slack, X, Discord, iMessage).
 // Those read a page's tags without running it, and the app is one static page, so
@@ -29,7 +30,7 @@ let ready: Promise<void> | undefined;
 
 export async function png(svg: string): Promise<Uint8Array> {
   await (ready ??= initWasm(wasm));
-  const drawn = new Resvg(svg, { font: { fontBuffers: [new Uint8Array(font)], loadSystemFonts: false, defaultFontFamily: FONT_FAMILY } }).render();
+  const drawn = new Resvg(svg, { font: { fontBuffers: [new Uint8Array(font), new Uint8Array(display)], loadSystemFonts: false, defaultFontFamily: FONT_FAMILY } }).render();
   const bytes = drawn.asPng();
   drawn.free();
   return bytes;
