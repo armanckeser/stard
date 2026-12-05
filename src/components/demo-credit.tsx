@@ -1,8 +1,8 @@
 import { Info } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
-// The demo's line at the foot of the sidebar: privacy, a Demo note and who made it. Rendered only in a demo
-// build (see routes/__root.tsx), so a self-hosted instance never shows it. It is the one place the app names its
+// The demo's line at the foot of the sidebar: privacy, a Demo note and the author credit. Rendered only in a demo
+// build (see routes/__root.tsx), so a self-hosted instance never shows this line. This file is the one place the app names the
 // author's site, which is why the publish gate's personal-domain rule is allowed for this file and nowhere else.
 const linkClass = "underline-offset-4 hover:text-foreground hover:underline";
 
