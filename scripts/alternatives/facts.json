@@ -1,5 +1,5 @@
 {
- "fetchedAt": "2026-12-05T04:07:02.480Z",
+ "fetchedAt": "2026-12-05T04:27:04.361Z",
  "repos": {
   "AppFlowy-IO/AppFlowy": {
    "name": "AppFlowy-IO/AppFlowy",
@@ -16,14 +16,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9
-   }
+   },
+   "language": {
+    "name": "Dart",
+    "color": "#00B4AB"
+   },
+   "commits": [
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0
+   ]
   },
   "toeverything/AFFiNE": {
    "name": "toeverything/AFFiNE",
    "description": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use. ",
-   "stars": 82415,
+   "stars": 82418,
    "archived": false,
-   "pushedAt": "2026-12-05T03:38:43Z",
+   "pushedAt": "2026-12-05T04:22:07Z",
    "license": "Other",
    "spdx": null,
    "health": 9.7,
@@ -33,7 +51,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    57,
+    95,
+    87,
+    52,
+    87,
+    50,
+    80,
+    57,
+    29,
+    36,
+    109,
+    9
+   ]
   },
   "anyproto/anytype-ts": {
    "name": "anyproto/anytype-ts",
@@ -50,14 +86,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    682,
+    750,
+    834,
+    769,
+    152,
+    120,
+    133,
+    206,
+    71,
+    24,
+    71,
+    1
+   ]
   },
   "outline/outline": {
    "name": "outline/outline",
    "description": "The fastest knowledge base for growing teams. Beautiful, realtime collaborative, feature packed, and markdown compatible.",
-   "stars": 41477,
+   "stars": 41478,
    "archived": false,
-   "pushedAt": "2026-12-05T03:47:35Z",
+   "pushedAt": "2026-12-05T04:09:11Z",
    "license": "Other",
    "spdx": null,
    "health": 10,
@@ -67,7 +121,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    148,
+    149,
+    146,
+    208,
+    201,
+    196,
+    230,
+    262,
+    213,
+    392,
+    322,
+    68
+   ]
   },
   "docmost/docmost": {
    "name": "docmost/docmost",
@@ -84,7 +156,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    44,
+    64,
+    97,
+    32,
+    57,
+    36,
+    8,
+    49,
+    23,
+    52,
+    147,
+    32
+   ]
   },
   "jellyfin/jellyfin": {
    "name": "jellyfin/jellyfin",
@@ -101,7 +191,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 8.9
-   }
+   },
+   "language": {
+    "name": "C#",
+    "color": "#7355dd"
+   },
+   "commits": [
+    113,
+    144,
+    154,
+    160,
+    353,
+    216,
+    269,
+    334,
+    205,
+    89,
+    72,
+    2
+   ]
   },
   "xbmc/xbmc": {
    "name": "xbmc/xbmc",
@@ -118,7 +226,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "C++",
+    "color": "#f34b7d"
+   },
+   "commits": [
+    234,
+    325,
+    259,
+    262,
+    338,
+    172,
+    336,
+    630,
+    652,
+    1012,
+    1084,
+    135
+   ]
   },
   "navidrome/navidrome": {
    "name": "navidrome/navidrome",
@@ -135,7 +261,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    54,
+    81,
+    114,
+    71,
+    43,
+    62,
+    78,
+    89,
+    108,
+    21,
+    133,
+    32
+   ]
   },
   "laurent22/joplin": {
    "name": "laurent22/joplin",
@@ -152,7 +296,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    163,
+    193,
+    212,
+    155,
+    253,
+    195,
+    197,
+    162,
+    187,
+    135,
+    282,
+    22
+   ]
   },
   "TriliumNext/Trilium": {
    "name": "TriliumNext/Trilium",
@@ -169,14 +331,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    1180,
+    1035,
+    1233,
+    1681,
+    1306,
+    1724,
+    1864,
+    2272,
+    1968,
+    3800,
+    2068,
+    307
+   ]
   },
   "siyuan-note/siyuan": {
    "name": "siyuan-note/siyuan",
    "description": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
-   "stars": 47531,
+   "stars": 47532,
    "archived": false,
-   "pushedAt": "2026-12-05T03:47:43Z",
+   "pushedAt": "2026-12-05T04:22:50Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.9,
@@ -186,12 +366,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    390,
+    339,
+    438,
+    484,
+    412,
+    1138,
+    1766,
+    1409,
+    1898,
+    1815,
+    1101,
+    0
+   ]
   },
   "usememos/memos": {
    "name": "usememos/memos",
    "description": "Memos is an open-source, self-hosted note-taking app that brings your everyday thoughts together in a personal timeline. Your data stays yours, and you choose what to keep private or share.",
-   "stars": 64884,
+   "stars": 64887,
    "archived": false,
    "pushedAt": "2026-12-02T13:00:47Z",
    "license": "MIT License",
@@ -203,14 +401,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    113,
+    67,
+    106,
+    88,
+    47,
+    51,
+    77,
+    77,
+    107,
+    88,
+    116,
+    7
+   ]
   },
   "standardnotes/app": {
    "name": "standardnotes/app",
    "description": "Think fearlessly with end-to-end encrypted notes and files. For issues, visit https://standardnotes.com/forum or https://standardnotes.com/help.",
    "stars": 6746,
    "archived": false,
-   "pushedAt": "2026-12-05T03:59:57Z",
+   "pushedAt": "2026-12-05T04:16:42Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9,
@@ -220,7 +436,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    18,
+    40,
+    13,
+    34,
+    11,
+    13,
+    21,
+    21,
+    32,
+    21,
+    13,
+    7
+   ]
   },
   "bitwarden/server": {
    "name": "bitwarden/server",
@@ -237,7 +471,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "C#",
+    "color": "#7355dd"
+   },
+   "commits": [
+    109,
+    130,
+    184,
+    170,
+    150,
+    121,
+    169,
+    147,
+    128,
+    204,
+    167,
+    62
+   ]
   },
   "dani-garcia/vaultwarden": {
    "name": "dani-garcia/vaultwarden",
@@ -254,12 +506,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9.1
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    10,
+    10,
+    20,
+    34,
+    10,
+    1,
+    18,
+    12,
+    25,
+    44,
+    47,
+    3
+   ]
   },
   "keepassxreboot/keepassxc": {
    "name": "keepassxreboot/keepassxc",
    "description": "KeePassXC is a cross-platform community-driven port of the Windows application “KeePass Password Safe”.",
-   "stars": 30394,
+   "stars": 30395,
    "archived": false,
    "pushedAt": "2026-12-02T04:32:40Z",
    "license": "Other",
@@ -271,7 +541,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 8.8
-   }
+   },
+   "language": {
+    "name": "C++",
+    "color": "#f34b7d"
+   },
+   "commits": [
+    6,
+    1,
+    20,
+    13,
+    8,
+    18,
+    8,
+    7,
+    31,
+    24,
+    36,
+    1
+   ]
   },
   "passbolt/passbolt_api": {
    "name": "passbolt/passbolt_api",
@@ -288,7 +576,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    65,
+    80,
+    209,
+    224,
+    166,
+    144,
+    226,
+    185,
+    276,
+    132,
+    53,
+    0
+   ]
   },
   "mattermost/mattermost": {
    "name": "mattermost/mattermost",
@@ -305,7 +611,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    120,
+    133,
+    165,
+    199,
+    208,
+    190,
+    218,
+    170,
+    282,
+    296,
+    391,
+    102
+   ]
   },
   "RocketChat/Rocket.Chat": {
    "name": "RocketChat/Rocket.Chat",
@@ -322,7 +646,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    143,
+    203,
+    172,
+    167,
+    174,
+    199,
+    274,
+    157,
+    195,
+    418,
+    341,
+    74
+   ]
   },
   "zulip/zulip": {
    "name": "zulip/zulip",
@@ -339,7 +681,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Python",
+    "color": "#3572A5"
+   },
+   "commits": [
+    576,
+    618,
+    619,
+    677,
+    238,
+    264,
+    244,
+    209,
+    280,
+    357,
+    198,
+    62
+   ]
   },
   "element-hq/element-web": {
    "name": "element-hq/element-web",
@@ -356,7 +716,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    289,
+    317,
+    336,
+    286,
+    224,
+    288,
+    270,
+    225,
+    257,
+    214,
+    274,
+    69
+   ]
   },
   "penpot/penpot": {
    "name": "penpot/penpot",
@@ -373,7 +751,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Clojure",
+    "color": "#db5855"
+   },
+   "commits": [
+    422,
+    503,
+    494,
+    545,
+    512,
+    558,
+    362,
+    293,
+    518,
+    477,
+    658,
+    105
+   ]
   },
   "GraphiteEditor/Graphite": {
    "name": "GraphiteEditor/Graphite",
@@ -390,7 +786,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 5.7
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    60,
+    90,
+    73,
+    68,
+    73,
+    72,
+    47,
+    75,
+    103,
+    197,
+    155,
+    22
+   ]
   },
   "excalidraw/excalidraw": {
    "name": "excalidraw/excalidraw",
@@ -407,7 +821,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 3.7
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    38,
+    24,
+    27,
+    7,
+    15,
+    19,
+    38,
+    23,
+    38,
+    30,
+    29,
+    8
+   ]
   },
   "activepieces/activepieces": {
    "name": "activepieces/activepieces",
@@ -424,12 +856,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    355,
+    191,
+    379,
+    419,
+    243,
+    323,
+    350,
+    309,
+    392,
+    587,
+    509,
+    76
+   ]
   },
   "n8n-io/n8n": {
    "name": "n8n-io/n8n",
    "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
-   "stars": 213122,
+   "stars": 213123,
    "archived": false,
    "pushedAt": "2026-12-05T03:15:02Z",
    "license": "Other",
@@ -441,7 +891,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    531,
+    527,
+    542,
+    710,
+    833,
+    1177,
+    1150,
+    1116,
+    1437,
+    1679,
+    1857,
+    429
+   ]
   },
   "windmill-labs/windmill": {
    "name": "windmill-labs/windmill",
@@ -458,7 +926,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    329,
+    504,
+    430,
+    314,
+    336,
+    380,
+    485,
+    372,
+    421,
+    551,
+    540,
+    75
+   ]
   },
   "huginn/huginn": {
    "name": "huginn/huginn",
@@ -475,7 +961,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Ruby",
+    "color": "#701516"
+   },
+   "commits": [
+    0,
+    7,
+    125,
+    37,
+    41,
+    26,
+    26,
+    33,
+    74,
+    97,
+    87,
+    0
+   ]
   },
   "node-red/node-red": {
    "name": "node-red/node-red",
@@ -492,7 +996,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    96,
+    54,
+    131,
+    191,
+    141,
+    79,
+    46,
+    7,
+    45,
+    90,
+    92,
+    0
+   ]
   },
   "nocodb/nocodb": {
    "name": "nocodb/nocodb",
@@ -509,7 +1031,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    464,
+    686,
+    1082,
+    749,
+    752,
+    943,
+    326,
+    526,
+    969,
+    689,
+    682,
+    138
+   ]
   },
   "teableio/teable": {
    "name": "teableio/teable",
@@ -526,7 +1066,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    31,
+    6,
+    122,
+    4,
+    3,
+    0,
+    12,
+    0,
+    2,
+    10,
+    11,
+    2
+   ]
   },
   "baserow/baserow": {
    "name": "baserow/baserow",
@@ -543,7 +1101,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Python",
+    "color": "#3572A5"
+   },
+   "commits": [
+    36,
+    157,
+    104,
+    102,
+    78,
+    99,
+    124,
+    79,
+    165,
+    182,
+    256,
+    62
+   ]
   },
   "apitable/apitable": {
    "name": "apitable/apitable",
@@ -560,7 +1136,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 7.5
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    3,
+    0,
+    0,
+    0
+   ]
   },
   "wekan/wekan": {
    "name": "wekan/wekan",
@@ -577,7 +1171,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    250,
+    128,
+    313,
+    371,
+    371,
+    634,
+    1611,
+    4647,
+    9247,
+    7288,
+    1817,
+    965
+   ]
   },
   "kanboard/kanboard": {
    "name": "kanboard/kanboard",
@@ -594,7 +1206,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    12,
+    10,
+    15,
+    10,
+    14,
+    7,
+    15,
+    15,
+    4,
+    28,
+    49,
+    2
+   ]
   },
   "plankanban/planka": {
    "name": "plankanban/planka",
@@ -611,12 +1241,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    33,
+    35,
+    35,
+    34,
+    5,
+    5,
+    11,
+    17,
+    56,
+    10,
+    7,
+    0
+   ]
   },
   "makeplane/plane": {
    "name": "makeplane/plane",
    "description": "🔥🔥🔥 Open-source Jira, Linear, Monday, and ClickUp alternative. Plane is a modern project management platform to manage tasks, sprints, docs, and triage.",
-   "stars": 63746,
+   "stars": 63747,
    "archived": false,
    "pushedAt": "2026-12-03T21:08:16Z",
    "license": "GNU Affero General Public License v3.0",
@@ -628,12 +1276,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    22,
+    54,
+    65,
+    28,
+    26,
+    35,
+    38,
+    42,
+    72,
+    91,
+    77,
+    23
+   ]
   },
   "opf/openproject": {
    "name": "opf/openproject",
    "description": "OpenProject is the leading open source project management software for product, project and portfolio management. A powerful Jira alternative with agile planning, issue tracking, roadmaps, Gantt charts, time tracking, collaboration features, and more. Available on premises or in the cloud. ⭐ Star us on GitHub",
-   "stars": 17990,
+   "stars": 17991,
    "archived": false,
    "pushedAt": "2026-12-05T03:13:44Z",
    "license": "GNU General Public License v3.0",
@@ -645,7 +1311,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Ruby",
+    "color": "#701516"
+   },
+   "commits": [
+    939,
+    1359,
+    1710,
+    1373,
+    1524,
+    1792,
+    1769,
+    1413,
+    2747,
+    2533,
+    3346,
+    419
+   ]
   },
   "hcengineering/platform": {
    "name": "hcengineering/platform",
@@ -662,14 +1346,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 5.8
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    106,
+    81,
+    102,
+    73,
+    40,
+    23,
+    41,
+    5,
+    21,
+    33,
+    22,
+    0
+   ]
   },
   "Leantime/leantime": {
    "name": "Leantime/leantime",
    "description": "Leantime is a goals focused project management system for non-project managers. Building with ADHD, Autism, and dyslexia in mind.",
    "stars": 12188,
    "archived": false,
-   "pushedAt": "2026-12-05T04:04:24Z",
+   "pushedAt": "2026-12-05T04:11:18Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.6,
@@ -679,7 +1381,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    105,
+    88,
+    50,
+    33,
+    164,
+    86,
+    87,
+    15,
+    16,
+    172,
+    77,
+    0
+   ]
   },
   "taigaio/taiga-back": {
    "name": "taigaio/taiga-back",
@@ -696,7 +1416,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "Python",
+    "color": "#3572A5"
+   },
+   "commits": [
+    3,
+    0,
+    2,
+    8,
+    1,
+    0,
+    10,
+    2,
+    20,
+    11,
+    5,
+    2
+   ]
   },
   "nextcloud/server": {
    "name": "nextcloud/server",
@@ -713,7 +1451,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    724,
+    578,
+    452,
+    611,
+    640,
+    808,
+    715,
+    873,
+    923,
+    822,
+    801,
+    215
+   ]
   },
   "syncthing/syncthing": {
    "name": "syncthing/syncthing",
@@ -730,7 +1486,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 8.8
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    10,
+    14,
+    14,
+    38,
+    36,
+    24,
+    30,
+    17,
+    16,
+    20,
+    15,
+    0
+   ]
   },
   "haiwen/seafile": {
    "name": "haiwen/seafile",
@@ -747,7 +1521,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "C",
+    "color": "#555555"
+   },
+   "commits": [
+    4,
+    2,
+    3,
+    4,
+    1,
+    9,
+    6,
+    2,
+    0,
+    6,
+    1,
+    0
+   ]
   },
   "owncloud/ocis": {
    "name": "owncloud/ocis",
@@ -764,7 +1556,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    165,
+    109,
+    129,
+    67,
+    61,
+    42,
+    86,
+    86,
+    100,
+    111,
+    157,
+    32
+   ]
   },
   "filebrowser/filebrowser": {
    "name": "filebrowser/filebrowser",
@@ -781,7 +1591,25 @@
     "contributors": 0,
     "star_velocity": 0,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    27,
+    42,
+    51,
+    25,
+    14,
+    51,
+    58,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "immich-app/immich": {
    "name": "immich-app/immich",
@@ -798,7 +1626,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    265,
+    300,
+    258,
+    236,
+    215,
+    270,
+    262,
+    252,
+    217,
+    287,
+    364,
+    61
+   ]
   },
   "photoprism/photoprism": {
    "name": "photoprism/photoprism",
@@ -815,7 +1661,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    32,
+    150,
+    110,
+    103,
+    403,
+    287,
+    213,
+    437,
+    672,
+    836,
+    161,
+    63
+   ]
   },
   "ente-io/ente": {
    "name": "ente/ente",
@@ -832,7 +1696,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Dart",
+    "color": "#00B4AB"
+   },
+   "commits": [
+    1387,
+    1140,
+    1588,
+    1049,
+    1511,
+    1464,
+    1921,
+    1964,
+    2155,
+    2242,
+    647,
+    120
+   ]
   },
   "LibrePhotos/librephotos": {
    "name": "LibrePhotos/librephotos",
@@ -849,7 +1731,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Python",
+    "color": "#3572A5"
+   },
+   "commits": [
+    46,
+    160,
+    42,
+    194,
+    40,
+    53,
+    61,
+    29,
+    96,
+    472,
+    197,
+    59
+   ]
   },
   "johannesjo/super-productivity": {
    "name": "super-productivity/super-productivity",
@@ -866,7 +1766,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    1212,
+    485,
+    648,
+    295,
+    683,
+    528,
+    409,
+    287,
+    296,
+    556,
+    484,
+    86
+   ]
   },
   "go-vikunja/vikunja": {
    "name": "go-vikunja/vikunja",
@@ -883,12 +1801,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    149,
+    251,
+    390,
+    451,
+    207,
+    419,
+    358,
+    455,
+    727,
+    484,
+    491,
+    81
+   ]
   },
   "tasks/tasks": {
    "name": "tasks/tasks",
    "description": "Bringing Astrid Tasks back from the dead",
-   "stars": 5842,
+   "stars": 5843,
    "archived": false,
    "pushedAt": "2026-12-04T23:33:41Z",
    "license": "GNU General Public License v3.0",
@@ -900,7 +1836,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Kotlin",
+    "color": "#A97BFF"
+   },
+   "commits": [
+    83,
+    173,
+    226,
+    185,
+    153,
+    95,
+    141,
+    150,
+    306,
+    266,
+    324,
+    51
+   ]
   },
   "donetick/donetick": {
    "name": "donetick/donetick",
@@ -917,7 +1871,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    36,
+    57,
+    19,
+    16,
+    18,
+    8,
+    22,
+    19,
+    32,
+    90,
+    67,
+    6
+   ]
   },
   "languagetool-org/languagetool": {
    "name": "languagetool-org/languagetool",
@@ -934,7 +1906,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "Java",
+    "color": "#b07219"
+   },
+   "commits": [
+    195,
+    220,
+    178,
+    162,
+    153,
+    108,
+    146,
+    211,
+    140,
+    140,
+    231,
+    54
+   ]
   },
   "Automattic/harper": {
    "name": "Automattic/harper",
@@ -951,7 +1941,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    124,
+    123,
+    141,
+    83,
+    107,
+    125,
+    91,
+    101,
+    123,
+    153,
+    176,
+    11
+   ]
   },
   "errata-ai/vale": {
    "name": "vale-cli/vale",
@@ -968,12 +1976,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    9,
+    4,
+    8,
+    1,
+    6,
+    39,
+    69,
+    80,
+    111,
+    48,
+    101,
+    7
+   ]
   },
   "usebruno/bruno": {
    "name": "usebruno/bruno",
    "description": "Opensource IDE For Exploring and Testing API's (lightweight alternative to Postman/Insomnia)",
-   "stars": 48736,
+   "stars": 48738,
    "archived": false,
    "pushedAt": "2026-12-04T14:19:23Z",
    "license": "MIT License",
@@ -985,7 +2011,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    173,
+    136,
+    104,
+    70,
+    85,
+    102,
+    317,
+    125,
+    134,
+    87,
+    165,
+    34
+   ]
   },
   "hoppscotch/hoppscotch": {
    "name": "hoppscotch/hoppscotch",
@@ -1002,7 +2046,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    32,
+    34,
+    34,
+    38,
+    22,
+    23,
+    20,
+    14,
+    10,
+    8,
+    11,
+    0
+   ]
   },
   "Kong/insomnia": {
    "name": "Kong/insomnia",
@@ -1019,7 +2081,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    55,
+    41,
+    60,
+    72,
+    44,
+    124,
+    83,
+    80,
+    59,
+    81,
+    81,
+    14
+   ]
   },
   "mountain-loop/yaak": {
    "name": "mountain-loop/yaak",
@@ -1036,12 +2116,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    101,
+    104,
+    32,
+    18,
+    23,
+    38,
+    48,
+    110,
+    87,
+    53,
+    103,
+    0
+   ]
   },
   "coollabsio/coolify": {
    "name": "coollabsio/coolify",
    "description": "An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers.",
-   "stars": 67763,
+   "stars": 67766,
    "archived": false,
    "pushedAt": "2026-12-04T23:43:41Z",
    "license": "Apache License 2.0",
@@ -1053,7 +2151,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    236,
+    235,
+    480,
+    307,
+    269,
+    296,
+    248,
+    574,
+    578,
+    978,
+    620,
+    59
+   ]
   },
   "dokku/dokku": {
    "name": "dokku/dokku",
@@ -1070,7 +2186,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    109,
+    51,
+    143,
+    269,
+    320,
+    108,
+    170,
+    167,
+    217,
+    224,
+    285,
+    56
+   ]
   },
   "caprover/caprover": {
    "name": "caprover/caprover",
@@ -1087,7 +2221,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    4,
+    0,
+    0,
+    4,
+    6,
+    0,
+    74,
+    58,
+    91,
+    69,
+    46,
+    16
+   ]
   },
   "Dokploy/dokploy": {
    "name": "Dokploy/dokploy",
@@ -1104,12 +2256,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    199,
+    402,
+    282,
+    253,
+    88,
+    65,
+    219,
+    404,
+    255,
+    237,
+    412,
+    103
+   ]
   },
   "basecamp/kamal": {
    "name": "basecamp/kamal",
    "description": "Deploy web apps anywhere.",
-   "stars": 14790,
+   "stars": 14791,
    "archived": false,
    "pushedAt": "2026-12-04T08:07:48Z",
    "license": "MIT License",
@@ -1121,7 +2291,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 5.3
-   }
+   },
+   "language": {
+    "name": "Ruby",
+    "color": "#701516"
+   },
+   "commits": [
+    19,
+    16,
+    8,
+    7,
+    8,
+    54,
+    4,
+    5,
+    24,
+    4,
+    0,
+    0
+   ]
   },
   "opennextjs/opennextjs-cloudflare": {
    "name": "opennextjs/opennextjs-cloudflare",
@@ -1138,7 +2326,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    26,
+    23,
+    7,
+    34,
+    17,
+    6,
+    4,
+    12,
+    8,
+    35,
+    40,
+    8
+   ]
   },
   "supabase/supabase": {
    "name": "supabase/supabase",
@@ -1155,12 +2361,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 6.7
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    383,
+    392,
+    587,
+    573,
+    627,
+    524,
+    583,
+    519,
+    634,
+    704,
+    795,
+    159
+   ]
   },
   "appwrite/appwrite": {
    "name": "appwrite/appwrite",
    "description": "The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",
-   "stars": 58852,
+   "stars": 58854,
    "archived": false,
    "pushedAt": "2026-12-05T03:02:56Z",
    "license": "BSD 3-Clause \"New\" or \"Revised\" License",
@@ -1172,7 +2396,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    892,
+    1260,
+    1332,
+    1743,
+    1710,
+    1402,
+    1644,
+    2006,
+    4141,
+    4873,
+    5798,
+    893
+   ]
   },
   "pocketbase/pocketbase": {
    "name": "pocketbase/pocketbase",
@@ -1189,7 +2431,25 @@
     "contributors": 0,
     "star_velocity": 0,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    29,
+    33,
+    26,
+    93,
+    83,
+    42,
+    49,
+    55,
+    50,
+    19,
+    0,
+    0
+   ]
   },
   "parse-community/parse-server": {
    "name": "parse-community/parse-server",
@@ -1206,7 +2466,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    20,
+    61,
+    293,
+    63,
+    10,
+    27,
+    51,
+    3,
+    66,
+    94,
+    40,
+    4
+   ]
   },
   "nhost/nhost": {
    "name": "nhost/nhost",
@@ -1223,7 +2501,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    60,
+    77,
+    119,
+    89,
+    149,
+    179,
+    115,
+    88,
+    106,
+    131,
+    105,
+    22
+   ]
   },
   "knadh/listmonk": {
    "name": "knadh/listmonk",
@@ -1240,14 +2536,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    22,
+    25,
+    46,
+    20,
+    25,
+    20,
+    9,
+    5,
+    7,
+    240,
+    93,
+    6
+   ]
   },
   "mautic/mautic": {
    "name": "mautic/mautic",
    "description": "Mautic: Open Source Marketing Automation Software.",
    "stars": 11166,
    "archived": false,
-   "pushedAt": "2026-12-04T16:51:22Z",
+   "pushedAt": "2026-12-05T04:26:00Z",
    "license": "Other",
    "spdx": null,
    "health": 10,
@@ -1257,7 +2571,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    242,
+    314,
+    286,
+    300,
+    336,
+    1372,
+    1743,
+    666,
+    384,
+    691,
+    1457,
+    34
+   ]
   },
   "pentacent/keila": {
    "name": "pentacent/keila",
@@ -1274,12 +2606,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9.2
-   }
+   },
+   "language": {
+    "name": "Elixir",
+    "color": "#8847B9"
+   },
+   "commits": [
+    78,
+    17,
+    20,
+    71,
+    44,
+    42,
+    2,
+    13,
+    27,
+    62,
+    27,
+    4
+   ]
   },
   "calcom/cal.com": {
    "name": "calcom/cal.diy",
    "description": "Scheduling infrastructure for absolutely everyone.",
-   "stars": 50590,
+   "stars": 50591,
    "archived": false,
    "pushedAt": "2026-11-13T19:35:07Z",
    "license": "MIT License",
@@ -1291,7 +2641,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 2.4
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    618,
+    305,
+    91,
+    69,
+    8,
+    30,
+    13,
+    4,
+    14,
+    9,
+    9,
+    0
+   ]
   },
   "alextselegidis/easyappointments": {
    "name": "alextselegidis/easyappointments",
@@ -1308,7 +2676,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 8.7
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    15,
+    66,
+    31,
+    32,
+    103,
+    19,
+    22,
+    70,
+    32,
+    34,
+    2,
+    0
+   ]
   },
   "lukevella/rallly": {
    "name": "lukevella/rallly",
@@ -1325,7 +2711,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    98,
+    103,
+    83,
+    106,
+    52,
+    95,
+    259,
+    289,
+    256,
+    224,
+    213,
+    64
+   ]
   },
   "formbricks/formbricks": {
    "name": "formbricks/formbricks",
@@ -1342,7 +2746,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    65,
+    88,
+    110,
+    87,
+    135,
+    114,
+    196,
+    230,
+    234,
+    243,
+    293,
+    38
+   ]
   },
   "JhumanJ/OpnForm": {
    "name": "OpnForm/OpnForm",
@@ -1359,7 +2781,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    39,
+    20,
+    10,
+    13,
+    15,
+    35,
+    38,
+    34,
+    21,
+    40,
+    42,
+    3
+   ]
   },
   "heyform/heyform": {
    "name": "heyform/heyform",
@@ -1376,7 +2816,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    2,
+    0,
+    31,
+    0,
+    16,
+    7,
+    8,
+    40,
+    14,
+    114,
+    186,
+    48
+   ]
   },
   "LimeSurvey/LimeSurvey": {
    "name": "LimeSurvey/LimeSurvey",
@@ -1393,14 +2851,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    42,
+    50,
+    133,
+    164,
+    160,
+    172,
+    109,
+    145,
+    327,
+    561,
+    271,
+    28
+   ]
   },
   "CapSoftware/Cap": {
    "name": "CapSoftware/Cap",
    "description": "Open source Loom alternative. Beautiful, shareable screen recordings.",
-   "stars": 25973,
+   "stars": 25974,
    "archived": false,
-   "pushedAt": "2026-12-05T04:06:24Z",
+   "pushedAt": "2026-12-05T04:25:30Z",
    "license": "Other",
    "spdx": null,
    "health": 9.7,
@@ -1410,7 +2886,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    410,
+    366,
+    504,
+    372,
+    740,
+    634,
+    474,
+    558,
+    654,
+    3650,
+    5220,
+    157
+   ]
   },
   "obsproject/obs-studio": {
    "name": "obsproject/obs-studio",
@@ -1427,7 +2921,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "C",
+    "color": "#555555"
+   },
+   "commits": [
+    84,
+    43,
+    25,
+    24,
+    71,
+    82,
+    30,
+    46,
+    77,
+    45,
+    58,
+    2
+   ]
   },
   "ShareX/ShareX": {
    "name": "ShareX/ShareX",
@@ -1444,7 +2956,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "C#",
+    "color": "#7355dd"
+   },
+   "commits": [
+    31,
+    73,
+    42,
+    125,
+    174,
+    100,
+    269,
+    279,
+    174,
+    191,
+    573,
+    0
+   ]
   },
   "documenso/documenso": {
    "name": "documenso/documenso",
@@ -1461,7 +2991,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    62,
+    46,
+    83,
+    39,
+    75,
+    81,
+    31,
+    38,
+    49,
+    31,
+    43,
+    1
+   ]
   },
   "docusealco/docuseal": {
    "name": "docusealco/docuseal",
@@ -1478,7 +3026,25 @@
     "contributors": 2.5,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Ruby",
+    "color": "#701516"
+   },
+   "commits": [
+    96,
+    79,
+    65,
+    76,
+    91,
+    63,
+    93,
+    91,
+    164,
+    89,
+    83,
+    0
+   ]
   },
   "OpenSignLabs/OpenSign": {
    "name": "OpenSignLabs/OpenSign",
@@ -1495,7 +3061,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    12,
+    4,
+    7,
+    0,
+    10,
+    8,
+    1,
+    22,
+    0,
+    7,
+    14,
+    2
+   ]
   },
   "spacebarchat/server": {
    "name": "spacebarchat/server",
@@ -1512,7 +3096,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    94,
+    236,
+    194,
+    97,
+    74,
+    112,
+    119,
+    51,
+    39,
+    60,
+    55,
+    3
+   ]
   },
   "koel/koel": {
    "name": "koel/koel",
@@ -1529,7 +3131,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    8,
+    0,
+    142,
+    71,
+    110,
+    59,
+    10,
+    26,
+    112,
+    287,
+    70,
+    2
+   ]
   },
   "ampache/ampache": {
    "name": "ampache/ampache",
@@ -1546,7 +3166,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    133,
+    97,
+    13,
+    53,
+    360,
+    836,
+    618,
+    673,
+    360,
+    260,
+    195,
+    164
+   ]
   },
   "wallabag/wallabag": {
    "name": "wallabag/wallabag",
@@ -1563,12 +3201,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    55,
+    39,
+    222,
+    98,
+    67,
+    76,
+    76,
+    74,
+    68,
+    101,
+    402,
+    10
+   ]
   },
   "karakeep-app/karakeep": {
    "name": "karakeep-app/karakeep",
    "description": "A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search",
-   "stars": 31042,
+   "stars": 31043,
    "archived": false,
    "pushedAt": "2026-12-03T07:56:18Z",
    "license": "GNU Affero General Public License v3.0",
@@ -1580,7 +3236,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    53,
+    126,
+    68,
+    89,
+    75,
+    13,
+    64,
+    95,
+    38,
+    122,
+    179,
+    4
+   ]
   },
   "linkwarden/linkwarden": {
    "name": "linkwarden/linkwarden",
@@ -1597,7 +3271,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    23,
+    44,
+    41,
+    24,
+    36,
+    62,
+    154,
+    50,
+    31,
+    62,
+    29,
+    6
+   ]
   },
   "sissbruecker/linkding": {
    "name": "sissbruecker/linkding",
@@ -1614,7 +3306,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 7.7
-   }
+   },
+   "language": {
+    "name": "Python",
+    "color": "#3572A5"
+   },
+   "commits": [
+    37,
+    2,
+    0,
+    0,
+    0,
+    31,
+    0,
+    49,
+    13,
+    0,
+    0,
+    0
+   ]
   },
   "FreshRSS/FreshRSS": {
    "name": "FreshRSS/FreshRSS",
@@ -1631,14 +3341,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "PHP",
+    "color": "#4F5D95"
+   },
+   "commits": [
+    56,
+    24,
+    55,
+    52,
+    97,
+    32,
+    99,
+    52,
+    66,
+    96,
+    100,
+    17
+   ]
   },
   "miniflux/v2": {
    "name": "miniflux/v2",
    "description": "Minimalist and opinionated feed reader",
    "stars": 10009,
    "archived": false,
-   "pushedAt": "2026-12-05T03:16:13Z",
+   "pushedAt": "2026-12-05T04:23:02Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.7,
@@ -1648,7 +3376,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    56,
+    47,
+    93,
+    47,
+    69,
+    41,
+    45,
+    16,
+    6,
+    50,
+    108,
+    33
+   ]
   },
   "nkanaev/yarr": {
    "name": "nkanaev/yarr",
@@ -1665,7 +3411,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 7.6
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    2,
+    0,
+    4,
+    10,
+    16,
+    78,
+    141,
+    29,
+    48,
+    62,
+    55,
+    3
+   ]
   },
   "yang991178/fluent-reader": {
    "name": "yang991178/fluent-reader",
@@ -1682,7 +3446,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    0,
+    0,
+    6,
+    20,
+    0,
+    0,
+    0,
+    0,
+    3,
+    22,
+    0,
+    0
+   ]
   },
   "vrtmrz/obsidian-livesync": {
    "name": "vrtmrz/obsidian-livesync",
@@ -1699,7 +3481,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    48,
+    68,
+    80,
+    43,
+    159,
+    155,
+    234,
+    202,
+    194,
+    248,
+    272,
+    19
+   ]
   },
   "remotely-save/remotely-save": {
    "name": "remotely-save/remotely-save",
@@ -1716,7 +3516,25 @@
     "contributors": 10,
     "star_velocity": 7.6,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "Flow-Launcher/Flow.Launcher": {
    "name": "Flow-Launcher/Flow.Launcher",
@@ -1733,12 +3551,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 7.9
-   }
+   },
+   "language": {
+    "name": "C#",
+    "color": "#7355dd"
+   },
+   "commits": [
+    79,
+    63,
+    85,
+    71,
+    83,
+    92,
+    31,
+    64,
+    39,
+    29,
+    22,
+    1
+   ]
   },
   "microsoft/PowerToys": {
    "name": "microsoft/PowerToys",
    "description": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
-   "stars": 141787,
+   "stars": 141788,
    "archived": false,
    "pushedAt": "2026-12-04T18:28:35Z",
    "license": "MIT License",
@@ -1750,7 +3586,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "C",
+    "color": "#555555"
+   },
+   "commits": [
+    108,
+    106,
+    121,
+    109,
+    107,
+    116,
+    117,
+    134,
+    155,
+    201,
+    134,
+    30
+   ]
   },
   "Ulauncher/Ulauncher": {
    "name": "Ulauncher/Ulauncher",
@@ -1767,7 +3621,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9.2
-   }
+   },
+   "language": {
+    "name": "Python",
+    "color": "#3572A5"
+   },
+   "commits": [
+    65,
+    28,
+    28,
+    63,
+    114,
+    115,
+    77,
+    96,
+    102,
+    24,
+    0,
+    0
+   ]
   },
   "SigNoz/signoz": {
    "name": "SigNoz/signoz",
@@ -1784,14 +3656,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    139,
+    180,
+    177,
+    165,
+    214,
+    205,
+    271,
+    181,
+    152,
+    157,
+    237,
+    34
+   ]
   },
   "grafana/grafana": {
    "name": "grafana/grafana",
    "description": "The open and composable observability and data visualization platform. Visualize metrics, logs, and traces from multiple sources like Prometheus, Loki, Elasticsearch, InfluxDB, Postgres and many more. ",
    "stars": 78459,
    "archived": false,
-   "pushedAt": "2026-12-05T03:11:08Z",
+   "pushedAt": "2026-12-05T04:09:46Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.9,
@@ -1801,7 +3691,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    750,
+    1021,
+    1209,
+    1184,
+    887,
+    886,
+    1247,
+    1034,
+    1139,
+    1437,
+    1537,
+    307
+   ]
   },
   "prometheus/prometheus": {
    "name": "prometheus/prometheus",
@@ -1818,14 +3726,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    206,
+    241,
+    209,
+    173,
+    219,
+    282,
+    231,
+    300,
+    260,
+    402,
+    195,
+    71
+   ]
   },
   "openobserve/openobserve": {
    "name": "openobserve/openobserve",
    "description": "Open source observability platform for logs, metrics, traces, RUM (web, android, ios), Session replay, pipelines, SLO and LLM observability. A sophisticated, simple and highly performant alternative to Datadog, Splunk, and Elasticsearch with 140x lower storage costs and single binary deployment.",
-   "stars": 23295,
+   "stars": 23296,
    "archived": false,
-   "pushedAt": "2026-12-05T04:04:56Z",
+   "pushedAt": "2026-12-05T04:15:31Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.9,
@@ -1835,7 +3761,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    253,
+    222,
+    205,
+    238,
+    192,
+    320,
+    398,
+    303,
+    565,
+    633,
+    773,
+    132
+   ]
   },
   "netdata/netdata": {
    "name": "netdata/netdata",
@@ -1852,7 +3796,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    166,
+    163,
+    203,
+    167,
+    188,
+    288,
+    385,
+    297,
+    322,
+    373,
+    482,
+    117
+   ]
   },
   "opencode-ai/opencode": {
    "name": "opencode-ai/opencode",
@@ -1869,7 +3831,25 @@
     "contributors": 0,
     "star_velocity": 0,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "charmbracelet/crush": {
    "name": "charmbracelet/crush",
@@ -1886,14 +3866,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    293,
+    228,
+    179,
+    206,
+    270,
+    168,
+    318,
+    120,
+    183,
+    158,
+    498,
+    35
+   ]
   },
   "sst/opencode": {
    "name": "anomalyco/opencode",
    "description": "The open source coding agent.",
-   "stars": 231084,
+   "stars": 231086,
    "archived": false,
-   "pushedAt": "2026-12-05T03:21:19Z",
+   "pushedAt": "2026-12-05T04:13:19Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.8,
@@ -1903,7 +3901,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    2080,
+    1172,
+    962,
+    1306,
+    1572,
+    1121,
+    1582,
+    1996,
+    1504,
+    2007,
+    1852,
+    379
+   ]
   },
   "Aider-AI/aider": {
    "name": "Aider-AI/aider",
@@ -1920,7 +3936,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "Python",
+    "color": "#3572A5"
+   },
+   "commits": [
+    4,
+    38,
+    21,
+    14,
+    5,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "atom/atom": {
    "name": "atom/atom",
@@ -1937,7 +3971,25 @@
     "contributors": 0,
     "star_velocity": 0,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "pulsar-edit/pulsar": {
    "name": "pulsar-edit/pulsar",
@@ -1954,12 +4006,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9.1
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    10,
+    51,
+    84,
+    21,
+    28,
+    5,
+    10,
+    2,
+    17,
+    35,
+    22,
+    2
+   ]
   },
   "zed-industries/zed": {
    "name": "zed-industries/zed",
    "description": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
-   "stars": 96408,
+   "stars": 96407,
    "archived": false,
    "pushedAt": "2026-12-05T03:23:29Z",
    "license": "Other",
@@ -1971,7 +4041,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    813,
+    943,
+    941,
+    872,
+    654,
+    636,
+    640,
+    397,
+    430,
+    460,
+    428,
+    103
+   ]
   },
   "microsoft/vscode": {
    "name": "microsoft/vscode",
@@ -1988,7 +4076,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    2663,
+    2758,
+    3127,
+    2622,
+    2096,
+    1973,
+    1912,
+    2077,
+    2415,
+    3290,
+    2951,
+    335
+   ]
   },
   "request/request": {
    "name": "request/request",
@@ -2005,7 +4111,25 @@
     "contributors": 10,
     "star_velocity": 8.9,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "axios/axios": {
    "name": "axios/axios",
@@ -2022,7 +4146,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    14,
+    20,
+    43,
+    119,
+    68,
+    50,
+    36,
+    22,
+    21,
+    62,
+    35,
+    7
+   ]
   },
   "sindresorhus/got": {
    "name": "sindresorhus/got",
@@ -2039,7 +4181,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    0,
+    16,
+    0,
+    15,
+    5,
+    5,
+    6,
+    5,
+    91,
+    30,
+    2,
+    0
+   ]
   },
   "sindresorhus/ky": {
    "name": "sindresorhus/ky",
@@ -2056,12 +4216,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 8.4
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    2,
+    15,
+    26,
+    14,
+    1,
+    1,
+    4,
+    6,
+    55,
+    43,
+    0,
+    0
+   ]
   },
   "nodejs/undici": {
    "name": "nodejs/undici",
    "description": "An HTTP/1.1 client, written from scratch for Node.js",
-   "stars": 7819,
+   "stars": 7820,
    "archived": false,
    "pushedAt": "2026-12-05T00:03:00Z",
    "license": "MIT License",
@@ -2073,7 +4251,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    36,
+    34,
+    73,
+    103,
+    112,
+    60,
+    89,
+    46,
+    110,
+    81,
+    84,
+    33
+   ]
   },
   "react/create-react-app": {
    "name": "react/create-react-app",
@@ -2090,7 +4286,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "vitejs/vite": {
    "name": "vitejs/vite",
@@ -2107,7 +4321,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    88,
+    90,
+    130,
+    100,
+    62,
+    131,
+    119,
+    120,
+    80,
+    128,
+    135,
+    11
+   ]
   },
   "vercel/next.js": {
    "name": "vercel/next.js",
@@ -2124,7 +4356,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    438,
+    435,
+    452,
+    420,
+    281,
+    403,
+    454,
+    490,
+    478,
+    584,
+    558,
+    101
+   ]
   },
   "remix-run/react-router": {
    "name": "remix-run/react-router",
@@ -2141,7 +4391,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    53,
+    38,
+    56,
+    93,
+    129,
+    139,
+    56,
+    32,
+    57,
+    85,
+    91,
+    14
+   ]
   },
   "palantir/tslint": {
    "name": "palantir/tslint",
@@ -2158,7 +4426,25 @@
     "contributors": 0,
     "star_velocity": 0,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "typescript-eslint/typescript-eslint": {
    "name": "typescript-eslint/typescript-eslint",
@@ -2175,7 +4461,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    69,
+    30,
+    55,
+    49,
+    53,
+    37,
+    88,
+    74,
+    83,
+    82,
+    48,
+    4
+   ]
   },
   "biomejs/biome": {
    "name": "biomejs/biome",
@@ -2192,7 +4496,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    168,
+    190,
+    253,
+    295,
+    206,
+    160,
+    186,
+    225,
+    319,
+    412,
+    439,
+    31
+   ]
   },
   "oxc-project/oxc": {
    "name": "oxc-project/oxc",
@@ -2209,7 +4531,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    813,
+    698,
+    577,
+    693,
+    586,
+    756,
+    805,
+    661,
+    684,
+    886,
+    1213,
+    172
+   ]
   },
   "ariya/phantomjs": {
    "name": "ariya/phantomjs",
@@ -2226,7 +4566,25 @@
     "contributors": 0,
     "star_velocity": 0,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "C++",
+    "color": "#f34b7d"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "microsoft/playwright": {
    "name": "microsoft/playwright",
@@ -2243,7 +4601,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    211,
+    205,
+    265,
+    314,
+    260,
+    250,
+    272,
+    163,
+    234,
+    335,
+    241,
+    65
+   ]
   },
   "puppeteer/puppeteer": {
    "name": "puppeteer/puppeteer",
@@ -2260,7 +4636,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    66,
+    65,
+    53,
+    69,
+    106,
+    58,
+    52,
+    87,
+    57,
+    133,
+    138,
+    22
+   ]
   },
   "SeleniumHQ/selenium": {
    "name": "SeleniumHQ/selenium",
@@ -2277,7 +4671,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Java",
+    "color": "#b07219"
+   },
+   "commits": [
+    255,
+    117,
+    86,
+    101,
+    198,
+    112,
+    94,
+    102,
+    194,
+    303,
+    219,
+    18
+   ]
   },
   "angular/protractor": {
    "name": "angular/protractor",
@@ -2294,14 +4706,32 @@
     "contributors": 0,
     "star_velocity": 0,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "cypress-io/cypress": {
    "name": "cypress-io/cypress",
    "description": "Fast, easy and reliable testing for anything that runs in a browser.",
    "stars": 51075,
    "archived": false,
-   "pushedAt": "2026-12-05T04:04:21Z",
+   "pushedAt": "2026-12-05T04:25:05Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.9,
@@ -2311,7 +4741,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    100,
+    59,
+    68,
+    143,
+    182,
+    175,
+    166,
+    305,
+    127,
+    162,
+    302,
+    53
+   ]
   },
   "webdriverio/webdriverio": {
    "name": "webdriverio/webdriverio",
@@ -2328,7 +4776,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    46,
+    25,
+    27,
+    18,
+    22,
+    48,
+    29,
+    60,
+    195,
+    277,
+    65,
+    5
+   ]
   },
   "nativefier/nativefier": {
    "name": "nativefier/nativefier",
@@ -2345,7 +4811,25 @@
     "contributors": 0,
     "star_velocity": 0,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "tw93/Pake": {
    "name": "tw93/Pake",
@@ -2362,12 +4846,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    50,
+    38,
+    32,
+    34,
+    43,
+    95,
+    64,
+    71,
+    75,
+    161,
+    182,
+    19
+   ]
   },
   "tauri-apps/tauri": {
    "name": "tauri-apps/tauri",
    "description": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend.",
-   "stars": 113549,
+   "stars": 113551,
    "archived": false,
    "pushedAt": "2026-12-05T01:46:30Z",
    "license": "Apache License 2.0",
@@ -2379,7 +4881,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    40,
+    28,
+    38,
+    45,
+    27,
+    43,
+    79,
+    39,
+    134,
+    96,
+    132,
+    20
+   ]
   },
   "electron/electron": {
    "name": "electron/electron",
@@ -2396,7 +4916,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "C++",
+    "color": "#f34b7d"
+   },
+   "commits": [
+    89,
+    108,
+    171,
+    242,
+    87,
+    96,
+    105,
+    187,
+    330,
+    219,
+    132,
+    25
+   ]
   },
   "adobe/brackets": {
    "name": "adobe/brackets",
@@ -2413,7 +4951,25 @@
     "contributors": 0,
     "star_velocity": 0,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "phcode-dev/phoenix": {
    "name": "phcode-dev/phoenix",
@@ -2430,7 +4986,25 @@
     "contributors": 8,
     "star_velocity": 10,
     "release_cadence": 8.9
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    140,
+    217,
+    317,
+    381,
+    134,
+    78,
+    144,
+    115,
+    307,
+    163,
+    41,
+    5
+   ]
   },
   "enzymejs/enzyme": {
    "name": "enzymejs/enzyme",
@@ -2447,7 +5021,25 @@
     "contributors": 10,
     "star_velocity": 9.5,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "testing-library/react-testing-library": {
    "name": "testing-library/react-testing-library",
@@ -2464,7 +5056,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 7.3
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "vitest-dev/vitest": {
    "name": "vitest-dev/vitest",
@@ -2481,7 +5091,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    113,
+    106,
+    113,
+    90,
+    106,
+    72,
+    82,
+    128,
+    94,
+    187,
+    104,
+    21
+   ]
   },
   "sass/node-sass": {
    "name": "sass/node-sass",
@@ -2498,7 +5126,25 @@
     "contributors": 0,
     "star_velocity": 0,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "C++",
+    "color": "#f34b7d"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "sass/dart-sass": {
    "name": "sass/dart-sass",
@@ -2515,7 +5161,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Dart",
+    "color": "#00B4AB"
+   },
+   "commits": [
+    8,
+    5,
+    8,
+    2,
+    3,
+    7,
+    29,
+    21,
+    31,
+    24,
+    8,
+    0
+   ]
   },
   "vuejs/vuex": {
    "name": "vuejs/vuex",
@@ -2532,7 +5196,25 @@
     "contributors": 10,
     "star_velocity": 9.1,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "JavaScript",
+    "color": "#f1e05a"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "vuejs/pinia": {
    "name": "vuejs/pinia",
@@ -2549,7 +5231,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 8.6
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    11,
+    13,
+    9,
+    6,
+    4,
+    13,
+    29,
+    25,
+    2,
+    13,
+    17,
+    7
+   ]
   },
   "minio/minio": {
    "name": "minio/minio",
@@ -2566,14 +5266,32 @@
     "contributors": 0,
     "star_velocity": 0,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "seaweedfs/seaweedfs": {
    "name": "seaweedfs/seaweedfs",
    "description": "SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.",
    "stars": 36421,
    "archived": false,
-   "pushedAt": "2026-12-05T04:00:46Z",
+   "pushedAt": "2026-12-05T04:25:29Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.7,
@@ -2583,14 +5301,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    347,
+    238,
+    303,
+    535,
+    654,
+    576,
+    391,
+    429,
+    358,
+    620,
+    4260,
+    741
+   ]
   },
   "rustfs/rustfs": {
    "name": "rustfs/rustfs",
    "description": "RustFS is an open-source, S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms such as MinIO and Ceph.",
-   "stars": 36926,
+   "stars": 36927,
    "archived": false,
-   "pushedAt": "2026-12-05T04:03:49Z",
+   "pushedAt": "2026-12-05T04:23:36Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.9,
@@ -2600,7 +5336,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    146,
+    187,
+    180,
+    248,
+    254,
+    772,
+    1120,
+    1159,
+    749,
+    582,
+    1091,
+    80
+   ]
   },
   "ceph/ceph": {
    "name": "ceph/ceph",
@@ -2617,7 +5371,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "C++",
+    "color": "#f34b7d"
+   },
+   "commits": [
+    400,
+    642,
+    1044,
+    831,
+    814,
+    909,
+    1085,
+    1164,
+    1134,
+    1454,
+    1380,
+    154
+   ]
   },
   "mislav/hub": {
    "name": "mislav/hub",
@@ -2634,12 +5406,30 @@
     "contributors": 10,
     "star_velocity": 8.5,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "cli/cli": {
    "name": "cli/cli",
    "description": "GitHub’s official command line tool",
-   "stars": 47500,
+   "stars": 47501,
    "archived": false,
    "pushedAt": "2026-12-05T03:56:37Z",
    "license": "MIT License",
@@ -2651,7 +5441,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    104,
+    115,
+    190,
+    181,
+    126,
+    137,
+    198,
+    295,
+    264,
+    271,
+    192,
+    47
+   ]
   },
   "hashicorp/terraform": {
    "name": "hashicorp/terraform",
@@ -2668,7 +5476,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    35,
+    168,
+    206,
+    74,
+    78,
+    163,
+    137,
+    120,
+    117,
+    156,
+    81,
+    1
+   ]
   },
   "opentofu/opentofu": {
    "name": "opentofu/opentofu",
@@ -2685,7 +5511,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    43,
+    71,
+    118,
+    61,
+    36,
+    114,
+    69,
+    104,
+    49,
+    83,
+    57,
+    14
+   ]
   },
   "pulumi/pulumi": {
    "name": "pulumi/pulumi",
@@ -2702,12 +5546,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    159,
+    196,
+    207,
+    218,
+    348,
+    230,
+    288,
+    215,
+    190,
+    269,
+    209,
+    49
+   ]
   },
   "hashicorp/vault": {
    "name": "hashicorp/vault",
    "description": "A tool for secrets management, encryption as a service, and privileged access management",
-   "stars": 36597,
+   "stars": 36598,
    "archived": false,
    "pushedAt": "2026-12-04T23:01:56Z",
    "license": "Other",
@@ -2719,7 +5581,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    182,
+    187,
+    315,
+    235,
+    188,
+    228,
+    323,
+    301,
+    321,
+    278,
+    265,
+    67
+   ]
   },
   "openbao/openbao": {
    "name": "openbao/openbao",
@@ -2736,12 +5616,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    75,
+    95,
+    135,
+    138,
+    107,
+    118,
+    150,
+    147,
+    125,
+    122,
+    109,
+    13
+   ]
   },
   "Infisical/infisical": {
    "name": "Infisical/infisical",
    "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
-   "stars": 31438,
+   "stars": 31445,
    "archived": false,
    "pushedAt": "2026-12-05T04:04:54Z",
    "license": "Other",
@@ -2753,14 +5651,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    888,
+    636,
+    1347,
+    1421,
+    1287,
+    1578,
+    1594,
+    1157,
+    1520,
+    2437,
+    2318,
+    523
+   ]
   },
   "elastic/elasticsearch": {
    "name": "elastic/elasticsearch",
    "description": "Free and Open Source, Distributed, RESTful Search Engine",
    "stars": 78951,
    "archived": false,
-   "pushedAt": "2026-12-05T03:58:00Z",
+   "pushedAt": "2026-12-05T04:08:05Z",
    "license": "Other",
    "spdx": null,
    "health": 9.8,
@@ -2770,7 +5686,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Java",
+    "color": "#b07219"
+   },
+   "commits": [
+    786,
+    931,
+    1350,
+    1695,
+    1375,
+    1416,
+    1675,
+    1352,
+    1309,
+    1545,
+    1525,
+    336
+   ]
   },
   "opensearch-project/OpenSearch": {
    "name": "opensearch-project/OpenSearch",
@@ -2787,7 +5721,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Java",
+    "color": "#b07219"
+   },
+   "commits": [
+    66,
+    74,
+    103,
+    141,
+    261,
+    261,
+    89,
+    91,
+    126,
+    101,
+    103,
+    31
+   ]
   },
   "meilisearch/meilisearch": {
    "name": "meilisearch/meilisearch",
@@ -2804,7 +5756,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    188,
+    153,
+    227,
+    131,
+    208,
+    198,
+    238,
+    46,
+    132,
+    152,
+    140,
+    30
+   ]
   },
   "quickwit-oss/quickwit": {
    "name": "quickwit-oss/quickwit",
@@ -2821,7 +5791,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 8.8
-   }
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    46,
+    15,
+    32,
+    60,
+    67,
+    47,
+    41,
+    52,
+    38,
+    48,
+    57,
+    17
+   ]
   },
   "elastic/kibana": {
    "name": "elastic/kibana",
@@ -2838,7 +5826,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    1234,
+    1647,
+    2050,
+    2224,
+    1761,
+    1448,
+    2314,
+    2148,
+    2421,
+    3019,
+    2405,
+    481
+   ]
   },
   "opensearch-project/OpenSearch-Dashboards": {
    "name": "opensearch-project/OpenSearch-Dashboards",
@@ -2855,7 +5861,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    92,
+    44,
+    87,
+    96,
+    83,
+    86,
+    71,
+    87,
+    45,
+    104,
+    52,
+    10
+   ]
   },
   "perses/perses": {
    "name": "perses/perses",
@@ -2872,7 +5896,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9.1
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    36,
+    54,
+    27,
+    20,
+    25,
+    59,
+    92,
+    45,
+    78,
+    78,
+    53,
+    4
+   ]
   },
   "redis/redis": {
    "name": "redis/redis",
@@ -2889,7 +5931,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "C",
+    "color": "#555555"
+   },
+   "commits": [
+    66,
+    38,
+    53,
+    48,
+    54,
+    44,
+    63,
+    56,
+    48,
+    74,
+    89,
+    13
+   ]
   },
   "valkey-io/valkey": {
    "name": "valkey-io/valkey",
@@ -2906,7 +5966,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "C",
+    "color": "#555555"
+   },
+   "commits": [
+    71,
+    70,
+    65,
+    70,
+    62,
+    51,
+    58,
+    91,
+    103,
+    140,
+    161,
+    46
+   ]
   },
   "microsoft/garnet": {
    "name": "microsoft/garnet",
@@ -2923,7 +6001,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "C#",
+    "color": "#7355dd"
+   },
+   "commits": [
+    33,
+    35,
+    40,
+    78,
+    53,
+    58,
+    63,
+    68,
+    59,
+    71,
+    65,
+    12
+   ]
   },
   "apache/kvrocks": {
    "name": "apache/kvrocks",
@@ -2940,7 +6036,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 7.7
-   }
+   },
+   "language": {
+    "name": "C++",
+    "color": "#f34b7d"
+   },
+   "commits": [
+    20,
+    10,
+    14,
+    37,
+    23,
+    13,
+    15,
+    16,
+    24,
+    38,
+    47,
+    5
+   ]
   },
   "dragonflydb/dragonfly": {
    "name": "dragonflydb/dragonfly",
@@ -2957,7 +6071,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 9.2
-   }
+   },
+   "language": {
+    "name": "C++",
+    "color": "#f34b7d"
+   },
+   "commits": [
+    111,
+    145,
+    160,
+    139,
+    104,
+    189,
+    153,
+    143,
+    129,
+    180,
+    140,
+    31
+   ]
   },
   "mongodb/mongo": {
    "name": "mongodb/mongo",
@@ -2974,7 +6106,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "C++",
+    "color": "#f34b7d"
+   },
+   "commits": [
+    1015,
+    812,
+    1295,
+    1114,
+    874,
+    1218,
+    1368,
+    807,
+    478,
+    749,
+    1014,
+    124
+   ]
   },
   "FerretDB/FerretDB": {
    "name": "FerretDB/FerretDB",
@@ -2991,7 +6141,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ]
   },
   "cockroachdb/cockroach": {
    "name": "cockroachdb/cockroach",
@@ -3008,7 +6176,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    1014,
+    1147,
+    1701,
+    1234,
+    1100,
+    115,
+    18,
+    14,
+    11,
+    0,
+    0,
+    2
+   ]
   },
   "pingcap/tidb": {
    "name": "pingcap/tidb",
@@ -3025,14 +6211,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 7.3
-   }
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    157,
+    126,
+    217,
+    146,
+    133,
+    153,
+    123,
+    118,
+    157,
+    137,
+    270,
+    48
+   ]
   },
   "yugabyte/yugabyte-db": {
    "name": "yugabyte/yugabyte-db",
    "description": "YugabyteDB - the cloud native distributed SQL database for mission-critical applications.",
    "stars": 10685,
    "archived": false,
-   "pushedAt": "2026-12-05T03:34:09Z",
+   "pushedAt": "2026-12-05T04:07:31Z",
    "license": "Other",
    "spdx": null,
    "health": 9.4,
@@ -3042,7 +6246,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "C",
+    "color": "#555555"
+   },
+   "commits": [
+    279,
+    324,
+    368,
+    348,
+    461,
+    477,
+    543,
+    548,
+    584,
+    839,
+    872,
+    170
+   ]
   },
   "akka/akka-core": {
    "name": "akka/akka-core",
@@ -3059,7 +6281,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Scala",
+    "color": "#c22d40"
+   },
+   "commits": [
+    6,
+    13,
+    6,
+    6,
+    10,
+    7,
+    5,
+    10,
+    23,
+    10,
+    48,
+    12
+   ]
   },
   "apache/pekko": {
    "name": "apache/pekko",
@@ -3076,14 +6316,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "Scala",
+    "color": "#c22d40"
+   },
+   "commits": [
+    35,
+    32,
+    87,
+    68,
+    82,
+    127,
+    115,
+    70,
+    46,
+    119,
+    71,
+    5
+   ]
   },
   "apache/superset": {
    "name": "apache/superset",
    "description": "Apache Superset is a Data Visualization and Data Exploration Platform",
    "stars": 75799,
    "archived": false,
-   "pushedAt": "2026-12-05T04:00:45Z",
+   "pushedAt": "2026-12-05T04:25:48Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 10,
@@ -3093,12 +6351,30 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Python",
+    "color": "#3572A5"
+   },
+   "commits": [
+    343,
+    330,
+    322,
+    410,
+    474,
+    751,
+    808,
+    728,
+    841,
+    784,
+    558,
+    154
+   ]
   },
   "plausible/analytics": {
    "name": "plausible/analytics",
    "description": "Open source, privacy-first web analytics. Lightweight, cookie-free Google Analytics alternative. Self-hosted or cloud.",
-   "stars": 30006,
+   "stars": 30007,
    "archived": false,
    "pushedAt": "2026-12-04T04:52:42Z",
    "license": "GNU Affero General Public License v3.0",
@@ -3110,7 +6386,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Elixir",
+    "color": "#8847B9"
+   },
+   "commits": [
+    35,
+    45,
+    48,
+    65,
+    78,
+    39,
+    52,
+    36,
+    58,
+    66,
+    85,
+    26
+   ]
   },
   "umami-software/umami": {
    "name": "umami-software/umami",
@@ -3127,14 +6421,32 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "TypeScript",
+    "color": "#3178c6"
+   },
+   "commits": [
+    144,
+    148,
+    144,
+    162,
+    202,
+    116,
+    108,
+    94,
+    158,
+    183,
+    110,
+    15
+   ]
   },
   "PostHog/posthog": {
    "name": "PostHog/posthog",
    "description": ":hedgehog: PostHog is the leading platform for building self-driving products. Our developer tools – AI observability, analytics, session replay, flags, experiments, error tracking, logs, and more – capture all the context agents need to diagnose problems, uncover opportunities, and ship fixes. Steer it all from Slack, web, desktop, or the MCP.",
    "stars": 41372,
    "archived": false,
-   "pushedAt": "2026-12-05T04:06:38Z",
+   "pushedAt": "2026-12-05T04:24:11Z",
    "license": "Other",
    "spdx": null,
    "health": 9.6,
@@ -3144,7 +6456,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Python",
+    "color": "#3572A5"
+   },
+   "commits": [
+    1616,
+    2149,
+    2586,
+    2801,
+    2285,
+    4562,
+    5097,
+    4814,
+    6111,
+    7466,
+    8487,
+    1568
+   ]
   },
   "emqx/emqx": {
    "name": "emqx/emqx",
@@ -3161,7 +6491,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
-   }
+   },
+   "language": {
+    "name": "Erlang",
+    "color": "#B83998"
+   },
+   "commits": [
+    438,
+    679,
+    501,
+    348,
+    535,
+    778,
+    838,
+    878,
+    1315,
+    1200,
+    698,
+    116
+   ]
   },
   "eclipse-mosquitto/mosquitto": {
    "name": "eclipse-mosquitto/mosquitto",
@@ -3178,7 +6526,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
-   }
+   },
+   "language": {
+    "name": "C",
+    "color": "#555555"
+   },
+   "commits": [
+    128,
+    81,
+    0,
+    38,
+    78,
+    29,
+    2,
+    11,
+    1,
+    1,
+    25,
+    10
+   ]
   },
   "nanomq/nanomq": {
    "name": "nanomq/nanomq",
@@ -3195,7 +6561,25 @@
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 8.8
-   }
+   },
+   "language": {
+    "name": "C",
+    "color": "#555555"
+   },
+   "commits": [
+    37,
+    24,
+    16,
+    90,
+    52,
+    26,
+    76,
+    62,
+    31,
+    75,
+    29,
+    2
+   ]
   }
  }
 }

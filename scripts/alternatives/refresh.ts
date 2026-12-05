@@ -18,14 +18,23 @@ export type Facts = {
   spdx: string | null;
   health: number;
   signals: Record<string, number>;
+  /** GitHub's main language and its color, for the language dot. */
+  language?: { name: string; color: string | null } | null;
+  /** Commits on the default branch in each of the 12 full months before the read, oldest first. */
+  commits?: number[];
 };
 
-const FIELDS = `nameWithOwner description stargazerCount isArchived pushedAt licenseInfo { name spdxId }
+// The 12 full calendar months before this one, oldest first, as [since, until).
+const now = new Date();
+const MONTHS = Array.from({ length: 12 }, (_, i) => [new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 12 + i, 1)), new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 11 + i, 1))]);
+const HISTORY = MONTHS.map(([since, until], i) => `c${i}: history(since: "${since.toISOString()}", until: "${until.toISOString()}") { totalCount }`).join(" ");
+
+const FIELDS = `nameWithOwner description stargazerCount isArchived pushedAt licenseInfo { name spdxId } primaryLanguage { name color }
   openIssues: issues(states: [OPEN]) { totalCount } closedIssues: issues(states: [CLOSED]) { totalCount }
   releases(first: 1, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { createdAt } }
-  defaultBranchRef { target { ... on Commit { committedDate } } } mentionableUsers(first: 1) { totalCount }`;
+  defaultBranchRef { target { ... on Commit { committedDate ${HISTORY} } } } mentionableUsers(first: 1) { totalCount }`;
 
-type Node = HealthRepoNode & { nameWithOwner: string; description: string | null; licenseInfo: { name: string; spdxId: string } | null };
+type Node = HealthRepoNode & { nameWithOwner: string; description: string | null; licenseInfo: { name: string; spdxId: string } | null; primaryLanguage: { name: string; color: string | null } | null };
 
 async function batch(token: string, repos: string[]): Promise<Record<string, Node | null>> {
   const query = `query { ${repos.map((repo, i) => {
@@ -43,9 +52,11 @@ function toFacts(node: Node): Facts {
   const { score, data } = computeHealthScore(node, node.stargazerCount, null);
   const signals = Object.fromEntries(Object.entries(data).filter((entry): entry is [string, number] => typeof entry[1] === "number" && entry[0] !== "mentionable_users"));
   const spdx = node.licenseInfo?.spdxId ?? null;
+  const target = node.defaultBranchRef?.target as Record<string, unknown> | null | undefined;
   return {
     name: node.nameWithOwner, description: node.description, stars: node.stargazerCount, archived: Boolean(node.isArchived), pushedAt: node.pushedAt ?? null,
     license: node.licenseInfo?.name ?? null, spdx: spdx === "NOASSERTION" ? null : spdx, health: score, signals,
+    language: node.primaryLanguage, commits: MONTHS.map((_, i) => (target?.[`c${i}`] as { totalCount?: number } | undefined)?.totalCount ?? 0),
   };
 }
 
@@ -53,8 +64,8 @@ const token = process.env.GITHUB_TOKEN;
 if (!token) throw new Error("GITHUB_TOKEN is required.");
 const all = [...new Set([...PRODUCTS.flatMap((p) => p.picks.map((pick) => pick.repo)), ...DEAD.flatMap((d) => [d.repo, ...d.picks.map((pick) => pick.repo)]), ...LICENSED.flatMap((l) => [l.repo, ...l.picks.map((pick) => pick.repo)])])];
 const facts: Record<string, Facts> = {};
-for (let i = 0; i < all.length; i += 20) {
-  const found = await batch(token, all.slice(i, i + 20));
+for (let i = 0; i < all.length; i += 10) {
+  const found = await batch(token, all.slice(i, i + 10));
   for (const [repo, node] of Object.entries(found)) {
     if (node) facts[repo] = toFacts(node);
     else console.warn(`missing: ${repo}`);
