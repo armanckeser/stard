@@ -5,6 +5,7 @@
 import { CLASSES } from "./character.ts";
 import { compact, escapeXml, star, wrap } from "./cards.ts";
 import type { DeckData } from "./wrapped-deck.ts";
+import type { Story } from "./wrapped-stories.ts";
 import { countText, type StarTypeId, type WrappedStats } from "./wrapped.ts";
 
 export const SLIDE_IDS = ["type", "taste", "called", "card"] as const;
@@ -36,7 +37,8 @@ const TASTE_ALT: Colors = { bg: "#f5c542", ink: "#14110a" };
 const CALLED: Colors = { bg: "#ff9a4d", ink: "#1f0c00", dark: "#e0742a" };
 const CARD: Colors = { bg: "#8fd0ff", ink: "#06131f" };
 
-export type Deck = { login: string; avatar: string | null; stats: WrappedStats; deck: DeckData; lists: number; ownerAvatars: (string | null)[] };
+/** `stories` is absent on a year read before stories were told. */
+export type Deck = { login: string; avatar: string | null; stats: WrappedStats; deck: DeckData; lists: number; ownerAvatars: (string | null)[]; stories?: Story[] };
 
 const typeOf = (stats: WrappedStats): TypeId => stats.starType?.klass ?? "rookie";
 const typeName = (stats: WrappedStats) => CLASSES[typeOf(stats)].label.toUpperCase();
