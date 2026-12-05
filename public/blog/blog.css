@@ -1,12 +1,12 @@
 /* Blog: data stories on the stard page system. Tokens, nav, type, panels and buttons come from /alternatives/alternatives.css. */
 :root{--gray:oklch(.42 0 0);--gray-hi:oklch(.52 0 0);--gold-hi:#ffe486}
-main{max-width:760px}
+article,main>h1,main>.sub,.posts{max-width:760px}
+.top a[aria-current]{color:var(--ink);background:none}
 .sub{margin:-8px 0 8px;font-size:19px;color:var(--soft);text-wrap:pretty}
 .byline{margin:0 0 28px;font-size:14px}
 article>p{margin:0 0 1.1em;font-size:17px;line-height:1.65;max-width:68ch}
 article>h2{margin:44px 0 12px}
-a.repo{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in oklch,var(--gold) 55%,transparent);overflow-wrap:anywhere}
-a.repo:hover{color:var(--gold);border-bottom-color:var(--gold)}
+a.repo{font-weight:600;overflow-wrap:anywhere}
 code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--raise);padding:.1em .35em;border-radius:4px}
 
 /* Figures: a panel per chart, takeaway title on top */
@@ -84,7 +84,7 @@ details.data td.r,details.data th.r{text-align:right;font-variant-numeric:tabula
 .posts{grid-template-columns:1fr;gap:12px;margin-top:24px}
 .posts a{padding:16px 18px}
 .posts time{display:block;font-size:13px;font-weight:400;color:var(--soft);margin-bottom:4px}
-.posts b{display:block;font:600 21px/1.25 var(--display)}
+.posts b{display:block;font:600 20px/1.25 var(--display)}
 .posts a:hover b{color:var(--gold)}
 .posts small{margin-top:6px;font-size:15px}
 @media (max-width:760px){.posts li{border:0}.posts a{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 16px}}
