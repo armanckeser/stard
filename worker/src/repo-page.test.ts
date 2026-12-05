@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { fakeGitHub, unreachable } from "./fake-github.test-helper.ts";
+import type { HealthStore, RepoHealth } from "./repo-health.ts";
 import { repoPages, type RepoPageDeps } from "./repo-page.ts";
 
 // A page per repo, for people who search a repo's stars (worker/src/repo-page.ts).
@@ -45,10 +46,38 @@ describe("a repo's page", () => {
     expect(page).toContain('href="/run"');
   });
 
+  test("shows the repo's health: stars per week, a year of activity, the score's parts and the license", async () => {
+    const page = await (await open("/repo/inspector-spacetime/constables")).text();
+    // The fake star history gains 30, 29, 28 and 27 stars in the last four weeks.
+    expect(page).toContain("+114 stars in the last 4 weeks");
+    expect(page).toMatch(/<b>360<\/b><span class="muted"> in 12 months/);
+    expect(page).toContain('<span class="badge alive">Alive</span>');
+    expect(page).toContain("Recent commits");
+    expect(page).toContain("<b>MIT</b> Permissive");
+    expect(page).toContain('"@type":"SoftwareSourceCode"');
+  });
+
+  test("calls a repo with no commit in six months quiet", async () => {
+    const page = await (await open("/repo/greendale/human-being")).text();
+    expect(page).toContain('<span class="badge quiet">Quiet</span>');
+  });
+
+  test("reads a repo's health from the store when it's under a day old, without asking GitHub", async () => {
+    const kept = new Map<string, { name: string; health: RepoHealth; readAt: number }>();
+    const health: HealthStore = { read: async (names) => names.flatMap((name) => kept.get(name.toLowerCase()) ?? []), keep: async (name, value, readAt) => void kept.set(name.toLowerCase(), { name: name.toLowerCase(), health: value, readAt }) };
+    await repoPages(new URL("https://stard.example/repo/inspector-spacetime/constables"), { ...deps(), health });
+    expect(kept.has("inspector-spacetime/constables")).toBe(true);
+    const asked = vi.fn(fakeGitHub);
+    vi.stubGlobal("fetch", asked);
+    cache = new MemoryCache();
+    await repoPages(new URL("https://stard.example/repo/inspector-spacetime/constables"), { ...deps(), health });
+    expect(asked.mock.calls.some(([input]) => String(input).includes("stargazers/history"))).toBe(false);
+  });
+
   test("links to the other most-starred repos, so a crawler finds them all", async () => {
     const page = await (await open("/repo/honda-dealership/sponsor-11")).text();
     expect(page).toContain("number 1 of the most-starred repos");
-    expect(page).toContain('href="/repo/honda-dealership/sponsor-10"');
+    expect(page).toContain('<li><a href="/repo/honda-dealership/sponsor-10"');
     expect(page).not.toContain('<li><a href="/repo/honda-dealership/sponsor-11"');
   });
 
@@ -82,6 +111,14 @@ test("the list names the most-starred repos, most first", async () => {
   const page = await (await open("/repo")).text();
   expect(page.indexOf("honda-dealership/sponsor-11")).toBeLessThan(page.indexOf("hawthorne-wipes/sponsor-0"));
   expect(page).toContain("★ 200,011");
+});
+
+test("the list ranks the repos it knows the health of by stars gained, with a line of their weekly stars", async () => {
+  const page = await (await open("/repo")).text();
+  expect(page).toContain('id="growing"');
+  expect(page).toContain("+114");
+  expect(page).toContain('<svg class="spark"');
+  expect(page).toContain('"@type":"ItemList"');
 });
 
 test("the sitemap names the list and every repo on it, at the site's address", async () => {

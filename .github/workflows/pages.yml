@@ -37,6 +37,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DEMO_USER: ${{ github.repository_owner }}
+      # The /alternatives/ pages, rebuilt from fresh GitHub numbers; on a GitHub error the
+      # committed facts.json keeps the last good data.
+      - name: Refresh alternatives data
+        run: npx --yes tsx scripts/alternatives/refresh.ts
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npx --yes tsx scripts/alternatives/build.ts
       # base_path is "/<repo>" on github.io and empty on a custom domain, so the
       # same build works at either address.
       - id: pages

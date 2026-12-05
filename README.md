@@ -141,7 +141,7 @@ Three ways to make one:
 ## GitHub Wrapped 2026, for your stars
 
 <p align="center">
-  <a href="https://stard.armanckeser.com/wrapped/armanckeser"><img src="https://stard.armanckeser.com/api/card/wrapped.svg?user=armanckeser" alt="armanckeser's 2026 in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive" width="880" /></a>
+  <a href="https://stard.armanckeser.com/wrapped/armanckeser"><img src="https://stard.armanckeser.com/api/card/wrapped/poster.png?user=armanckeser" alt="armanckeser's 2026 in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive" width="880" /></a>
 </p>
 
 Every year-in-review sums up commits. This one sums up what you starred, and names the game class you star like: Scout, Collector, Veteran and the rest. Open `https://stard.armanckeser.com/wrapped/<username>`: no sign-in, public stars only.
