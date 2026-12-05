@@ -2,11 +2,10 @@ import { createRootRoute, Outlet, Link, useRouterState } from "@tanstack/react-r
 import { useLiveQuery } from "@tanstack/react-db";
 import { useEffect, useState } from "react";
 import { listCollection, listItemCollection, repoCollection, type StarList } from "../lib/collections";
-import { Star, Compass, ListTree, Plus, Menu, Info, History, FileText, Swords, Gamepad2, House } from "lucide-react";
+import { Star, Compass, ListTree, Plus, Menu, History, FileText, Swords, Gamepad2, House } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { DEMO } from "../lib/demo";
 import { APP_MODE } from "../lib/mode";
 import { DemoCredit } from "@/components/demo-credit";
@@ -56,7 +55,7 @@ function RootLayout() {
         <NavLink to="/battle" icon={<Swords className="w-4 h-4" />} label="Battle" />
         {APP_MODE === "local" && <NavLink to="/backups" icon={<History className="w-4 h-4" />} label="Backups" />}
       </div>
-      <div className="rounded-lg p-3 flex-1 overflow-y-auto">
+      <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-lg p-3">
         <div className="flex items-center justify-between mb-3">
           <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
             <ListTree className="w-4 h-4" /> Lists
@@ -82,7 +81,7 @@ function RootLayout() {
         </div>
       </div>
       <StarThisRepo />
-      {!DEMO && <AboutLine />}
+      {DEMO ? <DemoCredit /> : <AboutLine />}
     </>
   );
 
@@ -97,30 +96,12 @@ function RootLayout() {
 
   return (
     <div className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
-      {DEMO && (
-        <p className="hidden shrink-0 border-b border-border bg-sidebar px-4 py-2 text-center text-xs text-muted-foreground md:block">
-          <DemoNote />
-        </p>
-      )}
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
         <header className="flex shrink-0 items-center gap-1 border-b border-border px-2 pt-[env(safe-area-inset-top,0px)] md:hidden">
           <Button variant="ghost" size="icon-lg" className="size-11" aria-label="Open menu" onClick={() => setMenuOpen(true)}>
             <Menu className="size-5" />
           </Button>
           <span className="font-display text-base font-bold tracking-tight">Stard</span>
-          {DEMO && (
-            <Popover>
-              <PopoverTrigger
-                render={<Button variant="ghost" size="sm" className="ml-auto h-9 gap-1.5 text-muted-foreground" />}
-              >
-                Demo
-                <Info className="size-3.5" />
-              </PopoverTrigger>
-              <PopoverContent align="end" className="w-[min(18rem,calc(100vw-1.5rem))] text-sm leading-relaxed text-muted-foreground">
-                <DemoNote />
-              </PopoverContent>
-            </Popover>
-          )}
         </header>
         <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetContent side="left" className="w-72 gap-2 bg-sidebar p-2 pt-[calc(env(safe-area-inset-top,0px)+2.5rem)] pb-[env(safe-area-inset-bottom,0px)]">
@@ -182,7 +163,7 @@ function StarThisRepo() {
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   if (state === "done" || (starred ?? []).some((r) => r.full_name.toLowerCase() === SELF)) return null;
   const className = "mx-3 flex items-center gap-2 rounded-md px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-60";
-  const label = <><Star className="h-3.5 w-3.5" /> Star on GitHub</>;
+  const label = <><MarkGithubIcon size={14} /> Star Stard</>;
   if (DEMO) {
     return <a href={`https://github.com/${SELF}`} target="_blank" rel="noopener" className={className}>{label}</a>;
   }
@@ -199,19 +180,4 @@ function StarThisRepo() {
     }
   }
   return <button type="button" onClick={star} disabled={state === "busy"} className={className}>{label}</button>;
-}
-
-function DemoNote() {
-  return (
-    <>
-      Demo · changes stay in this tab ·{" "}
-      <a href="https://github.com/armanckeser/stard" className="font-medium text-primary underline-offset-4 hover:underline">
-        Self-host to sync
-      </a>{" "}
-      {/* Its own line in the narrow mobile popover; inline in the desktop bar. */}
-      <span className="mt-2 block md:mt-0 md:inline">
-        <DemoCredit />
-      </span>
-    </>
-  );
 }
