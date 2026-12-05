@@ -23,6 +23,7 @@ export type StarEdge = {
   starredAt: string;
   node: {
     nameWithOwner: string;
+    description?: string | null;
     stargazerCount: number;
     createdAt: string;
     pushedAt: string | null;
@@ -55,7 +56,7 @@ export type StarType = { klass: StarTypeId; fact: string; line?: string };
  * ALIVE_DAYS; maintainer, the share on their own repos (set at 2% and 12%: in the
  * sample one or two self-stars already reached the top tenth).
  */
-const TYPICAL: Record<StarTypeId, [typical: number, strong: number]> = {
+export const TYPICAL: Record<StarTypeId, [typical: number, strong: number]> = {
   scout: [0.5, 0.77],
   veteran: [0.06, 0.18],
   specialist: [0.3, 0.5],

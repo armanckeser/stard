@@ -1,7 +1,8 @@
 import { WRAPPED_FONTS, escapeXml, wrappedNoteCard } from "../../server/cards.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
 import { WRAPPED_YEAR, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge, type WrappedStats } from "../../server/wrapped.ts";
-import { deckData, historyTargets } from "../../server/wrapped-deck.ts";
+import { deckData, historyTargets, inYear, notOwn, positionsOf } from "../../server/wrapped-deck.ts";
+import { starStories, type OwnRepo } from "../../server/wrapped-stories.ts";
 import { posterSvg, slideSvg, slidesOf, type Deck, type SlideId } from "../../server/wrapped-slides.ts";
 import { gql } from "./battle.ts";
 import { LOGIN, avatarData, svg } from "./cards.ts";
@@ -46,6 +47,7 @@ type StarsPage = {
     login: string;
     avatarUrl: string;
     lists?: { totalCount: number };
+    repositories?: { nodes: OwnRepo[] };
     starredRepositories: {
       pageInfo: { hasNextPage: boolean; endCursor: string | null };
       edges: (StarEdge & { node: StarEdge["node"] & { isPrivate: boolean } })[];
@@ -53,27 +55,30 @@ type StarsPage = {
   } | null;
 };
 
-/** One page of someone's stars, newest first. The login was checked against LOGIN, so the query keeps its shape. */
+/** One page of someone's stars, newest first, and on the first page their newest repos. The login was checked against LOGIN, so the query keeps its shape. */
 const starsQuery = (login: string, after: string | null) => `query { user(login: ${JSON.stringify(login)}) {
   login avatarUrl(size: 320) lists(first: 1) { totalCount }
+  ${after ? "" : "repositories(first: 20, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { nameWithOwner createdAt description } }"}
   starredRepositories(first: 100, ${after ? `after: ${JSON.stringify(after)}, ` : ""}orderBy: { field: STARRED_AT, direction: DESC }) {
     pageInfo { hasNextPage endCursor }
-    edges { starredAt node { nameWithOwner isPrivate stargazerCount createdAt pushedAt isArchived primaryLanguage { name color } owner { login avatarUrl(size: 200) } } }
+    edges { starredAt node { nameWithOwner description isPrivate stargazerCount createdAt pushedAt isArchived primaryLanguage { name color } owner { login avatarUrl(size: 200) } } }
   }
 } }`;
 
 /** Someone's stars back to the start of `year`, or null when there is no such user. */
-export async function readYear(token: string, login: string, year = WRAPPED_YEAR): Promise<{ login: string; avatarUrl: string; lists: number; edges: StarEdge[]; capped: boolean; pages: number } | null> {
+export async function readYear(token: string, login: string, year = WRAPPED_YEAR): Promise<{ login: string; avatarUrl: string; lists: number; own: OwnRepo[]; edges: StarEdge[]; capped: boolean; pages: number } | null> {
   const edges: StarEdge[] = [];
+  let own: OwnRepo[] = [];
   let after: string | null = null;
   for (let page = 0; ; page++) {
     const data: StarsPage = await gql<StarsPage>(token, starsQuery(login, after));
     const user = data.user;
     if (!user) return null;
+    if (user.repositories) own = user.repositories.nodes;
     const read: NonNullable<StarsPage["user"]>["starredRepositories"] = user.starredRepositories;
     edges.push(...read.edges.filter((edge) => !edge.node.isPrivate));
     const done = !read.pageInfo.hasNextPage || reachedBefore(read.edges, year);
-    if (done || page === MAX_PAGES - 1) return { login: user.login, avatarUrl: user.avatarUrl, lists: user.lists?.totalCount ?? 0, edges, capped: !done, pages: page + 1 };
+    if (done || page === MAX_PAGES - 1) return { login: user.login, avatarUrl: user.avatarUrl, lists: user.lists?.totalCount ?? 0, own, edges, capped: !done, pages: page + 1 };
     after = read.pageInfo.endCursor;
   }
 }
@@ -92,7 +97,7 @@ const noStore = (body: unknown, status: number) => Response.json(body, { status,
 async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Promise<Outcome> {
   // Before the cache, so nothing read before the account asked is served after.
   if (deps.blocked?.has(login.toLowerCase())) return { kind: "refused" };
-  const key = cacheKeyFor(new URL(`/api/wrapped/stats?v=4&user=${login}`, origin), true);
+  const key = cacheKeyFor(new URL(`/api/wrapped/stats?v=5&user=${login}`, origin), true);
   const reply = await readThrough(
     key,
     async () => {
@@ -108,7 +113,10 @@ async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Prom
         const histories = await readHistories(deps.token, historyTargets(read.edges, read.login, deps.now), deps.now, room, deps.histories);
         const deck = deckData(read.edges, read.login, histories, deps.now);
         const [avatar, ...ownerAvatars] = await Promise.all([read.avatarUrl, ...deck.owners.map((o) => o.avatarUrl)].map(avatarData));
-        const body: Deck = { login: read.login, avatar, stats: wrappedStats(read.edges, deps.now, read.capped, WRAPPED_YEAR, read.login), deck, lists: read.lists, ownerAvatars };
+        const stats = wrappedStats(read.edges, deps.now, read.capped, WRAPPED_YEAR, read.login);
+        const positions = positionsOf(notOwn(inYear(read.edges, WRAPPED_YEAR), read.login), histories);
+        const stories = starStories({ edges: read.edges, login: read.login, positions, own: read.own, stats, now: deps.now });
+        const body: Deck = { login: read.login, avatar, stats, deck, lists: read.lists, ownerAvatars, stories };
         return Response.json(body);
       } catch (error) {
         console.error(error);
@@ -212,6 +220,8 @@ footer{margin-top:40px;color:#8b949e;font-size:14px}
 .slide img{display:block;width:100%;height:auto;border-radius:12px}
 .slide figcaption{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .slide .button{padding:10px 14px}
+.stories{list-style:none;padding:0;margin:16px 0;display:grid;gap:10px}
+.stories li{margin:0;padding:14px 16px;border:1px solid #262b31;border-radius:12px;background:#161a1f;font-size:17px;overflow-wrap:anywhere}
 `;
 
 // Copies the README snippet; the share links work without it.
@@ -311,6 +321,7 @@ function yearPage(d: Deck): string {
   const body =
     `<h1>${escapeXml(login)}'s ${stats.year} in GitHub stars${stats.soFar ? " so far" : ""}</h1>` +
     `<div class="deck">${slides}</div>` +
+    (d.stories?.length ? `<ul class="stories" aria-label="Star stories">${d.stories.map((story) => `<li>${escapeXml(story.text)}</li>`).join("")}</ul>` : "") +
     `<div class="share">` +
     `<a class="button icon" href="https://x.com/intent/tweet?text=${encodeURIComponent(post)}" aria-label="Post on X" title="Post on X">${X_LOGO}</a>` +
     `<a class="button icon" href="https://bsky.app/intent/compose?text=${encodeURIComponent(post)}" aria-label="Post on Bluesky" title="Post on Bluesky">${BLUESKY_LOGO}</a>` +

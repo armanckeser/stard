@@ -17,11 +17,11 @@ const DAY_MS = 86_400_000;
 /** History is wanted for at most this many picks: D1 binds at most 100 values a query. */
 export const HISTORY_PICKS = 90;
 /** An early call needs this many stars today. */
-const CALL_MIN = 1000;
+export const CALL_MIN = 1000;
 /** A pick passes this many stars to count as "passed 10k". */
 const BIG = 10_000;
 /** "Ahead of" needs the user ahead of at least this share of stargazers. */
-const AHEAD_MIN = 0.9;
+export const AHEAD_MIN = 0.9;
 /** The early-find fallback needs this many stars today. */
 const DAY_MIN_STARS = 5000;
 /** A single pick's growth must reach this to be worth a slide. */
@@ -42,8 +42,8 @@ export type DeckData = {
   owners: { login: string; avatarUrl: string }[];
 };
 
-const inYear = (edges: StarEdge[], year: number) => edges.filter((e) => new Date(e.starredAt).getUTCFullYear() === year);
-const notOwn = (edges: StarEdge[], login: string) => edges.filter((e) => e.node.nameWithOwner.split("/")[0].toLowerCase() !== login.toLowerCase());
+export const inYear = (edges: StarEdge[], year: number) => edges.filter((e) => new Date(e.starredAt).getUTCFullYear() === year);
+export const notOwn = (edges: StarEdge[], login: string) => edges.filter((e) => e.node.nameWithOwner.split("/")[0].toLowerCase() !== login.toLowerCase());
 
 export type Target = { name: string; at: number; stars: number };
 
@@ -67,19 +67,16 @@ export function historyTargets(edges: StarEdge[], login: string, now: number, ye
 const daily = (weeks: HistoryWeek[]): [number, number][] =>
   weeks.flatMap((w) => w.days.map((n, i): [number, number] => [(w.week + i * 86_400) * 1000, n])).sort((a, b) => a[0] - b[0]);
 
-/** `then` counts the stars through the star's own day, the latest place the star can hold; `launch` is a star on a day with none before. */
-type Covered = { edge: StarEdge; at: number; then: number; now: number; launch: boolean; days: [number, number][]; base: number };
+/**
+ * Where someone's star sits among a repo's stargazers. `then` counts the stars through the
+ * star's own day, the latest place the star can hold; `before` counts the days before
+ * that, the earliest; `launch` is a star on a day with none before.
+ */
+export type Position = { edge: StarEdge; at: number; then: number; before: number; now: number; launch: boolean; days: [number, number][]; base: number };
 
-export function deckData(edges: StarEdge[], login: string, histories: Map<string, History>, now: number, year = WRAPPED_YEAR): DeckData {
-  const year_ = inYear(edges, year);
-  const picks = notOwn(year_, login);
-  const languageCount = new Set(year_.map((e) => e.node.primaryLanguage?.name).filter(Boolean)).size;
-  const early = year_.filter((e) => {
-    const d = (Date.parse(e.starredAt) - Date.parse(e.node.createdAt)) / DAY_MS;
-    return d >= 0 && d <= EARLY_DAYS;
-  }).length;
-
-  const covered: Covered[] = [];
+/** The positions history can tell, for the picks whose star falls in the weeks read. */
+export function positionsOf(picks: StarEdge[], histories: Map<string, History>): Position[] {
+  const out: Position[] = [];
   for (const edge of picks) {
     const history = histories.get(edge.node.nameWithOwner);
     if (!history?.weeks.length) continue;
@@ -90,12 +87,26 @@ export function deckData(edges: StarEdge[], login: string, histories: Map<string
     const day = Math.floor(at / DAY_MS) * DAY_MS;
     const upTo = (end: number) => base + days.filter((d) => d[0] < end).reduce((a, d) => a + d[1], 0);
     const then = upTo(day + DAY_MS);
-    const nowStars = edge.node.stargazerCount;
-    if (then < 1 || then > nowStars) continue;
-    covered.push({ edge, at, then, now: nowStars, launch: upTo(day) === 0, days, base });
+    const before = upTo(day);
+    const now = edge.node.stargazerCount;
+    if (then < 1 || then > now) continue;
+    out.push({ edge, at, then, before, now, launch: before === 0, days, base });
   }
+  return out;
+}
 
-  const bar = (c: Covered): Bar => ({ name: c.edge.node.nameWithOwner, then: c.then, now: c.now, x: c.now / c.then });
+export function deckData(edges: StarEdge[], login: string, histories: Map<string, History>, now: number, year = WRAPPED_YEAR): DeckData {
+  const year_ = inYear(edges, year);
+  const picks = notOwn(year_, login);
+  const languageCount = new Set(year_.map((e) => e.node.primaryLanguage?.name).filter(Boolean)).size;
+  const early = year_.filter((e) => {
+    const d = (Date.parse(e.starredAt) - Date.parse(e.node.createdAt)) / DAY_MS;
+    return d >= 0 && d <= EARLY_DAYS;
+  }).length;
+
+  const covered = positionsOf(picks, histories);
+
+  const bar = (c: Position): Bar => ({ name: c.edge.node.nameWithOwner, then: c.then, now: c.now, x: c.now / c.then });
   const bars = covered.map(bar).sort((a, b) => b.x - a.x);
   const passedOnes = bars.filter((b) => b.then < BIG && b.now >= BIG);
   let taste: Taste | null = null;
