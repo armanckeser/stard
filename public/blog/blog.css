@@ -1,0 +1,40 @@
+:root { --bg: #15161a; --fg: #ecebe7; --muted: #a3a19b; --line: #2c2d33; --panel: #1d1e23; --accent: #6ea0ff; --gray: #4a4b52; --go: #4cc49c; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.65 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.top, main, footer { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+.top { display: flex; gap: 16px; align-items: center; padding-top: 20px; font-weight: 600; }
+.top a { color: var(--fg); text-decoration: none; }
+.top a + a { color: var(--muted); font-weight: 500; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 32px 0 8px; }
+h2 { font-size: 1.25rem; margin: 36px 0 8px; }
+.byline { color: var(--muted); font-size: 0.9rem; margin: 0 0 24px; }
+a { color: var(--accent); }
+code { font: 0.9em ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--panel); padding: 0.1em 0.35em; border-radius: 4px; }
+footer { padding: 24px 16px 40px; color: var(--muted); font-size: 0.9rem; }
+.methods { color: var(--muted); font-size: 0.92rem; border-top: 1px solid var(--line); margin-top: 40px; padding-top: 16px; }
+.chart { margin: 24px 0; }
+.chart h3 { font-size: 1rem; margin: 0 0 4px; }
+.chart .sub { color: var(--muted); font-size: 0.85rem; margin: 0 0 8px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart svg text { fill: var(--muted); font-size: 17px; }
+.chart .bar { fill: var(--gray); cursor: pointer; }
+.chart .bar.hi { fill: var(--accent); }
+.chart .bar.on { stroke: var(--fg); stroke-width: 1.5; }
+.chart .line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.chart .grid { stroke: var(--line); }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.tabs button { font: inherit; font-size: 0.85rem; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.pick { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 0.9rem; }
+.pick h4 { margin: 0 0 6px; font-size: 0.95rem; }
+.pick ol { margin: 0; padding-left: 20px; }
+.pick li { margin: 2px 0; }
+.pick .n { color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.stard { margin: 32px 0 0; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; }
+.posts { list-style: none; padding: 0; }
+.posts li { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.posts a { font-weight: 600; font-size: 1.1rem; }
+.posts p { margin: 4px 0 0; color: var(--muted); }

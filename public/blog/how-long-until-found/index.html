@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How long until a GitHub repo is found · Stard</title>
+<meta name="description" content="Of 252 GitHub repos created January to April 2026 that passed 10,000 stars, 116 had their best week more than two months after launch.">
+<link rel="canonical" href="https://stard.armanckeser.com/blog/how-long-until-found/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How long until a GitHub repo is found">
+<meta property="og:description" content="116 of 252 big repos from early 2026 had their best week more than two months after launch.">
+<meta property="og:url" content="https://stard.armanckeser.com/blog/how-long-until-found/">
+<meta property="og:image" content="https://stard.armanckeser.com/blog/how-long-until-found/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How long until a GitHub repo is found","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://stard.armanckeser.com/blog/how-long-until-found/og.png","author":{"@type":"Organization","name":"stard","url":"https://stard.armanckeser.com/"},"publisher":{"@type":"Organization","name":"stard","url":"https://stard.armanckeser.com/"}}</script>
+</head>
+<body>
+<nav class="top"><a href="/">Stard</a><a href="/blog/">Blog</a></nav>
+<main>
+<article>
+<h1>How long until a GitHub repo is found</h1>
+<p class="byline">By stard · December 4, 2026</p>
+<p>Many repos with 10,000 stars had the best week months after the first commit. We looked at the 252 repos created on GitHub between January and April 2026 that have passed 10,000 stars. Their best week came a median of 39 days after the repo was created, and for 116 of them the best week came more than two months later.</p>
+
+<div class="chart" id="found">
+<h3>Days from repo creation to the best week of stars</h3>
+<p class="sub">Repos created January to April 2026 with 10,000+ stars. Tap a bar to list the repos in that bar.</p>
+<div class="tabs" role="group" aria-label="Kind of repo"></div>
+</div>
+
+<p>47 of the 252 peaked in the first three days. That group includes karpathy/autoresearch, openai/codex-plugin-cc, NVIDIA/NemoClaw and four vercel-labs repos, from accounts with large followings. 35 peaked more than 180 days after creation.</p>
+
+<p>morluto/rea is the extreme case. Created on April 14, the repo took 173 days to reach 1,000 stars. Eight days later the repo was averaging 34,863 stars a day, and the count now stands at 489,702. pingdotgg/t3code was created on February 8 and had the best week 268 days later, in early November. stablyai/orca, created March 17, peaked this week, 262 days after creation.</p>
+
+<h2>Repos that mention MCP wait longest</h2>
+<p>Across all 420 repos from 2026 with 10,000+ stars, the 39 that mention MCP in the description or topics peaked a median of 87 days after creation. Agent skills took 29 days, other AI tools 24, and repos outside AI 16. The MCP group is mostly agent runtimes, gateways and harnesses such as vercel-labs/agent-desktop (257 days) and headroomlabs-ai/headroom (164 days).</p>
+<table>
+<thead><tr><th>Kind of repo</th><th class="num">Repos</th><th class="num">Median days to best week</th></tr></thead>
+<tbody>
+<tr><td>Mentions MCP</td><td class="num">39</td><td class="num">87</td></tr>
+<tr><td>Awesome list or prompt collection</td><td class="num">24</td><td class="num">34</td></tr>
+<tr><td>Agent skill</td><td class="num">117</td><td class="num">29</td></tr>
+<tr><td>AI tool or agent</td><td class="num">155</td><td class="num">24</td></tr>
+<tr><td>Everything else</td><td class="num">85</td><td class="num">16</td></tr>
+</tbody>
+</table>
+
+<h2>What this means for a quiet launch</h2>
+<p>Half of the early-2026 repos that reached 10,000 stars took more than five weeks to have their best week. Repos that never reached 10,000 are missing from this data.</p>
+
+<div class="stard"><p>If you star repos early, <a href="/">stard</a> sorts them into lists so you can get back to them.</p></div>
+
+<p class="methods">Method: GitHub search for <code>created:2026-01-01..2026-12-31 stars:&gt;10000</code> on December 4, 2026 returned 420 repos. Star counts per day come from the <code>stargazers/history</code> endpoint, which counts current stargazers only. The best week is the highest 7-day centered average of daily stars. The headline numbers use only the 252 repos created January to April, because a repo created in October has had no chance to peak eight months later. The kind of repo comes from matching words in the name, description and topics. Data: <a href="data.json">data.json</a>.</p>
+</article>
+</main>
+<footer>More: <a href="/blog/star-half-life/">Six days</a> · <a href="/blog/famous-and-quiet/">Famous and quiet</a> · <a href="/guides/">Guides</a></footer>
+<script type="module">
+import { bars, fmt } from "/blog/blog.js";
+const d = await (await fetch("data.json")).json();
+const KINDS = ["All", "Skill", "AI tool", "MCP", "List", "Other"];
+const early = d.repos.filter(r => r.c < "2026-05-01");
+const B = [["0–2 days", 0, 2], ["3–14", 3, 14], ["15–60", 15, 60], ["61–180", 61, 180], ["181+", 181, 999]];
+const root = document.getElementById("found"), tabs = root.querySelector(".tabs");
+const draw = k => {
+  tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.textContent === k));
+  const set = early.filter(r => k === "All" || r.type === k);
+  bars(root, B.map(([label, lo, hi]) => ({ label, repos: set.filter(r => r.toPeak >= lo && r.toPeak <= hi) })),
+    { hi: (b, i) => i >= 3, line: r => `${fmt(r.s)} stars · created ${r.c} · best week ${r.toPeak} days later` });
+};
+for (const k of KINDS) { const b = document.createElement("button"); b.textContent = k; b.onclick = () => draw(k); tabs.appendChild(b); }
+draw("All");
+</script>
+</body>
+</html>

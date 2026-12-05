@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Famous and quiet: 10k-star repos nobody pushes to · Stard</title>
+<meta name="description" content="48 of the 420 GitHub repos created in 2026 with 10,000+ stars have had no push in 60 days. Together they still gained 81,087 stars in the last month.">
+<link rel="canonical" href="https://stard.armanckeser.com/blog/famous-and-quiet/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Famous and quiet: 10k-star repos nobody pushes to">
+<meta property="og:description" content="48 of 420 big 2026 repos have had no push in 60 days, and still gained 81,087 stars last month.">
+<meta property="og:url" content="https://stard.armanckeser.com/blog/famous-and-quiet/">
+<meta property="og:image" content="https://stard.armanckeser.com/blog/famous-and-quiet/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Famous and quiet: 10k-star repos nobody pushes to","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://stard.armanckeser.com/blog/famous-and-quiet/og.png","author":{"@type":"Organization","name":"stard","url":"https://stard.armanckeser.com/"},"publisher":{"@type":"Organization","name":"stard","url":"https://stard.armanckeser.com/"}}</script>
+</head>
+<body>
+<nav class="top"><a href="/">Stard</a><a href="/blog/">Blog</a></nav>
+<main>
+<article>
+<h1>Famous and quiet: 10k-star repos nobody pushes to</h1>
+<p class="byline">By stard · December 4, 2026</p>
+<p>Of the 420 repos created on GitHub in 2026 that passed 10,000 stars, 48 have not had a push in 60 days or more, and 33 of those in 90 days or more. People keep starring them anyway: between November 4 and December 3 the 48 quiet repos gained 81,087 stars.</p>
+
+<div class="chart" id="quiet">
+<h3>Days since the last push</h3>
+<p class="sub">420 repos with 10,000+ stars, created in 2026. Tap a bar to see the repos and their stars in the last 30 days.</p>
+</div>
+
+<p>The biggest quiet repo is multica-ai/andrej-karpathy-skills, a single CLAUDE.md file with 238,576 stars and no push since April 20. A file like that can be finished: 9,895 people starred the repo in the last 30 days. karpathy/autoresearch is the same story at a smaller scale: no push since March 26, 101,177 stars, 2,019 of them in the last month.</p>
+
+<p>cloudflare/security-audit-skill had no push in 80 days, yet gained 24,078 stars in the last 30, more than any other quiet repo. Only 10 of the 420 repos gained more in that month.</p>
+
+<h2>Skills and lists go quiet more often</h2>
+<p>15 of the 117 skill repos and 5 of the 24 awesome lists have had no push in 60 days. For repos that mention MCP the number is 1 of 39. Many skills are a single Markdown file.</p>
+<table>
+<thead><tr><th>Kind of repo</th><th class="num">Repos</th><th class="num">No push in 60+ days</th></tr></thead>
+<tbody>
+<tr><td>Awesome list or prompt collection</td><td class="num">24</td><td class="num">5</td></tr>
+<tr><td>Agent skill</td><td class="num">117</td><td class="num">15</td></tr>
+<tr><td>AI tool or agent</td><td class="num">155</td><td class="num">20</td></tr>
+<tr><td>Everything else</td><td class="num">85</td><td class="num">7</td></tr>
+<tr><td>Mentions MCP</td><td class="num">39</td><td class="num">1</td></tr>
+</tbody>
+</table>
+
+<p>Only one of the 420 is archived: esengine/DeepSeek-Reasonix, which still got a push 22 days ago before the archive. None of the 117 skill repos is archived, so the star count gives no hint that a skill has gone quiet.</p>
+
+<div class="stard"><p>To see which of your own stars went quiet, <a href="/">stard</a> shows the last push and an archived badge next to every repo you starred, and sorts by either.</p></div>
+
+<p class="methods">Method: GitHub search for <code>created:2026-01-01..2026-12-31 stars:&gt;10000</code> on December 4, 2026 returned 420 repos. Star counts per day come from the <code>stargazers/history</code> endpoint, which counts current stargazers only. "Last push" is the <code>pushed_at</code> field on December 4. The kind of repo comes from matching words in the name, description and topics (awesome, skill, MCP, agent and similar), checked by eye but not by hand for every repo. Data: <a href="data.json">data.json</a>.</p>
+</article>
+</main>
+<footer>More: <a href="/blog/star-half-life/">Six days</a> · <a href="/blog/how-long-until-found/">How long until a repo is found</a> · <a href="/guides/">Guides</a></footer>
+<script type="module">
+import { bars, fmt } from "/blog/blog.js";
+const d = await (await fetch("data.json")).json();
+const B = [["≤7 days", 0, 7], ["8–30", 8, 30], ["31–60", 31, 60], ["61–90", 61, 90], ["91–180", 91, 180], ["181+", 181, 9999]];
+bars(document.getElementById("quiet"), B.map(([label, lo, hi]) => ({ label, repos: d.repos.filter(r => r.quiet >= lo && r.quiet <= hi) })),
+  { hi: (b, i) => i >= 3, line: r => `${fmt(r.s)} stars · last push ${r.pushed} · +${fmt(r.last30)} stars in 30 days` });
+</script>
+</body>
+</html>
