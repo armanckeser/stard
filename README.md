@@ -1,4 +1,4 @@
-<h1 align="center"><img src="public/favicon.svg" alt="" height="44" align="absmiddle" />&nbsp;Stard</h1>
+<h1 align="center"><img src="public/favicon.svg" alt="" width="64" /><br>Stard</h1>
 
 <p align="center"><b>Make your GitHub stars useful</b></p>
 
