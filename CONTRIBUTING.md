@@ -34,7 +34,7 @@ npm run lint          # eslint
 npm test              # vitest
 npm run build         # tsc -b && vite build
 npm run build:cli     # the npx package: the app built with VITE_LOCAL=1 + the CLI, into cli/dist
-npm run build --prefix site   # the content pages (guides, blog) into site/dist; see site/README.md
+npm run build --prefix site   # the content pages (guides, blog, alternatives) into site/dist; see site/README.md
 npx playwright test --grep @smoke   # one round of Play in a real browser, as every PR runs it
 npm run test:e2e      # every Play browser test (about 10 minutes); CI runs these nightly
 ```
@@ -87,7 +87,7 @@ github-stars-organizer/
 │   ├── index.ts           # Hono API: GitHub sync + business logic + Electric proxy
 │   └── github.ts          # every GitHub call, shared with the CLI
 ├── cli/                   # the npx package: localhost server holding the gh token
-├── site/                  # the content pages (guides, blog): Astro, built next to the app
+├── site/                  # the content pages (guides, blog, alternatives): Astro, built next to the app
 ├── schema.sql             # Postgres schema
 └── docker-compose.yml     # Postgres + ElectricSQL
 ```

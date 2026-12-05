@@ -21,7 +21,7 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm run build:cli
-      # The content pages: guides and blog, as static HTML (site/).
+      # The content pages: guides, blog and alternatives, as static HTML (site/).
       - run: npm ci --prefix site
       - run: npm run build --prefix site
 
