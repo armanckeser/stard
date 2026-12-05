@@ -12,6 +12,8 @@
 <meta property="og:url" content="https://stard.armanckeser.com/guides/github-star-history/">
 <meta property="og:image" content="https://stard.armanckeser.com/og.jpg">
 <link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="/guides/guides.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GitHub star history","datePublished":"2026-12-02","dateModified":"2026-12-02","image":"https://stard.armanckeser.com/guides/img/star-history-uv-vs-pip.webp","author":{"@type":"Person","name":"Armanc Keser","url":"https://github.com/armanckeser"},"publisher":{"@type":"Organization","name":"Stard","url":"https://stard.armanckeser.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -21,13 +23,15 @@
 {"@type":"Question","name":"How do I add a star history chart to my README?","acceptedAnswer":{"@type":"Answer","text":"On star-history.com, chart your repo and use the embed option to copy the Markdown or HTML for a live chart image."}}
 ]}</script>
 </head>
-<body>
+<body data-c="mint">
 <nav class="top"><a href="/">Stard</a><a href="/guides/">Guides</a></nav>
 <main>
 <article>
+<header class="hero">
 <h1>GitHub star history</h1>
 <div class="answer"><p>For a chart, type the repo into <a href="https://www.star-history.com">star-history.com</a>. For raw numbers, call GitHub's <code>stargazers/history</code> endpoint, which returns weekly star counts with a per-day breakdown for any public repo. The old stargazers list now returns 404 unless you maintain the repo.</p></div>
 <p class="lede">Checked on 2026-12-02. Two questions share this name: how a repo gained stars over time, and how your own starring changed. Both are below.</p>
+</header>
 
 <figure><img src="/guides/img/star-history-uv-vs-pip.webp" width="880" height="520" alt="A star-history.com chart comparing astral-sh/uv and pypa/pip: pip climbs slowly from 2011 to about 10,000 stars, uv starts in 2024 and passes 90,000 by late 2026"><figcaption>uv against pip on star-history.com. Add several repos to compare growth on one chart.</figcaption></figure>
 

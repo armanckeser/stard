@@ -12,15 +12,19 @@
 <meta property="og:url" content="https://stard.armanckeser.com/guides/export-github-stars/">
 <meta property="og:image" content="https://stard.armanckeser.com/og.jpg">
 <link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="/guides/guides.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to export your GitHub stars to JSON or CSV, with dates and Lists","datePublished":"2026-11-29","author":{"@type":"Person","name":"Armanc Keser","url":"https://github.com/armanckeser"},"publisher":{"@type":"Organization","name":"Stard","url":"https://stard.armanckeser.com/"}}</script>
 </head>
-<body>
+<body data-c="lilac">
 <nav class="top"><a href="/">Stard</a><a href="/guides/">Guides</a></nav>
 <main>
 <article>
+<header class="hero">
 <h1>Export your GitHub stars</h1>
 <p class="lede">GitHub has no export button for stars, but the API has everything. Each command below needs the <a href="https://cli.github.com/">GitHub CLI</a>, logged in with <code>gh auth login</code>.</p>
+</header>
 
 <h2>JSON, with the date you starred each repo</h2>
 <pre><code>gh api -H "Accept: application/vnd.github.star+json" \
