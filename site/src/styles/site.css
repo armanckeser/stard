@@ -41,7 +41,7 @@ a { color: var(--gold); text-underline-offset: 3px; }
 .side .foot a:hover { color: var(--ink); text-decoration: underline; }
 .side .star { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; padding: 8px 12px; border-radius: 6px; }
 .side .star:hover { background: var(--hover); text-decoration: none !important; }
-.bar { display: none; }
+.topbar { display: none; }
 .page { flex: 1; min-width: 0; }
 .page > main { max-width: 1040px; margin: 0 auto; padding: 24px 24px 40px; }
 .page > footer { max-width: 1040px; margin: 0 auto; padding: 20px 24px 40px; border-top: 1px solid var(--line); font-size: 13px; color: var(--soft); display: flex; flex-wrap: wrap; gap: 6px 16px; }
@@ -51,11 +51,11 @@ a { color: var(--gold); text-underline-offset: 3px; }
 .scrim { display: none; }
 @media (max-width: 767px) {
   .shell { display: block; }
-  .bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 4px; padding: env(safe-area-inset-top, 0) 8px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
-  .bar button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
-  .bar button:hover { background: var(--hover); }
-  .bar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-  .bar a { font: 700 16px var(--display); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+  .topbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 4px; padding: env(safe-area-inset-top, 0) 8px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .topbar button { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: none; color: var(--ink); cursor: pointer; }
+  .topbar button:hover { background: var(--hover); }
+  .topbar svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .topbar a { font: 700 16px var(--display); color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
   .side { position: fixed; inset: 0 auto 0 0; z-index: 30; width: 18rem; height: 100dvh; padding-top: calc(env(safe-area-inset-top, 0px) + 2.5rem); transform: translateX(-100%); transition: transform .2s ease; visibility: hidden; }
   .side.open { transform: none; visibility: visible; box-shadow: 0 0 40px rgba(0, 0, 0, .6); }
   .scrim.open { display: block; position: fixed; inset: 0; z-index: 20; background: rgba(0, 0, 0, .55); }
