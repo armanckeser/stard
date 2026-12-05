@@ -162,7 +162,7 @@ function Hub({ login }: { login: string }) {
       <div className="grid gap-3 md:grid-cols-2">
         <Room title={`${year.state === "ok" ? year.value.stats.year : ""} Wrapped`.trim()} actions={<a className="hub-button hub-go" href={`/wrapped/${login}`}>See my year →</a>}>
           {!wrappedDrawn && <Waiting height="h-44" line="Counting your year" />}
-          <img src={`${CARD_ORIGIN}/api/card/wrapped.svg?user=${encodeURIComponent(login)}`} alt={`${login}'s year in GitHub stars`} onLoad={() => setWrappedDrawn(true)} className={wrappedDrawn ? "hub-in w-full rounded-lg" : "hidden"} />
+          <img src={`${CARD_ORIGIN}/api/card/wrapped/poster.png?user=${encodeURIComponent(login)}`} alt={`${login}'s year in GitHub stars`} onLoad={() => setWrappedDrawn(true)} className={wrappedDrawn ? "hub-in w-full rounded-lg" : "hidden"} />
         </Room>
 
         <Room title="Play" actions={<><Link className="hub-button hub-go" to="/run" search={{ me: login }}>Play</Link><Link className="hub-button" to="/battle" search={{ a: login }}>Battle a friend</Link></>}>
