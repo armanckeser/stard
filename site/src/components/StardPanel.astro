@@ -1,0 +1,6 @@
+---
+// The ask at the foot of a page: what Stard does for the reader, and two buttons.
+interface Props { title: string; text: string; href?: string; label?: string }
+const { title, text, href = "/organize", label = "Check your stars" } = Astro.props;
+---
+<aside class="stard panel"><div><h2>{title}</h2><p>{text}</p></div><div class="actions"><a class="btn main" href={href}>{label}</a><a class="btn star" href="https://github.com/armanckeser/stard">★ Star stard on GitHub</a></div></aside>

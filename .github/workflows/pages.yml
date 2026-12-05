@@ -64,6 +64,10 @@ jobs:
       # That fallback answers with a 404, which link checkers read as a dead link; a
       # page per fixed route (compose.html, ...) answers /compose with a 200.
       - run: node scripts/app-pages.mjs dist
+      # The content pages (guides, blog) are an Astro build in site/, laid over the app.
+      - run: npm ci --prefix site
+      - run: npm run build --prefix site
+      - run: cp -r site/dist/. dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

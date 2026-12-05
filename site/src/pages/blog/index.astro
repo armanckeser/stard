@@ -1,0 +1,19 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StardPanel from "../../components/StardPanel.astro";
+import { url } from "../../site";
+
+const posts = (await getCollection("blog")).sort((a, b) => a.data.order - b.data.order);
+const og = { "og:title": "Stard blog", "og:image": url("/blog/star-half-life/og.png") };
+const date = (post: (typeof posts)[number]) => (JSON.parse(post.data.jsonLd[0]) as { datePublished: string }).datePublished;
+const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+---
+<BaseLayout title="Blog · Stard" description="Data stories about GitHub stars, from the star histories of the repos everyone starred in 2026." path="/blog/" og={og} section="blog">
+<h1>Blog</h1>
+<p class="sub">What the star histories of 2026's biggest new GitHub repos say about launches, attention and the repos people leave behind.</p>
+<ul class="related posts">
+{posts.map((post) => <li><a href={`/blog/${post.id}/`}><time datetime={date(post)}>{day(date(post))}</time><b>{post.data.h1}</b><small>{post.data.card}</small></a></li>)}
+</ul>
+<StardPanel title="Keep track of the repos you star" text="Stard sorts your GitHub stars into lists, scores each repo's health, and flags repos that went quiet. Free and open source." />
+</BaseLayout>
