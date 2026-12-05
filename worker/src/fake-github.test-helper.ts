@@ -166,10 +166,27 @@ function stargazers(url: URL): Response {
   return Response.json(STARGAZERS.slice((page - 1) * perPage, page * perPage).map((login) => ({ login })));
 }
 
+/** Stars gained each week, as GitHub's star history gives them: newest first, 30 weeks, the newest week of Nov 15, 2026. */
+function starHistory(): Response {
+  const newest = Date.parse("2026-11-15T00:00:00Z") / 1000;
+  return Response.json(Array.from({ length: 30 }, (_, i) => ({ week: newest - i * 7 * 86400, total: 30 - i, days: [0, 0, 0, 0, 0, 0, 30 - i] })));
+}
+
+/** A repo's license, releases and monthly commits, as the health read asks for them: a commit a day each month, a release in October 2026. */
+function healthNode(repo: Repo) {
+  const commits = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [`c${i}`, { totalCount: 30 }]));
+  return {
+    licenseInfo: { spdxId: "MIT", name: "MIT License" },
+    releases: { nodes: [{ createdAt: "2026-10-20T00:00:00Z" }] },
+    defaultBranchRef: { target: { committedDate: repo.pushedAt, ...commits } },
+  };
+}
+
 /** A stand-in for `fetch` that answers GitHub's GraphQL endpoint and this repo's stargazers. */
 export async function fakeGitHub(input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
   const url = new URL(input instanceof Request ? input.url : String(input));
   if (url.pathname === "/repos/armanckeser/stard/stargazers") return stargazers(url);
+  if (url.pathname.endsWith("/stargazers/history")) return starHistory();
   const { query } = JSON.parse(String(init?.body)) as { query: string };
   const user = /user\(login: "([^"]+)"\)/.exec(query);
   if (user) {
@@ -182,6 +199,11 @@ export async function fakeGitHub(input: RequestInfo | URL, init?: RequestInit): 
   const data: Record<string, unknown> = {};
   for (const found of query.matchAll(/(b\d+): search\(query: "([^"]+)", type: REPOSITORY, first: (\d+)\)/g)) {
     data[found[1]] = { nodes: foundBy(found[2]).slice(0, Number(found[3])).map((nameWithOwner) => ({ nameWithOwner, stargazerCount: REPOS[nameWithOwner].stars })) };
+  }
+  const health = /h: repository\(owner: "([^"]+)", name: "([^"]+)"\)/.exec(query);
+  if (health) {
+    data.h = REPOS[`${health[1]}/${health[2]}`] ? healthNode(REPOS[`${health[1]}/${health[2]}`]) : null;
+    for (const found of query.matchAll(/([pi]\d+): search\(/g)) data[found[1]] = { issueCount: found[1].startsWith("p") ? 20 : 8 };
   }
   for (const found of query.matchAll(/(r\d+): repository\(owner: "([^"]+)", name: "([^"]+)"\)/g)) {
     // GitHub finds a repo whatever the case of its name, and answers with the name as it is.

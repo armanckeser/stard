@@ -15,6 +15,7 @@ import { TEAM_PAGE_PATH, TEAM_PATH, teamPage, teamResponse } from "./team.ts";
 import { TEAM_PICTURE_PATH, teamPictureResponse } from "./team-picture.ts";
 import { d1FactsStore } from "./repo-facts.ts";
 import { repoPages } from "./repo-page.ts";
+import { d1HealthStore } from "./repo-health.ts";
 import { d1TeamLinks } from "./team-links.ts";
 import { WRAPPED_CARD_PATH, WRAPPED_SLIDE_PATH, WRAPPED_STATS_PATH, wrappedCardResponse, wrappedPage, wrappedSlideResponse, wrappedStatsResponse, type WrappedDeps } from "./wrapped.ts";
 
@@ -126,7 +127,7 @@ export default {
     if (TEAM_PAGE_PATH.test(url.pathname)) return request.method === "GET" ? teamPage(request, url, env.BATTLE_KEY, optOuts, count, links) : fetch(request);
     if (url.pathname.startsWith("/repo") && request.method === "GET") {
       const facts = env.DB ? d1FactsStore(env.DB) : undefined;
-      const repoPage = await repoPages(url, { cache: caches.default, now: Date.now(), waitUntil: (work) => context.waitUntil(work), token: env.GITHUB_TOKEN, facts });
+      const repoPage = await repoPages(url, { cache: caches.default, now: Date.now(), waitUntil: (work) => context.waitUntil(work), token: env.GITHUB_TOKEN, facts, health: env.DB ? d1HealthStore(env.DB) : undefined });
       if (repoPage) return repoPage;
     }
     if (LIST_PAGE_PATH.test(url.pathname)) return request.method === "GET" ? appShell(request) : fetch(request);
