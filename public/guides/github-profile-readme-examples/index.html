@@ -12,6 +12,8 @@
 <meta property="og:url" content="https://stard.armanckeser.com/guides/github-profile-readme-examples/">
 <meta property="og:image" content="https://stard.armanckeser.com/og.jpg">
 <link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="/guides/guides.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GitHub profile README examples you can copy","datePublished":"2026-12-02","dateModified":"2026-12-02","image":"https://stard.armanckeser.com/guides/img/profile-readme-simonw.webp","author":{"@type":"Person","name":"Armanc Keser","url":"https://github.com/armanckeser"},"publisher":{"@type":"Organization","name":"Stard","url":"https://stard.armanckeser.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -21,13 +23,15 @@
 {"@type":"Question","name":"How do I show a different image in dark mode?","acceptedAnswer":{"@type":"Answer","text":"Wrap the image in a picture element with a source for prefers-color-scheme: dark, or add #gh-dark-mode-only and #gh-light-mode-only to the ends of two image URLs."}}
 ]}</script>
 </head>
-<body>
+<body data-c="sky">
 <nav class="top"><a href="/">Stard</a><a href="/guides/">Guides</a></nav>
 <main>
 <article>
+<header class="hero">
 <h1>GitHub profile README examples you can copy</h1>
 <div class="answer"><p>Make a public repo named exactly like your username, add <code>README.md</code> at the root, and paste one of the templates below. The best profiles say who you are and what you build in the first two lines, then link the work.</p></div>
 <p class="lede">Five layouts, from three lines of text to a page that rewrites itself every hour, plus fixes for a README that won't show up.</p>
+</header>
 
 <h2>Set up the repo</h2>
 <ol>
@@ -37,24 +41,24 @@
 </ol>
 <p>GitHub's own walkthrough: <a href="https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme">managing your profile README</a>.</p>
 
-<h2>1. The short intro</h2>
+<h2 class="step"><span class="n">1.</span> The short intro</h2>
 <p>Three lines: who you are, what you work on, how to reach you. Plain Markdown loads fast and has no outside server to fail.</p>
 <pre><code>### Hi, I'm Octo
 I build developer tools in Go and TypeScript. Right now: a CLI for release notes.
 Find me at octo.dev or @octo on Bluesky.</code></pre>
 
-<h2>2. Projects first</h2>
+<h2 class="step"><span class="n">2.</span> Projects first</h2>
 <p>One line per project, each linked. A visitor sees the work before anything else.</p>
 <pre><code>## Things I made
 - [releasebot](https://github.com/octo/releasebot) - writes release notes from merged PRs
 - [tinylog](https://github.com/octo/tinylog) - a 200-line logger with zero dependencies</code></pre>
 
-<h2>3. The README that updates itself</h2>
+<h2 class="step"><span class="n">3.</span> The README that updates itself</h2>
 <p>Simon Willison's profile lists his latest releases, blog posts and TILs in three columns. A <a href="https://github.com/simonw/simonw/blob/main/.github/workflows/build.yml">GitHub Actions workflow</a> runs <code>build_readme.py</code> every hour and commits the new README.</p>
 <figure><img src="/guides/img/profile-readme-simonw.webp" width="1180" height="640" loading="lazy" alt="Simon Willison's GitHub profile: a one-line intro with links, then a table with Recent releases, On my blog and TIL columns, each entry dated"><figcaption>github.com/simonw on 2026-12-02. Every link in the table came from the hourly workflow.</figcaption></figure>
 <p>The pattern: a script fetches your feed, writes the Markdown between two HTML comments, and a scheduled workflow commits the result. Copy <a href="https://github.com/simonw/simonw">simonw/simonw</a> as a starting point.</p>
 
-<h2>4. Stats and widgets</h2>
+<h2 class="step"><span class="n">4.</span> Stats and widgets</h2>
 <p>Image cards fill a profile fast. Pick one or two; each card is another server your profile depends on.</p>
 <ul>
 <li><b>Stats card:</b> the public github-readme-stats host is paused. <a href="/guides/github-readme-stats-not-working/">Readme stats not working</a> covers the working replacements.</li>
@@ -68,7 +72,7 @@ Find me at octo.dev or @octo on Bluesky.</code></pre>
 &lt;/picture&gt;</code></pre>
 <p>A shorter form: add <code>#gh-dark-mode-only</code> to the end of one image URL and <code>#gh-light-mode-only</code> to the other.</p>
 
-<h2>5. Cards from your stars</h2>
+<h2 class="step"><span class="n">5.</span> Cards from your stars</h2>
 <p>Cards built from your starred repos, as images that link to each repo. Stard's <a href="/compose">profile composer</a> writes the Markdown for a top four card, your Lists, short reviews and a <a href="/guides/github-wrapped-stars/">Wrapped card</a>.</p>
 <figure><img src="/guides/img/top-four-card.jpg" width="1000" height="463" loading="lazy" alt="A top four card: build-your-own-x, awesome, public-apis and awesome-selfhosted"><figcaption>A top four card.</figcaption></figure>
 <pre><code>[![My top four repos](https://stard.armanckeser.com/api/card/top4.svg?user=octocat&amp;repos=astral-sh/uv,immich-app/immich,BurntSushi/ripgrep,sveltejs/svelte)](https://stard.armanckeser.com/?user=octocat)</code></pre>

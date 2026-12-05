@@ -12,15 +12,19 @@
 <meta property="og:url" content="https://stard.armanckeser.com/guides/find-dead-repos-in-github-stars/">
 <meta property="og:image" content="https://stard.armanckeser.com/og.jpg">
 <link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="/guides/guides.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Find dead and archived repos in your GitHub stars","datePublished":"2026-11-29","author":{"@type":"Person","name":"Armanc Keser","url":"https://github.com/armanckeser"},"publisher":{"@type":"Organization","name":"Stard","url":"https://stard.armanckeser.com/"}}</script>
 </head>
-<body>
+<body data-c="orange">
 <nav class="top"><a href="/">Stard</a><a href="/guides/">Guides</a></nav>
 <main>
 <article>
+<header class="hero">
 <h1>Find the dead repos in your stars</h1>
 <p class="lede">Stars pile up for years, and a good share end up pointing at repos nobody maintains. Two commands with the <a href="https://cli.github.com/">GitHub CLI</a> find most of them.</p>
+</header>
 
 <h2>Archived repos</h2>
 <pre><code>gh api "user/starred?per_page=100" --paginate \

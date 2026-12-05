@@ -12,6 +12,8 @@
 <meta property="og:url" content="https://stard.armanckeser.com/guides/github-readme-stats-not-working/">
 <meta property="og:image" content="https://stard.armanckeser.com/og.jpg">
 <link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap">
 <link rel="stylesheet" href="/guides/guides.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"GitHub readme stats not working","datePublished":"2026-12-02","dateModified":"2026-12-02","image":"https://stard.armanckeser.com/guides/img/readme-stats-503-paused.webp","author":{"@type":"Person","name":"Armanc Keser","url":"https://github.com/armanckeser"},"publisher":{"@type":"Organization","name":"Stard","url":"https://stard.armanckeser.com/"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -22,13 +24,15 @@
 {"@type":"Question","name":"Why does the card say Could not resolve to a User?","acceptedAnswer":{"@type":"Answer","text":"The username is misspelled or belongs to an organization. The stats card works for user accounts only."}}
 ]}</script>
 </head>
-<body>
+<body data-c="pink">
 <nav class="top"><a href="/">Stard</a><a href="/guides/">Guides</a></nav>
 <main>
 <article>
+<header class="hero">
 <h1>GitHub readme stats not working</h1>
 <div class="answer"><p>The public host github-readme-stats.vercel.app is paused and returns 503, so the card breaks on every profile. Swap the host to <code>github-stats-extended.vercel.app</code> and keep the rest of the URL. For a card that never depends on someone else's server, generate the SVG with a GitHub Action.</p></div>
 <p class="lede">Checked on 2026-12-02. Below: how to tell which problem you have, three fixes, and what each error message on the card means.</p>
+</header>
 
 <figure><img src="/guides/img/readme-stats-503-paused.webp" width="640" height="420" alt="Opening github-readme-stats.vercel.app shows a Vercel page: This Deployment is paused by the owner, 503 SERVICE_UNAVAILABLE, code DEPLOYMENT_PAUSED"><figcaption>Open the card URL in a browser tab. This page means the host is the problem, and nothing in your README needs fixing.</figcaption></figure>
 
