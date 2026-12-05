@@ -13,50 +13,101 @@
 <meta property="og:image" content="https://stard.armanckeser.com/blog/star-half-life/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
 <link rel="stylesheet" href="/blog/blog.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Six days: how fast a viral repo cools off","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://stard.armanckeser.com/blog/star-half-life/og.png","author":{"@type":"Organization","name":"stard","url":"https://stard.armanckeser.com/"},"publisher":{"@type":"Organization","name":"stard","url":"https://stard.armanckeser.com/"}}</script>
 </head>
 <body>
-<nav class="top"><a href="/">Stard</a><a href="/blog/">Blog</a></nav>
+<nav class="top"><a href="/">stard</a><span class="sep"></span><a href="/blog/">blog</a><span class="sep"></span><span>star-half-life</span></nav>
 <main>
 <article>
+<p class="eyebrow">Dec 4, 2026 · 4 min read</p>
 <h1>Six days: how fast a viral repo cools off</h1>
-<p class="byline">By stard · December 4, 2026</p>
+<p class="dek">420 GitHub repos from 2026 passed 10,000 stars. Half of their daily stars were gone six days after the peak.</p>
+<hr class="rule">
 
-<p>420 repos created on GitHub in 2026 already have more than 10,000 stars. We pulled the daily star counts for every one of them and asked a simple question: once a repo has the best week, how long until the daily stars drop to half? The median answer is six days.</p>
+<p class="lede">Of all the repos created on GitHub in 2026, 420 already have more than 10,000 stars. We pulled the daily star counts for every one of them and asked one question: once a repo peaks, how long until the daily stars drop to half? For the median repo, six days.</p>
 
-<div class="chart" id="curve" data-label="Median daily stars relative to the peak, from 7 days before to 60 days after">
-<h3>Daily stars around the peak, as a share of the peak</h3>
-<p class="sub">Median of 420 repos, 7-day average. Day 0 is each repo's best week.</p>
-</div>
+<figure class="fig" id="curve">
+<p class="cap">Median daily stars of 420 repos, as a share of each repo's own peak. 7-day average; day 0 is the peak.</p>
+<p class="title">Stars climb for a week, then take two months to fade</p>
+<div class="plot"></div>
+</figure>
 
-<p>The climb is fast too. A week before the peak, the median repo gets 8% of the stars of the peak. Seven days after, 36%. A month after, 13%, and two months after the peak the median repo still gets 8% of the peak rate.</p>
+<p>The fall is slower than the climb. A week before the peak the median repo gets 8% of the peak rate. Six days after, 42%. A month after, 13%. Two months on, the median repo is back to 8%, the same rate as a week before the peak.</p>
 
-<div class="chart" id="half">
-<h3>Days from peak to half the peak rate</h3>
-<p class="sub">Tap a bar to see the repos in that bar.</p>
-</div>
+<figure class="fig" id="half">
+<p class="cap">Days from each repo's peak until the 7-day average first fell below half the peak. Tap a bar to list the repos in that bar.</p>
+<p class="title">243 of 420 repos halved in four to seven days</p>
+<div class="plot"></div>
+</figure>
 
-<p>243 of the 420 lost half their daily stars in four to seven days. 58 did so in three days or less. deepseek-ai/DeepInfer averaged 3,290 stars a day a week after the October 16 launch and was down to half that rate one day later. 13 repos peaked since October 22 and have not halved yet.</p>
+<p>Most repos fall fast. 58 halved in three days or less. deepseek-ai/DeepInfer averaged 3,290 stars a day around October 23, a week after launch, and was below half that rate one day later. Only 32 repos took more than two weeks, and 13 that peaked since late October have not halved yet.</p>
 
-<p>Repos that took more than two weeks to halve have a median of 24,515 stars, against 14,470 for repos that halved within three days. rtk-ai/rtk, a Rust CLI that cuts the tokens an agent spends on common dev commands, took 46 days to halve and sits at 88,829 stars. herdrdev/herdr took 28 days and has 54,261.</p>
+<figure class="fig" id="size">
+<p class="cap">Total stars on December 4 for each repo, grouped by days to halve. Log scale; the tick marks the group median.</p>
+<p class="title">Repos that cool slowly end up bigger</p>
+<div class="plot"></div>
+</figure>
+
+<p>A slow fall goes with a bigger repo. The 32 repos that took more than two weeks to halve have a median of 24,515 stars. Repos that halved within three days have 14,470. Each slower group has a higher median than the one before.</p>
+
+<figure class="fig" id="slow">
+<p class="cap">The ten repos that took longest to halve, in days. Hover or tap a bar for total stars.</p>
+<p class="title">rtk-ai/rtk stayed above half the peak rate for 46 days</p>
+<div class="plot"></div>
+</figure>
+
+<p>rtk-ai/rtk, a Rust CLI that cuts the tokens an agent spends on common dev commands, took 46 days to halve and now has 88,829 stars. yetone/magpie took 37 days and has 45,766. herdrdev/herdr took 28 and has 54,261.</p>
 
 <h2>What this means if you launch a repo</h2>
-<p>For a typical repo in this set, half the daily stars are gone a week after the best week, so fix the README and the install command before launch.</p>
+<p>For a typical repo here, half the daily stars are gone a week after the peak. Whatever the README and install command say that week is what most of the stargazers saw.</p>
 
-<div class="stard"><p>If you star repos during their launch week and lose track of them later, <a href="/">stard</a> sorts your stars into lists and flags the repos that stopped getting pushes.</p></div>
+<p class="aside">If you star repos during their launch week and lose track of them, <a href="/">stard</a> sorts your stars into lists and flags the repos that stopped getting pushes.</p>
 
-<p class="methods">Method: GitHub search for <code>created:2026-01-01..2026-12-31 stars:&gt;10000</code> on December 4, 2026 returned 420 repos. For each repo we read the <code>stargazers/history</code> endpoint, which gives stars per day for the current stargazers, so a star removed later is missing from the history. Daily counts were smoothed with a 7-day centered average before finding the peak; without smoothing, single-day spikes dominate. Half-life is the number of days from the peak until the average first drops below half of the peak. The set only holds repos that reached 10,000 stars, so repos that spiked and stopped short are missing. Data: <a href="data.json">data.json</a>.</p>
+<p class="methods"><strong>Method.</strong> GitHub search for <code>created:2026-01-01..2026-12-31 stars:&gt;10000</code> on December 4, 2026 returned 420 repos. For each repo we read the <code>stargazers/history</code> endpoint, which gives stars per day for current stargazers, so a star removed later is missing. Daily counts were smoothed with a 7-day centered average before finding the peak; without smoothing, single-day spikes dominate. Half-life is the days from the peak until the average first drops below half the peak. The set only holds repos that reached 10,000 stars, so repos that spiked and stopped short are missing. Data: <a href="data.json">data.json</a>.</p>
 </article>
 </main>
-<footer>More: <a href="/blog/famous-and-quiet/">Famous and quiet</a> · <a href="/blog/how-long-until-found/">How long until a repo is found</a> · <a href="/guides/">Guides</a></footer>
+<footer class="foot">
+<h2><span>❯</span> more data stories</h2>
+<ul class="list">
+<li><a href="/blog/famous-and-quiet/">Famous and quiet: 10k-star repos nobody pushes to</a></li>
+<li><a href="/blog/how-long-until-found/">How long until a GitHub repo is found</a></li>
+</ul>
+</footer>
 <script type="module">
-import { bars, line, fmt } from "/blog/blog.js";
-const d = await (await fetch("data.json")).json();
-line(document.getElementById("curve"), d.curve.map(c => [c[0], c[1]]), { xLabel: v => v === 0 ? "peak" : (v > 0 ? "+" : "") + v + "d", yLabel: v => Math.round(v * 100) + "%" });
+import { load, line, histogram, strip, hbars, table, fmt, med } from "/blog/blog.js";
+const d = await load(), R = d.repos;
+const pct = v => Math.round(v * 100) + "%";
+const gh = r => open("https://github.com/" + r, "_blank", "noopener");
+
+const curve = document.getElementById("curve");
+line(curve, d.curve.map(c => [c[0], c[1]]), {
+  x: v => v === 0 ? "peak" : (v > 0 ? "+" : "") + v + "d", y: pct,
+  tip: p => `day ${p[0] > 0 ? "+" : ""}${p[0]} · <b>${pct(p[1])}</b> of peak`,
+  marks: [{ x: 6, text: "+6 days: 42%" }, { x: 30, text: "+30 days: 13%", dy: -10 }],
+});
+table(curve, ["Day", "Median share of peak", "Repos"], d.curve.map(c => [c[0], pct(c[1]), c[2]]));
+
 const B = [["≤3 days", 0, 3], ["4–7", 4, 7], ["8–14", 8, 14], ["15–30", 15, 30], ["31+", 31, 999], ["not yet", null]];
-bars(document.getElementById("half"), B.map(([label, lo, hi]) => ({ label, repos: d.repos.filter(r => lo === null ? r.half === null : r.half !== null && r.half >= lo && r.half <= hi) })),
-  { hi: (b, i) => i === 1, line: r => `${fmt(r.s)} stars · peak ${fmt(r.peak)}/day on ${r.peakDate}` + (r.half === null ? "" : ` · halved in ${r.half}d`) });
+const bins = B.map(([label, lo, hi]) => ({ label, a: lo === 4, repos: R.filter(r => lo === null ? r.half === null : r.half !== null && r.half >= lo && r.half <= hi) }));
+const hl = document.getElementById("half");
+histogram(hl, bins, { pick: 1, line: r => `${fmt(r.s)} stars · peak ${fmt(r.peak)}/day on ${r.peakDate}` + (r.half === null ? "" : ` · halved in ${r.half}d`) });
+table(hl, ["Days to halve", "Repos", "Median stars"], bins.map(b => [b.label, b.repos.length, med(b.repos.map(r => r.s))]));
+
+const G = [["≤3 days", 0, 3], ["4–7 days", 4, 7], ["8–14 days", 8, 14], ["15+ days", 15, 999]];
+const rows = G.map(([label, lo, hi], i) => ({ label, a: i === 3, repos: R.filter(r => r.half !== null && r.half >= lo && r.half <= hi) }));
+const sz = document.getElementById("size");
+strip(sz, rows, { domain: [10000, 500000], log: true, ticks: [10000, 20000, 50000, 100000, 200000, 500000], value: r => r.s,
+  tip: r => `${r.r}<br><b>${fmt(r.s)}</b> stars · halved in ${r.half}d`, onPick: r => gh(r.r) });
+table(sz, ["Days to halve", "Repos", "Median stars"], rows.map(r => [r.label, r.repos.length, med(r.repos.map(x => x.s))]));
+
+const top = R.filter(r => r.half !== null).sort((a, b) => b.half - a.half || b.s - a.s).slice(0, 10);
+const sl = document.getElementById("slow");
+hbars(sl, top.map(r => ({ label: r.r, v: r.half, a: ["rtk-ai/rtk", "yetone/magpie", "herdrdev/herdr"].includes(r.r), tip: () => `${r.r}<br><b>${fmt(r.s)}</b> stars · peak ${fmt(r.peak)}/day`, repo: r })),
+  { valueFmt: v => v + "d", onPick: row => gh(row.repo.r) });
+table(sl, ["Repo", "Days to halve", "Peak stars/day", "Stars"], top.map(r => [r.r, r.half, r.peak, r.s]));
 </script>
 </body>
 </html>
