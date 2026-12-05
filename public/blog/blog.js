@@ -60,14 +60,14 @@ function hover(node, f, tipHtml, onTap) {
   }
 }
 
-// A list of repos under a chart.
+// A list of repos under a chart, as stard repo rows linking to /repo/<owner>/<name>.
 export function repoList(fig, title, repos, line, max = 4) {
   let box = fig.querySelector(".repos");
   if (!box) { box = document.createElement("ol"); box.className = "repos"; fig.querySelector(".plot").after(box); }
   const top = repos.slice(0, max);
   box.innerHTML = `<h4>${esc(title)}</h4>` + top.map(r =>
-    `<li><a href="https://github.com/${esc(r.r)}">${esc(r.r)}</a><span class="n">${esc(line(r))}</span>${r.d ? `<span class="d">${esc(r.d)}</span>` : ""}</li>`).join("")
-    + (repos.length > max ? `<li class="more">and ${repos.length - max} more in <a href="data.json">data.json</a></li>` : "");
+    `<li><span class="who"><a href="/repo/${esc(r.r)}">${esc(r.r)}</a>${r.d ? `<span class="d">${esc(r.d)}</span>` : ""}</span><span class="n">${esc(line(r))}</span></li>`).join("")
+    + (repos.length > max ? `<li><span class="more">and ${repos.length - max} more in <a href="data.json">data.json</a></span></li>` : "");
 }
 
 // The "Table" toggle with the chart's numbers.
@@ -157,7 +157,7 @@ export function strip(fig, rows, { domain, log = false, ticks, tickFmt = short, 
         hover(c, F, () => tip(rp), onPick && (() => onPick(rp)));
       });
       const m = med(vals);
-      el("line", { x1: X(m), x2: X(m), y1: yc - rh * .36, y2: yc + rh * .36, stroke: row.a ? "var(--accent)" : "var(--fg)", "stroke-width": 2.5 }, svg);
+      el("line", { x1: X(m), x2: X(m), y1: yc - rh * .36, y2: yc + rh * .36, stroke: row.a ? "var(--gold)" : "var(--ink)", "stroke-width": 2.5 }, svg);
       el("text", { x: W - r + 6, y: yc + 4, class: row.a ? "hl" : "lab" }, svg, tickFmt(m) + unit);
     });
     return H;
@@ -187,7 +187,7 @@ export function scatter(fig, pts, { x, y, xl, yl, xTicks, yTicks, xTitle, yTitle
   const f = frame(fig, (svg, W, sm, F) => {
     const H = sm ? 300 : 360, l = 46, r = 12, t = 12, b = 44;
     const X = (x.log ? logs : lin)(x.domain[0], x.domain[1], l, W - r), Y = (y.log ? logs : lin)(y.domain[0], y.domain[1], H - b, t);
-    if (shade) el("rect", { x: X(shade[0]), y: t, width: X(shade[1]) - X(shade[0]), height: H - b - t, fill: "var(--accent)", opacity: .06 }, svg);
+    if (shade) el("rect", { x: X(shade[0]), y: t, width: X(shade[1]) - X(shade[0]), height: H - b - t, fill: "var(--gold)", opacity: .06 }, svg);
     for (const v of yTicks) { el("line", { x1: l, x2: W - r, y1: Y(v), y2: Y(v), class: "grid" }, svg); el("text", { x: l - 6, y: Y(v) + 4, "text-anchor": "end" }, svg, yl(v)); }
     for (const v of xTicks) { el("line", { x1: X(v), x2: X(v), y1: t, y2: H - b, class: "grid" }, svg); el("text", { x: X(v), y: H - b + 16, "text-anchor": "middle" }, svg, xl(v)); }
     el("text", { x: (l + W - r) / 2, y: H - 6, "text-anchor": "middle" }, svg, xTitle);
