@@ -1,0 +1,35 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import StardPanel from "../../components/StardPanel.astro";
+import { url } from "../../site";
+import "../../styles/charts.css";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("blog")).sort((a, b) => a.data.order - b.data.order);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post, others: posts.filter((other) => other !== post) } }));
+}
+const { post, others } = Astro.props;
+const { Content } = await render(post);
+const p = post.data;
+const path = `/blog/${post.id}/`;
+const og = { "og:type": "article", "og:title": p.ogTitle, "og:description": p.ogDescription, "og:url": url(path), "og:image": p.ogImage ?? url("/og.jpg") };
+---
+<BaseLayout title={p.title} description={p.description} path={path} og={og} twitterCard={p.twitterCard} jsonLd={p.jsonLd} section="blog">
+<p class="crumb"><a href="/blog/">Blog</a> / Data story</p>
+<article class="prose" data-post={post.id}>
+<h1>{p.h1}</h1>
+<p class="sub">{p.sub}</p>
+<p class="byline muted">{p.byline}</p>
+<Content />
+</article>
+<h2>More data stories</h2>
+<ul class="related">{others.map((other) => <li><a href={`/blog/${other.id}/`}>{other.data.h1}</a></li>)}</ul>
+<StardPanel title="Keep track of the repos you star" text="Stard sorts your GitHub stars into lists, scores each repo's health, and flags repos that went quiet. Free and open source." />
+</BaseLayout>
+<script>
+  // Each post's charts are their own module, loaded only on that post.
+  const charts = import.meta.glob("../../charts/posts/*.js");
+  const post = document.querySelector<HTMLElement>("[data-post]")?.dataset.post;
+  charts[`../../charts/posts/${post}.js`]?.();
+</script>

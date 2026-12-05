@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { url } from "../../site";
+
+export async function getStaticPaths() {
+  const guides = await getCollection("guides");
+  return guides.map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const { Content } = await render(guide);
+const g = guide.data;
+const path = `/guides/${guide.id}/`;
+const og = {
+  "og:type": "article",
+  "og:title": g.ogTitle,
+  "og:description": g.ogDescription,
+  "og:url": url(path),
+  "og:image": g.ogImage ?? url("/og.jpg"),
+};
+---
+<BaseLayout title={g.title} description={g.description} path={path} og={og} twitterCard={g.twitterCard} jsonLd={g.jsonLd} section="guides">
+<p class="crumb"><a href="/guides/">Guides</a></p>
+<article class="prose">
+<h1>{g.h1}</h1>
+{g.answer && <div class="answer"><p set:html={g.answer} /></div>}
+<p class="lede" set:html={g.lede} />
+<Content />
+</article>
+<footer class="more">More guides: {g.more.map(([href, label], i) => <>{i > 0 && " · "}<a href={href}>{label}</a></>)}</footer>
+</BaseLayout>

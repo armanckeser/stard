@@ -1,0 +1,20 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { url } from "../../site";
+
+const guides = (await getCollection("guides")).sort((a, b) => a.data.order - b.data.order);
+const og = {
+  "og:title": "Guides for GitHub stars",
+  "og:description": "Organize, export and prune your GitHub stars, with commands you can copy.",
+  "og:url": url("/guides/"),
+  "og:image": url("/og.jpg"),
+};
+---
+<BaseLayout title="Guides for GitHub stars: organize, export, prune · Stard" description="Short guides for GitHub stars: the 32-List limit, organizing 500+ stars, exporting to JSON or CSV, finding dead repos, and turning stars into Markdown." path="/guides/" og={og} section="guides">
+<h1>Guides for GitHub stars</h1>
+<p class="lede">Short answers with commands you can copy. Most need only the GitHub CLI; the rest use Stard, a free, open-source organizer for GitHub stars.</p>
+<ul class="guides">
+{guides.map((guide) => <li><a href={`/guides/${guide.id}/`}>{guide.data.card}</a><p>{guide.data.blurb}</p></li>)}
+</ul>
+</BaseLayout>

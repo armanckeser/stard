@@ -1,0 +1,91 @@
+---
+// The one page frame for every content page: head tags, the app's sidebar, the page, the footer.
+// `og` is written tag for tag, so each page keeps exactly the Open Graph tags it had.
+import "../styles/site.css";
+import { ICONS } from "../components/icons";
+import { SITE, url } from "../site";
+
+type Section = "guides" | "blog" | "alternatives" | "repos";
+interface Props {
+  title: string;
+  description: string;
+  /** The page's own path, for the canonical link; null for a page that shouldn't be indexed. */
+  path: string | null;
+  og?: Record<string, string>;
+  twitterCard?: string;
+  jsonLd?: string[];
+  section?: Section;
+}
+const { title, description, path, og = {}, twitterCard, jsonLd = [], section } = Astro.props;
+
+const app: [string, keyof typeof ICONS, string][] = [
+  ["/hub", "home", "Home"],
+  ["/", "stars", "All Stars"],
+  ["/explore", "explore", "Explore"],
+  ["/compose", "profile", "Profile"],
+  ["/run", "play", "Play"],
+  ["/battle", "battle", "Battle"],
+];
+const read: [string, keyof typeof ICONS, string, Section][] = [
+  ["/guides/", "guides", "Guides", "guides"],
+  ["/blog/", "blog", "Blog", "blog"],
+  ["/alternatives/", "alternatives", "Alternatives", "alternatives"],
+  ["/repo", "repos", "Most-starred repos", "repos"],
+];
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+{path === null ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url(path)}>}
+{Object.entries(og).map(([property, content]) => <meta property={property} content={content}>)}
+{twitterCard && <meta name="twitter:card" content={twitterCard}>}
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
+{jsonLd.map((data) => <script type="application/ld+json" set:html={data.replace(/</g, "\u003c")} />)}
+<slot name="head" />
+</head>
+<body>
+<div class="shell">
+<header class="bar"><button type="button" aria-label="Open menu" aria-controls="side" aria-expanded="false" data-menu><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.menu} /></button><a href="/hub">Stard</a></header>
+<div class="scrim" data-menu></div>
+<nav class="side" id="side" aria-label="Stard">
+<div class="group">
+{app.map(([href, icon, label]) => <a class="nav" href={href}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[icon]} />{label}</a>)}
+</div>
+<div class="group">
+<p class="label">Read</p>
+{read.map(([href, icon, label, key]) => <a class="nav" href={href} aria-current={key === section ? "page" : undefined}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS[icon]} />{label}</a>)}
+</div>
+<div class="foot">
+<a class="star" href="https://github.com/armanckeser/stard"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={ICONS.stars} />Star Stard on GitHub</a>
+<p>Free and open source. Not affiliated with GitHub.</p>
+</div>
+</nav>
+<div class="page">
+<main>
+<slot />
+</main>
+<footer><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/repo">Most-starred repos</a><a href="https://github.com/armanckeser/stard">Stard on GitHub</a><span>Stard · {SITE.replace("https://", "")}</span></footer>
+</div>
+</div>
+<script>
+  const side = document.getElementById("side")!;
+  const toggles = document.querySelectorAll<HTMLElement>("[data-menu]");
+  const set = (open: boolean) => {
+    side.classList.toggle("open", open);
+    toggles.forEach((el) => el.classList.toggle("open", open));
+    toggles[0].setAttribute("aria-expanded", String(open));
+    toggles[0].setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  toggles.forEach((el) => el.addEventListener("click", () => set(!side.classList.contains("open"))));
+  document.addEventListener("keydown", (event) => event.key === "Escape" && set(false));
+</script>
+</body>
+</html>
