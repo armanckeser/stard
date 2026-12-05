@@ -2,18 +2,22 @@
 // them. Pure: starred edges and GitHub's weekly stargazer history in, slide data out.
 // The Worker reads both (worker/src/wrapped.ts); server/wrapped-slides.ts draws them.
 //
-// GitHub's `GET /repos/{owner}/{repo}/stargazers/history` answers the last ~30 weeks as
-// [{ week (unix seconds), total, days[7] }]. A repo's stars at the moment someone
-// starred = stars now - every star in the window + the stars before that moment, and
-// only when the star falls inside the window.
+// GitHub's `GET /repos/{owner}/{repo}/stargazers/history` answers 30 weeks a page, newest
+// first, as [{ week (unix seconds), total, days[7] }], back to the repo's first star. A
+// repo's stars at the moment someone starred = stars when read - every star in the weeks
+// read + the stars before that moment, and only when the star falls inside those weeks.
 
 import { EARLY_DAYS, WRAPPED_YEAR, type StarEdge } from "./wrapped.ts";
 
 export type HistoryWeek = { week: number; total: number; days: number[] };
+/** The weeks read, newest pages first; the repo's stars when they were read; and from when (epoch ms) the weeks hold every star, 0 back to the first. */
+export type History = { weeks: HistoryWeek[]; total: number; from: number };
 
 const DAY_MS = 86_400_000;
-/** History is read for this many of the year's most-starred picks. */
-export const HISTORY_PICKS = 40;
+/** History is wanted for at most this many picks: D1 binds at most 100 values a query. */
+export const HISTORY_PICKS = 90;
+/** An early call needs this many stars today. */
+const CALL_MIN = 1000;
 /** A pick passes this many stars to count as "passed 10k". */
 const BIG = 10_000;
 /** "Ahead of" needs the user ahead of at least this share of stargazers. */
@@ -41,21 +45,32 @@ export type DeckData = {
 const inYear = (edges: StarEdge[], year: number) => edges.filter((e) => new Date(e.starredAt).getUTCFullYear() === year);
 const notOwn = (edges: StarEdge[], login: string) => edges.filter((e) => e.node.nameWithOwner.split("/")[0].toLowerCase() !== login.toLowerCase());
 
-/** The repos whose history is worth reading: the year's biggest picks that aren't the user's own. */
-export function historyTargets(edges: StarEdge[], login: string, year = WRAPPED_YEAR): string[] {
-  return notOwn(inYear(edges, year), login)
-    .sort((a, b) => b.node.stargazerCount - a.node.stargazerCount)
-    .slice(0, HISTORY_PICKS)
-    .map((e) => e.node.nameWithOwner);
+export type Target = { name: string; at: number; stars: number };
+
+/**
+ * The repos whose history is worth reading, most wanted first: early-call candidates (now
+ * at CALL_MIN+ stars, starred a day or more after being made), the least of the repo's life
+ * gone by when starred first, then the year's biggest picks. The user's own repos are left
+ * out. The share of life is a rough guess at earliness, since repos grow in bursts: the
+ * Worker reads what its budget allows and keeps it, so the guess matters less each day.
+ */
+export function historyTargets(edges: StarEdge[], login: string, now: number, year = WRAPPED_YEAR): Target[] {
+  const picks = notOwn(inYear(edges, year), login);
+  const age = (e: StarEdge, at: number) => at - Date.parse(e.node.createdAt);
+  const lived = (e: StarEdge) => age(e, Date.parse(e.starredAt)) / Math.max(DAY_MS, age(e, now));
+  const early = picks.filter((e) => e.node.stargazerCount >= CALL_MIN && age(e, Date.parse(e.starredAt)) >= DAY_MS).sort((a, b) => lived(a) - lived(b));
+  const big = [...picks].sort((a, b) => b.node.stargazerCount - a.node.stargazerCount);
+  return [...new Set([...early, ...big])].slice(0, HISTORY_PICKS).map((e) => ({ name: e.node.nameWithOwner, at: Date.parse(e.starredAt), stars: e.node.stargazerCount }));
 }
 
 /** Stars per day, oldest first, as [day start ms, stars]. */
 const daily = (weeks: HistoryWeek[]): [number, number][] =>
   weeks.flatMap((w) => w.days.map((n, i): [number, number] => [(w.week + i * 86_400) * 1000, n])).sort((a, b) => a[0] - b[0]);
 
-type Covered = { edge: StarEdge; at: number; then: number; now: number; days: [number, number][]; sum: number };
+/** `then` counts the stars through the star's own day, the latest place the star can hold; `launch` is a star on a day with none before. */
+type Covered = { edge: StarEdge; at: number; then: number; now: number; launch: boolean; days: [number, number][]; base: number };
 
-export function deckData(edges: StarEdge[], login: string, histories: Map<string, HistoryWeek[]>, now: number, year = WRAPPED_YEAR): DeckData {
+export function deckData(edges: StarEdge[], login: string, histories: Map<string, History>, now: number, year = WRAPPED_YEAR): DeckData {
   const year_ = inYear(edges, year);
   const picks = notOwn(year_, login);
   const languageCount = new Set(year_.map((e) => e.node.primaryLanguage?.name).filter(Boolean)).size;
@@ -66,17 +81,18 @@ export function deckData(edges: StarEdge[], login: string, histories: Map<string
 
   const covered: Covered[] = [];
   for (const edge of picks) {
-    const weeks = histories.get(edge.node.nameWithOwner);
-    if (!weeks?.length) continue;
-    const days = daily(weeks);
+    const history = histories.get(edge.node.nameWithOwner);
+    if (!history?.weeks.length) continue;
     const at = Date.parse(edge.starredAt);
-    if (at < days[0][0]) continue;
-    const sum = days.reduce((a, d) => a + d[1], 0);
-    const before = days.filter((d) => d[0] < at).reduce((a, d) => a + d[1], 0);
+    if (at < history.from) continue;
+    const days = daily(history.weeks);
+    const base = history.total - days.reduce((a, d) => a + d[1], 0);
+    const day = Math.floor(at / DAY_MS) * DAY_MS;
+    const upTo = (end: number) => base + days.filter((d) => d[0] < end).reduce((a, d) => a + d[1], 0);
+    const then = upTo(day + DAY_MS);
     const nowStars = edge.node.stargazerCount;
-    const then = nowStars - sum + before;
     if (then < 1 || then > nowStars) continue;
-    covered.push({ edge, at, then, now: nowStars, days, sum });
+    covered.push({ edge, at, then, now: nowStars, launch: upTo(day) === 0, days, base });
   }
 
   const bar = (c: Covered): Bar => ({ name: c.edge.node.nameWithOwner, then: c.then, now: c.now, x: c.now / c.then });
@@ -89,11 +105,12 @@ export function deckData(edges: StarEdge[], login: string, histories: Map<string
   } else if (bars[0] && bars[0].x >= GROWTH_MIN) taste = { passed: 0, grew: bars[0].x, bars: bars.slice(0, 4) };
 
   let called: Called | null = null;
-  const best = covered.filter((c) => c.now >= BIG).sort((a, b) => b.then / b.now - a.then / a.now).pop();
+  // A launch-day star is left out: a repo that was private until launch has none before that day, so being early there is luck.
+  const best = covered.filter((c) => c.now >= CALL_MIN && !c.launch).sort((a, b) => a.then / a.now - b.then / b.now)[0];
   if (best && 1 - best.then / best.now >= AHEAD_MIN) {
     const created = Date.parse(best.edge.node.createdAt);
     const points: [number, number][] = [];
-    let count = best.now - best.sum;
+    let count = best.base;
     for (const [t, n] of best.days) {
       count += n;
       // The curve starts where the repo does, so a repo younger than the window has no flat run-up.
