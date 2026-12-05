@@ -5,7 +5,9 @@ import { satteri } from "@astrojs/markdown-satteri";
 
 export default defineConfig({
   site: "https://stard.armanckeser.com",
-  build: { format: "directory" },
+  // Styles go inline: the Worker keeps /repo pages for a day, longer than a hashed /_astro/ file
+  // lives after the next deploy.
+  build: { format: "directory", inlineStylesheets: "always" },
   trailingSlash: "ignore",
   // Straight quotes stay straight: the pages keep the exact text they had, and code samples stay copyable.
   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
