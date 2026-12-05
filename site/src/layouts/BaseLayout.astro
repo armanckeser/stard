@@ -1,22 +1,15 @@
 ---
 // The one page frame for every content page: head tags, the app's sidebar, the page, the footer.
 // `og` is written tag for tag, so each page keeps exactly the Open Graph tags it had.
+// With `frame`, the head tags and the page are markers the Worker fills in (worker/src/repo-page.ts).
 import "../styles/site.css";
 import { ICONS } from "../components/icons";
-import { SITE, url } from "../site";
+import { SITE } from "../site";
+import { FRAME_BODY, FRAME_HEAD, headTags, type PageHead } from "../../../server/page-head.ts";
 
 type Section = "guides" | "blog" | "alternatives" | "repos";
-interface Props {
-  title: string;
-  description: string;
-  /** The page's own path, for the canonical link; null for a page that shouldn't be indexed. */
-  path: string | null;
-  og?: Record<string, string>;
-  twitterCard?: string;
-  jsonLd?: string[];
-  section?: Section;
-}
-const { title, description, path, og = {}, twitterCard, jsonLd = [], section } = Astro.props;
+type Props = Partial<PageHead> & { section?: Section; frame?: boolean };
+const { section, frame, ...head } = Astro.props;
 
 const app: [string, keyof typeof ICONS, string][] = [
   ["/hub", "home", "Home"],
@@ -38,17 +31,12 @@ const read: [string, keyof typeof ICONS, string, Section][] = [
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content={description}>
-{path === null ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url(path)}>}
-{Object.entries(og).map(([property, content]) => <meta property={property} content={content}>)}
-{twitterCard && <meta name="twitter:card" content={twitterCard}>}
+<Fragment set:html={frame ? FRAME_HEAD : headTags(head as PageHead)} />
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
-{jsonLd.map((data) => <script type="application/ld+json" set:html={data.replace(/</g, "\u003c")} />)}
 <slot name="head" />
 </head>
 <body>
@@ -70,7 +58,7 @@ const read: [string, keyof typeof ICONS, string, Section][] = [
 </nav>
 <div class="page">
 <main>
-<slot />
+{frame ? <Fragment set:html={FRAME_BODY} /> : <slot />}
 </main>
 <footer><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/alternatives/">Alternatives</a><a href="/repo">Most-starred repos</a><a href="https://github.com/armanckeser/stard">Stard on GitHub</a><span>Stard · {SITE.replace("https://", "")}</span></footer>
 </div>

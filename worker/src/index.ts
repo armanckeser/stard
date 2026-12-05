@@ -127,7 +127,10 @@ export default {
     if (TEAM_PAGE_PATH.test(url.pathname)) return request.method === "GET" ? teamPage(request, url, env.BATTLE_KEY, optOuts, count, links) : fetch(request);
     if (url.pathname.startsWith("/repo") && request.method === "GET") {
       const facts = env.DB ? d1FactsStore(env.DB) : undefined;
-      const repoPage = await repoPages(url, { cache: caches.default, now: Date.now(), waitUntil: (work) => context.waitUntil(work), token: env.GITHUB_TOKEN, facts, health: env.DB ? d1HealthStore(env.DB) : undefined });
+      // `site` reads the static site behind the Worker: on the live host a fetch from here to the zone skips the
+      // Worker. Elsewhere (wrangler dev) it would call this Worker again, so pages are drawn here.
+      const site = url.origin === SITE_ORIGIN ? (path: string) => fetch(new URL(path, url.origin)) : undefined;
+      const repoPage = await repoPages(url, { cache: caches.default, now: Date.now(), waitUntil: (work) => context.waitUntil(work), token: env.GITHUB_TOKEN, facts, health: env.DB ? d1HealthStore(env.DB) : undefined, site });
       if (repoPage) return repoPage;
     }
     if (LIST_PAGE_PATH.test(url.pathname)) return request.method === "GET" ? appShell(request) : fetch(request);

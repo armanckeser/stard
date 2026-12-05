@@ -44,3 +44,4 @@ test-results/
 playwright-report/
 dist-perf
 perf-results
+site/src/data/

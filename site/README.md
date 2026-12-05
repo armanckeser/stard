@@ -1,6 +1,6 @@
 # The content pages
 
-Guides, blog posts and the /alternatives/ pages as static HTML, in the app's own look: its dark tokens, Space Grotesk
+Guides, blog posts, the /alternatives/ pages and the most-starred repos' /repo pages as static HTML, in the app's own look: its dark tokens, Space Grotesk
 with Clash Display titles, and the app's sidebar. An Astro build of its own, next to the
 Vite app; the Pages workflow copies `site/dist/` over the app's `dist/`.
 
@@ -17,6 +17,7 @@ npm run dev --prefix site       # http://localhost:4321
 | A guide | `src/content/guides/<slug>.md`, served at `/guides/<slug>/` |
 | A blog post | `src/content/blog/<slug>.md`, its charts in `src/charts/posts/<slug>.js`, its data in `public/blog/<slug>/data.json` |
 | The /alternatives/ pages | `src/pages/alternatives/[...path].astro`, drawn by `scripts/alternatives/pages.ts` from `catalog.ts` and `facts.json` (refreshed by `refresh.ts` on each Pages build); their sitemaps are `src/pages/sitemap-alternatives.xml.ts` and `sitemap-top.xml.ts` |
+| The /repo pages | `src/pages/repo/[owner]/[name].astro` for the 1,000 most-starred repos the Worker keeps in D1, read before the build by `scripts/repo-pages-data.ts` into `src/data/repos.json` (no file, no repo pages); drawn by `repoView` in `worker/src/repo-page.ts`, which draws every other repo on request into the frame `src/pages/repo/[frame].astro` (`/repo/_frame/`) |
 | Images | `public/guides/img/`, `public/blog/<slug>/og.png` |
 
 A page's frontmatter holds every tag search engines and link previews read: `title`,
