@@ -4,6 +4,7 @@ import { creatureRecipe } from "../../server/creature-recipe.ts";
 import { ABILITIES } from "../../server/run/abilities.ts";
 import { priceOf, type RunFighter } from "../../server/run/rules.ts";
 import { cardFor, type CardFacts } from "../../server/run/stats.ts";
+import { FRAME_BODY, FRAME_HEAD, headTags, type PageHead } from "../../server/page-head.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
 import { factsFor, gql, readFacts, toFacts, type FactsNode, type FactsStore } from "./battle.ts";
 import { DAY, HOUR, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
@@ -11,8 +12,9 @@ import { setsOf } from "../../server/run/sets.ts";
 import { activityCharts, dateOf, healthFor, recentStars, REPO_HEALTH_CSS, repoHealthEmbed, scoreOf, sparkline, starHistoryChart, stateOf, type HealthStore, type RepoHealth } from "./repo-health.ts";
 
 // A page for each public repo, for people who search a repo's stars: its star history,
-// a year of activity, Stard's health score, and the card the repo is in Stard. The site
-// is one static app, which search engines read poorly, so these are written here as HTML.
+// a year of activity, Stard's health score, and the card the repo is in Stard. The most-starred
+// repos are built with the site (site/src/pages/repo/) from the same views; the rest are drawn
+// here as HTML, in the site's frame.
 //
 //   /repo                    the most-starred repos: most stars, fastest growing, quietest
 //   /repo/<owner>/<name>     one repo's page
@@ -32,9 +34,22 @@ const FILL_PER_LIST = 4;
 const NEIGHBOURS = 12;
 const FONT = "Space Grotesk";
 
-export type RepoPageDeps = CacheDeps & { token: string; facts?: FactsStore; health?: HealthStore };
+/** `site` reads a file from the static site: the frame page and the repo pages built ahead of time. */
+export type RepoPageDeps = CacheDeps & { token: string; facts?: FactsStore; health?: HealthStore; site?: (path: string) => Promise<Response> };
 
-type TopRepo = { name: string; stars: number | null };
+/** The site's page with markers where a /repo page's head tags and content go (site/src/pages/repo/_frame.astro). */
+export const FRAME_PATH = "/repo/_frame/index.html";
+
+export type TopRepo = { name: string; stars: number | null };
+
+/** The most-starred repos, as GitHub's search ranks them now. */
+export async function readTopRepos(token: string): Promise<TopRepo[]> {
+  const found = await gql<{ b0: { nodes: ({ nameWithOwner?: string; stargazerCount?: number } | null)[] } | null }>(
+    token,
+    `query { b0: search(query: ${JSON.stringify(TOP_QUERY)}, type: REPOSITORY, first: ${TOP_COUNT}) { nodes { ... on Repository { nameWithOwner stargazerCount } } } }`,
+  );
+  return (found.b0?.nodes ?? []).flatMap((node) => (node?.nameWithOwner ? [{ name: node.nameWithOwner, stars: node.stargazerCount ?? null }] : []));
+}
 
 /** The most-starred repos, one GitHub search a day shared through the edge cache. */
 async function topRepos(origin: string, deps: RepoPageDeps): Promise<TopRepo[]> {
@@ -44,12 +59,7 @@ async function topRepos(origin: string, deps: RepoPageDeps): Promise<TopRepo[]> 
     key,
     async () => {
       try {
-        const found = await gql<{ b0: { nodes: ({ nameWithOwner?: string; stargazerCount?: number } | null)[] } | null }>(
-          deps.token,
-          `query { b0: search(query: ${JSON.stringify(TOP_QUERY)}, type: REPOSITORY, first: ${TOP_COUNT}) { nodes { ... on Repository { nameWithOwner stargazerCount } } } }`,
-        );
-        const repos = (found.b0?.nodes ?? []).flatMap((node) => (node?.nameWithOwner ? [{ name: node.nameWithOwner, stars: node.stargazerCount ?? null }] : []));
-        return Response.json(repos);
+        return Response.json(await readTopRepos(deps.token));
       } catch (error) {
         console.error(error);
         return new Response("[]", { status: 502, headers: { "Cache-Control": "no-store" } });
@@ -63,8 +73,9 @@ async function topRepos(origin: string, deps: RepoPageDeps): Promise<TopRepo[]> 
 
 const count = (n: number) => n.toLocaleString("en-US");
 
-const STYLE = `
-:root{color-scheme:dark;--bg:#0e1418;--panel:#131b20;--ink:#f2f0eb;--soft:#8b949e;--line:rgba(255,255,255,.09);--accent:#f5c84b;--good:oklch(.72 .19 163);--warn:oklch(.8 .15 85);--bad:oklch(.65 .2 25)}
+// The bare page's own frame, for when the site's frame page can't be read.
+const BARE_STYLE = `
+:root{color-scheme:dark;--bg:#0e1418;--panel:#131b20;--ink:#f2f0eb;--soft:#8b949e;--line:rgba(255,255,255,.09);--accent:#f5c84b;--gold:#f5c84b;--good:oklch(.72 .19 163);--warn:oklch(.8 .15 85);--bad:oklch(.65 .2 25)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "${FONT}",system-ui,sans-serif}
 a{color:var(--accent)}
@@ -73,6 +84,10 @@ header{display:flex;justify-content:space-between;align-items:center;gap:12px;ma
 header a{color:var(--ink);text-decoration:none;font-weight:700}
 h1{font-size:clamp(28px,6vw,44px);line-height:1.1;letter-spacing:-1px;margin:0 0 8px;overflow-wrap:anywhere}
 h2{font-size:20px;margin:36px 0 12px}
+`;
+
+/** What a repo page and the list draw, on the bare page and on the site (site/src/pages/repo/). */
+export const REPO_PAGE_CSS = `
 .lead{font-size:19px;margin:0 0 4px}
 .muted{color:var(--soft)}
 .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
@@ -88,12 +103,12 @@ dd{margin:0;font-weight:700}
 .cta{display:grid;gap:8px;margin-top:14px}
 .btn{display:block;text-align:center;padding:11px 16px;border-radius:8px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
 .btn.main{background:var(--good);border-color:transparent;color:#06140f}
-.btn.star{background:var(--accent);border-color:transparent;color:#1a1405}
+.btn.star{background:var(--gold);border-color:transparent;color:#1a1405}
 ol,ul{padding-left:20px}
 li{margin:4px 0}
-.related{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
-.related li{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}
-.related p{margin:4px 0 0;font-size:14px;color:var(--soft)}
+.alike{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.alike li{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}
+.alike p{margin:4px 0 0;font-size:14px;color:var(--soft)}
 .grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 16px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
 .tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-size:14px}
@@ -106,14 +121,27 @@ li{margin:4px 0}
 @media (max-width:600px){.rank .wide{display:none}}
 ${REPO_HEALTH_CSS}`;
 
-function page(title: string, description: string, path: string, body: string, index = true, data?: object): string {
+/** A page's head tags and its content, before a frame is put around them. */
+export type RepoView = { title: string; description: string; path: string | null; data?: object; body: string };
+
+export function viewHead(view: RepoView): PageHead {
+  return {
+    title: view.title,
+    description: view.description,
+    path: view.path,
+    og: { "og:type": "website", "og:title": view.title, "og:description": view.description, "og:image": `${SITE_ORIGIN}/og.jpg` },
+    jsonLd: view.data ? [JSON.stringify(view.data)] : [],
+  };
+}
+
+/** The page in the site's frame (its sidebar and styles), or a bare page when the frame can't be read. */
+async function page(view: RepoView, deps: RepoPageDeps): Promise<string> {
+  const frame = deps.site ? await deps.site(FRAME_PATH).then((reply) => (reply.ok ? reply.text() : "")).catch(() => "") : "";
+  if (frame.includes(FRAME_HEAD) && frame.includes(FRAME_BODY)) return frame.replace(FRAME_HEAD, () => headTags(viewHead(view))).replace(FRAME_BODY, () => view.body);
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${escapeXml(title)}</title><meta name="description" content="${escapeXml(description)}">
-${index ? `<link rel="canonical" href="${SITE_ORIGIN}${escapeXml(path)}">` : `<meta name="robots" content="noindex">`}
-<meta property="og:type" content="website"><meta property="og:title" content="${escapeXml(title)}"><meta property="og:description" content="${escapeXml(description)}"><meta property="og:image" content="${SITE_ORIGIN}/og.jpg">
-${data ? `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : ""}
+${headTags(viewHead(view))}
 <link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap">
-<style>${STYLE}</style></head><body><main><header><a href="/">★ stard</a><a href="/repo">Most-starred repos</a></header>${body}</main></body></html>`;
+<style>${BARE_STYLE}${REPO_PAGE_CSS}</style></head><body><main><header><a href="/">★ stard</a><a href="/repo">Most-starred repos</a></header>${view.body}</main></body></html>`;
 }
 
 // A page drawn without GitHub's answer (a 502) is never kept.
@@ -168,9 +196,13 @@ const daysSince = (iso: string | null | undefined, now: number) => (iso ? Math.f
 async function indexPage(origin: string, deps: RepoPageDeps): Promise<Response> {
   const repos = await topRepos(origin, deps);
   const rows = await rowsOf(repos, deps);
+  return html(await page(indexView(repos, rows, deps.now), deps), repos.length ? 200 : 502);
+}
+
+function indexView(repos: TopRepo[], rows: Row[], now: number): RepoView {
   const known = rows.filter((row) => row.health);
   const growing = [...known].sort((a, b) => recentStars(b.health!) - recentStars(a.health!)).slice(0, 20);
-  const quiet = [...known].sort((a, b) => daysSince(b.health!.lastCommit, deps.now) - daysSince(a.health!.lastCommit, deps.now)).slice(0, 20);
+  const quiet = [...known].sort((a, b) => daysSince(b.health!.lastCommit, now) - daysSince(a.health!.lastCommit, now)).slice(0, 20);
   const body =
     `<h1>The most-starred repos on GitHub</h1>` +
     `<p class="lead">The ${repos.length} public repos with the most stars, as GitHub counts them today, with each one's stars per week and health score. Open a repo for the full page.</p>` +
@@ -181,10 +213,7 @@ async function indexPage(origin: string, deps: RepoPageDeps): Promise<Response> 
       : "") +
     `<h2 id="most">Most stars</h2>${rankTable(rows, (row) => `★ ${count(row.stars)}`, "Stars")}`;
   const data = { "@context": "https://schema.org", "@type": "ItemList", name: "The most-starred repos on GitHub", itemListElement: repos.map((repo, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_ORIGIN}/repo/${repo.name}`, name: repo.name })) };
-  return html(
-    page("The most-starred GitHub repos · Stard", `The ${repos.length} most-starred repos on GitHub, with stars gained per week, the fastest growing and the quietest, and each one's health score.`, "/repo", body, true, data),
-    repos.length ? 200 : 502,
-  );
+  return { title: "The most-starred GitHub repos · Stard", description: `The ${repos.length} most-starred repos on GitHub, with stars gained per week, the fastest growing and the quietest, and each one's health score.`, path: "/repo", body, data };
 }
 
 function cardPanel(node: FactsNode, now: number): string {
@@ -209,17 +238,23 @@ async function repoPage(owner: string, name: string, origin: string, deps: RepoP
   if (!node) [node] = await readFacts(deps.token, [`${owner}/${name}`]);
   if (!node) {
     const body = `<h1>No public repo called ${escapeXml(`${owner}/${name}`)}</h1><p>GitHub has no public repo by that name. <a href="/repo">See the most-starred repos</a>.</p>`;
-    return html(page("Repo not found · Stard", "GitHub has no public repo by that name.", "/repo", body, false), 404);
+    return html(await page({ title: "Repo not found · Stard", description: "GitHub has no public repo by that name.", path: null, body }, deps), 404);
   }
   if (node.nameWithOwner !== `${owner}/${name}`) return Response.redirect(`${origin}/repo/${node.nameWithOwner}`, 301);
 
   const [health, top] = await Promise.all([healthFor(deps.token, node, deps.now, deps.health), topRepos(origin, deps)]);
+  return html(await page(repoView(node, health, top, deps.now), deps), 200);
+}
+
+/** One repo's page: its numbers, health, star history, a year of activity and its card. */
+export function repoView(node: FactsNode, health: RepoHealth, top: TopRepo[], now: number): RepoView {
+  const name = node.nameWithOwner.split("/")[1];
   const at = top.findIndex((repo) => repo.name.toLowerCase() === node.nameWithOwner.toLowerCase());
   const others = top.filter((_, i) => i !== at).slice(Math.max(0, at - NEIGHBOURS / 2), Math.max(0, at - NEIGHBOURS / 2) + NEIGHBOURS);
   const full = node.nameWithOwner;
   const stars = count(node.stargazerCount);
   const score = scoreOf(node, health);
-  const state = stateOf(node, health, deps.now);
+  const state = stateOf(node, health, now);
   const topic = node.repositoryTopics.nodes[0]?.topic.name;
 
   const body =
@@ -229,15 +264,15 @@ async function repoPage(owner: string, name: string, origin: string, deps: RepoP
     `<ul class="facts"><li><b>${count(node.forkCount)}</b> forks</li><li><b>${count(node.openIssues.totalCount)}</b> open issues</li><li><b>${count(node.mentionableUsers.totalCount)}</b> contributors</li>` +
     `<li>${escapeXml(node.primaryLanguage?.name ?? "No main language")}</li><li>Last push <b>${dateOf(node.pushedAt)}</b></li><li>Created ${dateOf(node.createdAt)}</li></ul>` +
     `<div class="layout"><div>` +
-    repoHealthEmbed({ node, health, now: deps.now }) +
+    repoHealthEmbed({ node, health, now: now }) +
     `<h2>Star history</h2><div class="panel">${starHistoryChart(health)}</div>` +
     `<h2>The past year</h2><div class="panel">${activityCharts(health)}</div>` +
     (health.related.length
-      ? `<h2>Repos like ${escapeXml(name)}${topic ? ` on ${escapeXml(topic)}` : ""}</h2><ul class="related">${health.related
+      ? `<h2>Repos like ${escapeXml(name)}${topic ? ` on ${escapeXml(topic)}` : ""}</h2><ul class="alike">${health.related
           .map((repo) => `<li>${repoLink(repo.name)} <span class="muted">★ ${count(repo.stars)}</span>${repo.description ? `<p>${escapeXml(repo.description.slice(0, 140))}</p>` : ""}</li>`)
           .join("")}</ul>`
       : "") +
-    `</div><aside>${cardPanel(node, deps.now)}</aside></div>` +
+    `</div><aside>${cardPanel(node, now)}</aside></div>` +
     (others.length ? `<h2>More of the most-starred repos</h2>${topList(others)}` : "");
 
   const description = `${full} has ${stars} stars on GitHub${node.description ? `: ${node.description.slice(0, 100)}` : "."} Star history, a year of commits and releases, and a health score of ${score.score.toFixed(1)}/10 (${state}).`;
@@ -254,7 +289,7 @@ async function repoPage(owner: string, name: string, origin: string, deps: RepoP
     ...(health.lastCommit ? { dateModified: health.lastCommit } : {}),
     interactionStatistic: { "@type": "InteractionCounter", interactionType: "https://schema.org/LikeAction", userInteractionCount: node.stargazerCount },
   };
-  return html(page(`${full}: ${stars} GitHub stars · Stard`, description, `/repo/${full}`, body, true, data), 200);
+  return { title: `${full}: ${stars} GitHub stars · Stard`, description, path: `/repo/${full}`, body, data };
 }
 
 async function sitemap(origin: string, deps: RepoPageDeps): Promise<Response> {
@@ -277,6 +312,9 @@ export async function repoPages(url: URL, deps: RepoPageDeps): Promise<Response 
     cacheKeyFor(new URL(url.pathname, url.origin), false),
     async () => {
       try {
+        // The most-starred repos are built ahead of time with the site (site/src/pages/repo/); the rest are drawn here.
+        const built = owner && deps.site ? await deps.site(`/repo/${owner}/${name}/index.html`).catch(() => null) : null;
+        if (built?.ok && (built.headers.get("Content-Type") ?? "").includes("text/html")) return html(await built.text(), 200);
         return owner ? await repoPage(owner, name, url.origin, deps) : await indexPage(url.origin, deps);
       } catch (error) {
         console.error(error);

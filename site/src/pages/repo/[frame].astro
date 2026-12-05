@@ -1,0 +1,12 @@
+---
+// The frame the Worker draws every other /repo page into (worker/src/repo-page.ts): the site's
+// sidebar and styles, with markers for the page's head tags and content. Served at
+// /repo/_frame/; a page file named with a leading _ would not be built.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { REPO_PAGE_CSS } from "../../../../worker/src/repo-page.ts";
+
+export const getStaticPaths = () => [{ params: { frame: "_frame" } }];
+---
+<BaseLayout frame section="repos">
+<style slot="head" is:inline set:html={REPO_PAGE_CSS}></style>
+</BaseLayout>

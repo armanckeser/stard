@@ -129,6 +129,28 @@ test("the sitemap names the list and every repo on it, at the site's address", a
   expect(xml.match(/<loc>/g)).toHaveLength(1 + 24);
 });
 
+describe("with the static site", () => {
+  const frame = `<html><head><!--stard:head--><link rel="stylesheet" href="/site.css"></head><body><nav class="side">Guides</nav><main><!--stard:body--></main></body></html>`;
+  const site = (files: Record<string, string>) => async (path: string) => (path in files ? new Response(files[path], { headers: { "Content-Type": "text/html" } }) : new Response("404", { status: 404 }));
+
+  test("a repo built with the site is served as built, without asking GitHub", async () => {
+    const asked = vi.fn(fakeGitHub);
+    vi.stubGlobal("fetch", asked);
+    const reply = (await repoPages(new URL("https://stard.example/repo/inspector-spacetime/constables"), { ...deps(), site: site({ "/repo/inspector-spacetime/constables/index.html": "<h1>built</h1>" }) }))!;
+    expect(await reply.text()).toBe("<h1>built</h1>");
+    expect(asked).not.toHaveBeenCalled();
+  });
+
+  test("a repo drawn here sits in the site's frame, with its own head tags", async () => {
+    const reply = (await repoPages(new URL("https://stard.example/repo/inspector-spacetime/constables"), { ...deps(), site: site({ "/repo/_frame/index.html": frame }) }))!;
+    const page = await reply.text();
+    expect(page).toContain('<nav class="side">Guides</nav>');
+    expect(page).toContain("<title>inspector-spacetime/constables: 15,000 GitHub stars · Stard</title>");
+    expect(page).toContain("+114 stars in the last 4 weeks");
+    expect(page).not.toContain("<!--stard:");
+  });
+});
+
 test("leaves any other /repo address to the site", async () => {
   expect(await repoPages(new URL("https://stard.example/repos"), deps())).toBeNull();
 });
