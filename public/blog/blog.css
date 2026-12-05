@@ -1,0 +1,90 @@
+/* Blog: data stories on the stard page system. Tokens, nav, type, panels and buttons come from /alternatives/alternatives.css. */
+:root{--gray:oklch(.42 0 0);--gray-hi:oklch(.52 0 0);--gold-hi:#ffe486}
+article,main>h1,main>.sub,.posts{max-width:760px}
+.top a[aria-current]{color:var(--ink);background:none}
+.sub{margin:-8px 0 8px;font-size:19px;color:var(--soft);text-wrap:pretty}
+.byline{margin:0 0 28px;font-size:14px}
+article>p{margin:0 0 1.1em;font-size:17px;line-height:1.65;max-width:68ch}
+article>h2{margin:44px 0 12px}
+a.repo{font-weight:600;overflow-wrap:anywhere}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--raise);padding:.1em .35em;border-radius:4px}
+
+/* Figures: a panel per chart, takeaway title on top */
+figure.fig{margin:28px 0 32px;border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:16px 16px 12px}
+.fig .title{font:600 20px/1.25 var(--display);margin:0 0 6px;color:var(--ink);text-wrap:balance}
+.fig .cap{font-size:13px;line-height:1.5;color:var(--soft);margin:0 0 14px}
+.fig .title{order:-1}
+figure.fig{display:flex;flex-direction:column}
+.plot{position:relative}
+.plot svg{display:block;width:100%;height:auto;overflow:visible;font-family:"Space Grotesk",system-ui,sans-serif}
+.plot svg text{fill:var(--soft);font-size:11px;font-variant-numeric:tabular-nums}
+.plot svg text.lab{fill:var(--ink)}
+.plot svg text.hl{fill:var(--gold);font-weight:600}
+.plot .grid{stroke:var(--line)}
+.plot .axis{stroke:color-mix(in oklch,var(--ink) 25%,transparent)}
+.plot .bar{fill:var(--gray);cursor:pointer;transition:fill .15s}
+.plot .bar.a{fill:var(--gold)}
+.plot .bar:hover,.plot .bar:focus-visible{fill:var(--gray-hi);outline:none}
+.plot .bar.a:hover,.plot .bar.a:focus-visible{fill:var(--gold-hi)}
+.plot .bar.on{stroke:var(--ink);stroke-width:1.5}
+.plot .dot{fill:var(--gray-hi)}
+.plot .dot.a{fill:var(--gold)}
+.plot .hit{fill:transparent;cursor:pointer}
+.plot .stem{stroke:var(--gray);stroke-width:2}
+.plot .stem.a{stroke:color-mix(in oklch,var(--gold) 55%,transparent)}
+.plot .ln{fill:none;stroke:var(--gold);stroke-width:2}
+.plot .area{fill:var(--gold);opacity:.1}
+.plot .cross{stroke:var(--soft);stroke-dasharray:2 3}
+.tip{position:absolute;pointer-events:none;background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.45;color:var(--ink);white-space:nowrap;transform:translate(-50%,-100%);margin-top:-10px;opacity:0;transition:opacity .1s;z-index:2;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.tip.on{opacity:1}
+.tip b{color:var(--gold);font-weight:700}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.tabs button{font:600 13px "Space Grotesk",system-ui,sans-serif;color:var(--soft);background:var(--raise);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;min-height:32px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-pressed="true"]{color:#1a1405;background:var(--gold);border-color:transparent}
+
+/* Repos under a chart: rows like the app's All Stars table */
+.repos{list-style:none;margin:14px -16px 0;padding:0;border-top:1px solid var(--line);background:var(--bg)}
+.repos h4{font:600 13px/1.3 "Space Grotesk",sans-serif;color:var(--soft);margin:0;padding:12px 16px 4px}
+.repos li{display:flex;align-items:center;gap:4px 12px;padding:10px 16px;border-top:1px solid var(--line)}
+.repos h4+li{border-top:0}
+.repos li:hover{background:color-mix(in oklch,var(--panel) 70%,transparent)}
+.repos .who{flex:1;min-width:0}
+.repos .who a{color:var(--ink);font-weight:700;font-size:14px;text-decoration:none;overflow-wrap:anywhere}
+.repos .who a:hover{text-decoration:underline}
+.repos .d{display:block;font-size:13px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.repos .n{flex:none;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums;text-align:right}
+.repos .n b{color:var(--ink);font-weight:600}
+.repos .more{display:block;font-size:13px;color:var(--soft)}
+@media (max-width:560px){.repos li{flex-wrap:wrap}.repos .n{flex-basis:100%;text-align:left}}
+
+/* Table toggle */
+details.data{margin:12px 0 0;font-size:13px}
+details.data summary{cursor:pointer;color:var(--soft);font-weight:600;list-style:none;display:inline-flex;align-items:center;gap:6px;padding:4px 0;min-height:32px}
+details.data summary:hover{color:var(--ink)}
+details.data summary::-webkit-details-marker{display:none}
+details.data summary::before{content:"";width:0;height:0;border:4px solid transparent;border-left-color:currentColor;margin-left:2px}
+details.data[open] summary::before{border-left-color:transparent;border-top-color:currentColor;margin:4px 0 0}
+.tw{max-height:320px;overflow:auto;margin-top:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+details.data table{font-size:13px}
+details.data th,details.data td{padding:7px 10px;white-space:nowrap}
+details.data thead th{color:var(--soft);position:sticky;top:0;background:var(--panel)}
+details.data td.r,details.data th.r{text-align:right;font-variant-numeric:tabular-nums}
+@media (max-width:760px){details.data thead{display:table-header-group}details.data table{display:table}details.data tbody{display:table-row-group}details.data tr{display:table-row}details.data th,details.data td{display:table-cell;padding:7px 10px;border-bottom:1px solid var(--line);font-size:13px}}
+
+.hint{font-size:12px;color:var(--soft);margin:6px 0 0}
+.aside{margin:28px 0 0}
+.aside p{font-size:15px}
+.methods{font-size:14px;line-height:1.6;color:var(--soft);margin-top:32px;padding-top:16px;border-top:1px solid var(--line)}
+.methods strong{color:var(--ink)}
+.methods code{background:none;padding:0;color:var(--ink)}
+
+/* Index: one card per story */
+.posts{grid-template-columns:1fr;gap:12px;margin-top:24px}
+.posts a{padding:16px 18px}
+.posts time{display:block;font-size:13px;font-weight:400;color:var(--soft);margin-bottom:4px}
+.posts b{display:block;font:600 20px/1.25 var(--display)}
+.posts a:hover b{color:var(--gold)}
+.posts small{margin-top:6px;font-size:15px}
+@media (max-width:760px){.posts li{border:0}.posts a{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px 16px}}
