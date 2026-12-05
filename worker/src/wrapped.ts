@@ -1,4 +1,4 @@
-import { WRAPPED_FONTS, escapeXml, wrappedCard, wrappedNoteCard } from "../../server/cards.ts";
+import { WRAPPED_FONTS, escapeXml, wrappedNoteCard } from "../../server/cards.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
 import { WRAPPED_YEAR, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge, type WrappedStats } from "../../server/wrapped.ts";
 import { deckData, historyTargets, type HistoryWeek } from "../../server/wrapped-deck.ts";
@@ -183,7 +183,8 @@ export async function wrappedCardResponse(kind: string, url: URL, deps: WrappedD
     cacheKeyFor(new URL(`${url.pathname}?user=${login}`, url.origin), true),
     async () => {
       const year = await wrappedOf(login, url.origin, deps);
-      if (year.kind === "ok") return picture(kind, wrappedCard(year.login, year.avatar, year.stats, font), 200);
+      // The old landscape card is retired: READMEs and links that embed wrapped.svg/png get the deck's poster.
+      if (year.kind === "ok") return new Response(null, { status: 302, headers: { Location: `${url.origin}/api/card/wrapped/poster.png?user=${year.login}`, "Cache-Control": "public, max-age=3600" } });
       if (year.kind === "missing") return picture(kind, wrappedNoteCard(login, `No GitHub user called ${login}.`, soFar(deps.now), font), 404);
       const note = year.kind === "refused" ? REFUSED : year.kind === "busy" ? busyNote(year.until, deps.now) : "GitHub didn't answer. This card will be back shortly.";
       return picture(kind, wrappedNoteCard(login, note, soFar(deps.now), font), year.kind === "busy" ? 503 : 502);
@@ -316,7 +317,7 @@ function yearPage(d: Deck): string {
   const { login, stats } = d;
   const path = `/wrapped/${login}`;
   const pageUrl = `${SITE_ORIGIN}${path}`;
-  const svgUrl = `${SITE_ORIGIN}/api/card/wrapped.svg?user=${login}`;
+  const svgUrl = `${SITE_ORIGIN}/api/card/wrapped/poster.png?user=${login}`;
   const line = summaryLine(stats);
   const post = `My ${stats.year} in GitHub stars: ${line} Yours: ${pageUrl.replace("https://", "")}`;
   const snippet = `[![${stats.year} in stars](${svgUrl})](${pageUrl})`;
@@ -355,7 +356,7 @@ function yearPage(d: Deck): string {
 
 // A real card on the landing page, so people see what they get before typing a name.
 const EXAMPLE_LOGIN = "armanckeser";
-const example = `<a class="example" href="/wrapped/${EXAMPLE_LOGIN}"><img class="card" src="/api/card/wrapped.svg?user=${EXAMPLE_LOGIN}" width="1200" height="630" loading="lazy" alt="${EXAMPLE_LOGIN}'s ${WRAPPED_YEAR} in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive"></a>`;
+const example = `<a class="example" href="/wrapped/${EXAMPLE_LOGIN}"><img class="card" src="/api/card/wrapped/poster.png?user=${EXAMPLE_LOGIN}" width="1200" height="630" loading="lazy" alt="${EXAMPLE_LOGIN}'s ${WRAPPED_YEAR} in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive"></a>`;
 
 const landingMeta = (path: string): Meta => ({
   title: `GitHub Wrapped ${WRAPPED_YEAR} for your stars · Stard`,

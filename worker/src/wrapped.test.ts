@@ -46,7 +46,7 @@ describe("a Wrapped page", () => {
     expect(text).toContain(`href="/organize?user=${HOST}">Now sort these 3 stars into Lists`);
     expect(text).toContain("https://bsky.app/intent/compose?text=");
     expect(text).toContain("https://x.com/intent/tweet?text=");
-    expect(text).toContain(`[![2026 in stars](https://stard.armanckeser.com/api/card/wrapped.svg?user=${HOST})](https://stard.armanckeser.com/wrapped/${HOST})`);
+    expect(text).toContain(`[![2026 in stars](https://stard.armanckeser.com/api/card/wrapped/poster.png?user=${HOST})](https://stard.armanckeser.com/wrapped/${HOST})`);
   });
 
   test("says there is no such user, with a 404", async () => {
@@ -73,14 +73,15 @@ describe("a Wrapped page", () => {
 describe("the Wrapped card", () => {
   test("is served for a README", async () => {
     const { status, text, headers } = await callWorker(`/api/card/wrapped.svg?user=${HOST}`);
-    expect(status).toBe(200);
-    expect(headers.get("Content-Type")).toContain("image/svg+xml");
-    expect(text).toContain("2026 IN GITHUB STARS");
+    // The landscape card is retired; old README embeds land on the deck's poster.
+    expect(status).toBe(302);
+    expect(headers.get("Location")).toContain(`/api/card/wrapped/poster.png?user=${HOST}`);
+    expect(text).toBe("");
   });
 
   test("reads no more than 10 pages and shows the count as 1,000+", async () => {
-    const { text } = await callWorker(`/api/card/wrapped.svg?user=${STARGAZER}`);
-    expect(text).toContain(">1,000+</text>");
+    const { text } = await callWorker(`/api/wrapped/stats?user=${STARGAZER}`);
+    expect(JSON.parse(text).stats.capped).toBe(true);
     expect(github.usersRead.length).toBe(10);
   });
 
