@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Famous and quiet: 10k-star repos nobody pushes to · Stard</title>
+<meta name="description" content="48 of the 420 GitHub repos created in 2026 with 10,000+ stars have had no push in 60 days. Together they still gained 81,087 stars in the last month.">
+<link rel="canonical" href="https://stard.armanckeser.com/blog/famous-and-quiet/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Famous and quiet: 10k-star repos nobody pushes to">
+<meta property="og:description" content="48 of 420 big 2026 repos have had no push in 60 days, and still gained 81,087 stars last month.">
+<meta property="og:url" content="https://stard.armanckeser.com/blog/famous-and-quiet/">
+<meta property="og:image" content="https://stard.armanckeser.com/blog/famous-and-quiet/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap">
+<link rel="stylesheet" href="/alternatives/alternatives.css">
+<link rel="stylesheet" href="/blog/blog.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Famous and quiet: 10k-star repos nobody pushes to","datePublished":"2026-12-04","dateModified":"2026-12-04","image":"https://stard.armanckeser.com/blog/famous-and-quiet/og.png","author":{"@type":"Organization","name":"stard","url":"https://stard.armanckeser.com/"},"publisher":{"@type":"Organization","name":"stard","url":"https://stard.armanckeser.com/"}}</script>
+</head>
+<body>
+<main>
+<nav class="top"><a class="home" href="/"><span>★</span> stard</a><a href="/explore">Explore</a><a href="/alternatives/">Alternatives</a><a href="/guides/">Guides</a><a href="/blog/">Blog</a><a href="/repo">Most-starred repos</a></nav>
+<p class="crumb"><a href="/blog/">Blog</a> / Data story</p>
+<article>
+<h1>Famous and quiet: 10k-star repos nobody pushes to</h1>
+<p class="sub">48 of 2026's biggest new repos have had no push in two months. People starred them 81,087 more times last month anyway.</p>
+<p class="byline muted">Dec 4, 2026 · 4 min read · Data from GitHub</p>
+
+<p>Of the 420 repos created on GitHub in 2026 that passed 10,000 stars, 48 have not had a push in 60 days or more, and 33 of those in 90 days or more. People keep starring them anyway: between November 4 and December 3 the 48 quiet repos gained 81,087 stars.</p>
+
+<figure class="fig" id="quiet">
+<p class="cap">Days since the last push on December 4, for 420 repos with 10,000+ stars created in 2026. Tap a bar to list the repos in that bar.</p>
+<p class="title">48 repos have gone 60 days or more without a push</p>
+<div class="plot"></div>
+</figure>
+
+<p>Most big repos are still busy: 306 got a push in the last week. The quiet repos sit in a long tail, and 14 have gone more than half a year. <a class="repo" href="/repo/karpathy/autoresearch">karpathy/autoresearch</a> has gone 253 days, since March 26.</p>
+
+<figure class="fig" id="scatter">
+<p class="cap">Each dot is a repo. Days since the last push against stars gained November 4 to December 3, log scale. Shaded: 60+ days quiet.</p>
+<p class="title">Quiet repos still pull thousands of stars a month</p>
+<div class="plot"></div>
+</figure>
+
+<p>Going quiet does not stop the stars. <a class="repo" href="/repo/multica-ai/andrej-karpathy-skills">multica-ai/andrej-karpathy-skills</a> is a single CLAUDE.md file with 238,576 stars and no push since April 20, and 9,895 people starred the repo in the last 30 days. A one-file skill has little left to push. autoresearch has 101,177 stars, 2,019 of them from the last month.</p>
+
+<figure class="fig" id="top">
+<p class="cap">Stars gained in the last 30 days by the ten busiest quiet repos. Hover or tap a bar for days since the last push.</p>
+<p class="title">cloudflare/security-audit-skill gained 24,078 stars with no push in 80 days</p>
+<div class="plot"></div>
+</figure>
+
+<p><a class="repo" href="/repo/cloudflare/security-audit-skill">cloudflare/security-audit-skill</a> gained more stars last month than any other quiet repo, and only 10 of all 420 gained more. Six of the ten busiest quiet repos are agent skills. Taken together the 48 quiet repos got 4% of the stars that all 420 gained last month.</p>
+
+<figure class="fig" id="kinds">
+<p class="cap">Share of each kind of repo with no push in 60+ days. Hover or tap a bar for the counts.</p>
+<p class="title">Awesome lists go quiet most often, MCP repos almost never</p>
+<div class="plot"></div>
+</figure>
+
+<p>Lists go quiet the most: 5 of the 24 awesome lists and prompt collections have had no push in 60 days. Skills and AI tools sit near the overall rate, 15 of 117 and 20 of 155. Only 1 of the 39 repos that mention MCP has gone quiet.</p>
+
+<p>Only one of the 420 is archived: <a class="repo" href="/repo/esengine/DeepSeek-Reasonix">esengine/DeepSeek-Reasonix</a>, which got a last push 22 days ago. None of the 117 skill repos is archived, so nothing on the repo page warns you that a skill has gone quiet.</p>
+
+<aside class="banner aside"><p>To see which of your own stars went quiet, <a href="/">stard</a> shows the last push and an archived badge next to every repo you starred, and sorts by either.</p></aside>
+
+<p class="methods"><strong>Method.</strong> GitHub search for <code>created:2026-01-01..2026-12-31 stars:&gt;10000</code> on December 4, 2026 returned 420 repos. Star counts per day come from the <code>stargazers/history</code> endpoint, which counts current stargazers only. "Last push" is the <code>pushed_at</code> field on December 4. The kind of repo comes from matching words in the name, description and topics (awesome, skill, MCP, agent and similar), checked by eye but not by hand for every repo. Data: <a href="data.json">data.json</a>.</p>
+</article>
+<h2>More data stories</h2>
+<ul class="related"><li><a href="/blog/star-half-life/">Six days: how fast a viral repo cools off</a></li><li><a href="/blog/how-long-until-found/">How long until a GitHub repo is found</a></li></ul>
+<aside class="stard panel"><div><h2>Keep track of the repos you star</h2><p>Stard sorts your GitHub stars into lists, scores each repo's health, and flags repos that went quiet. Free and open source.</p></div><div class="actions"><a class="btn main" href="/organize">Check your stars</a><a class="btn star" href="https://github.com/armanckeser/stard">★ Star stard on GitHub</a></div></aside>
+</main>
+<script type="module">
+import { load, histogram, scatter, hbars, table, fmt, short } from "/blog/blog.js";
+const d = await load(), R = d.repos;
+const gh = r => location.assign("/repo/" + r);
+const line = r => `${fmt(r.s)} stars · last push ${r.pushed} · +${fmt(r.last30)} in 30 days`;
+
+const B = [["≤7 days", -99, 7], ["8–30", 8, 30], ["31–59", 31, 59], ["60–89", 60, 89], ["90–179", 90, 179], ["180+", 180, 9999]];
+const bins = B.map(([label, lo, hi]) => ({ label, a: lo >= 60, repos: R.filter(r => r.quiet >= lo && r.quiet <= hi) }));
+const q = document.getElementById("quiet");
+histogram(q, bins, { pick: 3, line });
+table(q, ["Days since push", "Repos", "Stars in last 30 days"], bins.map(b => [b.label, b.repos.length, b.repos.reduce((s, r) => s + r.last30, 0)]));
+
+const quiet = R.filter(r => r.quiet >= 60).sort((a, b) => b.last30 - a.last30);
+const sc = document.getElementById("scatter");
+scatter(sc, R.map(r => ({ ...r, a: r.quiet >= 60 })), {
+  x: { v: r => Math.max(r.quiet, 0), domain: [0, 310] }, y: { v: r => r.last30, domain: [5, 200000], log: true },
+  xTicks: [0, 60, 120, 180, 240, 300], yTicks: [10, 100, 1000, 10000, 100000], xl: v => v + "d", yl: short,
+  xTitle: "days since last push", yTitle: "stars in last 30 days", shade: [60, 310],
+  tip: r => `${r.r}<br><b>+${fmt(r.last30)}</b> in 30 days · quiet ${Math.max(r.quiet, 0)}d`, onPick: r => gh(r.r),
+  labels: [{ r: "cloudflare/security-audit-skill" }, { r: "multica-ai/andrej-karpathy-skills", dy: 16 }, { r: "karpathy/autoresearch" }],
+});
+table(sc, ["Repo", "Days since push", "Stars in 30 days", "Stars"], quiet.map(r => [r.r, r.quiet, r.last30, r.s]));
+
+const t = document.getElementById("top"), top = quiet.slice(0, 10);
+hbars(t, top.map((r, i) => ({ label: r.r, v: r.last30, a: i === 0, repo: r, tip: () => `${r.r}<br>no push in <b>${r.quiet} days</b> · ${fmt(r.s)} stars` })),
+  { valueFmt: v => "+" + short(v), onPick: row => gh(row.repo.r) });
+table(t, ["Repo", "Kind", "Days since push", "Stars in 30 days"], top.map(r => [r.r, r.type, r.quiet, r.last30]));
+
+const K = [["List", "Awesome list or prompts"], ["AI tool", "AI tool or agent"], ["Skill", "Agent skill"], ["Other", "Everything else"], ["MCP", "Mentions MCP"]];
+const kinds = K.map(([k, label]) => { const g = R.filter(r => r.type === k), n = g.filter(r => r.quiet >= 60).length; return { label, n, total: g.length, v: 100 * n / g.length }; });
+const k = document.getElementById("kinds");
+hbars(k, kinds.map(x => ({ ...x, a: x.label.startsWith("Awesome"), tip: () => `<b>${x.n}</b> of ${x.total} quiet` })), { valueFmt: v => Math.round(v) + "%", max: 25 });
+table(k, ["Kind of repo", "Repos", "No push in 60+ days", "Share"], kinds.map(x => [x.label, x.total, x.n, Math.round(x.v) + "%"]));
+</script>
+</body>
+</html>
