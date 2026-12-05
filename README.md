@@ -37,6 +37,8 @@
   <a href="#option-b-self-host-with-docker">Self-host</a>
 </p>
 
+<p align="center">If Stard is useful to you, a star on this repo helps other people find it.</p>
+
 ## Organize your stars
 
 I starred hundreds of repos over the years and could never find anything again. GitHub has Lists now, but sorting 500 stars into them one dropdown at a time is nobody's idea of a weekend, and a good chunk of what I had starred was dead anyway. Stard started as Stars Organizer to fix that:
