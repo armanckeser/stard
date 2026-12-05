@@ -1,13 +1,14 @@
 import { WRAPPED_FONTS, escapeXml, wrappedNoteCard } from "../../server/cards.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
 import { WRAPPED_YEAR, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge, type WrappedStats } from "../../server/wrapped.ts";
-import { deckData, historyTargets, type HistoryWeek } from "../../server/wrapped-deck.ts";
+import { deckData, historyTargets } from "../../server/wrapped-deck.ts";
 import { posterSvg, slideSvg, slidesOf, type Deck, type SlideId } from "../../server/wrapped-slides.ts";
 import { gql } from "./battle.ts";
 import { LOGIN, avatarData, svg } from "./cards.ts";
 import { DAY, HOUR, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
 import { busyUntil } from "./github-budget.ts";
 import { image, png } from "./share.ts";
+import { readHistories, type HistoryStore } from "./wrapped-history.ts";
 
 // "Your 2026 in stars": someone's year of public GitHub stars as a card and a page to
 // share it from. Public stars only, read with the Worker's token; no sign-in.
@@ -37,8 +38,8 @@ const CARD_LIFETIME = { fresh: HOUR, keep: DAY };
 const PNG_FONT = "Space Grotesk";
 const REPO_URL = "https://github.com/armanckeser/stard";
 
-/** `blocked` is the block list of accounts that asked not to have their stars read (worker/src/no-play.ts). */
-export type WrappedDeps = CacheDeps & { token: string; blocked?: ReadonlySet<string> };
+/** `blocked` is the block list of accounts that asked not to have their stars read (worker/src/no-play.ts); `histories` keeps star histories (worker/src/wrapped-history.ts). */
+export type WrappedDeps = CacheDeps & { token: string; blocked?: ReadonlySet<string>; histories?: HistoryStore };
 
 type StarsPage = {
   user: {
@@ -91,7 +92,7 @@ const noStore = (body: unknown, status: number) => Response.json(body, { status,
 async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Promise<Outcome> {
   // Before the cache, so nothing read before the account asked is served after.
   if (deps.blocked?.has(login.toLowerCase())) return { kind: "refused" };
-  const key = cacheKeyFor(new URL(`/api/wrapped/stats?v=3&user=${login}`, origin), true);
+  const key = cacheKeyFor(new URL(`/api/wrapped/stats?v=4&user=${login}`, origin), true);
   const reply = await readThrough(
     key,
     async () => {
@@ -102,9 +103,9 @@ async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Prom
         const read = await readYear(deps.token, login);
         if (!read) return Response.json({ missing: true }, { status: 404 });
         // Cloudflare allows a Worker 50 subrequests a visit: the star pages, the avatars and a
-        // few cache reads come first, and history gets what is left.
+        // few cache reads come first, and history gets what is left. D1 has its own allowance.
         const room = Math.max(0, SUBREQUESTS - read.pages - AVATARS - 6);
-        const histories = await readHistories(deps.token, historyTargets(read.edges, read.login).slice(0, room), deps.now);
+        const histories = await readHistories(deps.token, historyTargets(read.edges, read.login, deps.now), deps.now, room, deps.histories);
         const deck = deckData(read.edges, read.login, histories, deps.now);
         const [avatar, ...ownerAvatars] = await Promise.all([read.avatarUrl, ...deck.owners.map((o) => o.avatarUrl)].map(avatarData));
         const body: Deck = { login: read.login, avatar, stats: wrappedStats(read.edges, deps.now, read.capped, WRAPPED_YEAR, read.login), deck, lists: read.lists, ownerAvatars };
@@ -121,31 +122,6 @@ async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Prom
   if (reply.status === 503) return { kind: "busy", until: ((await reply.json()) as { busyUntil: number }).busyUntil };
   if (!reply.ok) return { kind: "failed" };
   return { kind: "ok", ...((await reply.json()) as Deck) };
-}
-
-// GitHub's REST budget is separate from GraphQL's. Once a reply says it ran out, no
-// history is asked for until the reset, and the slides that need history are left out.
-let restPausedUntil = 0;
-
-/** A repo's weekly stargazer history (see server/wrapped-deck.ts), or null. */
-async function readHistory(token: string, repo: string, now: number): Promise<HistoryWeek[] | null> {
-  if (now < restPausedUntil) return null;
-  try {
-    const response = await fetch(`https://api.github.com/repos/${repo}/stargazers/history`, {
-      headers: { Authorization: `bearer ${token}`, Accept: "application/vnd.github+json", "User-Agent": "stars-demo-lists" },
-    });
-    if (response.status === 403 || response.status === 429) restPausedUntil = Number(response.headers.get("x-ratelimit-reset") ?? 0) * 1000 || now + 10 * 60_000;
-    if (response.status !== 200) return null;
-    const weeks = (await response.json()) as unknown;
-    return Array.isArray(weeks) ? (weeks as HistoryWeek[]) : null;
-  } catch {
-    return null;
-  }
-}
-
-async function readHistories(token: string, repos: string[], now: number): Promise<Map<string, HistoryWeek[]>> {
-  const read = await Promise.all(repos.map((repo) => readHistory(token, repo, now)));
-  return new Map(repos.flatMap((repo, i) => (read[i] ? [[repo, read[i]] as const] : [])));
 }
 
 const REFUSED = "This account asked Stard not to read its stars.";

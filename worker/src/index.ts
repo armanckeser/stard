@@ -17,6 +17,7 @@ import { d1FactsStore } from "./repo-facts.ts";
 import { repoPages } from "./repo-page.ts";
 import { d1HealthStore } from "./repo-health.ts";
 import { d1TeamLinks } from "./team-links.ts";
+import { d1HistoryStore } from "./wrapped-history.ts";
 import { WRAPPED_CARD_PATH, WRAPPED_SLIDE_PATH, WRAPPED_STATS_PATH, wrappedCardResponse, wrappedPage, wrappedSlideResponse, wrappedStatsResponse, type WrappedDeps } from "./wrapped.ts";
 
 // BATTLE_KEY signs the teams in a battle's opening post (worker/src/game.ts), a run's token (worker/src/run.ts)
@@ -131,7 +132,7 @@ export default {
       if (repoPage) return repoPage;
     }
     if (LIST_PAGE_PATH.test(url.pathname)) return request.method === "GET" ? appShell(request) : fetch(request);
-    const wrappedDeps = (): WrappedDeps => ({ cache: caches.default, now: Date.now(), waitUntil: (work) => context.waitUntil(work), token: env.GITHUB_TOKEN, blocked });
+    const wrappedDeps = (): WrappedDeps => ({ cache: caches.default, now: Date.now(), waitUntil: (work) => context.waitUntil(work), token: env.GITHUB_TOKEN, blocked, histories: env.DB ? d1HistoryStore(env.DB) : undefined });
     if (url.pathname.startsWith("/wrapped") && request.method === "GET") {
       const page = await wrappedPage(url, wrappedDeps());
       if (page) return page;
