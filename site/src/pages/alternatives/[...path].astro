@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { alternativesPages } from "../../../../scripts/alternatives/pages.ts";
+import { REPO_HEALTH_CSS } from "../../../../worker/src/repo-health.ts";
+import { url } from "../../site";
+import "../../styles/alternatives.css";
+
+export function getStaticPaths() {
+  return alternativesPages().pages.map((page) => ({
+    params: { path: page.path.replace(/^\/alternatives\/|\/$/g, "") || undefined },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const og = { "og:type": "website", "og:title": page.ogTitle, "og:description": page.description, "og:url": url(page.path), "og:image": url("/og.jpg") };
+---
+<BaseLayout title={page.title} description={page.description} path={page.path} og={og} jsonLd={[page.jsonLd]} section="alternatives">
+<style slot="head" is:inline set:html={REPO_HEALTH_CSS} />
+{page.group && <p class="crumb"><a href="/alternatives/">Alternatives</a> / {page.group}</p>}
+<h1>{page.h1}</h1>
+<Fragment set:html={page.html} />
+</BaseLayout>

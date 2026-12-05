@@ -1,6 +1,6 @@
 // The hand-checked part of the /alternatives/ pages: which repos replace which product
 // or repo, and on which platforms. Every number on the pages (stars, license, last
-// push, health) comes from GitHub when scripts/build-alternatives.ts runs.
+// push, health) comes from GitHub when scripts/alternatives/refresh.ts reads them.
 
 /** A repo, the platforms people run the repo on, and an optional honest caveat. */
 export type Pick = { repo: string; platforms: string; note?: string };
