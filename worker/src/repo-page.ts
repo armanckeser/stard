@@ -5,15 +5,16 @@ import { ABILITIES } from "../../server/run/abilities.ts";
 import { priceOf, type RunFighter } from "../../server/run/rules.ts";
 import { cardFor, type CardFacts } from "../../server/run/stats.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
-import { factsFor, gql, readFacts, toFacts, type FactsStore } from "./battle.ts";
-import { DAY, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
+import { factsFor, gql, readFacts, toFacts, type FactsNode, type FactsStore } from "./battle.ts";
+import { DAY, HOUR, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
 import { setsOf } from "../../server/run/sets.ts";
+import { activityCharts, dateOf, healthFor, recentStars, REPO_HEALTH_CSS, repoHealthEmbed, scoreOf, sparkline, starHistoryChart, stateOf, type HealthStore, type RepoHealth } from "./repo-health.ts";
 
-// A page for each public repo, for people who search a repo's stars: the numbers
-// GitHub has, and the card the repo is in Stard, with a way into a run. The site is
-// one static app, which search engines read poorly, so these are written here as HTML.
+// A page for each public repo, for people who search a repo's stars: its star history,
+// a year of activity, Stard's health score, and the card the repo is in Stard. The site
+// is one static app, which search engines read poorly, so these are written here as HTML.
 //
-//   /repo                    the most-starred repos, each linked to its page
+//   /repo                    the most-starred repos: most stars, fastest growing, quietest
 //   /repo/<owner>/<name>     one repo's page
 //   /repo/sitemap.xml        the list's pages, for search engines
 
@@ -24,10 +25,14 @@ export const REPO_SITEMAP_PATH = /^\/repo\/sitemap\.xml$/;
 export const TOP_COUNT = 100;
 const TOP_QUERY = "stars:>=50000 sort:stars-desc";
 const PAGE_LIFETIME = { fresh: DAY, keep: 7 * DAY };
+// The list fills in a few repos' health each time it's drawn, so it's drawn again sooner.
+const LIST_LIFETIME = { fresh: HOUR, keep: 7 * DAY };
+// Each repo filled in costs 2 subrequests, plus one facts query per 4 repos.
+const FILL_PER_LIST = 4;
 const NEIGHBOURS = 12;
 const FONT = "Space Grotesk";
 
-export type RepoPageDeps = CacheDeps & { token: string; facts?: FactsStore };
+export type RepoPageDeps = CacheDeps & { token: string; facts?: FactsStore; health?: HealthStore };
 
 type TopRepo = { name: string; stars: number | null };
 
@@ -57,36 +62,56 @@ async function topRepos(origin: string, deps: RepoPageDeps): Promise<TopRepo[]> 
 }
 
 const count = (n: number) => n.toLocaleString("en-US");
-const dateOf = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "never");
 
 const STYLE = `
-:root{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0e1418;--panel:#131b20;--ink:#f2f0eb;--soft:#8b949e;--line:rgba(255,255,255,.09);--accent:#f5c84b;--good:oklch(.72 .19 163);--warn:oklch(.8 .15 85);--bad:oklch(.65 .2 25)}
 *{box-sizing:border-box}
-body{margin:0;background:#0e1418;color:#f2f0eb;font:16px/1.5 "${FONT}",system-ui,sans-serif}
-a{color:#f5c84b}
-main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
-header a{color:#f2f0eb;text-decoration:none;font-weight:700}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "${FONT}",system-ui,sans-serif}
+a{color:var(--accent)}
+main{max-width:1040px;margin:0 auto;padding:20px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px;font-size:15px}
+header a{color:var(--ink);text-decoration:none;font-weight:700}
 h1{font-size:clamp(28px,6vw,44px);line-height:1.1;letter-spacing:-1px;margin:0 0 8px;overflow-wrap:anywhere}
-h2{font-size:20px;margin:32px 0 12px}
-.lead{font-size:20px;margin:0 0 4px}
-.muted{color:#8b949e}
-.repo{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:start;margin-top:24px}
-@media (max-width:600px){.repo{grid-template-columns:1fr}.repo svg{margin:0 auto;display:block}}
-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}
-dt{color:#8b949e}
+h2{font-size:20px;margin:36px 0 12px}
+.lead{font-size:19px;margin:0 0 4px}
+.muted{color:var(--soft)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:12px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
+.facts b{color:var(--ink)}
+.layout{display:grid;gap:28px;margin-top:24px}
+@media (min-width:860px){.layout{grid-template-columns:1fr 272px;align-items:start}aside{position:sticky;top:16px}}
+.panel{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--panel);margin-top:16px}
+aside .panel:first-child{margin-top:0}
+aside svg{display:block;margin:0 auto;max-width:100%;height:auto}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:12px 0 0;font-size:14px}
+dt{color:var(--soft)}
 dd{margin:0;font-weight:700}
-.play{display:inline-block;margin-top:20px;padding:12px 20px;background:#2f9e7a;color:#fff;border-radius:6px;font-weight:700;text-decoration:none}
+.cta{display:grid;gap:8px;margin-top:14px}
+.btn{display:block;text-align:center;padding:11px 16px;border-radius:8px;font-weight:700;text-decoration:none;border:1px solid var(--line);color:var(--ink)}
+.btn.main{background:var(--good);border-color:transparent;color:#06140f}
+.btn.star{background:var(--accent);border-color:transparent;color:#1a1405}
 ol,ul{padding-left:20px}
 li{margin:4px 0}
+.related{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.related li{margin:0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--panel)}
+.related p{margin:4px 0 0;font-size:14px;color:var(--soft)}
 .grid{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:4px 16px}
-`;
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.tabs a{padding:6px 12px;border:1px solid var(--line);border-radius:99px;color:var(--ink);text-decoration:none;font-size:14px}
+.rank{width:100%;border-collapse:collapse;font-size:15px}
+.rank td,.rank th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.rank th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-weight:400}
+.rank .n{text-align:right;white-space:nowrap}
+.rank td:first-child{color:var(--soft);width:28px}
+.rank a{overflow-wrap:anywhere}
+@media (max-width:600px){.rank .wide{display:none}}
+${REPO_HEALTH_CSS}`;
 
-function page(title: string, description: string, path: string, body: string, index = true): string {
+function page(title: string, description: string, path: string, body: string, index = true, data?: object): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeXml(title)}</title><meta name="description" content="${escapeXml(description)}">
 ${index ? `<link rel="canonical" href="${SITE_ORIGIN}${escapeXml(path)}">` : `<meta name="robots" content="noindex">`}
 <meta property="og:type" content="website"><meta property="og:title" content="${escapeXml(title)}"><meta property="og:description" content="${escapeXml(description)}"><meta property="og:image" content="${SITE_ORIGIN}/og.jpg">
+${data ? `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : ""}
 <link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap">
 <style>${STYLE}</style></head><body><main><header><a href="/">★ stard</a><a href="/repo">Most-starred repos</a></header>${body}</main></body></html>`;
 }
@@ -96,17 +121,86 @@ function html(body: string, status: number): Response {
   return new Response(body, { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": status === 502 ? "no-store" : "public, max-age=3600" } });
 }
 
-function topList(repos: TopRepo[], className = ""): string {
-  const items = repos.map((repo) => `<li><a href="/repo/${escapeXml(repo.name)}">${escapeXml(repo.name)}</a>${repo.stars === null ? "" : ` <span class="muted">★ ${count(repo.stars)}</span>`}</li>`);
-  return className ? `<ul class="${className}">${items.join("")}</ul>` : `<ol>${items.join("")}</ol>`;
+const repoLink = (name: string) => `<a href="/repo/${escapeXml(name)}">${escapeXml(name)}</a>`;
+
+function topList(repos: TopRepo[]): string {
+  return `<ul class="grid">${repos.map((repo) => `<li>${repoLink(repo.name)}${repo.stars === null ? "" : ` <span class="muted">★ ${count(repo.stars)}</span>`}</li>`).join("")}</ul>`;
 }
+
+type Row = { name: string; stars: number; node?: FactsNode; health?: RepoHealth };
+
+/** The kept facts and health of `repos`, with up to FILL_PER_LIST of those missing read from GitHub. */
+async function rowsOf(repos: TopRepo[], deps: RepoPageDeps): Promise<Row[]> {
+  const names = repos.map((repo) => repo.name);
+  const [keptFacts, keptHealth] = await Promise.all([
+    deps.facts ? deps.facts.read(names).catch(() => []) : [],
+    deps.health ? deps.health.read(names).catch(() => []) : [],
+  ]);
+  const nodes = new Map(keptFacts.map(({ node }) => [node.nameWithOwner.toLowerCase(), node]));
+  const healths = new Map(keptHealth.map(({ name, health }) => [name, health]));
+  const missing = names.filter((name) => !nodes.has(name.toLowerCase()) || !healths.has(name.toLowerCase())).slice(0, FILL_PER_LIST);
+  if (missing.length > 0) {
+    const read = await factsFor(deps.token, missing, deps.now, deps.facts).catch(() => [] as FactsNode[]);
+    await Promise.all(
+      read.map(async (node) => {
+        nodes.set(node.nameWithOwner.toLowerCase(), node);
+        const health = await healthFor(deps.token, node, deps.now, deps.health).catch(() => undefined);
+        if (health) healths.set(node.nameWithOwner.toLowerCase(), health);
+      }),
+    );
+  }
+  return repos.map((repo) => ({ name: repo.name, stars: repo.stars ?? 0, node: nodes.get(repo.name.toLowerCase()), health: healths.get(repo.name.toLowerCase()) }));
+}
+
+function rankTable(rows: Row[], value: (row: Row) => string, valueTitle: string): string {
+  const body = rows
+    .map((row, i) => {
+      const health = row.health;
+      const score = row.node && health ? scoreOf(row.node, health).score.toFixed(1) : "";
+      return `<tr><td>${i + 1}</td><td>${repoLink(row.name)}</td><td class="n">${value(row)}</td><td class="wide">${health ? sparkline(health.weeks, `Stars per week for ${row.name}`) : ""}</td><td class="n wide">${score}</td></tr>`;
+    })
+    .join("");
+  return `<table class="rank"><thead><tr><th>#</th><th>Repo</th><th class="n">${valueTitle}</th><th class="wide">30 weeks</th><th class="n wide">Health</th></tr></thead><tbody>${body}</tbody></table>`;
+}
+
+const daysSince = (iso: string | null | undefined, now: number) => (iso ? Math.floor((now - Date.parse(iso)) / DAY) : Infinity);
 
 async function indexPage(origin: string, deps: RepoPageDeps): Promise<Response> {
   const repos = await topRepos(origin, deps);
+  const rows = await rowsOf(repos, deps);
+  const known = rows.filter((row) => row.health);
+  const growing = [...known].sort((a, b) => recentStars(b.health!) - recentStars(a.health!)).slice(0, 20);
+  const quiet = [...known].sort((a, b) => daysSince(b.health!.lastCommit, deps.now) - daysSince(a.health!.lastCommit, deps.now)).slice(0, 20);
   const body =
-    `<h1>The most-starred repos on GitHub</h1><p class="lead">The ${repos.length} public repos with the most stars, as GitHub counts them today. Open one to see its numbers and the card it is in Stard.</p>` +
-    topList(repos);
-  return html(page("The most-starred GitHub repos · Stard", `The ${repos.length} most-starred repos on GitHub, with each one's star count and its card in Stard, a card battle built from GitHub stars.`, "/repo", body), repos.length ? 200 : 502);
+    `<h1>The most-starred repos on GitHub</h1>` +
+    `<p class="lead">The ${repos.length} public repos with the most stars, as GitHub counts them today, with each one's stars per week and health score. Open a repo for the full page.</p>` +
+    `<nav class="tabs"><a href="#most">Most stars</a><a href="#growing">Fastest growing</a><a href="#quiet">Quietest big repos</a></nav>` +
+    (growing.length
+      ? `<h2 id="growing">Fastest growing: stars gained in the last 4 weeks</h2>${rankTable(growing, (row) => `+${count(recentStars(row.health!))}`, "4 weeks")}` +
+        `<h2 id="quiet">Quietest big repos: longest since a commit</h2>${rankTable(quiet, (row) => (row.node?.isArchived ? "archived" : dateOf(row.health!.lastCommit)), "Last commit")}`
+      : "") +
+    `<h2 id="most">Most stars</h2>${rankTable(rows, (row) => `★ ${count(row.stars)}`, "Stars")}`;
+  const data = { "@context": "https://schema.org", "@type": "ItemList", name: "The most-starred repos on GitHub", itemListElement: repos.map((repo, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE_ORIGIN}/repo/${repo.name}`, name: repo.name })) };
+  return html(
+    page("The most-starred GitHub repos · Stard", `The ${repos.length} most-starred repos on GitHub, with stars gained per week, the fastest growing and the quietest, and each one's health score.`, "/repo", body, true, data),
+    repos.length ? 200 : 502,
+  );
+}
+
+function cardPanel(node: FactsNode, now: number): string {
+  const facts: CardFacts = { ...toFacts(node), topics: node.repositoryTopics.nodes.map((entry) => entry.topic.name) };
+  const card = cardFor(facts, now);
+  const fighter: RunFighter = { ...fighterFor(facts, "", now), hp: card.hp, attack: card.attack, defense: card.guard, speed: card.speed, shiny: card.shiny, card };
+  const picture = { name: node.nameWithOwner.split("/")[1], cost: priceOf(card.rarity), sets: setsOf(card), creature: creatureRecipe(fighter) };
+  const ability = ABILITIES.find((entry) => entry.id === card.ability);
+  return (
+    `<div class="panel">${cardPicture(picture, FONT)}` +
+    `<dl><dt>Cost</dt><dd>${priceOf(card.rarity)} gold</dd><dt>HP</dt><dd>${card.hp}</dd><dt>Attack</dt><dd>${card.attack}</dd><dt>Guard</dt><dd>${card.guard}</dd><dt>Speed</dt><dd>${card.speed}</dd>` +
+    `<dt>Range</dt><dd>${card.range === 3 ? "Hits from behind" : "Fights up close"}</dd>` +
+    (ability ? `<dt>Ability</dt><dd>${escapeXml(ability.name)}: <span class="muted">${escapeXml(ability.text)}</span></dd>` : "") +
+    `</dl><p class="muted" style="font-size:14px">Stard turns every repo you starred into a card like this one. Build a team from your stars and fight other developers' teams. No sign-in.</p>` +
+    `<div class="cta"><a class="btn main" href="/run">Play a run with your stars</a><a class="btn star" href="https://github.com/armanckeser/stard">★ Star stard on GitHub</a><a class="btn" href="https://github.com/${escapeXml(node.nameWithOwner)}">Open ${escapeXml(node.nameWithOwner.split("/")[1])} on GitHub</a></div></div>`
+  );
 }
 
 async function repoPage(owner: string, name: string, origin: string, deps: RepoPageDeps): Promise<Response> {
@@ -119,34 +213,48 @@ async function repoPage(owner: string, name: string, origin: string, deps: RepoP
   }
   if (node.nameWithOwner !== `${owner}/${name}`) return Response.redirect(`${origin}/repo/${node.nameWithOwner}`, 301);
 
-  const facts: CardFacts = { ...toFacts(node), topics: node.repositoryTopics.nodes.map((entry) => entry.topic.name) };
-  const card = cardFor(facts, deps.now);
-  const fighter: RunFighter = { ...fighterFor(facts, "", deps.now), hp: card.hp, attack: card.attack, defense: card.guard, speed: card.speed, shiny: card.shiny, card };
-  const picture = { name: node.nameWithOwner.split("/")[1], cost: priceOf(card.rarity), sets: setsOf(card), creature: creatureRecipe(fighter) };
-  const ability = ABILITIES.find((entry) => entry.id === card.ability);
-  const top = await topRepos(origin, deps);
+  const [health, top] = await Promise.all([healthFor(deps.token, node, deps.now, deps.health), topRepos(origin, deps)]);
   const at = top.findIndex((repo) => repo.name.toLowerCase() === node.nameWithOwner.toLowerCase());
   const others = top.filter((_, i) => i !== at).slice(Math.max(0, at - NEIGHBOURS / 2), Math.max(0, at - NEIGHBOURS / 2) + NEIGHBOURS);
-
   const full = node.nameWithOwner;
   const stars = count(node.stargazerCount);
-  const state = node.isArchived ? "Archived" : card.quiet ? "Quiet: no push in six months" : "Active";
+  const score = scoreOf(node, health);
+  const state = stateOf(node, health, deps.now);
+  const topic = node.repositoryTopics.nodes[0]?.topic.name;
+
   const body =
     `<h1>${escapeXml(full)}</h1>` +
     `<p class="lead">★ ${stars} stars on GitHub${at >= 0 ? `, number ${at + 1} of the most-starred repos` : ""}.</p>` +
     (node.description ? `<p class="muted">${escapeXml(node.description)}</p>` : "") +
-    `<div class="repo">${cardPicture(picture, FONT)}<div>` +
-    `<dl><dt>Stars</dt><dd>${stars}</dd><dt>Forks</dt><dd>${count(node.forkCount)}</dd><dt>Language</dt><dd>${escapeXml(node.primaryLanguage?.name ?? "None")}</dd>` +
-    `<dt>Open issues</dt><dd>${count(node.openIssues.totalCount)}</dd><dt>Last push</dt><dd>${dateOf(node.pushedAt)}</dd><dt>Created</dt><dd>${dateOf(node.createdAt)}</dd><dt>State</dt><dd>${state}</dd></dl>` +
-    `<h2>As a Stard card</h2><dl><dt>Cost</dt><dd>${priceOf(card.rarity)} gold</dd><dt>HP</dt><dd>${card.hp}</dd><dt>Attack</dt><dd>${card.attack}</dd><dt>Guard</dt><dd>${card.guard}</dd><dt>Speed</dt><dd>${card.speed}</dd>` +
-    `<dt>Range</dt><dd>${card.range === 3 ? "Hits from behind" : "Fights up close"}</dd>` +
-    (ability ? `<dt>Ability</dt><dd>${escapeXml(ability.name)}: <span class="muted">${escapeXml(ability.text)}</span></dd>` : "") +
-    `</dl><a class="play" href="/run">Play a run with your stars</a>` +
-    `<p class="muted">Stard turns every repo you starred into a card like this one. Build a team and fight other developers' teams. No sign-in.</p>` +
-    `<p><a href="https://github.com/${escapeXml(full)}">${escapeXml(full)} on GitHub</a></p></div></div>` +
-    (others.length ? `<h2>More of the most-starred repos</h2>${topList(others, "grid")}` : "");
-  const description = `${full} has ${stars} stars on GitHub${node.description ? `: ${node.description.slice(0, 120)}` : "."} See its forks, last push, and the card it is in Stard.`;
-  return html(page(`${full}: ${stars} GitHub stars · Stard`, description, `/repo/${full}`, body), 200);
+    `<ul class="facts"><li><b>${count(node.forkCount)}</b> forks</li><li><b>${count(node.openIssues.totalCount)}</b> open issues</li><li><b>${count(node.mentionableUsers.totalCount)}</b> contributors</li>` +
+    `<li>${escapeXml(node.primaryLanguage?.name ?? "No main language")}</li><li>Last push <b>${dateOf(node.pushedAt)}</b></li><li>Created ${dateOf(node.createdAt)}</li></ul>` +
+    `<div class="layout"><div>` +
+    repoHealthEmbed({ node, health, now: deps.now }) +
+    `<h2>Star history</h2><div class="panel">${starHistoryChart(health)}</div>` +
+    `<h2>The past year</h2><div class="panel">${activityCharts(health)}</div>` +
+    (health.related.length
+      ? `<h2>Repos like ${escapeXml(name)}${topic ? ` on ${escapeXml(topic)}` : ""}</h2><ul class="related">${health.related
+          .map((repo) => `<li>${repoLink(repo.name)} <span class="muted">★ ${count(repo.stars)}</span>${repo.description ? `<p>${escapeXml(repo.description.slice(0, 140))}</p>` : ""}</li>`)
+          .join("")}</ul>`
+      : "") +
+    `</div><aside>${cardPanel(node, deps.now)}</aside></div>` +
+    (others.length ? `<h2>More of the most-starred repos</h2>${topList(others)}` : "");
+
+  const description = `${full} has ${stars} stars on GitHub${node.description ? `: ${node.description.slice(0, 100)}` : "."} Star history, a year of commits and releases, and a health score of ${score.score.toFixed(1)}/10 (${state}).`;
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: full,
+    codeRepository: `https://github.com/${full}`,
+    url: `${SITE_ORIGIN}/repo/${full}`,
+    ...(node.description ? { description: node.description } : {}),
+    ...(node.primaryLanguage ? { programmingLanguage: node.primaryLanguage.name } : {}),
+    ...(health.license ? { license: health.license.name } : {}),
+    ...(node.createdAt ? { dateCreated: node.createdAt } : {}),
+    ...(health.lastCommit ? { dateModified: health.lastCommit } : {}),
+    interactionStatistic: { "@type": "InteractionCounter", interactionType: "https://schema.org/LikeAction", userInteractionCount: node.stargazerCount },
+  };
+  return html(page(`${full}: ${stars} GitHub stars · Stard`, description, `/repo/${full}`, body, true, data), 200);
 }
 
 async function sitemap(origin: string, deps: RepoPageDeps): Promise<Response> {
@@ -175,7 +283,7 @@ export async function repoPages(url: URL, deps: RepoPageDeps): Promise<Response 
         return new Response("GitHub didn't answer. Try again shortly.", { status: 502, headers: { "Cache-Control": "no-store" } });
       }
     },
-    PAGE_LIFETIME,
+    owner ? PAGE_LIFETIME : LIST_LIFETIME,
     deps,
   );
 }
