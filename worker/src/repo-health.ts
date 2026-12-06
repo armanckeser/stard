@@ -180,11 +180,18 @@ export function licenseNote(license: RepoHealth["license"]): { label: string; no
   return { label: license.id, note: `${license.name}. Read the license before you use the code.`, flag: true };
 }
 
-const count = (n: number) => n.toLocaleString("en-US");
+// Formatters built once: toLocaleString builds a new one on every call, and a page formats a few
+// hundred numbers and dates (each chart bar has a title), which cost more CPU than the rest of the page.
+const NUMBER = new Intl.NumberFormat("en-US");
+const DATE = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const MONTH = new Intl.DateTimeFormat("en-US", { month: "short", timeZone: "UTC" });
+const WEEK = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+
+export const count = (n: number) => NUMBER.format(n);
 const compact = (n: number) => (n >= 10_000 ? `${Math.round(n / 1000)}k` : n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
-export const dateOf = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" }) : "never");
-const monthName = (month: string) => new Date(`${month}-01T00:00:00Z`).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });
-const weekName = (seconds: number) => new Date(seconds * 1000).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+export const dateOf = (iso: string | null) => (iso ? DATE.format(new Date(iso)) : "never");
+const monthName = (month: string) => MONTH.format(new Date(`${month}-01T00:00:00Z`));
+const weekName = (seconds: number) => WEEK.format(new Date(seconds * 1000));
 
 /** A line of weekly stars, for a list row. */
 export function sparkline(values: number[], label: string): string {
