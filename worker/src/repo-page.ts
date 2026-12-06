@@ -26,7 +26,9 @@ export const REPO_SITEMAP_PATH = /^\/repo\/sitemap\.xml$/;
 /** How many of the most-starred repos the list and the sitemap name. */
 export const TOP_COUNT = 100;
 const TOP_QUERY = "stars:>=50000 sort:stars-desc";
-const PAGE_LIFETIME = { fresh: DAY, keep: 7 * DAY };
+// A page drawn again re-reads GitHub and redraws every chart, the Worker's dearest work, so a
+// data center keeps each page a week and serves it up to a month while it draws a new one.
+const PAGE_LIFETIME = { fresh: 7 * DAY, keep: 30 * DAY };
 // The list fills in a few repos' health each time it's drawn, so it's drawn again sooner.
 const LIST_LIFETIME = { fresh: HOUR, keep: 7 * DAY };
 // Each repo filled in costs 2 subrequests, plus one facts query per 4 repos.
@@ -41,6 +43,18 @@ export type RepoPageDeps = CacheDeps & { token: string; facts?: FactsStore; heal
 export const FRAME_PATH = "/repo/_frame/index.html";
 
 export type TopRepo = { name: string; stars: number | null };
+
+/**
+ * Whether a repo's page is indexed and linked from other repo pages: the pages the site builds and the
+ * most-starred. Any other repo's page is drawn on request, asks not to be indexed, and sends its
+ * "Repos like" links to GitHub, so a crawler can't walk all of GitHub through those links.
+ */
+export type Indexed = (name: string) => boolean;
+
+export function indexedOf(names: string[]): Indexed {
+  const known = new Set(names.map((name) => name.toLowerCase()));
+  return (name) => known.has(name.toLowerCase());
+}
 
 /** The most-starred repos, as GitHub's search ranks them now. */
 export async function readTopRepos(token: string): Promise<TopRepo[]> {
@@ -247,7 +261,7 @@ async function repoPage(owner: string, name: string, origin: string, deps: RepoP
 }
 
 /** One repo's page: its numbers, health, star history, a year of activity and its card. */
-export function repoView(node: FactsNode, health: RepoHealth, top: TopRepo[], now: number): RepoView {
+export function repoView(node: FactsNode, health: RepoHealth, top: TopRepo[], now: number, indexed: Indexed = indexedOf(top.map((repo) => repo.name))): RepoView {
   const name = node.nameWithOwner.split("/")[1];
   const at = top.findIndex((repo) => repo.name.toLowerCase() === node.nameWithOwner.toLowerCase());
   const others = top.filter((_, i) => i !== at).slice(Math.max(0, at - NEIGHBOURS / 2), Math.max(0, at - NEIGHBOURS / 2) + NEIGHBOURS);
@@ -269,7 +283,7 @@ export function repoView(node: FactsNode, health: RepoHealth, top: TopRepo[], no
     `<h2>The past year</h2><div class="panel">${activityCharts(health)}</div>` +
     (health.related.length
       ? `<h2>Repos like ${escapeXml(name)}${topic ? ` on ${escapeXml(topic)}` : ""}</h2><ul class="alike">${health.related
-          .map((repo) => `<li>${repoLink(repo.name)} <span class="muted">★ ${count(repo.stars)}</span>${repo.description ? `<p>${escapeXml(repo.description.slice(0, 140))}</p>` : ""}</li>`)
+          .map((repo) => `<li>${indexed(repo.name) ? repoLink(repo.name) : `<a href="https://github.com/${escapeXml(repo.name)}" rel="nofollow">${escapeXml(repo.name)}</a>`} <span class="muted">★ ${count(repo.stars)}</span>${repo.description ? `<p>${escapeXml(repo.description.slice(0, 140))}</p>` : ""}</li>`)
           .join("")}</ul>`
       : "") +
     `</div><aside>${cardPanel(node, now)}</aside></div>` +
@@ -289,7 +303,7 @@ export function repoView(node: FactsNode, health: RepoHealth, top: TopRepo[], no
     ...(health.lastCommit ? { dateModified: health.lastCommit } : {}),
     interactionStatistic: { "@type": "InteractionCounter", interactionType: "https://schema.org/LikeAction", userInteractionCount: node.stargazerCount },
   };
-  return { title: `${full}: ${stars} GitHub stars · Stard`, description, path: `/repo/${full}`, body, data };
+  return { title: `${full}: ${stars} GitHub stars · Stard`, description, path: indexed(full) ? `/repo/${full}` : null, body, data };
 }
 
 async function sitemap(origin: string, deps: RepoPageDeps): Promise<Response> {
@@ -307,7 +321,7 @@ export async function repoPages(url: URL, deps: RepoPageDeps): Promise<Response 
   const match = REPO_PAGE_PATH.exec(url.pathname);
   if (!match) return null;
   const [, owner, name] = match;
-  // A repo's numbers change slowly: a page is drawn at most once a day per data center.
+  // A repo's numbers change slowly: a page is drawn at most once a week per data center.
   return readThrough(
     cacheKeyFor(new URL(url.pathname, url.origin), false),
     async () => {

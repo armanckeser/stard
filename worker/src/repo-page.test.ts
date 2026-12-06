@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { fakeGitHub, unreachable } from "./fake-github.test-helper.ts";
 import type { HealthStore, RepoHealth } from "./repo-health.ts";
+import { WRITTEN_AT } from "./edge-cache.ts";
 import { repoPages, type RepoPageDeps } from "./repo-page.ts";
 
 // A page per repo, for people who search a repo's stars (worker/src/repo-page.ts).
@@ -40,7 +41,6 @@ describe("a repo's page", () => {
     const page = await reply.text();
     expect(reply.status).toBe(200);
     expect(page).toContain("<title>inspector-spacetime/constables: 15,000 GitHub stars · Stard</title>");
-    expect(page).toContain('<link rel="canonical" href="https://stard.armanckeser.com/repo/inspector-spacetime/constables">');
     expect(page).toMatch(/<dt>HP<\/dt><dd>\d+<\/dd>/);
     expect(page).toContain("<svg");
     expect(page).toContain('href="/run"');
@@ -79,6 +79,23 @@ describe("a repo's page", () => {
     expect(page).toContain("number 1 of the most-starred repos");
     expect(page).toContain('<li><a href="/repo/honda-dealership/sponsor-10"');
     expect(page).not.toContain('<li><a href="/repo/honda-dealership/sponsor-11"');
+  });
+
+  test("of one of the most-starred repos is indexed, with its address as the canonical link", async () => {
+    const page = await (await open("/repo/honda-dealership/sponsor-11")).text();
+    expect(page).toContain('<link rel="canonical" href="https://stard.armanckeser.com/repo/honda-dealership/sponsor-11">');
+  });
+
+  test("of any other repo is drawn for visitors but not indexed, and sends its alike repos outside the list to GitHub", async () => {
+    // The day's most-starred list holds one of the repos like constables; crawlers reach only that one through the page.
+    const top = new Request("https://stard.example/api/repo/top?day=2026-11-22&n=100");
+    await cache.put(top, Response.json([{ name: "honda-dealership/sponsor-11", stars: 200011 }], { headers: { [WRITTEN_AT]: String(deps().now) } }));
+    const page = await (await open("/repo/inspector-spacetime/constables")).text();
+    expect(page).toContain('<meta name="robots" content="noindex">');
+    expect(page).not.toContain('rel="canonical"');
+    expect(page).toContain('<li><a href="/repo/honda-dealership/sponsor-11">');
+    expect(page).toContain('<li><a href="https://github.com/honda-dealership/sponsor-10" rel="nofollow">');
+    expect(page).not.toContain('href="/repo/honda-dealership/sponsor-10"');
   });
 
   test("moves an address in another case to GitHub's name, so a repo has one page", async () => {

@@ -113,8 +113,14 @@ async function listsResponse(login: string, env: Env): Promise<Response> {
   }
 }
 
+// Crawlers that read pages to train models and send no visitors back. public/robots.txt asks the same
+// list to stay off the Worker's pages; this answers any that don't before the Worker does any work.
+// Search crawlers (Googlebot, Bingbot, OAI-SearchBot, PerplexityBot) and link previews still get pages.
+const TRAINING_CRAWLER = /GPTBot|meta-externalagent|GoogleOther|CCBot|Bytespider|ClaudeBot|anthropic-ai|Amazonbot|Applebot-Extended|PetalBot|Diffbot|cohere-ai|AI2Bot|Timpibot|ImagesiftBot|omgili/i;
+
 export default {
   async fetch(request: Request, env: Env, context: ExecutionContext): Promise<Response> {
+    if (TRAINING_CRAWLER.test(request.headers.get("User-Agent") ?? "")) return new Response("Disallowed by /robots.txt\n", { status: 403, headers: { "Cache-Control": "no-store" } });
     const url = new URL(request.url);
     // Cards embedded in profile READMEs keep loading from the old address; its pages move.
     if (url.hostname === OLD_SITE_HOST && !url.pathname.startsWith("/api/")) return Response.redirect(`${SITE_ORIGIN}${url.pathname}${url.search}`, MOVED_PERMANENTLY);

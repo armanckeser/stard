@@ -2,13 +2,14 @@
 // The most-starred repos' pages, built ahead of time with the same view the Worker draws
 // the rest with (worker/src/repo-page.ts); the Worker serves these files when they exist.
 import BaseLayout from "../../../layouts/BaseLayout.astro";
-import { REPO_PAGE_CSS, repoView, viewHead } from "../../../../../worker/src/repo-page.ts";
+import { REPO_PAGE_CSS, indexedOf, repoView, viewHead } from "../../../../../worker/src/repo-page.ts";
 import { REPOS } from "../../../repos";
 
 export function getStaticPaths() {
+  const indexed = indexedOf([...REPOS.top.map((repo) => repo.name), ...REPOS.repos.map(({ node }) => node.nameWithOwner)]);
   return REPOS.repos.map(({ node, health }) => {
     const [owner, name] = node.nameWithOwner.split("/");
-    return { params: { owner, name }, props: { view: repoView(node, health, REPOS.top, REPOS.builtAt) } };
+    return { params: { owner, name }, props: { view: repoView(node, health, REPOS.top, REPOS.builtAt, indexed) } };
   });
 }
 
