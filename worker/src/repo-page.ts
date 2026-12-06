@@ -9,7 +9,7 @@ import { SITE_ORIGIN } from "../../server/site.ts";
 import { factsFor, gql, readFacts, toFacts, type FactsNode, type FactsStore } from "./battle.ts";
 import { DAY, HOUR, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
 import { setsOf } from "../../server/run/sets.ts";
-import { activityCharts, dateOf, healthFor, recentStars, REPO_HEALTH_CSS, repoHealthEmbed, scoreOf, sparkline, starHistoryChart, stateOf, type HealthStore, type RepoHealth } from "./repo-health.ts";
+import { activityCharts, count, dateOf, healthFor, recentStars, REPO_HEALTH_CSS, repoHealthEmbed, scoreOf, sparkline, starHistoryChart, stateOf, type HealthStore, type RepoHealth } from "./repo-health.ts";
 
 // A page for each public repo, for people who search a repo's stars: its star history,
 // a year of activity, Stard's health score, and the card the repo is in Stard. The most-starred
@@ -84,8 +84,6 @@ async function topRepos(origin: string, deps: RepoPageDeps): Promise<TopRepo[]> 
   );
   return reply.ok ? ((await reply.json()) as TopRepo[]) : [];
 }
-
-const count = (n: number) => n.toLocaleString("en-US");
 
 // The bare page's own frame, for when the site's frame page can't be read.
 const BARE_STYLE = `
