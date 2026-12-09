@@ -298,7 +298,8 @@ export function repoView(node: FactsNode, health: RepoHealth, top: TopRepo[], no
     `</div><aside>${cardPanel(node, now)}</aside></div>` +
     (others.length ? `<h2>More of the most-starred repos</h2>${topList(others)}` : "");
 
-  const description = `${full} has ${stars} stars on GitHub${node.description ? `: ${node.description.slice(0, 100)}` : "."} Star history, a year of commits and releases, and a health score of ${score.score.toFixed(1)}/10 (${state}).`;
+  // Search shows GitHub's own result beside this one, so the title and description lead with what GitHub doesn't show.
+  const description = `${full} star history (${stars} stars), a health score of ${score.score.toFixed(1)}/10 (${state}), a year of commits and releases, and similar repos.${node.description ? ` ${node.description.slice(0, 100)}` : ""}`;
   const data = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
@@ -312,7 +313,7 @@ export function repoView(node: FactsNode, health: RepoHealth, top: TopRepo[], no
     ...(health.lastCommit ? { dateModified: health.lastCommit } : {}),
     interactionStatistic: { "@type": "InteractionCounter", interactionType: "https://schema.org/LikeAction", userInteractionCount: node.stargazerCount },
   };
-  return { title: `${full}: ${stars} GitHub stars · Stard`, description, path: indexed(full) ? `/repo/${full}` : null, body, data };
+  return { title: `${name} star history, health score and similar repos · Stard`, description, path: indexed(full) ? `/repo/${full}` : null, body, data };
 }
 
 async function sitemap(origin: string, deps: RepoPageDeps): Promise<Response> {

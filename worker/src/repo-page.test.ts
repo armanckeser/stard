@@ -40,7 +40,7 @@ describe("a repo's page", () => {
     const reply = await open("/repo/inspector-spacetime/constables");
     const page = await reply.text();
     expect(reply.status).toBe(200);
-    expect(page).toContain("<title>inspector-spacetime/constables: 15,000 GitHub stars · Stard</title>");
+    expect(page).toContain("<title>constables star history, health score and similar repos · Stard</title>");
     expect(page).toMatch(/<dt>HP<\/dt><dd>\d+<\/dd>/);
     expect(page).toContain("<svg");
     expect(page).toContain('href="/run"');
@@ -162,7 +162,7 @@ describe("with the static site", () => {
     const reply = (await repoPages(new URL("https://stard.example/repo/inspector-spacetime/constables"), { ...deps(), site: site({ "/repo/_frame/index.html": frame }) }))!;
     const page = await reply.text();
     expect(page).toContain('<nav class="side">Guides</nav>');
-    expect(page).toContain("<title>inspector-spacetime/constables: 15,000 GitHub stars · Stard</title>");
+    expect(page).toContain("<title>constables star history, health score and similar repos · Stard</title>");
     expect(page).toContain("+114 stars in the last 4 weeks");
     expect(page).not.toContain("<!--stard:");
   });
