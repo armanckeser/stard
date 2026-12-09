@@ -32,6 +32,11 @@ describe("pageHtml", () => {
     expect(page).toContain('<meta property="og:title" content="Organize your GitHub stars into Lists · Stard"');
   });
 
+  // Search Console: "Duplicate, Google chose different canonical than user" for /hub.
+  it("keeps the front page's canonical link on /hub, which shows the front page", () => {
+    expect(pageHtml(front, "hub.html")).toContain('<link rel="canonical" href="https://stard.armanckeser.com/">');
+  });
+
   it("keeps the front page's title on pages nobody searches for", () => {
     expect(pageHtml(front, "backups.html")).toContain("<title>Stard</title>");
   });

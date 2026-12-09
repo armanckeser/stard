@@ -50,7 +50,8 @@ const attribute = (text) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").
 /** The front page's HTML made into the page at /<name>: a canonical link to that address, and its own title and description. */
 export function pageHtml(html, page) {
   const path = page.replace(/\.html$/, "");
-  let out = html.replace(/(rel="canonical" href="[^"]*?)\/?"/, `$1/${path}"`).replace(/(property="og:url" content="[^"]*?)\/?"/, `$1/${path}"`);
+  // /hub shows the front page, so its canonical link stays "/" and search engines keep one home page.
+  let out = page === "hub.html" ? html : html.replace(/(rel="canonical" href="[^"]*?)\/?"/, `$1/${path}"`).replace(/(property="og:url" content="[^"]*?)\/?"/, `$1/${path}"`);
   const head = PAGE_HEADS[page];
   if (!head) return out;
   const title = attribute(head.title);
