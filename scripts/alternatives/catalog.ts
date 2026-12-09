@@ -3,7 +3,8 @@
 // push, health) comes from GitHub when scripts/alternatives/refresh.ts reads them.
 
 /** A repo, the platforms people run the repo on, and an optional honest caveat. */
-export type Pick = { repo: string; platforms: string; note?: string };
+/** `group` sorts a long list by the job each pick does (metrics, logs, traces). */
+export type Pick = { repo: string; platforms: string; note?: string; group?: string };
 
 export type Product = { slug: string; name: string; kind: string; picks: Pick[] };
 export type DeadRepo = { repo: string; job: string; notice?: string; picks: Pick[] };
@@ -59,10 +60,12 @@ export const PRODUCTS: Product[] = [
     { repo: "node-red/node-red", platforms: WEB },
   ] },
   { slug: "airtable", name: "Airtable", kind: "spreadsheet databases", picks: [
-    { repo: "nocodb/nocodb", platforms: WEB },
-    { repo: "teableio/teable", platforms: WEB },
-    { repo: "baserow/baserow", platforms: WEB },
-    { repo: "apitable/apitable", platforms: WEB },
+    { repo: "nocodb/nocodb", platforms: WEB, group: "Spreadsheet databases" },
+    { repo: "baserow/baserow", platforms: WEB, group: "Spreadsheet databases" },
+    { repo: "apitable/apitable", platforms: WEB, group: "Spreadsheet databases" },
+    { repo: "gristlabs/grist-core", platforms: "Web, self-hosted, desktop", group: "Spreadsheet databases", note: "Grist adds Python formulas to a spreadsheet." },
+    { repo: "teableio/teable", platforms: WEB, group: "A spreadsheet over Postgres" },
+    { repo: "mathesar-foundation/mathesar", platforms: WEB, group: "A spreadsheet over Postgres", note: "Opens an existing Postgres database as tables you can edit." },
   ] },
   { slug: "trello", name: "Trello", kind: "kanban boards", picks: [
     { repo: "wekan/wekan", platforms: WEB },
@@ -102,10 +105,15 @@ export const PRODUCTS: Product[] = [
     { repo: "errata-ai/vale", platforms: "Command line, editors", note: "A style linter for docs teams; checks rules you write." },
   ] },
   { slug: "postman", name: "Postman", kind: "API testing", picks: [
-    { repo: "usebruno/bruno", platforms: DESK },
-    { repo: "hoppscotch/hoppscotch", platforms: "Web, desktop, self-hosted" },
-    { repo: "Kong/insomnia", platforms: DESK },
-    { repo: "mountain-loop/yaak", platforms: DESK },
+    { repo: "usebruno/bruno", platforms: DESK, group: "Apps with a window" },
+    { repo: "hoppscotch/hoppscotch", platforms: "Web, desktop, self-hosted", group: "Apps with a window" },
+    { repo: "Kong/insomnia", platforms: DESK, group: "Apps with a window" },
+    { repo: "mountain-loop/yaak", platforms: DESK, group: "Apps with a window" },
+    { repo: "requestly/requestly", platforms: "Desktop, browser add-on", group: "Apps with a window" },
+    { repo: "darrenburns/posting", platforms: "Terminal", group: "Terminal and command line" },
+    { repo: "Orange-OpenSource/hurl", platforms: "Command line", group: "Terminal and command line", note: "Requests and checks live in plain text files, so they run in CI." },
+    { repo: "ducaale/xh", platforms: "Command line", group: "Terminal and command line" },
+    { repo: "Huachao/vscode-restclient", platforms: "VS Code", group: "Inside your editor" },
   ] },
   { slug: "heroku", name: "Heroku", kind: "app hosting with git push deploys", picks: [
     { repo: "coollabsio/coolify", platforms: "Your own server" },
@@ -120,11 +128,18 @@ export const PRODUCTS: Product[] = [
     { repo: "opennextjs/opennextjs-cloudflare", platforms: "Cloudflare Workers", note: "Runs Next.js apps on Cloudflare in place of Vercel." },
   ] },
   { slug: "firebase", name: "Firebase", kind: "a backend for apps", picks: [
-    { repo: "supabase/supabase", platforms: "Hosted or self-hosted" },
-    { repo: "appwrite/appwrite", platforms: "Hosted or self-hosted" },
-    { repo: "pocketbase/pocketbase", platforms: "One file on your own server" },
-    { repo: "parse-community/parse-server", platforms: "Self-hosted" },
-    { repo: "nhost/nhost", platforms: "Hosted or self-hosted" },
+    { repo: "supabase/supabase", platforms: "Hosted or self-hosted", group: "Full backends" },
+    { repo: "appwrite/appwrite", platforms: "Hosted or self-hosted", group: "Full backends" },
+    { repo: "nhost/nhost", platforms: "Hosted or self-hosted", group: "Full backends" },
+    { repo: "parse-community/parse-server", platforms: "Self-hosted", group: "Full backends" },
+    { repo: "kuzzleio/kuzzle", platforms: "Self-hosted", group: "Full backends" },
+    { repo: "pocketbase/pocketbase", platforms: "One file on your own server", group: "One file on a server" },
+    { repo: "trailbaseio/trailbase", platforms: "One file on your own server", group: "One file on a server" },
+    { repo: "instantdb/instant", platforms: "Hosted or self-hosted", group: "Realtime sync" },
+    { repo: "pubkey/rxdb", platforms: LIB, group: "Realtime sync", note: "A local-first database in the app that syncs to a backend you pick." },
+    { repo: "neondatabase/electric", platforms: "Self-hosted", group: "Realtime sync", note: "Syncs Postgres data into apps." },
+    { repo: "hasura/graphql-engine", platforms: "Hosted or self-hosted", group: "An API over your database" },
+    { repo: "directus/directus", platforms: "Hosted or self-hosted", group: "An API over your database", note: "Directus uses the Business Source License: free under $5M revenue, and the OSI does not approve the license." },
   ] },
   { slug: "mailchimp", name: "Mailchimp", kind: "newsletters and email campaigns", picks: [
     { repo: "knadh/listmonk", platforms: WEB },
@@ -187,11 +202,21 @@ export const PRODUCTS: Product[] = [
     { repo: "Ulauncher/Ulauncher", platforms: "Linux" },
   ] },
   { slug: "datadog", name: "Datadog", kind: "monitoring and observability", picks: [
-    { repo: "SigNoz/signoz", platforms: "Hosted or self-hosted" },
-    { repo: "grafana/grafana", platforms: "Hosted or self-hosted" },
-    { repo: "prometheus/prometheus", platforms: "Self-hosted", note: "Metrics only; pair with Grafana for dashboards." },
-    { repo: "openobserve/openobserve", platforms: "Hosted or self-hosted" },
-    { repo: "netdata/netdata", platforms: "Self-hosted agent, hosted dashboard" },
+    { repo: "SigNoz/signoz", platforms: "Hosted or self-hosted", group: "Metrics, logs and traces in one" },
+    { repo: "openobserve/openobserve", platforms: "Hosted or self-hosted", group: "Metrics, logs and traces in one" },
+    { repo: "ClickHouse/ClickStack", platforms: "Hosted or self-hosted", group: "Metrics, logs and traces in one", note: "Formerly HyperDX, built on ClickHouse." },
+    { repo: "coroot/coroot", platforms: "Self-hosted", group: "Metrics, logs and traces in one" },
+    { repo: "netdata/netdata", platforms: "Self-hosted agent, hosted dashboard", group: "Metrics, logs and traces in one" },
+    { repo: "prometheus/prometheus", platforms: "Self-hosted", group: "Metrics and dashboards", note: "Metrics only; pair with Grafana for dashboards." },
+    { repo: "grafana/grafana", platforms: "Hosted or self-hosted", group: "Metrics and dashboards" },
+    { repo: "VictoriaMetrics/VictoriaMetrics", platforms: "Self-hosted", group: "Metrics and dashboards" },
+    { repo: "thanos-io/thanos", platforms: "Self-hosted", group: "Metrics and dashboards", note: "Long-term storage for Prometheus." },
+    { repo: "grafana/loki", platforms: "Hosted or self-hosted", group: "Logs" },
+    { repo: "VictoriaMetrics/VictoriaLogs", platforms: "Self-hosted", group: "Logs" },
+    { repo: "parseablehq/parseable", platforms: "Hosted or self-hosted", group: "Logs" },
+    { repo: "jaegertracing/jaeger", platforms: "Self-hosted", group: "Traces and APM" },
+    { repo: "apache/skywalking", platforms: "Self-hosted", group: "Traces and APM" },
+    { repo: "grafana/tempo", platforms: "Hosted or self-hosted", group: "Traces and APM" },
   ] },
 ];
 
@@ -268,13 +293,25 @@ export const LICENSED: LicensedRepo[] = [
     { repo: "pulumi/pulumi", platforms: "Command line" },
   ] },
   { repo: "hashicorp/vault", title: "Vault", job: "secrets management", license: "Business Source License 1.1", picks: [
-    { repo: "openbao/openbao", platforms: "Self-hosted", note: "A fork of Vault from the last MPL release." },
-    { repo: "Infisical/infisical", platforms: "Hosted or self-hosted", note: "MIT core; some enterprise folders use a separate license." },
+    { repo: "openbao/openbao", platforms: "Self-hosted", note: "A fork of Vault from the last MPL release.", group: "Secrets servers" },
+    { repo: "Infisical/infisical", platforms: "Hosted or self-hosted", note: "MIT core; some enterprise folders use a separate license.", group: "Secrets servers" },
+    { repo: "tellerops/teller", platforms: "Command line", group: "Secrets servers", note: "Reads secrets from the stores you already run and hands them to your app." },
+    { repo: "getsops/sops", platforms: "Command line", group: "Encrypted files in git" },
+    { repo: "FiloSottile/age", platforms: "Command line", group: "Encrypted files in git", note: "File encryption; SOPS can use age keys." },
+    { repo: "bitnami/sealed-secrets", platforms: "Kubernetes", group: "Kubernetes" },
+    { repo: "external-secrets/external-secrets", platforms: "Kubernetes", group: "Kubernetes", note: "Syncs secrets from an outside store into Kubernetes." },
   ] },
   { repo: "elastic/elasticsearch", title: "Elasticsearch", job: "search and log analytics", license: "AGPL 3.0, SSPL or the Elastic License 2.0", picks: [
-    { repo: "opensearch-project/OpenSearch", platforms: "Self-hosted" },
-    { repo: "meilisearch/meilisearch", platforms: "Hosted or self-hosted" },
-    { repo: "quickwit-oss/quickwit", platforms: "Self-hosted" },
+    { repo: "opensearch-project/OpenSearch", platforms: "Self-hosted", group: "Search servers" },
+    { repo: "meilisearch/meilisearch", platforms: "Hosted or self-hosted", group: "Search servers" },
+    { repo: "apache/solr", platforms: "Self-hosted", group: "Search servers" },
+    { repo: "vespa-engine/vespa", platforms: "Hosted or self-hosted", group: "Search servers" },
+    { repo: "valeriansaliou/sonic", platforms: "Self-hosted", group: "Search servers", note: "A small search index: returns IDs, not documents." },
+    { repo: "quickwit-oss/quickwit", platforms: "Self-hosted", group: "Log search and analytics" },
+    { repo: "ClickHouse/ClickHouse", platforms: "Hosted or self-hosted", group: "Log search and analytics" },
+    { repo: "VictoriaMetrics/VictoriaLogs", platforms: "Self-hosted", group: "Log search and analytics" },
+    { repo: "quickwit-oss/tantivy", platforms: LIB, group: "Libraries" },
+    { repo: "apache/lucene", platforms: LIB, group: "Libraries", note: "The Java library under Elasticsearch, OpenSearch and Solr." },
   ] },
   { repo: "elastic/kibana", title: "Kibana", job: "dashboards for search and logs", license: "AGPL 3.0, SSPL or the Elastic License 2.0", picks: [
     { repo: "opensearch-project/OpenSearch-Dashboards", platforms: "Self-hosted" },

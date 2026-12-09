@@ -55,9 +55,11 @@ const lang = (facts: Facts) => (facts.language ? `<span class="lang"><i class="d
 const repoName = (name: string) => { const [owner, repo] = name.split("/"); return `<span class="owner">${esc(owner)}/</span>${esc(repo)}`; };
 const licText = (lic: { label: string; osi: "yes" | "no" | "core" }) => `<span class="lic${lic.osi === "no" ? " flag" : ""}" title="OSI approved: ${OSI_TEXT[lic.osi]}">${esc(lic.label)}</span>`;
 const total = (values: number[]) => values.reduce((sum, value) => sum + value, 0);
+/** Whether a pick runs on a server you own, from the platforms the catalog lists. */
+const selfHost = (platforms: string) => (/self-host|own server|kubernetes/i.test(platforms) ? "Yes" : /library|command line|terminal|windows|macos|linux|desktop|editor|vs code/i.test(platforms) ? "Runs locally" : "No");
 
 function table(rows: Row[]): string {
-  const head: [string, boolean][] = [["#", false], ["Repo", false], ["Language", true], ["Stars", false], ["License", false], ["Health", false], ["Commits, 12 mo", true], ["Last push", false]];
+  const head: [string, boolean][] = [["#", false], ["Repo", false], ["Language", true], ["Stars", false], ["License", false], ["Health", false], ["Commits, 12 mo", true], ["Last push", false], ["Self-host", false]];
   const body = rows.map((row, i) => {
     const { facts } = row;
     const lic = license(facts);
@@ -69,7 +71,8 @@ function table(rows: Row[]): string {
       `<td class="meta" data-v="${esc(lic.label)}">${licText(lic)}</td>` +
       `<td class="n hp" data-v="${facts.health}"><span class="pill hp ${band(facts.health)}">${facts.health.toFixed(1)}</span></td>` +
       `<td class="wide" data-v="${total(commits)}">${sparkline(commits, `${total(commits)} commits in 12 months`)}</td>` +
-      `<td class="n soft meta" data-v="${time(facts.pushedAt)}">${day(facts.pushedAt)}</td></tr>`;
+      `<td class="n soft meta" data-v="${time(facts.pushedAt)}">${day(facts.pushedAt)}</td>` +
+      `<td class="meta" data-v="${selfHost(row.platforms)}">${selfHost(row.platforms)}</td></tr>`;
   });
   const ths = head.map(([label, wide], i) => `<th scope="col"${wide ? ` class="wide"` : ""}${i === 0 ? ` aria-sort="ascending"` : ""}><button type="button" data-col="${i}"${i === 0 ? ` data-dir="asc"` : ""}>${label}</button></th>`).join("");
   return `<div class="table"><table data-sort><thead><tr>${ths}</tr></thead><tbody>${body.join("")}</tbody></table></div>`;
@@ -78,8 +81,16 @@ function table(rows: Row[]): string {
 // Sorts a table by the column whose header was clicked, on the cells' data-v values.
 const SORT = `<script>document.querySelectorAll("table[data-sort]").forEach(function(t){var b=t.tBodies[0],h=t.querySelectorAll("thead button");h.forEach(function(btn){btn.addEventListener("click",function(){var i=+btn.dataset.col,dir=btn.dataset.dir==="desc"?"asc":btn.dataset.dir==="asc"?"desc":(i<2?"asc":"desc");h.forEach(function(x){delete x.dataset.dir;x.parentNode.removeAttribute("aria-sort")});btn.dataset.dir=dir;btn.parentNode.setAttribute("aria-sort",dir==="asc"?"ascending":"descending");var cell=function(r){return r.children[i].dataset.v};Array.from(b.rows).sort(function(x,y){var a=cell(x),c=cell(y),n=a!==""&&c!==""&&!isNaN(a)&&!isNaN(c)?a-c:a.localeCompare(c);return dir==="asc"?n:-n}).forEach(function(r){b.appendChild(r)})})})})</script>`;
 
-function cards(rows: Row[], fetchedAt: string): string {
-  return `<div class="picks">` + rows.map((row, i) => {
+/** The picks as cards, under a heading per job when the catalog groups them. */
+function grouped(rows: Row[], fetchedAt: string): string {
+  const groups = [...new Set(rows.map((row) => row.group ?? ""))];
+  if (groups.length < 2) return cards(rows, rows, fetchedAt);
+  return groups.map((group) => `<h3 class="group">${esc(group)}</h3>${cards(rows.filter((row) => (row.group ?? "") === group), rows, fetchedAt)}`).join("");
+}
+
+function cards(shown: Row[], rows: Row[], fetchedAt: string): string {
+  return `<div class="picks">` + shown.map((row) => {
+    const i = rows.indexOf(row);
     const { facts } = row;
     const lic = license(facts);
     const now = state(facts, fetchedAt);
@@ -124,7 +135,7 @@ function build(repos: Record<string, Facts>, fetchedAt: string): Page[] {
     if (rows.length < 2) continue;
     pages.push({
       group: "Paid products", path: `/alternatives/${product.slug}/`, rows,
-      title: `${rows.length} open-source alternatives to ${product.name} (${new Date(fetchedAt).getUTCFullYear()}) · Stard`,
+      title: `${rows.length} open-source ${product.name} alternatives, ranked by GitHub health (${new Date(fetchedAt).getUTCFullYear()}) · Stard`,
       description: `Open-source alternatives to ${product.name} for ${product.kind}, ranked by repo health: ${rows.map((row) => row.facts.name.split("/")[1]).join(", ")}. Stars, license and last push from GitHub.`,
       h1: `Open-source alternatives to ${product.name}`,
       head: `<p class="sub">Paid product for ${esc(product.kind)}</p>`,
@@ -156,7 +167,7 @@ function build(repos: Record<string, Facts>, fetchedAt: string): Page[] {
     const weak = rows.some((row) => row.facts.spdx && !PERMISSIVE.has(row.facts.spdx));
     pages.push({
       group: "Permissive-license alternatives", path: `/alternatives/permissive/${slug(entry.repo)}/`, rows,
-      title: `${name} alternatives with a permissive license · Stard`,
+      title: `${rows.length} ${name} alternatives with a permissive license, ranked by GitHub health (${new Date(fetchedAt).getUTCFullYear()}) · Stard`,
       description: `${target.name} uses the ${entry.license}. Alternatives for ${entry.job} under permissive licenses, ranked by repo health: ${rows.map((row) => row.facts.name).join(", ")}.`,
       h1: `${name} alternatives with a permissive license`,
       head: targetRow(target, fetchedAt, `<span class="pill flag">${esc(entry.license)}</span>`),
@@ -178,7 +189,7 @@ ${tiles(page.rows)}
 ${table(page.rows)}
 <p class="muted">Health is Stard's score from 0 to 10: recent commits (30%), share of issues closed (20%), contributors (20%), star pace (15%) and recent releases (15%). Archived repos score 0, and repos with no push in a year stay off these lists. GitHub data read on ${day(fetchedAt)}.</p>
 <h2>Each pick</h2>
-${cards(page.rows, fetchedAt)}
+${grouped(page.rows, fetchedAt)}
 <aside class="stard panel"><div><h2>Keep your stars this healthy</h2><p>Stard scores every repo you starred on GitHub the same way, marks archived repos, and suggests live replacements. Free and open source.</p></div><div class="actions"><a class="btn main" href="/organize">Check your stars</a><a class="btn star" href="https://github.com/armanckeser/stard">★ Star stard on GitHub</a></div></aside>
 <h2>More alternatives</h2>
 <ul class="related">${related.map((other) => `<li><a href="${other.path}">${esc(other.h1)}<small>Top pick ${esc(other.rows[0].facts.name)} · ${other.rows[0].facts.health.toFixed(1)}</small></a></li>`).join("")}</ul>
