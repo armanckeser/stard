@@ -23,9 +23,12 @@ import { activityCharts, count, dateOf, healthFor, recentStars, REPO_HEALTH_CSS,
 export const REPO_PAGE_PATH = /^\/repo(?:\/([\w.-]{1,39})\/([\w.-]{1,100}))?\/?$/;
 export const REPO_SITEMAP_PATH = /^\/repo\/sitemap\.xml$/;
 
-/** How many of the most-starred repos the list and the sitemap name. */
-export const TOP_COUNT = 100;
-const TOP_QUERY = "stars:>=50000 sort:stars-desc";
+/** How many of the most-starred repos are indexed, linked from "Repos like" and named in the sitemap: GitHub search's most. */
+export const TOP_COUNT = 1000;
+/** How many of them the /repo list shows: each row fills in its health, the list's dearest work. */
+const LIST_COUNT = 100;
+const TOP_QUERY = "stars:>=10000 sort:stars-desc";
+const SEARCH_PAGE = 100;
 // A page drawn again re-reads GitHub and redraws every chart, the Worker's dearest work, so a
 // data center keeps each page a week and serves it up to a month while it draws a new one.
 const PAGE_LIFETIME = { fresh: 7 * DAY, keep: 30 * DAY };
@@ -58,11 +61,19 @@ export function indexedOf(names: string[]): Indexed {
 
 /** The most-starred repos, as GitHub's search ranks them now. */
 export async function readTopRepos(token: string): Promise<TopRepo[]> {
-  const found = await gql<{ b0: { nodes: ({ nameWithOwner?: string; stargazerCount?: number } | null)[] } | null }>(
-    token,
-    `query { b0: search(query: ${JSON.stringify(TOP_QUERY)}, type: REPOSITORY, first: ${TOP_COUNT}) { nodes { ... on Repository { nameWithOwner stargazerCount } } } }`,
-  );
-  return (found.b0?.nodes ?? []).flatMap((node) => (node?.nameWithOwner ? [{ name: node.nameWithOwner, stars: node.stargazerCount ?? null }] : []));
+  const repos: TopRepo[] = [];
+  let after: string | null = null;
+  // GitHub search answers 100 a page, up to 1,000 in all.
+  while (repos.length < TOP_COUNT) {
+    const found: { b0: { nodes: ({ nameWithOwner?: string; stargazerCount?: number } | null)[]; pageInfo?: { hasNextPage: boolean; endCursor: string | null } } | null } = await gql(
+      token,
+      `query { b0: search(query: ${JSON.stringify(TOP_QUERY)}, type: REPOSITORY, first: ${SEARCH_PAGE}${after ? `, after: ${JSON.stringify(after)}` : ""}) { nodes { ... on Repository { nameWithOwner stargazerCount } } pageInfo { hasNextPage endCursor } } }`,
+    );
+    repos.push(...(found.b0?.nodes ?? []).flatMap((node) => (node?.nameWithOwner ? [{ name: node.nameWithOwner, stars: node.stargazerCount ?? null }] : [])));
+    after = found.b0?.pageInfo?.hasNextPage ? (found.b0.pageInfo.endCursor ?? null) : null;
+    if (!after) break;
+  }
+  return repos.slice(0, TOP_COUNT);
 }
 
 /** The most-starred repos, one GitHub search a day shared through the edge cache. */
@@ -206,7 +217,7 @@ function rankTable(rows: Row[], value: (row: Row) => string, valueTitle: string)
 const daysSince = (iso: string | null | undefined, now: number) => (iso ? Math.floor((now - Date.parse(iso)) / DAY) : Infinity);
 
 async function indexPage(origin: string, deps: RepoPageDeps): Promise<Response> {
-  const repos = await topRepos(origin, deps);
+  const repos = (await topRepos(origin, deps)).slice(0, LIST_COUNT);
   const rows = await rowsOf(repos, deps);
   return html(await page(indexView(repos, rows, deps.now), deps), repos.length ? 200 : 502);
 }

@@ -88,7 +88,7 @@ describe("a repo's page", () => {
 
   test("of any other repo is drawn for visitors but not indexed, and sends its alike repos outside the list to GitHub", async () => {
     // The day's most-starred list holds one of the repos like constables; crawlers reach only that one through the page.
-    const top = new Request("https://stard.example/api/repo/top?day=2026-11-22&n=100");
+    const top = new Request("https://stard.example/api/repo/top?day=2026-11-22&n=1000");
     await cache.put(top, Response.json([{ name: "honda-dealership/sponsor-11", stars: 200011 }], { headers: { [WRITTEN_AT]: String(deps().now) } }));
     const page = await (await open("/repo/inspector-spacetime/constables")).text();
     expect(page).toContain('<meta name="robots" content="noindex">');
@@ -143,7 +143,7 @@ test("the sitemap names the list and every repo on it, at the site's address", a
   const xml = await reply.text();
   expect(reply.headers.get("Content-Type")).toContain("application/xml");
   expect(xml).toContain("<loc>https://stard.armanckeser.com/repo</loc>");
-  expect(xml.match(/<loc>/g)).toHaveLength(1 + 24);
+  expect(xml.match(/<loc>/g)).toHaveLength(1 + 25);
 });
 
 describe("with the static site", () => {
