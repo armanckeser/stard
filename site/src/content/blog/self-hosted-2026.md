@@ -17,31 +17,29 @@ Stard tracks 115 live, self-hosted apps that replace a paid product, from n8n fo
 
 <aside class="banner aside"><p>These numbers come from <a href="/">stard</a>, which sorts your stars into lists and flags dead repos. Type your GitHub username at <a href="/">stard.armanckeser.com</a>, or run <code>npx github-stars-organizer</code> to sort your own stars into lists.</p></aside>
 
-## The biggest gains
+## When each app grew
 
-<figure class="fig" id="most"><p class="cap">Stars gained from January 1 to December 6, 2026. Tap a bar to open the repo.</p><p class="title">n8n gained 52,726 stars, the most of any app here</p><div class="plot"></div></figure>
+<figure class="fig" id="heat"><p class="cap">Stars per week in 2026 for the 20 apps that gained the most. Each row is scaled to that app's own busiest week. Tap a row to open the repo.</p><p class="title">n8n grew all year; DocuSeal grew in one week</p><div class="plot"></div></figure>
 
-n8n added more stars than any other app on the list, about 1,000 a week all year.
+[n8n](/repo/n8n-io/n8n) added 52,726 stars, the most of any app here, at about 1,000 a week all year. [Immich](/repo/immich-app/immich) came next with 34,544. Most rows stay lit from January to December.
 
-## The fastest growth
+[DocuSeal](/repo/docusealco/docuseal) is the exception: 3,976 stars in the week of May 3, almost half of the 8,385 the app gained all year. [Coolify](/repo/coollabsio/coolify) went the other way and sped up late, with 6,872 stars in the last 13 weeks against 3,659 from January to March.
 
-The fastest growth came from small and mid-size apps. Among apps with at least 1,000 stars on January 1:
+## Who grew fast and who stood still
 
-<figure class="fig" id="fast"><p class="cap">Growth in 2026 as a share of stars on January 1, apps with 1,000+ stars then.</p><p class="title">Vikunja more than doubled</p><div class="plot"></div></figure>
+<figure class="fig" id="slope"><p class="cap">Stars on January 1 (gray dot) and December 6 (gold dot), log scale. Top: the six fastest growers that started with 1,000+ stars. Bottom: the six slowest that started with 10,000+.</p><p class="title">Vikunja more than doubled; Parse Server barely moved</p><div class="plot"></div></figure>
 
-- [Vikunja](/repo/go-vikunja/vikunja), a to-do app, went from 2,870 to 6,317 stars: up 120%.
-- [OpenBao](/repo/openbao/openbao), the fork of HashiCorp Vault from the last MPL release, grew 87%.
-- [Baserow](/repo/baserow/baserow), a spreadsheet database for Airtable users, grew 81%.
-- [Donetick](/repo/donetick/donetick), a chore and task tracker, grew 79%.
-- [DocuSeal](/repo/docusealco/docuseal), for signing documents, grew 77%.
+The fastest growth came from small and mid-size apps. [Vikunja](/repo/go-vikunja/vikunja), a to-do app, went from 2,870 to 6,317 stars (+120%). [OpenBao](/repo/openbao/openbao) grew 87%, [Baserow](/repo/baserow/baserow) 81% and [Donetick](/repo/donetick/donetick) 79%.
 
-OpenBao started after Vault moved to the Business Source License in 2023.
+Of 74 apps with 10,000+ stars on January 1, 23 grew less than 10%. [Parse Server](/repo/parse-community/parse-server) went from 21,135 stars to 21,402 (1%), and [Hasura](/repo/hasura/graphql-engine) gained 2%. Parse Server still ships: 791 commits in the last 12 months.
 
-## The apps that stood still
+## Two head-to-heads
 
-Of 74 apps with 10,000+ stars on January 1, 23 grew less than 10%. [Parse Server](/repo/parse-community/parse-server) went from 21,135 stars to 21,402 (1%). [Hasura](/repo/hasura/graphql-engine) gained 2%, and [Dokku](/repo/dokku/dokku) and [CapRover](/repo/caprover/caprover) gained 3% and 5% while Coolify and [Dokploy](/repo/Dokploy/dokploy) each gained about 40%.
+<figure class="fig" id="pairs"><p class="cap">Stars per week in 2026, on one shared scale. Left, gold: the newer app. Right, gray: the older app for the same job.</p><p class="title">New Heroku replacements and OpenBao took the stars</p><div class="plot"></div></figure>
 
-Parse Server and Dokku both still ship: Dokku made 2,217 commits in the last 12 months and Parse Server 791.
+For running apps on your own server, Coolify and [Dokploy](/repo/Dokploy/dokploy) each gained about 40% this year. [Dokku](/repo/dokku/dokku) gained 3% and [CapRover](/repo/caprover/caprover) 5%, even though Dokku made 2,217 commits in the last 12 months.
+
+OpenBao started after HashiCorp moved Vault to the Business Source License in 2023. From January to March, Vault got 1,662 stars and OpenBao 585. In the last 13 weeks OpenBao got 2,229 and Vault 495.
 
 ## Check your own stars
 

@@ -226,6 +226,62 @@ export function dumbbell(fig, rows, { domain, ticks, tickFmt, onPick } = {}) {
   });
 }
 
+// Heatmap: one row per repo, one cell per week, each row scaled to its own busiest week (one hue, dark to gold).
+// Rows: {label, values, a, repo}. `cols` names each column (a week's start date); `ticks` are [index, label] pairs.
+export function heatmap(fig, rows, { cols, ticks, tip, onPick } = {}) {
+  frame(fig, (svg, W, sm, F) => {
+    const lw = sm ? 96 : 170, t = 18, rh = sm ? 16 : 18, gap = 2, r = 4;
+    const cw = (W - lw - r) / cols.length, H = t + rows.length * rh + 4;
+    for (const [i, label] of ticks) el("text", { x: lw + i * cw, y: t - 6, class: "lab" }, svg, label);
+    rows.forEach((row, j) => {
+      const y = t + j * rh, max = Math.max(...row.values) || 1;
+      let lab = sm && row.label.includes("/") ? row.label.split("/")[1] : row.label;
+      const lt = el("text", { x: lw - 8, y: y + rh / 2 + 4, "text-anchor": "end", class: row.a ? "hl" : "lab" }, svg, lab);
+      while (lt.getComputedTextLength?.() > lw - 12 && lab.length > 6) { lab = lab.slice(0, -2); lt.textContent = lab + "…"; }
+      row.values.forEach((v, i) => {
+        const c = el("rect", { x: lw + i * cw, y: y + gap / 2, width: Math.max(cw - gap, 1), height: rh - gap, rx: 2, class: "cell", "fill-opacity": (0.06 + 0.94 * v / max).toFixed(3) }, svg);
+        hover(c, F, () => tip(row, i, v), onPick && (() => onPick(row)));
+      });
+    });
+    return H;
+  });
+}
+
+// Small multiples: one small line chart per panel on a shared y scale, so the panels compare.
+// Panels: {title, values, a, repo}. `ticks` are [index, label] pairs under each panel.
+export function multiples(fig, panels, { ticks, tip, yFmt = short, onPick } = {}) {
+  frame(fig, (svg, W, sm, F) => {
+    const per = 2, gx = 18, gy = 26, ph = sm ? 96 : 110, th = 18, b = 16;
+    const pw = (W - gx * (per - 1)) / per, top = Math.max(...panels.flatMap(p => p.values)), step = 10 ** Math.floor(Math.log10(top / 2)), max = Math.ceil(top / 2 / step) * step * 2;
+    const rows = Math.ceil(panels.length / per), H = rows * (th + ph + b) + (rows - 1) * gy;
+    panels.forEach((p, k) => {
+      const ox = (k % per) * (pw + gx), oy = Math.floor(k / per) * (th + ph + b + gy);
+      const X = lin(0, p.values.length - 1, ox, ox + pw), Y = lin(0, max, oy + th + ph, oy + th);
+      el("text", { x: ox, y: oy + 12, class: p.a ? "hl" : "lab" }, svg, p.title);
+      el("line", { x1: ox, x2: ox + pw, y1: Y(0), y2: Y(0), class: "grid" }, svg);
+      el("line", { x1: ox, x2: ox + pw, y1: Y(max / 2), y2: Y(max / 2), class: "grid" }, svg);
+      if (k % per === 0) el("text", { x: ox + 2, y: Y(max / 2) - 4 }, svg, yFmt(max / 2) + "/wk");
+      for (const [i, label] of ticks) el("text", { x: X(i), y: oy + th + ph + 14, "text-anchor": "middle" }, svg, label);
+      const d = p.values.map((v, i) => `${i ? "L" : "M"}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+      el("path", { class: "area" + (p.a ? "" : " g"), d: d + `L${X(p.values.length - 1)},${Y(0)}L${X(0)},${Y(0)}Z` }, svg);
+      el("path", { class: "ln" + (p.a ? "" : " g"), d }, svg);
+      const hit = el("rect", { x: ox, y: oy + th, width: pw, height: ph, class: "hit" }, svg);
+      const dot = el("circle", { r: 3.5, class: "dot" + (p.a ? " a" : ""), visibility: "hidden" }, svg);
+      const move = e => {
+        const rect = svg.getBoundingClientRect(), mx = (e.clientX - rect.left) * W / rect.width;
+        const i = Math.max(0, Math.min(p.values.length - 1, Math.round((mx - ox) / (pw / (p.values.length - 1)))));
+        dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(p.values[i])); dot.setAttribute("visibility", "visible");
+        F.show(X(i) * rect.width / W, Y(p.values[i]) * rect.height / H, tip(p, i));
+      };
+      hit.addEventListener("pointermove", move);
+      hit.addEventListener("pointerdown", move);
+      hit.addEventListener("pointerleave", () => { F.hide(); dot.setAttribute("visibility", "hidden"); });
+      if (onPick) hit.addEventListener("click", () => onPick(p));
+    });
+    return H;
+  });
+}
+
 // Tabs above a chart.
 export function tabs(fig, names, onPick, start = names[0]) {
   const box = fig.querySelector(".tabs");
