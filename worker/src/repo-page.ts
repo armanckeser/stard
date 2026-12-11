@@ -45,6 +45,9 @@ export type RepoPageDeps = CacheDeps & { token: string; facts?: FactsStore; heal
 /** The site's page with markers where a /repo page's head tags and content go (site/src/pages/repo/_frame.astro). */
 export const FRAME_PATH = "/repo/_frame/index.html";
 
+/** The most-starred repos as the site's daily build read them (site/src/pages/repo/top.json.ts). */
+export const TOP_PATH = "/repo/top.json";
+
 export type TopRepo = { name: string; stars: number | null };
 
 /**
@@ -76,7 +79,15 @@ export async function readTopRepos(token: string): Promise<TopRepo[]> {
   return repos.slice(0, TOP_COUNT);
 }
 
-/** The most-starred repos, one GitHub search a day shared through the edge cache. */
+async function builtTopRepos(deps: RepoPageDeps): Promise<TopRepo[]> {
+  const reply = await deps.site?.(TOP_PATH).catch(() => null);
+  return reply?.ok ? ((await reply.json().catch(() => [])) as TopRepo[]) : [];
+}
+
+/**
+ * The most-starred repos, read once a day per data center. The site's build has them; GitHub is asked
+ * only when the build has none, since its ten searches run one after another for over 30 seconds.
+ */
 async function topRepos(origin: string, deps: RepoPageDeps): Promise<TopRepo[]> {
   const day = new Date(deps.now).toISOString().slice(0, 10);
   const key = new Request(new URL(`/api/repo/top?day=${day}&n=${TOP_COUNT}`, origin));
@@ -84,7 +95,8 @@ async function topRepos(origin: string, deps: RepoPageDeps): Promise<TopRepo[]> 
     key,
     async () => {
       try {
-        return Response.json(await readTopRepos(deps.token));
+        const built = await builtTopRepos(deps);
+        return Response.json(built.length > 0 ? built : await readTopRepos(deps.token));
       } catch (error) {
         console.error(error);
         return new Response("[]", { status: 502, headers: { "Cache-Control": "no-store" } });

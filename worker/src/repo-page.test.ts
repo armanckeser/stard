@@ -158,6 +158,20 @@ describe("with the static site", () => {
     expect(asked).not.toHaveBeenCalled();
   });
 
+  test("the most-starred list comes from the site's build, without searching GitHub for the list", async () => {
+    const asked = vi.fn(fakeGitHub);
+    vi.stubGlobal("fetch", asked);
+    const top = JSON.stringify([{ name: "honda-dealership/sponsor-11", stars: 200011 }]);
+    const reply = (await repoPages(new URL("https://stard.example/repo/inspector-spacetime/constables"), { ...deps(), site: site({ "/repo/top.json": top }) }))!;
+    expect(await reply.text()).toContain('<li><a href="/repo/honda-dealership/sponsor-11">');
+    expect(asked.mock.calls.some(([, init]) => String(init?.body).includes("stars:>=10000"))).toBe(false);
+  });
+
+  test.each(["[]", "not JSON"])("the most-starred list is read from GitHub when the build's is %s", async (top) => {
+    const reply = (await repoPages(new URL("https://stard.example/repo/honda-dealership/sponsor-11"), { ...deps(), site: site({ "/repo/top.json": top }) }))!;
+    expect(await reply.text()).toContain("number 1 of the most-starred repos");
+  });
+
   test("a repo drawn here sits in the site's frame, with its own head tags", async () => {
     const reply = (await repoPages(new URL("https://stard.example/repo/inspector-spacetime/constables"), { ...deps(), site: site({ "/repo/_frame/index.html": frame }) }))!;
     const page = await reply.text();
