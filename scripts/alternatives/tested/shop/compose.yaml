@@ -1,0 +1,33 @@
+# OBS_NET: the Docker network of the tool under test. OTLP: where the shop sends OpenTelemetry.
+# Example: OBS_NET=signoz-network OTLP=http://signoz-ingester-1:4318 docker compose up -d --build
+# SHOP_NODE_OPTIONS= (empty) runs the shop with no instrumentation.
+name: shop
+x-svc: &svc
+  image: demo-shop
+  build: .
+  restart: unless-stopped
+  networks: [default, obs]
+x-env: &env
+  NODE_OPTIONS: ${SHOP_NODE_OPTIONS---require @opentelemetry/auto-instrumentations-node/register}
+  OTEL_EXPORTER_OTLP_ENDPOINT: ${OTLP:-http://localhost:4318}
+  OTEL_EXPORTER_OTLP_HEADERS: ${OTLP_HEADERS:-}
+  OTEL_EXPORTER_OTLP_LOGS_ENDPOINT: ${OTLP_LOGS:-${OTLP:-http://localhost:4318}/v1/logs}
+  OTEL_EXPORTER_OTLP_METRICS_ENDPOINT: ${OTLP_METRICS:-${OTLP:-http://localhost:4318}/v1/metrics}
+  OTEL_METRICS_EXPORTER: otlp
+  OTEL_LOGS_EXPORTER: otlp
+  OTEL_TRACES_EXPORTER: ${TRACES:-otlp}
+  OTEL_METRIC_EXPORT_INTERVAL: "15000"
+  OTEL_RESOURCE_ATTRIBUTES: deployment.environment=demo
+  OTEL_NODE_DISABLED_INSTRUMENTATIONS: fs,dns,net
+services:
+  storefront: { <<: *svc, environment: { <<: *env, ROLE: storefront, OTEL_SERVICE_NAME: storefront } }
+  catalog: { <<: *svc, environment: { <<: *env, ROLE: catalog, OTEL_SERVICE_NAME: catalog }, depends_on: { postgres: { condition: service_healthy } } }
+  checkout: { <<: *svc, environment: { <<: *env, ROLE: checkout, OTEL_SERVICE_NAME: checkout }, depends_on: { postgres: { condition: service_healthy } } }
+  postgres:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: shop, POSTGRES_PASSWORD: shop, POSTGRES_DB: shop }
+    volumes: ["./init.sql:/docker-entrypoint-initdb.d/init.sql"]
+    healthcheck: { test: "psql -U shop -c 'select 1 from products'", interval: 2s, retries: 30 }
+  loadgen: { image: demo-shop, environment: { ROLE: loadgen }, depends_on: [storefront] }
+networks:
+  obs: { external: true, name: "${OBS_NET}" }

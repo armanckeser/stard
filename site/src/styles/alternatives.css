@@ -73,3 +73,36 @@ td .spark{display:block}
 @media (max-width:480px){.pick .parts li{grid-template-columns:1fr 28px}}
 .facts-row{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px}
 .facts-row b{color:var(--ink)}
+/* A page whose picks were installed and measured (scripts/alternatives/tested/). */
+.answer dl{margin:0;display:grid;gap:12px}
+.answer dt{font-size:14px;color:var(--soft)}
+.answer dd{margin:2px 0 0;font-size:17px}
+.tested tbody th{width:auto;max-width:none;min-width:130px}
+.tested small{display:block;color:var(--soft);font-size:12px}
+.tested thead th{white-space:normal;vertical-align:bottom;font-size:13px}
+.tested td{font-variant-numeric:tabular-nums;vertical-align:top}
+.tested tbody th{vertical-align:top}
+.tested td span{display:block;font-size:12px;line-height:1.35;color:var(--soft)}
+.tested td{white-space:nowrap}.tested td span{white-space:normal}
+.tested .ram{min-width:110px}
+.tested .ram i{display:block;height:6px;border-radius:3px;margin-top:6px;background:var(--good)}
+.sig{font-weight:700}.sig.yes{color:var(--good)}.sig.some{color:var(--warn)}.sig.no{color:var(--soft)}
+.run{margin:0 0 48px;scroll-margin-top:16px}
+.run h3{font-size:24px;margin:28px 0 6px}
+.run .verdict{margin:0 0 14px;font-size:18px;color:var(--soft);max-width:72ch}
+.run figure{margin:0 0 16px}
+.run img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px}
+.run figcaption{margin-top:8px;font-size:14px;color:var(--soft)}
+.run .annoyance{border-left:3px solid var(--warn);padding-left:14px}
+.run .links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;font-size:14px;color:var(--soft)}
+.untested{list-style:none;margin:0;padding:0;display:grid;gap:0 24px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.untested li{padding:12px 0;border-bottom:1px solid var(--line)}
+.untested li>span,.untested small{display:block}
+.untested li>span{font-size:15px}
+.untested small{font-size:13px;color:var(--soft)}
+@media (max-width:760px){
+  .tested tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;align-items:start;padding:16px}
+  .tested tbody th{grid-column:1/-1;font-size:18px}
+  .tested td::before{content:attr(data-label);display:block;font-size:12px;color:var(--soft)}
+  .tested .ram{grid-column:1/-1}
+}
