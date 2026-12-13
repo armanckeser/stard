@@ -1,13 +1,21 @@
 import type { Repo, StarList } from "@/lib/collections";
 import { FRESHNESS_BUCKETS, freshnessOf } from "@/lib/freshness";
 import type { ItemGroup } from "@/components/views/data-table";
+import type { SortDefinition } from "@/components/views/data-table";
 import {
   createAutoRegistry,
   mergeWithAutoRegistry,
   createThreeStateFilter,
+  createRangeFilter,
   matchThreeState,
   matchThreeStateArray,
 } from "@/components/views/data-table";
+import {
+  HEALTH_BUCKET_OPTIONS,
+  compareHealth,
+  repoHealthBucket,
+  type HealthBucket,
+} from "./health-bucket";
 
 function parseTopics(repo: Repo): string[] {
   return repo.topics?.split(",").map((t) => t.trim()).filter(Boolean) ?? [];
@@ -82,6 +90,43 @@ function groupByFreshness(items: Repo[]): ItemGroup<Repo>[] {
     .map((b) => ({ groupId: b.id, label: b.label, items: items.filter((r) => freshnessOf(r.pushed_at, now) === b.id) }))
     .filter((g) => g.items.length > 0);
 }
+
+function groupByHealth(items: Repo[]): ItemGroup<Repo>[] {
+  // Worst first: this grouping exists to find what to clean up.
+  const order: HealthBucket[] = ["dying", "ok", "healthy", "unscored"];
+  const byBucket = new Map<HealthBucket, Repo[]>();
+  for (const repo of items) {
+    const bucket = repoHealthBucket(repo);
+    const existing = byBucket.get(bucket) ?? [];
+    existing.push(repo);
+    byBucket.set(bucket, existing);
+  }
+  return order
+    .filter((bucket) => (byBucket.get(bucket)?.length ?? 0) > 0)
+    .map((bucket) => ({
+      groupId: bucket,
+      label: HEALTH_BUCKET_OPTIONS.find((o) => o.value === bucket)?.label ?? bucket,
+      items: byBucket.get(bucket) ?? [],
+    }));
+}
+
+// Declared here, not inferred: the auto registry only sees health_score as a number
+// once the scoring pass has filled one in, and sorting by health is exactly what
+// people want while the table is still mostly unscored.
+const HEALTH_SORTS: SortDefinition<Repo>[] = [
+  {
+    value: "health_score-high",
+    label: "Best first",
+    category: "Health Score",
+    compare: (a, b) => compareHealth(a.health_score, b.health_score, "best"),
+  },
+  {
+    value: "health_score-low",
+    label: "Worst first",
+    category: "Health Score",
+    compare: (a, b) => compareHealth(a.health_score, b.health_score, "worst"),
+  },
+];
 
 // Value used for stars that sit in no List. GitHub's own stars page has no way to show
 // these (community discussions #8611, #49679), which is the gap this filter fills.
@@ -236,7 +281,38 @@ export function buildRepoRegistry(sampleItems: Repo[], listContext?: ListContext
             }),
           }
         : {}),
+
+      // Health asks "is this still worth using", so the filter is the buckets the
+      // badge colours already show instead of a raw 0–10 number.
+      health: createThreeStateFilter<Repo>({
+        id: "health",
+        label: "Health",
+        urlParam: "health",
+        options: {
+          source: "static",
+          values: HEALTH_BUCKET_OPTIONS.map((option) => ({ value: option.value, label: option.label })),
+        },
+        match: (repo, filter) => matchThreeState(repoHealthBucket(repo), filter),
+        groupBy: { grouper: groupByHealth },
+      }),
+
+      // The exact score still matters when picking between two healthy options, and
+      // an unscored repo only matches when no bound is set.
+      health_score: createRangeFilter<Repo>({
+        id: "health_score",
+        label: "Health score range",
+        urlParamMin: "healthMin",
+        urlParamMax: "healthMax",
+        match: (repo, filter) => {
+          const score = repo.health_score;
+          if (score == null) return filter.min === undefined && filter.max === undefined;
+          if (filter.min !== undefined && score < filter.min) return false;
+          if (filter.max !== undefined && score > filter.max) return false;
+          return true;
+        },
+      }),
     },
+    HEALTH_SORTS,
   );
 }
 

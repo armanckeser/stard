@@ -1,9 +1,10 @@
 import type { ColumnDef } from "@tanstack/react-table";
 import type { ReactNode } from "react";
-import { Star, Eye } from "lucide-react";
+import { ChevronDown, ChevronUp, ChevronsUpDown, Eye, Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Repo } from "@/lib/collections";
-import { createSelectColumn } from "@/components/views/data-table";
+import { createSelectColumn, useFilter } from "@/components/views/data-table";
+import { cn } from "@/lib/utils";
 
 function HealthBadge({ score }: { score: number | null }) {
   if (score == null)
@@ -14,6 +15,43 @@ function HealthBadge({ score }: { score: number | null }) {
     <Badge variant={variant} className="tabular-nums">
       {score.toFixed(1)}
     </Badge>
+  );
+}
+
+// Clicking the Health header cycles healthiest → unhealthiest, so the column sorts
+// without opening the Filters popover. The arrow shows the direction in use and
+// disappears to a faint pair of arrows when another sort is active.
+function HealthHeader() {
+  const { viewState, updateViewState } = useFilter<Repo>();
+  const bestFirst = viewState.sort === "health_score-high";
+  const worstFirst = viewState.sort === "health_score-low";
+  const next = bestFirst ? "health_score-low" : "health_score-high";
+  const Icon = bestFirst ? ChevronUp : worstFirst ? ChevronDown : ChevronsUpDown;
+
+  return (
+    <button
+      type="button"
+      onClick={() => updateViewState({ ...viewState, sort: next })}
+      aria-label="Sort by health"
+      title={
+        bestFirst
+          ? "Healthiest first, click for unhealthiest first"
+          : worstFirst
+            ? "Unhealthiest first, click for healthiest first"
+            : "Sort by health"
+      }
+      className="group -mx-1 inline-flex items-center gap-1 rounded px-1 py-0.5 transition-colors hover:text-foreground"
+    >
+      Health
+      <Icon
+        className={cn(
+          "h-3.5 w-3.5",
+          bestFirst || worstFirst
+            ? "text-foreground"
+            : "text-muted-foreground/40 group-hover:text-muted-foreground",
+        )}
+      />
+    </button>
   );
 }
 
@@ -120,7 +158,7 @@ export function createRepoColumns({
     },
     {
       accessorKey: "health_score",
-      header: "Health",
+      header: () => <HealthHeader />,
       cell: ({ row }) => <HealthBadge score={row.original.health_score} />,
     },
     {
