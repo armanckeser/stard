@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLive, rank } from "./pages.ts";
+import { alternativesPages, isLive, rank } from "./pages.ts";
 import type { Facts } from "./refresh.ts";
 
 const at = "2026-12-01T00:00:00Z";
@@ -16,5 +16,15 @@ describe("alternatives lists", () => {
     const repos = { "a/low": repo("a/low", { health: 6, stars: 90_000 }), "a/high": repo("a/high", { health: 9, stars: 10 }), "a/dead": repo("a/dead", { archived: true, health: 10 }) };
     const rows = rank([{ repo: "a/low", platforms: "" }, { repo: "a/high", platforms: "" }, { repo: "a/dead", platforms: "" }], repos, at);
     expect(rows.map((row) => row.facts.name)).toEqual(["a/high", "a/low"]);
+  });
+
+  it("lists every pick on a tested page once: run by hand, or under Not tested", () => {
+    const page = alternativesPages().pages.find((entry) => entry.path === "/alternatives/datadog/")!;
+    const [ran, rest] = page.html.split('id="not-tested"');
+    expect(rest.split("</ul>")[0].match(/<li>/g)).toHaveLength(8);
+    for (const repo of ["SigNoz/signoz", "coroot/coroot", "prometheus/prometheus", "grafana/loki"]) expect(rest).not.toContain(`/repo/${repo}`);
+    expect(rest.split("</ul>")[0]).not.toMatch(/undefined|<span><\/span>/);
+    expect(ran.match(/<article/g)).toHaveLength(5);
+    expect(JSON.parse(page.jsonLd).numberOfItems).toBe(13);
   });
 });
