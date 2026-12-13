@@ -14,7 +14,8 @@ export type Filter = RangeFilter | PickFilter;
 
 export interface ViewState {
   sort: { field: string; direction: Direction };
-  group: string | null;
+  /** A field, or null for one flat list. Left out until someone chooses: the table then groups by health if it can. */
+  group?: string | null;
   filters: Record<string, Filter>;
   archived: "hide" | "show" | "only";
   search: string;
@@ -105,6 +106,7 @@ function parseSort(raw: unknown, fields: Field[]): ViewState["sort"] {
   return DEFAULT_SORT;
 }
 
+const NO_GROUP = "none";
 const ARCHIVED = { show: "+true,+false", only: "+true" };
 
 function parseArchived(raw: unknown): ViewState["archived"] {
@@ -127,7 +129,7 @@ export function parseView(params: Params, fields: Field[]): ViewState {
   }
   return {
     sort: parseSort(params.sort, fields),
-    group: fields.find((field) => field.group && field.param === params.group)?.id ?? null,
+    group: params.group === NO_GROUP ? null : fields.find((field) => field.group && field.param === params.group)?.id,
     filters,
     archived: parseArchived(params.archived),
     search: params.search === undefined ? "" : String(params.search),
@@ -151,6 +153,7 @@ export function serializeView(state: ViewState, fields: Field[]): Record<string,
       if (filter.max !== undefined) params[`${field.param}Max`] = filter.max;
     }
   }
+  if (state.group === null) params.group = NO_GROUP;
   if (state.archived !== "hide") params.archived = ARCHIVED[state.archived];
   if (state.search) params.search = state.search;
   if (state.page > 0) params.page = state.page;

@@ -94,6 +94,12 @@ describe("the page's address", () => {
     expect(parseView(serializeView(state, fields), fields)).toEqual(state);
   });
 
+  it("remembers that someone turned grouping off", () => {
+    expect(serializeView(view({ group: null }), fields)).toEqual({ group: "none" });
+    expect(parseView({ group: "none" }, fields).group).toBeNull();
+    expect(parseView({}, fields).group).toBeUndefined();
+  });
+
   it("stays bare for the view the page opens with", () => {
     expect(serializeView(view(), fields)).toEqual({});
   });
