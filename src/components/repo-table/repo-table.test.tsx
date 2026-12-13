@@ -116,6 +116,31 @@ describe("the stars table", () => {
     expect(await screen.findByRole("button", { name: "Score 2 repos" })).toBeTruthy();
   });
 
+  const manyScored = Array.from({ length: 60 }, (_, index) => repo(`r${index}`, { health_score: index % 2 ? 9 : 1 }));
+  const openGroups = () => screen.queryAllByRole("button", { expanded: true }).map((button) => button.textContent);
+
+  it("opens grouped by health, and stays flat once the grouping is removed", () => {
+    render(<Table repos={manyScored} />);
+    expect(openGroups()).toEqual(["Healthy7 and up, 30 repos", "Poorunder 4, 30 repos"]);
+    expect(shown()).toHaveLength(10);
+    fireEvent.click(screen.getByRole("button", { name: "Remove: Grouped by health" }));
+    expect(openGroups()).toEqual([]);
+    expect(shown()).toHaveLength(20);
+  });
+
+  it("shows every repo of a short view in its groups", () => {
+    render(<Table repos={manyScored.slice(0, 28)} />);
+    expect(shown()).toHaveLength(28);
+  });
+
+  it("opens flat without scores, and doesn't regroup the rows when the first scores arrive", () => {
+    const unscored = [repo("a", { stars: 2 }), repo("b", { stars: 1 })];
+    const { rerender } = render(<Table repos={unscored} />);
+    expect(openGroups()).toEqual([]);
+    rerender(<Table repos={unscored.map((one) => ({ ...one, health_score: 9 }))} />);
+    expect(openGroups()).toEqual([]);
+  });
+
   it("groups by health with colored headings and folds a group", () => {
     render(<Table repos={[repo("good", { health_score: 9 }), repo("bad", { health_score: 1 }), repo("new")]} params={{ group: "health" }} />);
     const headings = screen.getAllByRole("button", { expanded: true }).map((button) => button.textContent);

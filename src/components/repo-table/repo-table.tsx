@@ -20,6 +20,8 @@ import { ViewMenu } from "./view-menu";
 
 const PAGE_SIZE = 20;
 const GROUP_PREVIEW = 5;
+/** A view this short shows its groups whole, so a small List or a search hides nothing. */
+const SHORT_VIEW = 50;
 const WIDTHS: Record<string, number> = { health_score: 112, stars: 108, language: 132, pushed_at: 124, starred_at: 116, lists: 170, topics: 150, forks: 104, usefulness_rating: 108 };
 const NAME_MIN_WIDTH = 280;
 const EDGE_WIDTH = 44;
@@ -36,6 +38,18 @@ function keptHidden(): string[] {
   }
 }
 
+/**
+ * Health is the grouping until someone picks another, once most repos have a score. That is settled when the repos
+ * first load, so a first scoring run never regroups the rows someone is reading.
+ */
+function useGroup(repos: Repo[], chosen: ViewState["group"]): string | null {
+  const [mostScored, setMostScored] = useState<boolean | null>(null);
+  const scored = repos.filter((repo) => repo.health_score !== null).length;
+  if (mostScored === null && repos.length > 0) setMostScored(scored * 2 >= repos.length);
+  if (chosen !== undefined) return chosen;
+  return mostScored && scored > 0 ? HEALTH : null;
+}
+
 interface RepoTableProps {
   repos: Repo[];
   fields: Field[];
@@ -46,7 +60,9 @@ interface RepoTableProps {
   renderBulkActions: (repos: Repo[], clear: () => void) => ReactNode;
 }
 
-export function RepoTable({ repos, fields, state, onStateChange, onOpen, renderActions, renderBulkActions }: RepoTableProps) {
+export function RepoTable({ repos, fields, state: chosen, onStateChange, onOpen, renderActions, renderBulkActions }: RepoTableProps) {
+  const group = useGroup(repos, chosen.group);
+  const state = useMemo(() => ({ ...chosen, group }), [chosen, group]);
   const isDesktop = useIsDesktop();
   const [hidden, setHidden] = useState(keptHidden);
   const [selected, setSelected] = useState<ReadonlySet<string>>(new Set());
@@ -55,8 +71,8 @@ export function RepoTable({ repos, fields, state, onStateChange, onOpen, renderA
   useEffect(() => void loadColumnPanel(), []);
 
   const context = useMemo(
-    () => ({ repos, fields, state, change: (patch: Partial<ViewState>) => onStateChange({ ...state, page: 0, ...patch }) }),
-    [repos, fields, state, onStateChange],
+    () => ({ repos, fields, state, change: (patch: Partial<ViewState>) => onStateChange({ ...chosen, page: 0, ...patch }) }),
+    [repos, fields, state, chosen, onStateChange],
   );
 
   const rows = useMemo(() => sortRepos(filterRepos(placed, fields, state), fields, state.sort), [placed, fields, state]);
@@ -133,9 +149,11 @@ interface BodyProps {
   renderActions: (repo: Repo) => ReactNode;
 }
 
-function useGroupFolds() {
+function useGroupFolds(groups: RepoGroup[] | null) {
   const [closed, setClosed] = useState<ReadonlySet<string>>(new Set());
   const [whole, setWhole] = useState<ReadonlySet<string>>(new Set());
+  const short = (groups ?? []).reduce((total, group) => total + group.repos.length, 0) <= SHORT_VIEW;
+  const isWhole = (group: RepoGroup) => short || whole.has(group.id) || group.repos.length <= GROUP_PREVIEW;
   const flip = (set: ReadonlySet<string>, id: string) => {
     const next = new Set(set);
     if (!next.delete(id)) next.add(id);
@@ -144,8 +162,8 @@ function useGroupFolds() {
   return {
     isOpen: (group: RepoGroup) => !closed.has(group.id),
     toggleOpen: (group: RepoGroup) => setClosed(flip(closed, group.id)),
-    rowsOf: (group: RepoGroup) => (closed.has(group.id) ? [] : whole.has(group.id) ? group.repos : group.repos.slice(0, GROUP_PREVIEW)),
-    hasMore: (group: RepoGroup) => !closed.has(group.id) && !whole.has(group.id) && group.repos.length > GROUP_PREVIEW,
+    rowsOf: (group: RepoGroup) => (closed.has(group.id) ? [] : isWhole(group) ? group.repos : group.repos.slice(0, GROUP_PREVIEW)),
+    hasMore: (group: RepoGroup) => !closed.has(group.id) && !isWhole(group),
     showAll: (group: RepoGroup) => setWhole(flip(whole, group.id)),
   };
 }
@@ -166,7 +184,7 @@ function GroupHeading({ group, open, onToggle }: { group: RepoGroup; open: boole
 }
 
 function DesktopTable({ columns, groups, pageRows, live, selected, toggle, onOpen, renderActions }: BodyProps & { columns: Field[] }) {
-  const folds = useGroupFolds();
+  const folds = useGroupFolds(groups);
   const shownIds = [...new Set((groups ? groups.flatMap(folds.rowsOf) : pageRows).map((repo) => repo.id))];
   const allShown = shownIds.length > 0 && shownIds.every((id) => selected.has(id));
   const span = columns.length + 2;
@@ -290,7 +308,7 @@ function ScoringLine() {
 }
 
 function PhoneList({ groups, pageRows, live, selected, selecting, toggle, onOpen, renderActions }: BodyProps) {
-  const folds = useGroupFolds();
+  const folds = useGroupFolds(groups);
 
   const row = (placed: Repo) => {
     const repo = live(placed);

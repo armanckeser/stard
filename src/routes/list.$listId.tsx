@@ -173,6 +173,7 @@ function ListDetailPage() {
       </div>
 
       <RepoTable
+        key={listId}
         repos={repos}
         fields={FIELDS}
         state={viewState}
