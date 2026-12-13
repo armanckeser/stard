@@ -22,6 +22,11 @@ describe("the fill's SQL", () => {
       ["troy-barnes/blanket-fort", facts[1], 2],
     ]);
   });
+
+  // Regression guarded: one description of 65,000 Chinese characters stopped the fill for four days.
+  it("stays under D1's 100 KB a statement when a description is huge", () => {
+    expect(Buffer.byteLength(keepFactsSql([node("greendale/manifesto", "星".repeat(65_000))], 1))).toBeLessThan(100_000);
+  });
 });
 
 describe("what the fill reads", () => {

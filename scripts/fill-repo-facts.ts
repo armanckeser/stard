@@ -23,11 +23,15 @@ const MOST_STARRED = 1000;
 // Ten queries of four side by side, then the next ten.
 const PER_ROUND = 40;
 
+// D1 refuses a statement over 100 KB, and with it the whole file. A few repos have descriptions of 60,000 characters.
+const LONGEST_DESCRIPTION = 10_000;
+const shortened = (node: FactsNode): FactsNode => ({ ...node, description: node.description && [...node.description].slice(0, LONGEST_DESCRIPTION).join("") });
+
 const sqlText = (text: string) => `'${text.replaceAll("'", "''")}'`;
 
 /** KEEP_FACTS for each of `nodes`, as SQL statements for `wrangler d1 execute --file`. */
 export function keepFactsSql(nodes: FactsNode[], readAt: number): string {
-  return nodes.map((node) => `${KEEP_FACTS.replace("?, ?, ?", `${sqlText(node.nameWithOwner.toLowerCase())}, ${sqlText(JSON.stringify(node))}, ${readAt}`)};`).join("\n");
+  return nodes.map((node) => `${KEEP_FACTS.replace("?, ?, ?", `${sqlText(node.nameWithOwner.toLowerCase())}, ${sqlText(JSON.stringify(shortened(node)))}, ${readAt}`)};`).join("\n");
 }
 
 /** What to read, in order: kept rows older than `readAgainBefore`, oldest first, then `starred` not kept yet. */
