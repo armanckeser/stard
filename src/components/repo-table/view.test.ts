@@ -85,7 +85,7 @@ describe("grouping", () => {
 describe("the page's address", () => {
   it("gives back every kind of filter it wrote", () => {
     const state = view({
-      sort: { field: "health_score", direction: "asc" }, group: "pushed_at", archived: "only", search: "cli", page: 2,
+      sort: { field: "health_score", direction: "asc" }, group: "pushed_at", archived: "only", search: "cli",
       filters: {
         health_score: { min: 4, max: 6.9 }, language: { op: "not", values: ["C++", "Go"] }, lists: { op: "empty", values: [] },
         topics: { op: "filled", values: [] }, starred_at: { op: "is", values: ["after:2026-11-10", "before:2026-12-01"] },

@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils";
 export const FOCUS = "outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
 export const POPUP = "rounded-lg border bg-popover text-popover-foreground shadow-md outline-none origin-(--transform-origin) transition-[opacity,scale] duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0 data-[presentation=popover]:data-starting-style:scale-95 data-[presentation=popover]:data-ending-style:scale-95 motion-reduce:transition-none";
 
+/** One line that scrolls sideways when full. A finger needs no scrollbar; a mouse does. */
+export const SCROLL_LINE = "overflow-x-auto overscroll-x-contain [scrollbar-width:none] pointer-fine:[scrollbar-width:thin]";
+
 export function Checkbox({ className, ...props }: ComponentProps<typeof CheckboxParts.Checkbox>) {
   return (
     <CheckboxParts.Checkbox
@@ -54,7 +57,7 @@ export function Panel({ trigger, label, align = "start", onClosed, children }: {
   );
 }
 
-/** Buttons side by side where one is on. */
+/** Buttons on one line where one is on. */
 export function Choice<T extends string>({ label, value, options, onChange }: {
   label: string;
   value: T | null;
@@ -62,18 +65,20 @@ export function Choice<T extends string>({ label, value, options, onChange }: {
   onChange: (value: T) => void;
 }) {
   return (
-    <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
-      {options.map((option) => (
-        <button
-          key={option.value}
-          type="button"
-          aria-pressed={option.value === value}
-          onClick={() => onChange(option.value)}
-          className={cn("h-8 flex-1 rounded-md border border-input px-2.5 whitespace-nowrap transition-colors hover:bg-muted aria-pressed:border-primary/50 aria-pressed:bg-primary/15 aria-pressed:text-primary pointer-coarse:h-11", FOCUS)}
-        >
-          {option.label}
-        </button>
-      ))}
+    <div>
+      <div role="group" aria-label={label} className={cn("-m-1 flex gap-1.5 p-1", SCROLL_LINE)}>
+        {options.map((option) => (
+          <button
+            key={option.value}
+            type="button"
+            aria-pressed={option.value === value}
+            onClick={() => onChange(option.value)}
+            className={cn("h-8 flex-1 shrink-0 rounded-md border border-input px-2.5 whitespace-nowrap transition-colors hover:bg-muted aria-pressed:border-primary/50 aria-pressed:bg-primary/15 aria-pressed:text-primary pointer-coarse:h-11", FOCUS)}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

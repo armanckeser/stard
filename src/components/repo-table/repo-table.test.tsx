@@ -125,7 +125,33 @@ describe("the stars table", () => {
     expect(shown()).toHaveLength(10);
     fireEvent.click(screen.getByRole("button", { name: "Remove: Grouped by health" }));
     expect(openGroups()).toEqual([]);
-    expect(shown()).toHaveLength(20);
+    expect(shown()).toHaveLength(60);
+  });
+
+  it("draws more rows as the end comes near, and starts over when the view changes", () => {
+    let nearEnd = () => {};
+    vi.stubGlobal("IntersectionObserver", class {
+      constructor(callback: (entries: { isIntersecting: boolean }[]) => void) { nearEnd = () => callback([{ isIntersecting: true }]); }
+      observe() {}
+      disconnect() {}
+    });
+    render(<Table repos={Array.from({ length: 130 }, (_, index) => repo(`r${index}`))} />);
+    expect(shown()).toHaveLength(60);
+    act(() => nearEnd());
+    expect(shown()).toHaveLength(120);
+    act(() => nearEnd());
+    expect(shown()).toHaveLength(130);
+    fireEvent.click(within(header("Stars")).getByText("Stars"));
+    expect(shown()).toHaveLength(60);
+  });
+
+  it("redraws only the row that was ticked", () => {
+    const renderActions = vi.fn(() => null);
+    const repos = [repo("a"), repo("b"), repo("c")];
+    render(<RepoTable repos={repos} fields={FIELDS} state={parseView({}, FIELDS)} onStateChange={() => {}} onOpen={() => {}} renderActions={renderActions} renderBulkActions={() => null} />);
+    renderActions.mockClear();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Select b" }));
+    expect(renderActions).toHaveBeenCalledTimes(1);
   });
 
   it("shows every repo of a short view in its groups", () => {

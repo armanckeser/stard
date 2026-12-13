@@ -114,7 +114,7 @@ function ListDetailPage() {
   );
 
   return (
-    <div className="space-y-6">
+    <div className="flex flex-col gap-3 md:h-full md:gap-6">
       <div className="flex items-start justify-between gap-3">
         {editing ? (
           <div className="mr-4 flex-1 space-y-2">
