@@ -39,22 +39,24 @@ export async function importFromGitHub(): Promise<ImportSummary> {
   return { stars: incoming.repos.length, lists: incoming.lists.length };
 }
 
-// The server spaces GitHub calls a second apart per 20 repos, so a chunk of 100
-// takes about 5s and progress moves at a readable pace.
-const HEALTH_CHUNK = 100;
+// One GitHub call's worth of repos, a second apart, so scores reach the table as they land.
+const HEALTH_CHUNK = 20;
+const HEALTH_SPACING_MS = 1000;
 
 export type HealthSummary = { scored: number; total: number };
 
-export async function scoreHealth(
+export async function scoreHealthLocally(
   which: "missing" | "all",
   onProgress: (summary: HealthSummary) => void,
 ): Promise<HealthSummary> {
   await repoCollection.preload();
-  const repos = repoCollection.toArray.filter(
-    (repo) => repo.node_id !== null && (which === "all" || repo.health_score === null),
-  );
+  // Most stars first, the table's own order, so the page on screen fills in before the rest.
+  const repos = repoCollection.toArray
+    .filter((repo) => repo.node_id !== null && (which === "all" || repo.health_score === null))
+    .sort((a, b) => b.stars - a.stars);
   const summary: HealthSummary = { scored: 0, total: repos.length };
   for (let start = 0; start < repos.length; start += HEALTH_CHUNK) {
+    if (start > 0) await new Promise((resolve) => setTimeout(resolve, HEALTH_SPACING_MS));
     const chunk = repos.slice(start, start + HEALTH_CHUNK);
     const idByNodeId = new Map(chunk.map((repo) => [repo.node_id!, repo.id]));
     const { scores } = await localApi.scoreHealth({

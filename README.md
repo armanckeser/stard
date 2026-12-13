@@ -186,7 +186,7 @@ The page has a card for your README, buttons to post it on X or Bluesky, and a l
 | **Private** | Your token never leaves your machine. No telemetry. Matches, team links and README cards use stard.armanckeser.com. |
 
 <p align="center">
-  <img src="img/lists.png" alt="A List called Run Your Server: 27 repos with language, stars, a health score per repo and topics" width="760" />
+  <img src="img/lists.png" alt="A List called Run Your Server: 28 repos with a health score, stars, language and last push for each" width="760" />
   <br><sub><b>Lists.</b> The same table inside a List, with a health score on every repo.</sub>
 </p>
 

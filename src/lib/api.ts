@@ -95,3 +95,25 @@ export async function apiRemoveRepoFromList(listId: string, repoId: string): Pro
   });
   return readResponse(response);
 }
+
+const HEALTH_POLL_MS = 1500;
+
+/** The server scores in the background, because thousands of repos take longer than a proxy holds a request open. */
+export async function apiRefreshHealth(
+  which: "missing" | "all",
+  onProgress: (summary: { scored: number; total: number }) => void,
+): Promise<{ scored: number; total: number }> {
+  const url = `${API_URL}/api/refresh-health`;
+  let job = await readResponse(await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ force: which === "all" }),
+  }));
+  while (job.status === "running") {
+    await new Promise((resolve) => setTimeout(resolve, HEALTH_POLL_MS));
+    job = await readResponse(await fetch(url));
+    onProgress({ scored: Number(job.scored), total: Number(job.total) });
+  }
+  if (job.status !== "done") throw new Error(String(job.error ?? "the server restarted"));
+  return { scored: Number(job.scored), total: Number(job.total) };
+}

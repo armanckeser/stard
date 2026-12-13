@@ -2,6 +2,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import {
   Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription,
 } from "@/components/ui/sheet";
+import { healthBand } from "@/lib/health-band";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -22,7 +23,7 @@ interface RepoDetailSheetProps {
 
 function HealthBar({ value, max = 10, label, detail }: { value: number; max?: number; label: string; detail?: string }) {
   const percentage = (value / max) * 100;
-  const color = value >= 7 ? "bg-primary" : value >= 4 ? "bg-yellow-500" : "bg-destructive";
+  const color = healthBand(value).color;
 
   return (
     <div>
@@ -189,7 +190,7 @@ export function RepoDetailSheet({ repo, lists, listItems, open, onOpenChange }: 
                 <div className="flex items-center gap-3 mb-4">
                   <div className="flex-1 h-2.5 bg-muted rounded-full overflow-hidden">
                     <div
-                      className={`h-full rounded-full ${repo.health_score >= 7 ? "bg-primary" : repo.health_score >= 4 ? "bg-yellow-500" : "bg-destructive"}`}
+                      className={`h-full rounded-full ${healthBand(repo.health_score).color}`}
                       style={{ width: `${(repo.health_score / 10) * 100}%` }}
                     />
                   </div>

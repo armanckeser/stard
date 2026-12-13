@@ -189,6 +189,31 @@ describe("renaming and deleting a List", () => {
   });
 });
 
+describe("health scores", () => {
+  test("refreshHealth_scores_the_repos_at_the_top_of_the_table_first", async () => {
+    const { call, rows } = await setUp();
+    expect(await call("POST", "/api/refresh-health?wait=1")).toEqual({ status: 200, json: { status: "done", scored: 5, total: 5 } });
+    const scored = await rows("SELECT stars FROM repos ORDER BY health_refreshed_at");
+    expect(scored.map((row) => row.stars)).toEqual(scored.map((row) => row.stars as number).sort((a, b) => b - a));
+  });
+
+  test("refreshHealth_scores_every_repo_again_when_forced", async () => {
+    const { call } = await setUp();
+    await call("POST", "/api/refresh-health?wait=1");
+    expect((await call("POST", "/api/refresh-health?wait=1")).json).toMatchObject({ scored: 0, total: 0 });
+    expect((await call("POST", "/api/refresh-health?wait=1", { force: true })).json).toMatchObject({ scored: 5, total: 5 });
+  });
+
+  test("refreshHealth_says_so_when_github_cannot_be_reached", async () => {
+    // Regression guarded: a failed batch was only logged, so an expired token looked like success.
+    const { fake, call } = await setUp();
+    await fake.close();
+    const { json } = await call("POST", "/api/refresh-health?wait=1");
+    expect(json).toMatchObject({ status: "error", scored: 0, total: 5 });
+    expect(json.error).toBeTruthy();
+  });
+});
+
 describe("unstarring", () => {
   test("unstar_removes_the_repo_on_github_and_here_when_github_accepts_it", async () => {
     const { fake, call, rows, repoId } = await setUp();
