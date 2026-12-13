@@ -19,7 +19,6 @@ export interface ViewState {
   filters: Record<string, Filter>;
   archived: "hide" | "show" | "only";
   search: string;
-  page: number;
 }
 
 export interface RepoGroup {
@@ -43,7 +42,7 @@ const DAY_MS = 86_400_000;
 const text = z.string().optional();
 const amount = z.coerce.number().optional();
 export const tableSearchSchema = z.object({
-  sort: text, group: text, search: text, page: amount, archived: text,
+  sort: text, group: text, search: text, archived: text,
   language: text, topics: text, lists: text, freshness: text, starred: text,
   healthMin: amount, healthMax: amount, starsMin: amount, starsMax: amount,
   forksMin: amount, forksMax: amount, ratingMin: amount, ratingMax: amount,
@@ -133,7 +132,6 @@ export function parseView(params: Params, fields: Field[]): ViewState {
     filters,
     archived: parseArchived(params.archived),
     search: params.search === undefined ? "" : String(params.search),
-    page: parseAmount(params.page) ?? 0,
   };
 }
 
@@ -156,7 +154,6 @@ export function serializeView(state: ViewState, fields: Field[]): Record<string,
   if (state.group === null) params.group = NO_GROUP;
   if (state.archived !== "hide") params.archived = ARCHIVED[state.archived];
   if (state.search) params.search = state.search;
-  if (state.page > 0) params.page = state.page;
   return params;
 }
 

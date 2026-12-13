@@ -8,7 +8,6 @@ interface RepoTableContext {
   repos: Repo[];
   fields: Field[];
   state: ViewState;
-  /** Any change but a page turn goes back to the first page. */
   change: (patch: Partial<ViewState>) => void;
 }
 
