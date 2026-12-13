@@ -1,40 +1,34 @@
-import type { ColumnDef } from "@tanstack/react-table";
 import type { ReactNode } from "react";
-import { Star, Eye } from "lucide-react";
+import { Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Repo } from "@/lib/collections";
-import { createSelectColumn } from "@/components/views/data-table";
+import { healthBand } from "@/lib/health-band";
+import { useScoringHealth } from "@/lib/score-health";
+import { cn } from "@/lib/utils";
+import { topicsOf, type Field } from "./fields";
 
-function HealthBadge({ score }: { score: number | null }) {
-  if (score == null)
-    return <span className="text-muted-foreground/40">&mdash;</span>;
-  const variant =
-    score >= 7 ? "default" : score >= 4 ? "secondary" : "destructive";
+const HEALTHY = "healthy";
+
+/** Only a score that needs a look gets a color: with one on every row, none would stand out. */
+export function HealthScore({ score }: { score: number | null }) {
+  const scoring = useScoringHealth();
+  if (score === null) {
+    return scoring
+      ? <span role="img" aria-label="Waiting for a score" className="inline-block h-2 w-6 rounded-full bg-muted" />
+      : <span title="No score" className="text-muted-foreground">–</span>;
+  }
+  const band = healthBand(score);
   return (
-    <Badge variant={variant} className="tabular-nums">
+    <span title={band.label} className="inline-flex items-center gap-1.5 tabular-nums">
+      {band.id !== HEALTHY && <span className={cn("size-2 rounded-full", band.color)} />}
       {score.toFixed(1)}
-    </Badge>
-  );
-}
-
-function RatingDisplay({ value }: { value: number | null }) {
-  if (!value) return null;
-  return (
-    <span className="flex gap-0.5">
-      {Array.from({ length: 5 }, (_, i) => (
-        <Star
-          key={i}
-          className={`h-3 w-3 ${i < value ? "fill-primary text-primary" : "text-muted-foreground/20"}`}
-        />
-      ))}
     </span>
   );
 }
 
-function relativeDate(dateString: string | null): string {
-  if (!dateString) return "";
-  const diff = Date.now() - new Date(dateString).getTime();
-  const days = Math.floor(diff / 86400000);
+function relativeDate(moment: string | null): string {
+  if (!moment) return "";
+  const days = Math.floor((Date.now() - new Date(moment).getTime()) / 86400000);
   if (days < 1) return "today";
   if (days < 30) return `${days}d ago`;
   const months = Math.floor(days / 30);
@@ -42,152 +36,51 @@ function relativeDate(dateString: string | null): string {
   return `${Math.floor(months / 12)}y ago`;
 }
 
-interface RepoColumnsOptions {
-  renderActions?: (repo: Repo) => ReactNode;
-  selectable?: boolean;
-  onPreview?: (repo: Repo) => void;
+function RepoName({ repo, onOpen }: { repo: Repo; onOpen: (repo: Repo) => void }) {
+  return (
+    <div className="relative min-w-0">
+      <div className="flex items-center gap-2">
+        <a href={repo.url} target="_blank" rel="noopener noreferrer" title={repo.full_name} className="truncate font-medium hover:underline">
+          {repo.full_name}
+        </a>
+        {repo.is_archived && <Badge variant="secondary">Archived</Badge>}
+      </div>
+      {repo.description && <p dir="auto" title={repo.description} className="truncate text-xs text-muted-foreground">{repo.description}</p>}
+      <button
+        type="button"
+        onClick={() => onOpen(repo)}
+        aria-label={`Open ${repo.full_name}`}
+        className="absolute top-1/2 right-0 h-7 -translate-y-1/2 rounded-md border bg-popover px-2.5 text-xs font-medium opacity-0 shadow-sm outline-none group-hover/row:opacity-100 hover:bg-muted focus-visible:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 pointer-coarse:opacity-100"
+      >
+        Open
+      </button>
+    </div>
+  );
 }
 
-export function createRepoColumns({
-  renderActions,
-  selectable = false,
-  onPreview,
-}: RepoColumnsOptions = {}): ColumnDef<Repo>[] {
-  const columns: ColumnDef<Repo>[] = [
-    ...(selectable ? [createSelectColumn<Repo>()] : []),
-    ...(onPreview
-      ? [
-          {
-            id: "preview",
-            header: "",
-            cell: ({ row }: { row: { original: Repo } }) => (
-              <button
-                type="button"
-                onClick={() => onPreview(row.original)}
-                className="p-1 rounded text-muted-foreground/50 hover:text-primary transition-colors"
-                aria-label="Preview details"
-              >
-                <Eye className="h-4 w-4" />
-              </button>
-            ),
-            enableHiding: false,
-          } satisfies ColumnDef<Repo>,
-        ]
-      : []),
-    {
-      accessorKey: "full_name",
-      header: "Repository",
-      size: 280,
-      cell: ({ row }) => (
-        <div className="max-w-[280px]">
-          <a
-            href={row.original.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-foreground hover:underline truncate block"
-          >
-            {row.original.full_name}
-          </a>
-          {row.original.description && (
-            <p className="truncate text-xs text-muted-foreground">
-              {row.original.description}
-            </p>
-          )}
-        </div>
-      ),
-    },
-    {
-      accessorKey: "language",
-      header: "Language",
-    },
-    {
-      accessorKey: "stars",
-      header: "Stars",
-      cell: ({ row }) => (
-        <span className="tabular-nums">
-          {row.original.stars.toLocaleString()}
-        </span>
-      ),
-    },
-    {
-      accessorKey: "forks",
-      header: "Forks",
-      cell: ({ row }) => (
-        <span className="tabular-nums">
-          {row.original.forks.toLocaleString()}
-        </span>
-      ),
-    },
-    {
-      accessorKey: "health_score",
-      header: "Health",
-      cell: ({ row }) => <HealthBadge score={row.original.health_score} />,
-    },
-    {
-      accessorKey: "usefulness_rating",
-      header: "Rating",
-      cell: ({ row }) => (
-        <RatingDisplay value={row.original.usefulness_rating} />
-      ),
-    },
-    {
-      accessorKey: "starred_at",
-      header: "Starred",
-      cell: ({ row }) => (
-        <span className="text-xs text-muted-foreground">
-          {relativeDate(row.original.starred_at)}
-        </span>
-      ),
-    },
-    {
-      accessorKey: "pushed_at",
-      header: "Last Push",
-      cell: ({ row }) => (
-        <span className="text-xs text-muted-foreground">
-          {relativeDate(row.original.pushed_at)}
-        </span>
-      ),
-    },
-    {
-      accessorKey: "topics",
-      header: "Topics",
-      size: 180,
-      cell: ({ row }) => {
-        const topics = row.original.topics?.split(",").filter(Boolean) ?? [];
-        if (topics.length === 0) return null;
-        return (
-          <div className="flex flex-wrap gap-1 max-w-[180px]">
-            {topics.slice(0, 2).map((topic) => (
-              <Badge key={topic} variant="outline" className="text-xs">
-                {topic.trim()}
-              </Badge>
-            ))}
-            {topics.length > 2 && (
-              <span className="text-xs text-muted-foreground">
-                +{topics.length - 2}
-              </span>
-            )}
-          </div>
-        );
-      },
-    },
-    {
-      accessorKey: "is_archived",
-      header: "Status",
-      cell: ({ row }) =>
-        row.original.is_archived ? (
-          <Badge variant="secondary">Archived</Badge>
-        ) : null,
-    },
-  ];
+function Several({ names }: { names: string[] }) {
+  return (
+    <span title={names.join(", ")} className="flex gap-1.5">
+      <span className="truncate">{names[0]}</span>
+      {names.length > 1 && <span className="text-muted-foreground">+{names.length - 1}</span>}
+    </span>
+  );
+}
 
-  if (renderActions) {
-    columns.push({
-      id: "actions",
-      header: "",
-      cell: ({ row }) => renderActions(row.original),
-    });
+const quiet = (content: ReactNode) => <span className="text-muted-foreground">{content}</span>;
+
+export function RepoCell({ field, repo, onOpen }: { field: Field; repo: Repo; onOpen: (repo: Repo) => void }) {
+  switch (field.id) {
+    case "full_name": return <RepoName repo={repo} onOpen={onOpen} />;
+    case "health_score": return <HealthScore score={repo.health_score} />;
+    case "topics": return <Several names={topicsOf(repo)} />;
+    case "usefulness_rating":
+      return repo.usefulness_rating
+        ? <span className="inline-flex items-center gap-1">{repo.usefulness_rating}<Star className="size-3 fill-primary text-primary" /></span>
+        : null;
   }
-
-  return columns;
+  if (field.kind === "date") return quiet(relativeDate(field.value(repo)));
+  if (field.kind === "set") return <Several names={field.values(repo).map(field.nameOf)} />;
+  if (field.kind === "number") return field.value(repo)?.toLocaleString();
+  return field.value(repo);
 }

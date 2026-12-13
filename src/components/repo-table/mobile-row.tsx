@@ -1,17 +1,18 @@
 import type { ReactNode } from "react";
 import { Star } from "lucide-react";
-import { Checkbox } from "@/components/ui/checkbox";
 import type { Repo } from "@/lib/collections";
-import type { MobileRowState } from "@/components/views/data-table";
+import { healthBand } from "@/lib/health-band";
 import { cn } from "@/lib/utils";
+import { Checkbox } from "./controls";
+
+export interface MobileRowState {
+  selected: boolean;
+  toggleSelected: () => void;
+  /** Something is selected, so a tap on the row toggles it instead of opening it. */
+  selecting: boolean;
+}
 
 const compact = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
-
-function healthTone(score: number) {
-  if (score >= 7) return "bg-primary";
-  if (score >= 4) return "bg-(--chart-amber)";
-  return "bg-destructive";
-}
 
 // One repo on a phone: the name and what it is first, the numbers in one quiet line under it.
 export function RepoMobileRow({
@@ -56,7 +57,7 @@ export function RepoMobileRow({
           </span>
           {repo.health_score != null && (
             <span className="flex items-center gap-1.5" title="Health">
-              <span className={cn("size-1.5 rounded-full", healthTone(repo.health_score))} />
+              <span className={cn("size-1.5 rounded-full", healthBand(repo.health_score).color)} />
               {repo.health_score.toFixed(1)}
             </span>
           )}

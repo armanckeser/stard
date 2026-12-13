@@ -1,10 +1,10 @@
 // Freshness buckets by days since the last push. Explore's chart and the table's
-// Freshness filter share these, so a bar's count matches the rows it opens.
+// Last push filter share these, so a bar's count matches the rows it opens.
 export const FRESHNESS_BUCKETS = [
-  { id: "active", label: "Active (<6mo)", maxDays: 180 },
-  { id: "aging", label: "Aging (6–12mo)", maxDays: 365 },
-  { id: "stale", label: "Stale (1–2yr)", maxDays: 730 },
-  { id: "dormant", label: "Dormant (>2yr)", maxDays: Infinity },
+  { id: "active", label: "Active (<6mo)", period: "Past 6 months", maxDays: 180 },
+  { id: "aging", label: "Aging (6–12mo)", period: "6 to 12 months ago", maxDays: 365 },
+  { id: "stale", label: "Stale (1–2yr)", period: "1 to 2 years ago", maxDays: 730 },
+  { id: "dormant", label: "Dormant (>2yr)", period: "Over 2 years ago", maxDays: Infinity },
 ] as const;
 
 export type FreshnessId = (typeof FRESHNESS_BUCKETS)[number]["id"];

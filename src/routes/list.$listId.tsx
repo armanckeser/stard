@@ -1,7 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useLiveQuery } from "@tanstack/react-db";
 import { useState, useMemo, useCallback } from "react";
-import { z } from "zod";
 import { Trash2, Pencil, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -14,43 +13,16 @@ import {
   repoCollection,
   type Repo,
 } from "@/lib/collections";
-import {
-  FilterProvider,
-  DataTable,
-  DataTableToolbar,
-  parseUrlToViewState,
-  serializeViewStateToUrl,
-  type ViewState,
-} from "@/components/views/data-table";
-import { createRepoColumns } from "@/components/repo-table/columns";
 import { RepoBulkActions } from "@/components/repo-table/bulk-actions";
-import { RepoMobileRow } from "@/components/repo-table/mobile-row";
-import { useIsDesktop } from "@/hooks/use-media-query";
-import {
-  buildRepoRegistry,
-  DEFAULT_SORT,
-  DEFAULT_GROUP_BY,
-  repoSearchFields,
-} from "@/components/repo-table/registry";
+import { repoFields } from "@/components/repo-table/fields";
+import { RepoTable } from "@/components/repo-table/repo-table";
+import { parseView, serializeView, tableSearchSchema, type ViewState } from "@/components/repo-table/view";
 
-const searchSchema = z.object({
-  sort: z.string().optional(),
-  group: z.string().optional(),
-  search: z.string().optional(),
-  page: z.coerce.number().optional(),
-  language: z.string().optional(),
-  archived: z.string().optional(),
-  healthMin: z.coerce.number().optional(),
-  healthMax: z.coerce.number().optional(),
-  starsMin: z.coerce.number().optional(),
-  starsMax: z.coerce.number().optional(),
-  topics: z.string().optional(),
-  freshness: z.string().optional(),
-});
+const FIELDS = repoFields();
 
 export const Route = createFileRoute("/list/$listId")({
   component: ListDetailPage,
-  validateSearch: searchSchema,
+  validateSearch: tableSearchSchema,
 });
 
 function ListDetailPage() {
@@ -74,7 +46,6 @@ function ListDetailPage() {
   const [editName, setEditName] = useState("");
   const [editDesc, setEditDesc] = useState("");
   const [detailRepo, setDetailRepo] = useState<Repo | null>(null);
-  const isDesktop = useIsDesktop();
 
   const list = (lists ?? []).find((l) => l.id === listId);
 
@@ -91,38 +62,10 @@ function ListDetailPage() {
     return map;
   }, [itemsInList]);
 
-  const { registry, sortDefinitions } = useMemo(
-    () => buildRepoRegistry(repos),
-    [repos],
-  );
-
-  const viewState = useMemo(
-    () =>
-      parseUrlToViewState<Repo, string>(
-        searchParams as Record<string, string | number | undefined>,
-        registry,
-        DEFAULT_SORT,
-        DEFAULT_GROUP_BY,
-      ),
-    [searchParams, registry],
-  );
-
+  const viewState = useMemo(() => parseView(searchParams, FIELDS), [searchParams]);
   const handleViewStateChange = useCallback(
-    (newState: ViewState<string>) => {
-      const params = serializeViewStateToUrl(
-        newState,
-        registry,
-        DEFAULT_SORT,
-        DEFAULT_GROUP_BY,
-      );
-      navigate({
-        to: "/list/$listId",
-        params: { listId },
-        search: params as Record<string, string>,
-        replace: true,
-      });
-    },
-    [navigate, listId, registry],
+    (next: ViewState) => navigate({ to: "/list/$listId", params: { listId }, search: serializeView(next, FIELDS), replace: true }),
+    [navigate, listId],
   );
 
   if (!list)
@@ -169,12 +112,6 @@ function ListDetailPage() {
       <RepoActions.Unstar repo={repo} />
     </RepoActions>
   );
-
-  const columns = createRepoColumns({
-    selectable: true,
-    onPreview: (repo) => setDetailRepo(repo),
-    renderActions,
-  });
 
   return (
     <div className="space-y-6">
@@ -235,35 +172,23 @@ function ListDetailPage() {
         )}
       </div>
 
-      <FilterProvider<Repo, string>
-        items={repos}
-        registry={registry}
-        sortDefinitions={sortDefinitions}
-        defaultSort={DEFAULT_SORT}
-        defaultGroupBy={DEFAULT_GROUP_BY}
-        viewState={viewState}
-        onViewStateChange={handleViewStateChange}
-        searchFields={repoSearchFields}
-      >
-        <DataTable
-          columns={columns}
-          getRowId={(repo) => repo.id}
-          toolbar={<DataTableToolbar />}
-          onRowClick={isDesktop ? undefined : setDetailRepo}
-          renderMobileRow={(repo, state) => (
-            <RepoMobileRow repo={repo} state={state} actions={renderActions(repo)} />
-          )}
-          renderBulkActions={(selectedRepos, clearSelection) => (
-            <RepoBulkActions
-              selectedRepos={selectedRepos}
-              lists={lists ?? []}
-              listItems={allListItems}
-              listId={listId}
-              clearSelection={clearSelection}
-            />
-          )}
-        />
-      </FilterProvider>
+      <RepoTable
+        repos={repos}
+        fields={FIELDS}
+        state={viewState}
+        onStateChange={handleViewStateChange}
+        onOpen={setDetailRepo}
+        renderActions={renderActions}
+        renderBulkActions={(selectedRepos, clearSelection) => (
+          <RepoBulkActions
+            selectedRepos={selectedRepos}
+            lists={lists ?? []}
+            listItems={allListItems}
+            listId={listId}
+            clearSelection={clearSelection}
+          />
+        )}
+      />
 
       <RepoDetailSheet
         repo={detailRepo}

@@ -1,0 +1,101 @@
+import type { ComponentProps, ReactNode } from "react";
+import { CheckIcon, ChevronLeft } from "lucide-react";
+import * as CheckboxParts from "@ui-sdk/react/checkbox";
+import * as PopoverParts from "@ui-sdk/react/popover";
+import { cn } from "@/lib/utils";
+
+// UI SDK's parts in this app's colors.
+
+export const FOCUS = "outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50";
+export const POPUP = "rounded-lg border bg-popover text-popover-foreground shadow-md outline-none origin-(--transform-origin) transition-[opacity,scale] duration-150 data-starting-style:opacity-0 data-ending-style:opacity-0 data-[presentation=popover]:data-starting-style:scale-95 data-[presentation=popover]:data-ending-style:scale-95 motion-reduce:transition-none";
+
+export function Checkbox({ className, ...props }: ComponentProps<typeof CheckboxParts.Checkbox>) {
+  return (
+    <CheckboxParts.Checkbox
+      className={cn(
+        "relative flex size-4 shrink-0 items-center justify-center rounded-[4px] border border-input bg-input/30 transition-colors after:absolute after:-inset-2 data-checked:border-primary data-checked:bg-primary data-checked:text-primary-foreground data-indeterminate:border-primary data-disabled:opacity-50",
+        FOCUS,
+        className,
+      )}
+      {...props}
+    >
+      <CheckboxParts.CheckboxIndicator>
+        <CheckIcon className="size-3.5" />
+      </CheckboxParts.CheckboxIndicator>
+    </CheckboxParts.Checkbox>
+  );
+}
+
+/** A popover beside its trigger, or a sheet from the bottom edge on a phone. */
+export function Panel({ trigger, label, align = "start", onClosed, children }: {
+  trigger: ComponentProps<typeof PopoverParts.PopoverTrigger>;
+  label: string;
+  align?: "start" | "end";
+  onClosed?: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <PopoverParts.Popover presentation="auto" onOpenChangeComplete={(open) => { if (!open) onClosed?.(); }}>
+      <PopoverParts.PopoverTrigger {...trigger} />
+      <PopoverParts.PopoverContent
+        aria-label={label}
+        align={align}
+        sideOffset={6}
+        collisionPadding={16}
+        className={cn(
+          POPUP,
+          "max-h-(--available-height) overflow-y-auto overscroll-contain p-3 text-left text-sm font-normal whitespace-normal",
+          "data-[presentation=popover]:w-72 data-[presentation=sheet]:w-full data-[presentation=sheet]:rounded-b-none data-[presentation=sheet]:p-4 data-[presentation=sheet]:pb-[calc(env(safe-area-inset-bottom,0px)+1.5rem)] [--sheet-backdrop:rgb(0_0_0/0.6)]",
+        )}
+      >
+        {children}
+      </PopoverParts.PopoverContent>
+    </PopoverParts.Popover>
+  );
+}
+
+/** Buttons side by side where one is on. */
+export function Choice<T extends string>({ label, value, options, onChange }: {
+  label: string;
+  value: T | null;
+  options: { value: T; label: string }[];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <div role="group" aria-label={label} className="flex flex-wrap gap-1.5">
+      {options.map((option) => (
+        <button
+          key={option.value}
+          type="button"
+          aria-pressed={option.value === value}
+          onClick={() => onChange(option.value)}
+          className={cn("h-8 flex-1 rounded-md border border-input px-2.5 whitespace-nowrap transition-colors hover:bg-muted aria-pressed:border-primary/50 aria-pressed:bg-primary/15 aria-pressed:text-primary pointer-coarse:h-11", FOCUS)}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function TextButton({ className, ...props }: ComponentProps<"button">) {
+  return <button type="button" className={cn("rounded-sm text-primary underline-offset-4 hover:underline", FOCUS, className)} {...props} />;
+}
+
+export function CheckRow({ checked, onChange, children }: { checked: boolean; onChange: (checked: boolean) => void; children: ReactNode }) {
+  return (
+    <label className="flex min-h-8 cursor-pointer items-center gap-2.5 rounded-md px-1 hover:bg-muted/50 pointer-coarse:min-h-11">
+      <Checkbox checked={checked} onCheckedChange={(next) => onChange(next === true)} />
+      {children}
+    </label>
+  );
+}
+
+export function BackTo({ title, onBack }: { title: string; onBack: () => void }) {
+  return (
+    <div className="flex items-center gap-1 pb-1 font-medium">
+      <button type="button" aria-label="Back" onClick={onBack} className={cn("flex size-8 items-center justify-center rounded-md hover:bg-muted pointer-coarse:size-11", FOCUS)}><ChevronLeft className="size-4" /></button>
+      {title}
+    </div>
+  );
+}

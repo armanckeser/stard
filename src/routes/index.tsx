@@ -5,7 +5,8 @@ import { z } from "zod";
 import { ChevronDown, Download } from "lucide-react";
 import { DEMO } from "@/lib/demo";
 import { APP_MODE } from "@/lib/mode";
-import { importFromGitHub, scoreHealth } from "@/lib/local-sync";
+import { importFromGitHub } from "@/lib/local-sync";
+import { scoreHealth, useScoringHealth } from "@/lib/score-health";
 import { DemoUserForm } from "@/components/demo-user-form";
 import { PlayFirst } from "@/components/play-first";
 import { AstralImportDialog } from "@/components/astral-import-dialog";
@@ -19,42 +20,15 @@ import {
   listItemCollection,
   type Repo,
 } from "@/lib/collections";
-import {
-  FilterProvider,
-  DataTable,
-  DataTableToolbar,
-  parseUrlToViewState,
-  serializeViewStateToUrl,
-  type ViewState,
-} from "@/components/views/data-table";
-import { createRepoColumns } from "@/components/repo-table/columns";
 import { RepoBulkActions } from "@/components/repo-table/bulk-actions";
-import { RepoMobileRow } from "@/components/repo-table/mobile-row";
-import { useIsDesktop } from "@/hooks/use-media-query";
 import { AgentTip, TokenTip } from "@/components/header-tips";
-import {
-  buildRepoRegistry,
-  DEFAULT_SORT,
-  DEFAULT_GROUP_BY,
-  repoSearchFields,
-} from "@/components/repo-table/registry";
+import { repoFields } from "@/components/repo-table/fields";
+import { RepoTable } from "@/components/repo-table/repo-table";
+import { parseView, serializeView, tableSearchSchema, type ViewState } from "@/components/repo-table/view";
 
-export const searchSchema = z.object({
+export const searchSchema = tableSearchSchema.extend({
   // Whose stars to show: read once by DemoUserForm when the page opens.
   user: z.string().optional(),
-  sort: z.string().optional(),
-  group: z.string().optional(),
-  search: z.string().optional(),
-  page: z.coerce.number().optional(),
-  language: z.string().optional(),
-  archived: z.string().optional(),
-  healthMin: z.coerce.number().optional(),
-  healthMax: z.coerce.number().optional(),
-  starsMin: z.coerce.number().optional(),
-  starsMax: z.coerce.number().optional(),
-  topics: z.string().optional(),
-  freshness: z.string().optional(),
-  lists: z.string().optional(),
 });
 
 // The demo's bare address opens on the hub (/hub), which leads to every tool. Only when a
@@ -105,10 +79,7 @@ async function importFromServer(setProgress: (text: string) => void) {
 async function importLocal(setProgress: (text: string) => void) {
   setProgress("Reading your stars and Lists from GitHub...");
   const { stars, lists } = await importFromGitHub();
-  const read = `Read ${stars} stars and ${lists} lists.`;
-  setProgress(read);
-  const health = await scoreHealth("missing", ({ scored, total }) => setProgress(`${read} Scoring health ${scored}/${total}...`));
-  if (health.total > 0) setProgress(`${read} Scored ${health.scored} repos.`);
+  setProgress(`Read ${stars} stars and ${lists} lists.`);
 }
 
 /** The stars table, at "/" and at /organize (routes/organize.tsx). */
@@ -130,10 +101,10 @@ export function AllStarsPage() {
 
   const [importing, setImporting] = useState(false);
   const [astralOpen, setAstralOpen] = useState(false);
+  const scoring = useScoringHealth();
   const [progress, setProgress] = useState("");
   const [needsToken, setNeedsToken] = useState(false);
   const [detailRepo, setDetailRepo] = useState<Repo | null>(null);
-  const isDesktop = useIsDesktop();
 
   const allRepos = useMemo(() => repos ?? [], [repos]);
 
@@ -147,33 +118,11 @@ export function AllStarsPage() {
     return map;
   }, [listItems]);
 
-  const { registry, sortDefinitions } = useMemo(
-    () => buildRepoRegistry(allRepos, { lists: lists ?? [], listIdsByRepo }),
-    [allRepos, lists, listIdsByRepo],
-  );
-
-  const viewState = useMemo(
-    () =>
-      parseUrlToViewState<Repo, string>(
-        searchParams as Record<string, string | number | undefined>,
-        registry,
-        DEFAULT_SORT,
-        DEFAULT_GROUP_BY,
-      ),
-    [searchParams, registry],
-  );
-
+  const fields = useMemo(() => repoFields({ lists: lists ?? [], listIdsByRepo }), [lists, listIdsByRepo]);
+  const viewState = useMemo(() => parseView(searchParams, fields), [searchParams, fields]);
   const handleViewStateChange = useCallback(
-    (newState: ViewState<string>) => {
-      const params = serializeViewStateToUrl(
-        newState,
-        registry,
-        DEFAULT_SORT,
-        DEFAULT_GROUP_BY,
-      );
-      navigate({ to: ".", search: params as Record<string, string>, replace: true });
-    },
-    [navigate, registry],
+    (next: ViewState) => navigate({ to: ".", search: serializeView(next, fields), replace: true }),
+    [navigate, fields],
   );
 
   async function handleImport() {
@@ -190,9 +139,11 @@ export function AllStarsPage() {
       setProgress(
         `Error: ${error instanceof Error ? error.message : "Unknown"}`,
       );
+      return;
     } finally {
       setImporting(false);
     }
+    await scoreHealth("missing").catch((error: Error) => setProgress(`Your stars are in, but scoring their health stopped: ${error.message}`));
   }
 
   // The npx build opens already up to date: it reads GitHub once per launch.
@@ -219,16 +170,6 @@ export function AllStarsPage() {
       </RepoActions>
     ),
     [lists, listItems],
-  );
-
-  const columns = useMemo(
-    () =>
-      createRepoColumns({
-        selectable: true,
-        onPreview: (repo) => setDetailRepo(repo),
-        renderActions,
-      }),
-    [renderActions],
   );
 
   return (
@@ -265,7 +206,7 @@ export function AllStarsPage() {
             <AgentTip />
             <TokenTip />
             <DropdownMenu>
-              <DropdownMenuTrigger render={<Button disabled={importing} />}>
+              <DropdownMenuTrigger render={<Button disabled={importing || scoring} />}>
                 <Download className="mr-2 h-4 w-4" />
                 {importing ? "Importing..." : "Import Stars"}
                 <ChevronDown className="ml-1 h-4 w-4" />
@@ -288,34 +229,22 @@ export function AllStarsPage() {
         )}
       </div>
 
-      <FilterProvider<Repo, string>
-        items={allRepos}
-        registry={registry}
-        sortDefinitions={sortDefinitions}
-        defaultSort={DEFAULT_SORT}
-        defaultGroupBy={DEFAULT_GROUP_BY}
-        viewState={viewState}
-        onViewStateChange={handleViewStateChange}
-        searchFields={repoSearchFields}
-      >
-        <DataTable
-          columns={columns}
-          getRowId={(repo) => repo.id}
-          toolbar={<DataTableToolbar />}
-          onRowClick={isDesktop ? undefined : setDetailRepo}
-          renderMobileRow={(repo, state) => (
-            <RepoMobileRow repo={repo} state={state} actions={renderActions(repo)} />
-          )}
-          renderBulkActions={(selectedRepos, clearSelection) => (
-            <RepoBulkActions
-              selectedRepos={selectedRepos}
-              lists={lists ?? []}
-              listItems={listItems ?? []}
-              clearSelection={clearSelection}
-            />
-          )}
-        />
-      </FilterProvider>
+      <RepoTable
+        repos={allRepos}
+        fields={fields}
+        state={viewState}
+        onStateChange={handleViewStateChange}
+        onOpen={setDetailRepo}
+        renderActions={renderActions}
+        renderBulkActions={(selectedRepos, clearSelection) => (
+          <RepoBulkActions
+            selectedRepos={selectedRepos}
+            lists={lists ?? []}
+            listItems={listItems ?? []}
+            clearSelection={clearSelection}
+          />
+        )}
+      />
 
       <RepoDetailSheet
         repo={detailRepo}

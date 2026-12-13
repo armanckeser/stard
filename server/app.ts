@@ -306,63 +306,76 @@ export function createApp(options: AppOptions): Hono {
     });
   }
 
+  interface HealthJob {
+    status: "running" | "done" | "error";
+    scored: number;
+    total: number;
+    error?: string;
+  }
+
+  // Scoring runs like the import: POST starts it, GET says how far it is, and scores reach the UI through Electric.
+  let healthJob: HealthJob | null = null;
+
+  const HEALTH_BATCH = 20;
+  // GitHub drops a batch now and then; this many means the token or the rate limit is the problem.
+  const MAX_FAILED_HEALTH_BATCHES = 3;
+
+  async function runHealthScoring(github: GitHubClient, forceAll: boolean, job: HealthJob) {
+    const failures: string[] = [];
+    try {
+      const { rows: repos } = await pool.query(
+        `SELECT id, node_id, stars, health_refreshed_at FROM repos
+         WHERE node_id IS NOT NULL ${forceAll ? "" : "AND health_score IS NULL"} ORDER BY stars DESC`,
+      );
+      job.total = repos.length;
+
+      for (let i = 0; i < repos.length && failures.length < MAX_FAILED_HEALTH_BATCHES; i += HEALTH_BATCH) {
+        const batch = repos.slice(i, i + HEALTH_BATCH);
+        if (i > 0) await new Promise((resolve) => setTimeout(resolve, 1000));
+
+        let nodes;
+        try {
+          nodes = (await fetchHealthNodes(github, batch.map((repo) => repo.node_id as string))).nodes ?? [];
+        } catch (error) {
+          failures.push(error instanceof Error ? error.message : String(error));
+          console.warn(`Health batch ${i / HEALTH_BATCH + 1} failed: ${failures[failures.length - 1]}`);
+          continue;
+        }
+        for (const [index, repo] of batch.entries()) {
+          const node = nodes[index];
+          if (!node?.id) continue;
+          const lastRefresh = repo.health_refreshed_at ? new Date(repo.health_refreshed_at) : null;
+          const daysSinceLastRefresh = lastRefresh ? (Date.now() - lastRefresh.getTime()) / 86400000 : null;
+          const { score, data } = computeHealthScore(node, repo.stars, daysSinceLastRefresh);
+          await pool.query(
+            `UPDATE repos SET health_score = $1, health_data = $2, health_refreshed_at = NOW(),
+             is_archived = $3, stars = $4 WHERE id = $5`,
+            [score, JSON.stringify(data), node.isArchived ?? false, node.stargazerCount, repo.id],
+          );
+          job.scored++;
+        }
+      }
+    } catch (error) {
+      failures.push(error instanceof Error ? error.message : String(error));
+    }
+    job.error = failures[0];
+    job.status = failures.length ? "error" : "done";
+  }
+
   app.post("/api/refresh-health", async (c) => {
     const body = await c.req.json().catch(() => ({}));
     const token = resolveGitHubToken(body);
     if (!token) return c.json(NO_TOKEN, 400);
 
-    const github = createGitHubClient(token, options.githubApiUrl);
-    const client = await pool.connect();
-    try {
-      const forceAll = body.force === true;
-      const query = forceAll
-        ? "SELECT id, node_id, stars, health_refreshed_at FROM repos WHERE node_id IS NOT NULL ORDER BY full_name"
-        : "SELECT id, node_id, stars, health_refreshed_at FROM repos WHERE node_id IS NOT NULL AND health_score IS NULL ORDER BY full_name";
-      const { rows: repos } = await client.query(query);
-
-      let scored = 0;
-      const batchSize = 20;
-
-      for (let i = 0; i < repos.length; i += batchSize) {
-        const batch = repos.slice(i, i + batchSize);
-        const nodeIds = batch.map((r) => r.node_id as string);
-
-        if (i > 0) await new Promise((resolve) => setTimeout(resolve, 1000));
-
-        let nodes;
-        try {
-          nodes = (await fetchHealthNodes(github, nodeIds)).nodes ?? [];
-        } catch (error) {
-          console.warn(`Health batch ${i / batchSize + 1} failed: ${error instanceof Error ? error.message : error}`);
-          continue;
-        }
-        for (let j = 0; j < batch.length; j++) {
-          const node = nodes[j];
-          const dbRepo = batch[j];
-
-          if (!node || !node.id) {
-            continue;
-          }
-
-          const lastRefresh = dbRepo.health_refreshed_at ? new Date(dbRepo.health_refreshed_at) : null;
-          const daysSinceLastRefresh = lastRefresh ? (Date.now() - lastRefresh.getTime()) / 86400000 : null;
-
-          const { score, data } = computeHealthScore(node, dbRepo.stars, daysSinceLastRefresh);
-
-          await client.query(
-            `UPDATE repos SET health_score = $1, health_data = $2, health_refreshed_at = NOW(),
-             is_archived = $3, stars = $4 WHERE id = $5`,
-            [score, JSON.stringify(data), node.isArchived ?? false, node.stargazerCount, dbRepo.id],
-          );
-          scored++;
-        }
-      }
-
-      return c.json({ scored, total: repos.length });
-    } finally {
-      client.release();
+    if (healthJob?.status !== "running") {
+      healthJob = { status: "running", scored: 0, total: 0 };
+      const run = runHealthScoring(createGitHubClient(token, options.githubApiUrl), body.force === true, healthJob);
+      if (c.req.query("wait")) await run;
     }
+    return c.json(healthJob, healthJob.status === "running" ? 202 : 200);
   });
+
+  app.get("/api/refresh-health", (c) => c.json(healthJob ?? { status: "idle" }));
 
   app.post("/api/lists/create", async (c) => {
     const body = await c.req.json();
