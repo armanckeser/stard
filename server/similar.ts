@@ -91,6 +91,8 @@ const STOPWORDS = new Set([
   "then", "these", "those", "very", "well", "want", "need", "needs", "please", "note", "help",
   "docs", "documentation", "license", "contributing", "contributors", "release", "releases",
   "version", "download", "build", "github", "com", "www", "readme",
+  // A license in the description ("open sourced under GNU AGPLv3") says nothing about the job.
+  "gnu", "agpl", "agplv3", "gpl", "gplv2", "gplv3", "lgpl", "mit", "apache", "bsd", "mpl", "licensed", "sourced", "under",
 ]);
 
 export function parseTopics(topics: string | null): string[] {
@@ -111,6 +113,16 @@ function ownNames(source: SimilarSource): string[] {
 function mentionsOwnName(text: string, names: string[]): boolean {
   const lower = text.toLowerCase();
   return names.some((n) => new RegExp(`(^|[^a-z0-9])${n.replace(/[.]/g, "\\.")}([^a-z0-9]|$)`).test(lower));
+}
+
+// "Compatible with platforms such as MinIO and Ceph", "a MinIO alternative": the
+// description names the source as a peer, so the repo stands beside it.
+function namesAsPeer(text: string, names: string[]): boolean {
+  return names.some((name) => {
+    const n = `${name.replace(/[.]/g, "\\.")}(?![a-z0-9])`;
+    const peer = `(alternatives?|replacements?|successor) (to|for|of) ([\\w.-]+,? ){0,3}${n}|${n} (alternative|replacement)|(compatible|coexist\\w*)\\b.* ${n}`;
+    return new RegExp(peer).test(text.toLowerCase());
+  });
 }
 
 function hasWord(words: string[], part: string): number {
@@ -220,9 +232,11 @@ export function buildQueries(source: SimilarSource): Query[] {
   const topics = specificTopics(source);
   const names = ownNames(source);
   const topicWords = new Set(topics.flatMap((t) => t.split("-")));
+  // MinIO says "object store" and tags itself "objectstorage".
+  const opensTopic = (w: string) => w.length >= 5 && parseTopics(source.topics).some((t) => t.startsWith(w));
   // Words the topics also use say the most; the rest keep keyWords' order.
   const words = keyWords(source)
-    .map((w, i) => ({ w, rank: (topicWords.has(w) ? 0 : 10) + i }))
+    .map((w, i) => ({ w, rank: (topicWords.has(w) || opensTopic(w) ? 0 : 10) + i }))
     .sort((a, b) => a.rank - b.rank)
     .map(({ w }) => w)
     .slice(0, 2); // every word must match, so a third one mostly loses good results
@@ -275,7 +289,13 @@ export function rankSimilar(
     const wordOverlap = sourceWords.size > 0 ? overlap(words, sourceWords) / Math.sqrt(sourceWords.size * Math.max(1, words.length)) : 0;
     const days = item.pushed_at ? (now - Date.parse(item.pushed_at)) / DAY_MS : Infinity;
     // "fzf.vim", "vaultwarden-backup", "A python library for vaultwarden": built on it, not instead of it.
-    const addOn = mentionsOwnName(`${item.full_name.split("/")[1]} ${item.description ?? ""}`, names);
+    // The very same name on a repo that is no GitHub fork is a continuation (gtsteffaniak/filebrowser).
+    const name = item.full_name.split("/")[1];
+    const description = item.description ?? "";
+    const sameName = name.toLowerCase() === names[0];
+    const addOn =
+      (!sameName && mentionsOwnName(name, names)) ||
+      (mentionsOwnName(description, names) && !namesAsPeer(description, names));
     // Lists of links and personal setups match every topic and replace nothing.
     const roundup = LIST_NAME.test(item.full_name.split("/")[1]) || LIST_DESCRIPTION.test(item.description ?? "");
 
@@ -288,7 +308,7 @@ export function rankSimilar(
       1.0 * (hits - 1) +
       // Its README names the source and its description doesn't: likely a comparison.
       (comparesItself ? 1.5 : 0) +
-      (source.language && item.language === source.language ? 0.5 : 0) +
+      (source.language && item.language === source.language ? (sameName ? 2.5 : 0.5) : 0) +
       2.0 * (Math.log10(item.stargazers_count + 1) / Math.log10(maxStars + 1)) -
 
       (days > 730 ? 1.0 : days > 365 ? 0.4 : 0);

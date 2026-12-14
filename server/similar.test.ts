@@ -49,6 +49,27 @@ describe("buildQueries", () => {
 });
 
 describe("findSimilar", () => {
+  it("keeps a continuation under the same name and drops add-ons", async () => {
+    const source = { full_name: "old/filebrowser", description: "A web file browser", language: "Go", topics: "file-browser", stars: 1000 };
+    const results = await findSimilar(source, async () => [
+      item("new/filebrowser", [], { description: "Web File Browser", language: "Go" }),
+      item("someone/filebrowser-docker", ["file-browser"], { description: "Docker image for a file browser" }),
+    ], NOW);
+    expect(results.map((r) => r.full_name)).toEqual(["new/filebrowser"]);
+  });
+
+  it("keeps a repo whose description names the source as a peer, and drops one built on it", async () => {
+    const source = { full_name: "minio/minio", description: "S3 compatible object store, open sourced under GNU AGPLv3 license", language: "Go", topics: "s3,objectstorage", stars: 60000 };
+    expect(buildQueries(source).some((q) => /agpl|gnu/.test(q.q))).toBe(false);
+    const results = await findSimilar(source, async () => [
+      item("rustfs/rustfs", ["s3", "objectstorage"], { description: "S3 object storage, coexists with platforms such as MinIO and Ceph" }),
+      item("someone/stash", ["s3", "objectstorage"], { description: "A MinIO alternative written in Rust" }),
+      item("someone/console", ["s3", "objectstorage"], { description: "Admin console for S3 servers such as MinIO" }),
+      item("helm/minio", ["s3", "objectstorage"], { description: "Helm chart for MinIO" }),
+    ], NOW);
+    expect(results.map((r) => r.full_name)).toEqual(["rustfs/rustfs", "someone/stash"]);
+  });
+
   it("ranks repos that share specific topics over popular ones that share broad topics", async () => {
     const results = await findSimilar(turndown, async (q) => !q.startsWith("topic:") ? [] : [
       item("big/popular", ["javascript", "browser"], { stargazers_count: 200_000, description: "A JavaScript framework" }),
