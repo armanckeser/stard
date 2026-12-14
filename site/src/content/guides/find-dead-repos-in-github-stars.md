@@ -9,6 +9,7 @@ blurb: "Archived repos, repos gone quiet, and a health score."
 h1: "Find the dead repos in your stars"
 lede: "Stars pile up for years, and a good share end up pointing at repos nobody maintains. Two commands with the <a href=\"https://cli.github.com/\">GitHub CLI</a> find most of them."
 more:
+  - ["/guides/find-alternative-to-archived-github-repo/", "replace an archived repo"]
   - ["/guides/organize-github-stars/", "organize your stars"]
   - ["/guides/export-github-stars/", "export your stars"]
   - ["/guides/github-star-lists-limit/", "the 32-List limit"]
