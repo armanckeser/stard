@@ -27,4 +27,15 @@ describe("alternatives lists", () => {
     expect(ran.match(/<article/g)).toHaveLength(5);
     expect(JSON.parse(page.jsonLd).numberOfItems).toBe(13);
   });
+
+  it("draws the tested MinIO page at the archived repo's URL, with the migration section and Ceph under Not tested", () => {
+    const page = alternativesPages().pages.find((entry) => entry.path === "/alternatives/repo/minio/minio/")!;
+    expect(page.title).toBe("MinIO alternatives tested: RustFS, SeaweedFS, Garage (2026)");
+    const [ran, rest] = page.html.split('id="not-tested"');
+    expect(ran.match(/<article/g)).toHaveLength(5);
+    expect(ran).toContain('id="moving-off-minio"');
+    expect(ran).toContain("<td data-label=\"Moving 3,000 files\">17.5 s</td>");
+    expect(rest.split("</ul>")[0].match(/<li>/g)).toHaveLength(1);
+    expect(rest).toContain("/repo/ceph/ceph");
+  });
 });

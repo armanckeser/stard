@@ -1,0 +1,1 @@
+{"identities":[{"name":"bench","credentials":[{"accessKey":"benchkey","secretKey":"benchsecret123"}],"actions":["Admin","Read","Write","List","Tagging"]}]}

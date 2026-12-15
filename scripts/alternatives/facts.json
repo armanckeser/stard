@@ -1,21 +1,21 @@
 {
- "fetchedAt": "2026-12-09T20:43:53.540Z",
+ "fetchedAt": "2026-12-15T00:43:15.168Z",
  "repos": {
   "AppFlowy-IO/AppFlowy": {
    "name": "AppFlowy-IO/AppFlowy",
    "description": "Bring projects, wikis, and teams together with AI. AppFlowy is the AI collaborative workspace where you achieve more without losing control of your data. The leading open source Notion alternative.",
-   "stars": 80187,
+   "stars": 80444,
    "archived": false,
-   "pushedAt": "2026-12-07T04:06:47Z",
+   "pushedAt": "2026-12-11T08:25:22Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.1,
    "signals": {
-    "commit_recency": 8.8,
-    "issue_resolution": 7.9,
+    "commit_recency": 8.7,
+    "issue_resolution": 8.4,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.8
+    "release_cadence": 8.7
    },
    "language": {
     "name": "Dart",
@@ -39,9 +39,9 @@
   "toeverything/AFFiNE": {
    "name": "toeverything/AFFiNE",
    "description": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use. ",
-   "stars": 82681,
+   "stars": 82911,
    "archived": false,
-   "pushedAt": "2026-12-09T20:39:41Z",
+   "pushedAt": "2026-12-14T23:56:56Z",
    "license": "Other",
    "spdx": null,
    "health": 9.7,
@@ -74,9 +74,9 @@
   "anyproto/anytype-ts": {
    "name": "anyproto/anytype-ts",
    "description": "Official Anytype client for MacOS, Linux, and Windows",
-   "stars": 9194,
+   "stars": 9209,
    "archived": false,
-   "pushedAt": "2026-12-07T11:52:08Z",
+   "pushedAt": "2026-12-14T17:53:32Z",
    "license": "Other",
    "spdx": null,
    "health": 9.2,
@@ -103,15 +103,15 @@
     206,
     71,
     24,
-    71
+    72
    ]
   },
   "outline/outline": {
    "name": "outline/outline",
    "description": "The fastest knowledge base for growing teams. Beautiful, realtime collaborative, feature packed, and markdown compatible.",
-   "stars": 41507,
+   "stars": 41569,
    "archived": false,
-   "pushedAt": "2026-12-09T06:56:06Z",
+   "pushedAt": "2026-12-14T23:39:29Z",
    "license": "Other",
    "spdx": null,
    "health": 10,
@@ -144,15 +144,15 @@
   "docmost/docmost": {
    "name": "docmost/docmost",
    "description": "Docmost is an open-source collaborative wiki and documentation software. It is an open-source alternative to Confluence and Notion.",
-   "stars": 22623,
+   "stars": 22658,
    "archived": false,
-   "pushedAt": "2026-12-09T16:57:03Z",
+   "pushedAt": "2026-12-14T22:20:49Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.7,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 8.4,
+    "issue_resolution": 8.5,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -179,9 +179,9 @@
   "jellyfin/jellyfin": {
    "name": "jellyfin/jellyfin",
    "description": "The Free Software Media System - Server Backend & API",
-   "stars": 60333,
+   "stars": 60516,
    "archived": false,
-   "pushedAt": "2026-12-09T16:45:06Z",
+   "pushedAt": "2026-12-11T16:31:35Z",
    "license": "GNU General Public License v2.0",
    "spdx": "GPL-2.0",
    "health": 9.7,
@@ -190,7 +190,7 @@
     "issue_resolution": 9.4,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.8
+    "release_cadence": 8.7
    },
    "language": {
     "name": "C#",
@@ -214,18 +214,18 @@
   "xbmc/xbmc": {
    "name": "xbmc/xbmc",
    "description": "Kodi is an award-winning free and open source home theater/media center software and entertainment hub for digital media. With its beautiful interface and powerful skinning engine, it's available for Android, BSD, Linux, macOS, iOS, tvOS and Windows.",
-   "stars": 21603,
+   "stars": 21626,
    "archived": false,
-   "pushedAt": "2026-12-09T16:01:27Z",
+   "pushedAt": "2026-12-15T00:33:10Z",
    "license": "GNU General Public License v2.0",
    "spdx": "GPL-2.0",
-   "health": 9.9,
+   "health": 9.7,
    "signals": {
     "commit_recency": 10,
     "issue_resolution": 9.4,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 10
+    "release_cadence": 9
    },
    "language": {
     "name": "C++",
@@ -243,15 +243,15 @@
     630,
     652,
     1014,
-    1093
+    1110
    ]
   },
   "navidrome/navidrome": {
    "name": "navidrome/navidrome",
    "description": "🎧 Your Personal Streaming Service ",
-   "stars": 25264,
+   "stars": 25356,
    "archived": false,
-   "pushedAt": "2026-12-09T19:43:15Z",
+   "pushedAt": "2026-12-14T13:05:05Z",
    "license": "GNU General Public License v3.0",
    "spdx": "GPL-3.0",
    "health": 9.9,
@@ -284,9 +284,9 @@
   "laurent22/joplin": {
    "name": "laurent22/joplin",
    "description": "Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS.",
-   "stars": 57536,
+   "stars": 57615,
    "archived": false,
-   "pushedAt": "2026-12-08T23:10:57Z",
+   "pushedAt": "2026-12-14T23:11:57Z",
    "license": "Other",
    "spdx": null,
    "health": 9.8,
@@ -319,15 +319,15 @@
   "TriliumNext/Trilium": {
    "name": "TriliumNext/Trilium",
    "description": "Build your personal knowledge base with Trilium Notes",
-   "stars": 39399,
+   "stars": 39480,
    "archived": false,
-   "pushedAt": "2026-12-09T20:29:58Z",
+   "pushedAt": "2026-12-15T00:09:59Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.8,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 9.1,
+    "issue_resolution": 9,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -345,23 +345,23 @@
     1306,
     1724,
     1864,
-    2272,
-    1968,
-    3800,
-    2133
+    2273,
+    1973,
+    3803,
+    2159
    ]
   },
   "siyuan-note/siyuan": {
    "name": "siyuan-note/siyuan",
    "description": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作",
-   "stars": 47621,
+   "stars": 47689,
    "archived": false,
-   "pushedAt": "2026-12-09T16:05:42Z",
+   "pushedAt": "2026-12-14T16:16:57Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
-   "health": 9.9,
+   "health": 10,
    "signals": {
-    "commit_recency": 9.6,
+    "commit_recency": 10,
     "issue_resolution": 10,
     "contributors": 10,
     "star_velocity": 10,
@@ -380,18 +380,18 @@
     412,
     1138,
     1766,
-    1409,
-    1898,
-    1815,
-    1101
+    1442,
+    1947,
+    1825,
+    1391
    ]
   },
   "usememos/memos": {
    "name": "usememos/memos",
    "description": "Memos is an open-source, self-hosted note-taking app that brings your everyday thoughts together in a personal timeline. Your data stays yours, and you choose what to keep private or share.",
-   "stars": 64990,
+   "stars": 65089,
    "archived": false,
-   "pushedAt": "2026-12-07T10:18:09Z",
+   "pushedAt": "2026-12-14T15:56:39Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 10,
@@ -403,8 +403,8 @@
     "release_cadence": 10
    },
    "language": {
-    "name": "TypeScript",
-    "color": "#3178c6"
+    "name": "Go",
+    "color": "#00ADD8"
    },
    "commits": [
     100,
@@ -424,14 +424,14 @@
   "standardnotes/app": {
    "name": "standardnotes/app",
    "description": "Think fearlessly with end-to-end encrypted notes and files. For issues, visit https://standardnotes.com/forum or https://standardnotes.com/help.",
-   "stars": 6756,
+   "stars": 6763,
    "archived": false,
    "pushedAt": "2026-12-05T04:16:42Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
-   "health": 9,
+   "health": 8.9,
    "signals": {
-    "commit_recency": 10,
+    "commit_recency": 9.7,
     "issue_resolution": 5,
     "contributors": 10,
     "star_velocity": 10,
@@ -459,9 +459,9 @@
   "bitwarden/server": {
    "name": "bitwarden/server",
    "description": "Bitwarden infrastructure/backend (API, database, Docker, etc).",
-   "stars": 20815,
+   "stars": 20842,
    "archived": false,
-   "pushedAt": "2026-12-09T20:17:11Z",
+   "pushedAt": "2026-12-15T00:17:51Z",
    "license": "Other",
    "spdx": null,
    "health": 9.9,
@@ -494,9 +494,9 @@
   "dani-garcia/vaultwarden": {
    "name": "dani-garcia/vaultwarden",
    "description": "Unofficial Bitwarden compatible server written in Rust, formerly known as bitwarden_rs",
-   "stars": 72349,
+   "stars": 72610,
    "archived": false,
-   "pushedAt": "2026-12-09T19:49:39Z",
+   "pushedAt": "2026-12-13T17:19:43Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.8,
@@ -505,7 +505,7 @@
     "issue_resolution": 10,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 9
+    "release_cadence": 8.8
    },
    "language": {
     "name": "Rust",
@@ -529,18 +529,18 @@
   "keepassxreboot/keepassxc": {
    "name": "keepassxreboot/keepassxc",
    "description": "KeePassXC is a cross-platform community-driven port of the Windows application “KeePass Password Safe”.",
-   "stars": 30498,
+   "stars": 30598,
    "archived": false,
-   "pushedAt": "2026-12-09T18:20:50Z",
+   "pushedAt": "2026-12-14T15:06:19Z",
    "license": "Other",
    "spdx": null,
-   "health": 9.6,
+   "health": 9.5,
    "signals": {
-    "commit_recency": 9.8,
+    "commit_recency": 9.6,
     "issue_resolution": 9.2,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.7
+    "release_cadence": 8.5
    },
    "language": {
     "name": "C++",
@@ -564,14 +564,14 @@
   "passbolt/passbolt_api": {
    "name": "passbolt/passbolt_api",
    "description": "Passbolt Community Edition (CE) API. The JSON API for the open source password manager for teams!",
-   "stars": 6269,
+   "stars": 6272,
    "archived": false,
-   "pushedAt": "2026-12-09T16:14:01Z",
+   "pushedAt": "2026-12-10T12:10:07Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
-   "health": 9.7,
+   "health": 9.9,
    "signals": {
-    "commit_recency": 9.2,
+    "commit_recency": 10,
     "issue_resolution": 9.6,
     "contributors": 10,
     "star_velocity": 10,
@@ -593,15 +593,15 @@
     185,
     276,
     132,
-    53
+    149
    ]
   },
   "mattermost/mattermost": {
    "name": "mattermost/mattermost",
    "description": "Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..",
-   "stars": 39837,
+   "stars": 39855,
    "archived": false,
-   "pushedAt": "2026-12-09T20:30:23Z",
+   "pushedAt": "2026-12-15T00:30:46Z",
    "license": "Other",
    "spdx": null,
    "health": 9.9,
@@ -633,10 +633,10 @@
   },
   "RocketChat/Rocket.Chat": {
    "name": "RocketChat/Rocket.Chat",
-   "description": "Interoperable by design. Governed by you. Open-source, secure platform for messaging, voice, video and governed AI, built for defense and government.",
-   "stars": 46562,
+   "description": "Open-source, secure collaboration for defense and government.",
+   "stars": 46580,
    "archived": false,
-   "pushedAt": "2026-12-09T20:41:27Z",
+   "pushedAt": "2026-12-15T00:32:11Z",
    "license": "Other",
    "spdx": null,
    "health": 9.7,
@@ -669,9 +669,9 @@
   "zulip/zulip": {
    "name": "zulip/zulip",
    "description": "Zulip server and web application. Open-source team chat that helps teams stay productive and focused.",
-   "stars": 26412,
+   "stars": 26447,
    "archived": false,
-   "pushedAt": "2026-12-09T12:04:19Z",
+   "pushedAt": "2026-12-14T12:23:50Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.8,
@@ -704,9 +704,9 @@
   "element-hq/element-web": {
    "name": "element-hq/element-web",
    "description": "A glossy Matrix collaboration client for the web.",
-   "stars": 13699,
+   "stars": 13706,
    "archived": false,
-   "pushedAt": "2026-12-09T19:00:25Z",
+   "pushedAt": "2026-12-14T23:41:02Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.7,
@@ -739,9 +739,9 @@
   "penpot/penpot": {
    "name": "penpot/penpot",
    "description": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
-   "stars": 63343,
+   "stars": 63474,
    "archived": false,
-   "pushedAt": "2026-12-09T17:57:38Z",
+   "pushedAt": "2026-12-14T21:39:45Z",
    "license": "Mozilla Public License 2.0",
    "spdx": "MPL-2.0",
    "health": 9.6,
@@ -774,9 +774,9 @@
   "GraphiteEditor/Graphite": {
    "name": "GraphiteEditor/Graphite",
    "description": "Community-built comprehensive 2D content creation appplication for graphic design, digital art, and interactive real-time motion graphics powered by a node-based procedural graphics engine",
-   "stars": 28180,
+   "stars": 28236,
    "archived": false,
-   "pushedAt": "2026-12-09T15:24:35Z",
+   "pushedAt": "2026-12-15T00:13:59Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 8.9,
@@ -785,7 +785,7 @@
     "issue_resolution": 7.9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 5.6
+    "release_cadence": 5.4
    },
    "language": {
     "name": "Rust",
@@ -809,18 +809,18 @@
   "excalidraw/excalidraw": {
    "name": "excalidraw/excalidraw",
    "description": "Virtual whiteboard for sketching hand-drawn like diagrams",
-   "stars": 137169,
+   "stars": 137424,
    "archived": false,
-   "pushedAt": "2026-12-09T20:26:51Z",
+   "pushedAt": "2026-12-14T21:15:56Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 8.2,
+   "health": 8.1,
    "signals": {
     "commit_recency": 10,
     "issue_resolution": 5.6,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 3.6
+    "release_cadence": 3.5
    },
    "language": {
     "name": "TypeScript",
@@ -844,9 +844,9 @@
   "activepieces/activepieces": {
    "name": "activepieces/activepieces",
    "description": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
-   "stars": 25975,
+   "stars": 26102,
    "archived": false,
-   "pushedAt": "2026-12-09T20:34:29Z",
+   "pushedAt": "2026-12-14T23:12:40Z",
    "license": "Other",
    "spdx": null,
    "health": 9.7,
@@ -879,9 +879,9 @@
   "n8n-io/n8n": {
    "name": "n8n-io/n8n",
    "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
-   "stars": 213581,
+   "stars": 214166,
    "archived": false,
-   "pushedAt": "2026-12-09T20:33:20Z",
+   "pushedAt": "2026-12-14T22:25:34Z",
    "license": "Other",
    "spdx": null,
    "health": 9.9,
@@ -914,9 +914,9 @@
   "windmill-labs/windmill": {
    "name": "windmill-labs/windmill",
    "description": "Code-first platform for workflows, apps and AI agents, on the fastest self-hostable orchestrator (benchmarked against Airflow, Prefect and Temporal). Business teams build with AI, engineers control what ships. Open-source alternative to Lovable, Retool and n8n.",
-   "stars": 19046,
+   "stars": 19105,
    "archived": false,
-   "pushedAt": "2026-12-09T19:11:41Z",
+   "pushedAt": "2026-12-15T00:41:49Z",
    "license": "Other",
    "spdx": null,
    "health": 9.3,
@@ -949,14 +949,14 @@
   "huginn/huginn": {
    "name": "huginn/huginn",
    "description": "Create agents that monitor and act on your behalf.  Your agents are standing by!",
-   "stars": 50748,
+   "stars": 50774,
    "archived": false,
-   "pushedAt": "2026-12-09T17:52:59Z",
+   "pushedAt": "2026-12-14T17:52:59Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 9.4,
+   "health": 9.5,
    "signals": {
-    "commit_recency": 9.7,
+    "commit_recency": 10,
     "issue_resolution": 7.3,
     "contributors": 10,
     "star_velocity": 10,
@@ -984,9 +984,9 @@
   "node-red/node-red": {
    "name": "node-red/node-red",
    "description": "Low-code programming for event-driven applications",
-   "stars": 23962,
+   "stars": 23976,
    "archived": false,
-   "pushedAt": "2026-12-08T11:04:01Z",
+   "pushedAt": "2026-12-14T17:51:02Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.8,
@@ -1012,16 +1012,16 @@
     46,
     7,
     45,
-    90,
-    109
+    94,
+    111
    ]
   },
   "nocodb/nocodb": {
    "name": "nocodb/nocodb",
    "description": "🔥 🔥 🔥 A Free & Self-hostable Airtable Alternative",
-   "stars": 65705,
+   "stars": 65743,
    "archived": false,
-   "pushedAt": "2026-12-09T20:04:06Z",
+   "pushedAt": "2026-12-14T15:43:45Z",
    "license": "Other",
    "spdx": null,
    "health": 9.9,
@@ -1054,15 +1054,15 @@
   "baserow/baserow": {
    "name": "baserow/baserow",
    "description": "Build databases, automations, apps & agents with AI — no code.  Open source platform available on cloud and self-hosted. GDPR, HIPAA, SOC 2 compliant. Best Airtable alternative.",
-   "stars": 6477,
+   "stars": 6559,
    "archived": false,
-   "pushedAt": "2026-12-09T19:20:36Z",
+   "pushedAt": "2026-12-14T23:27:31Z",
    "license": "Other",
    "spdx": null,
    "health": 9.5,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 7.7,
+    "issue_resolution": 7.6,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -1089,18 +1089,18 @@
   "apitable/apitable": {
    "name": "apitable/apitable",
    "description": "🚀🎉📚 APITable, an API-oriented low-code platform for building collaborative apps and better than all other Airtable open-source alternatives. ",
-   "stars": 15690,
+   "stars": 15691,
    "archived": false,
    "pushedAt": "2026-09-06T11:26:21Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 8.3,
    "signals": {
-    "commit_recency": 7.4,
+    "commit_recency": 7.3,
     "issue_resolution": 7.5,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 7.4
+    "release_cadence": 7.3
    },
    "language": {
     "name": "TypeScript",
@@ -1124,9 +1124,9 @@
   "gristlabs/grist-core": {
    "name": "gristlabs/grist-core",
    "description": "Grist is the evolution of spreadsheets.",
-   "stars": 12179,
+   "stars": 12202,
    "archived": false,
-   "pushedAt": "2026-12-09T20:40:55Z",
+   "pushedAt": "2026-12-14T15:54:50Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 8.9,
@@ -1159,9 +1159,9 @@
   "teableio/teable": {
    "name": "teableio/teable",
    "description": "✨ AI Spreadsheet for Business",
-   "stars": 22075,
+   "stars": 22097,
    "archived": false,
-   "pushedAt": "2026-12-09T13:00:58Z",
+   "pushedAt": "2026-12-14T14:45:46Z",
    "license": "Other",
    "spdx": null,
    "health": 9.6,
@@ -1194,18 +1194,18 @@
   "mathesar-foundation/mathesar": {
    "name": "mathesar-foundation/mathesar",
    "description": "An intuitive spreadsheet-like interface that lets users of all technical skill levels view, edit, query, and collaborate on Postgres data directly. 100% open source and self hosted, with native Postgres access control.",
-   "stars": 5197,
+   "stars": 5203,
    "archived": false,
-   "pushedAt": "2026-12-09T08:19:17Z",
+   "pushedAt": "2026-12-14T23:06:28Z",
    "license": "GNU General Public License v3.0",
    "spdx": "GPL-3.0",
-   "health": 9,
+   "health": 8.9,
    "signals": {
-    "commit_recency": 9.5,
+    "commit_recency": 9.4,
     "issue_resolution": 8.9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 5.6
+    "release_cadence": 5.5
    },
    "language": {
     "name": "TypeScript",
@@ -1229,9 +1229,9 @@
   "wekan/wekan": {
    "name": "wekan/wekan",
    "description": "FLOSS kanban, built with Meteor. Official Public Support at GitHub issues only. Official Private Pre-Paid Support at https://wekan.fi/commercial-support/ only. Translation PRs to imports/i18n/data/en.i18n.json, other translations at https://app.transifex.com/wekan/wekan . No telemetry.",
-   "stars": 21187,
+   "stars": 21190,
    "archived": false,
-   "pushedAt": "2026-12-09T18:25:45Z",
+   "pushedAt": "2026-12-14T23:53:39Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 10,
@@ -1264,9 +1264,9 @@
   "kanboard/kanboard": {
    "name": "kanboard/kanboard",
    "description": "Kanban project management software",
-   "stars": 10000,
+   "stars": 10011,
    "archived": false,
-   "pushedAt": "2026-12-08T04:16:42Z",
+   "pushedAt": "2026-12-14T05:00:27Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.9,
@@ -1299,18 +1299,18 @@
   "plankanban/planka": {
    "name": "plankanban/planka",
    "description": "Elegant open source project tracking. Self-hosted Kanban for teams — free Community edition, with PLANKA Pro for organisations.",
-   "stars": 12742,
+   "stars": 12753,
    "archived": false,
-   "pushedAt": "2026-12-09T17:11:01Z",
+   "pushedAt": "2026-12-13T21:25:28Z",
    "license": "Other",
    "spdx": null,
-   "health": 8.9,
+   "health": 8.8,
    "signals": {
-    "commit_recency": 9.1,
+    "commit_recency": 9,
     "issue_resolution": 6.5,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 9.1
+    "release_cadence": 8.9
    },
    "language": {
     "name": "JavaScript",
@@ -1334,15 +1334,15 @@
   "makeplane/plane": {
    "name": "makeplane/plane",
    "description": "🔥🔥🔥 Open-source Jira, Linear, Monday, and ClickUp alternative. Plane is a modern project management platform to manage tasks, sprints, docs, and triage.",
-   "stars": 64030,
+   "stars": 64238,
    "archived": false,
-   "pushedAt": "2026-12-09T18:05:42Z",
+   "pushedAt": "2026-12-14T16:51:32Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
-   "health": 9.2,
+   "health": 9.3,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 6.2,
+    "issue_resolution": 6.3,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -1369,9 +1369,9 @@
   "opf/openproject": {
    "name": "opf/openproject",
    "description": "OpenProject is the leading open source project management software for product, project and portfolio management. A powerful Jira alternative with agile planning, issue tracking, roadmaps, Gantt charts, time tracking, collaboration features, and more. Available on premises or in the cloud. ⭐ Star us on GitHub",
-   "stars": 18129,
+   "stars": 18308,
    "archived": false,
-   "pushedAt": "2026-12-09T20:18:45Z",
+   "pushedAt": "2026-12-14T22:51:12Z",
    "license": "GNU General Public License v3.0",
    "spdx": "GPL-3.0",
    "health": 9,
@@ -1398,24 +1398,24 @@
     1413,
     2747,
     2533,
-    3415
+    3416
    ]
   },
   "hcengineering/platform": {
    "name": "hcengineering/platform",
    "description": "Huly — All-in-One Project Management Platform (alternative to Linear, Jira, Slack, Notion, Motion)",
-   "stars": 28298,
+   "stars": 28339,
    "archived": false,
    "pushedAt": "2026-11-09T14:14:12Z",
    "license": "Eclipse Public License 2.0",
    "spdx": "EPL-2.0",
-   "health": 8.7,
+   "health": 8.6,
    "signals": {
-    "commit_recency": 9.2,
+    "commit_recency": 9,
     "issue_resolution": 7.9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 5.6
+    "release_cadence": 5.5
    },
    "language": {
     "name": "TypeScript",
@@ -1439,9 +1439,9 @@
   "Leantime/leantime": {
    "name": "Leantime/leantime",
    "description": "Leantime is a goals focused project management system for non-project managers. Building with ADHD, Autism, and dyslexia in mind.",
-   "stars": 12207,
+   "stars": 12223,
    "archived": false,
-   "pushedAt": "2026-12-09T17:42:12Z",
+   "pushedAt": "2026-12-15T00:34:40Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.7,
@@ -1476,12 +1476,12 @@
    "description": null,
    "stars": 858,
    "archived": false,
-   "pushedAt": "2026-12-04T18:24:35Z",
+   "pushedAt": "2026-12-14T12:11:48Z",
    "license": "Mozilla Public License 2.0",
    "spdx": "MPL-2.0",
    "health": 7.3,
    "signals": {
-    "commit_recency": 9.8,
+    "commit_recency": 9.7,
     "issue_resolution": 4.3,
     "contributors": 10,
     "star_velocity": 10,
@@ -1509,9 +1509,9 @@
   "nextcloud/server": {
    "name": "nextcloud/server",
    "description": "☁️ Nextcloud server, a safe home for all your data",
-   "stars": 37777,
+   "stars": 37857,
    "archived": false,
-   "pushedAt": "2026-12-09T20:36:51Z",
+   "pushedAt": "2026-12-15T00:41:23Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.8,
@@ -1537,16 +1537,16 @@
     715,
     883,
     956,
-    830,
-    807
+    834,
+    819
    ]
   },
   "syncthing/syncthing": {
    "name": "syncthing/syncthing",
    "description": "Open Source Continuous File Synchronization",
-   "stars": 91573,
+   "stars": 91667,
    "archived": false,
-   "pushedAt": "2026-12-09T10:17:50Z",
+   "pushedAt": "2026-12-14T03:53:36Z",
    "license": "Mozilla Public License 2.0",
    "spdx": "MPL-2.0",
    "health": 9.9,
@@ -1579,14 +1579,14 @@
   "haiwen/seafile": {
    "name": "haiwen/seafile",
    "description": "Beyond file syncing and sharing, a new way to organize your files with extensible file properties and flexible views",
-   "stars": 15529,
+   "stars": 15545,
    "archived": false,
-   "pushedAt": "2026-12-09T06:08:10Z",
+   "pushedAt": "2026-12-10T09:19:07Z",
    "license": "Other",
    "spdx": null,
    "health": 8.3,
    "signals": {
-    "commit_recency": 9.6,
+    "commit_recency": 9.5,
     "issue_resolution": 9.6,
     "contributors": 10,
     "star_velocity": 10,
@@ -1614,9 +1614,9 @@
   "owncloud/ocis": {
    "name": "owncloud/ocis",
    "description": ":atom_symbol: ownCloud Infinite Scale",
-   "stars": 2216,
+   "stars": 2218,
    "archived": false,
-   "pushedAt": "2026-12-09T15:24:58Z",
+   "pushedAt": "2026-12-14T18:37:29Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.7,
@@ -1649,7 +1649,7 @@
   "filebrowser/filebrowser": {
    "name": "filebrowser/filebrowser",
    "description": "File Browser provides a file managing interface within a specified directory and it can be used to upload, delete, preview and edit your files.",
-   "stars": 35816,
+   "stars": 35805,
    "archived": true,
    "pushedAt": "2026-07-31T10:06:58Z",
    "license": "Apache License 2.0",
@@ -1684,9 +1684,9 @@
   "immich-app/immich": {
    "name": "immich-app/immich",
    "description": "High performance self-hosted photo and video management solution.",
-   "stars": 121184,
+   "stars": 121458,
    "archived": false,
-   "pushedAt": "2026-12-09T17:23:23Z",
+   "pushedAt": "2026-12-14T23:44:35Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.9,
@@ -1719,9 +1719,9 @@
   "photoprism/photoprism": {
    "name": "photoprism/photoprism",
    "description": "AI-Powered Photos App 🌈💎✨",
-   "stars": 40531,
+   "stars": 40544,
    "archived": false,
-   "pushedAt": "2026-12-09T15:40:09Z",
+   "pushedAt": "2026-12-14T18:11:53Z",
    "license": "Other",
    "spdx": null,
    "health": 9.5,
@@ -1730,7 +1730,7 @@
     "issue_resolution": 8.4,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.9
+    "release_cadence": 8.7
    },
    "language": {
     "name": "Go",
@@ -1754,9 +1754,9 @@
   "ente-io/ente": {
    "name": "ente/ente",
    "description": "💚 End-to-end encrypted cloud for everything.",
-   "stars": 30967,
+   "stars": 31077,
    "archived": false,
-   "pushedAt": "2026-12-09T15:26:49Z",
+   "pushedAt": "2026-12-15T00:11:21Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.8,
@@ -1789,9 +1789,9 @@
   "LibrePhotos/librephotos": {
    "name": "LibrePhotos/librephotos",
    "description": "A self-hosted open source photo management service. ",
-   "stars": 8200,
+   "stars": 8214,
    "archived": false,
-   "pushedAt": "2026-12-09T18:35:45Z",
+   "pushedAt": "2026-12-14T20:58:08Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.9,
@@ -1824,9 +1824,9 @@
   "johannesjo/super-productivity": {
    "name": "super-productivity/super-productivity",
    "description": "A to-do list, time tracker and daily planner for focused personal work. Private, offline-first and open source.",
-   "stars": 24492,
+   "stars": 24633,
    "archived": false,
-   "pushedAt": "2026-12-09T20:30:00Z",
+   "pushedAt": "2026-12-14T08:23:10Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.7,
@@ -1859,9 +1859,9 @@
   "go-vikunja/vikunja": {
    "name": "go-vikunja/vikunja",
    "description": "The task manager you actually own.",
-   "stars": 6317,
+   "stars": 6361,
    "archived": false,
-   "pushedAt": "2026-12-09T19:48:38Z",
+   "pushedAt": "2026-12-14T16:43:51Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.5,
@@ -1870,7 +1870,7 @@
     "issue_resolution": 8.4,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 9.1
+    "release_cadence": 8.9
    },
    "language": {
     "name": "Go",
@@ -1894,9 +1894,9 @@
   "tasks/tasks": {
    "name": "tasks/tasks",
    "description": "Bringing Astrid Tasks back from the dead",
-   "stars": 5860,
+   "stars": 5874,
    "archived": false,
-   "pushedAt": "2026-12-09T17:29:50Z",
+   "pushedAt": "2026-12-14T18:43:02Z",
    "license": "GNU General Public License v3.0",
    "spdx": "GPL-3.0",
    "health": 9.1,
@@ -1929,14 +1929,14 @@
   "donetick/donetick": {
    "name": "donetick/donetick",
    "description": "Donetick an open-source, user-friendly app for managing tasks and chores, featuring customizable options to help you and others stay organized",
-   "stars": 2817,
+   "stars": 2826,
    "archived": false,
    "pushedAt": "2026-12-03T03:18:16Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
-   "health": 9.3,
+   "health": 9.2,
    "signals": {
-    "commit_recency": 9.8,
+    "commit_recency": 9.7,
     "issue_resolution": 6.7,
     "contributors": 10,
     "star_velocity": 10,
@@ -1964,9 +1964,9 @@
   "languagetool-org/languagetool": {
    "name": "languagetool-org/languagetool",
    "description": "Style and Grammar Checker for 25+ Languages",
-   "stars": 15346,
+   "stars": 15365,
    "archived": false,
-   "pushedAt": "2026-12-09T20:29:06Z",
+   "pushedAt": "2026-12-14T21:44:32Z",
    "license": "GNU Lesser General Public License v2.1",
    "spdx": "LGPL-2.1",
    "health": 7.8,
@@ -1999,9 +1999,9 @@
   "Automattic/harper": {
    "name": "Automattic/harper",
    "description": "Offline, privacy-first grammar checker. Fast, open-source, Rust-powered",
-   "stars": 18295,
+   "stars": 18378,
    "archived": false,
-   "pushedAt": "2026-12-09T17:00:43Z",
+   "pushedAt": "2026-12-14T22:35:52Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.1,
@@ -2034,15 +2034,15 @@
   "errata-ai/vale": {
    "name": "vale-cli/vale",
    "description": ":pencil: A markup-aware linter for prose built with speed and extensibility in mind.",
-   "stars": 6496,
+   "stars": 6522,
    "archived": false,
-   "pushedAt": "2026-12-08T22:18:24Z",
+   "pushedAt": "2026-12-12T22:03:25Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 10,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 9.9,
+    "issue_resolution": 9.8,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -2069,9 +2069,9 @@
   "usebruno/bruno": {
    "name": "usebruno/bruno",
    "description": "Opensource IDE For Exploring and Testing API's (lightweight alternative to Postman/Insomnia)",
-   "stars": 48811,
+   "stars": 48881,
    "archived": false,
-   "pushedAt": "2026-12-09T15:32:43Z",
+   "pushedAt": "2026-12-14T15:44:00Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.4,
@@ -2104,14 +2104,14 @@
   "hoppscotch/hoppscotch": {
    "name": "hoppscotch/hoppscotch",
    "description": "Open-Source API Development Ecosystem • https://hoppscotch.io • Offline, On-Prem & Cloud • Web, Desktop & CLI • Open-Source Alternative to Postman, Insomnia",
-   "stars": 81080,
+   "stars": 81107,
    "archived": false,
-   "pushedAt": "2026-11-30T11:15:26Z",
+   "pushedAt": "2026-12-14T13:53:22Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.4,
    "signals": {
-    "commit_recency": 9.7,
+    "commit_recency": 9.5,
     "issue_resolution": 7.6,
     "contributors": 10,
     "star_velocity": 10,
@@ -2139,15 +2139,15 @@
   "Kong/insomnia": {
    "name": "Kong/insomnia",
    "description": "The open-source, cross-platform API client for GraphQL, REST, WebSockets, SSE and gRPC. With Cloud, Local and Git storage.",
-   "stars": 40216,
+   "stars": 40225,
    "archived": false,
-   "pushedAt": "2026-12-09T08:37:04Z",
+   "pushedAt": "2026-12-14T10:20:53Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.6,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 8.2,
+    "issue_resolution": 8.1,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -2174,18 +2174,18 @@
   "mountain-loop/yaak": {
    "name": "mountain-loop/yaak",
    "description": "The most intuitive desktop API client. Organize and execute REST, GraphQL, WebSockets, Server Sent Events, and gRPC 🦬",
-   "stars": 19610,
+   "stars": 19642,
    "archived": false,
-   "pushedAt": "2026-12-07T06:21:51Z",
+   "pushedAt": "2026-12-14T14:13:18Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 8.7,
+   "health": 8.8,
    "signals": {
-    "commit_recency": 9.4,
+    "commit_recency": 10,
     "issue_resolution": 5,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.9
+    "release_cadence": 8.8
    },
    "language": {
     "name": "Rust",
@@ -2209,18 +2209,18 @@
   "requestly/requestly": {
    "name": "requestly/requestly",
    "description": "Community hub for Requestly API Client — bugs, feature requests, and roadmap. The privacy-first Postman alternative.",
-   "stars": 6774,
+   "stars": 6775,
    "archived": false,
-   "pushedAt": "2026-12-09T10:50:03Z",
+   "pushedAt": "2026-12-14T10:30:31Z",
    "license": "Other",
    "spdx": null,
-   "health": 7.5,
+   "health": 8.5,
    "signals": {
-    "commit_recency": 6.4,
+    "commit_recency": 10,
     "issue_resolution": 8.1,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 2.8
+    "release_cadence": 2.7
    },
    "language": null,
    "commits": [
@@ -2241,9 +2241,9 @@
   "darrenburns/posting": {
    "name": "darrenburns/posting",
    "description": "The modern API client that lives in your terminal.",
-   "stars": 12677,
+   "stars": 12686,
    "archived": false,
-   "pushedAt": "2026-12-08T23:22:19Z",
+   "pushedAt": "2026-12-10T00:10:49Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.1,
@@ -2252,7 +2252,7 @@
     "issue_resolution": 6.6,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.5
+    "release_cadence": 8.4
    },
    "language": {
     "name": "Go",
@@ -2276,9 +2276,9 @@
   "Orange-OpenSource/hurl": {
    "name": "Orange-OpenSource/hurl",
    "description": "Hurl, run and test HTTP requests with plain text.",
-   "stars": 19523,
+   "stars": 19449,
    "archived": false,
-   "pushedAt": "2026-12-08T13:41:18Z",
+   "pushedAt": "2026-12-14T16:45:13Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.4,
@@ -2287,7 +2287,7 @@
     "issue_resolution": 8,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.8
+    "release_cadence": 8.7
    },
    "language": {
     "name": "Rust",
@@ -2311,18 +2311,18 @@
   "ducaale/xh": {
    "name": "ducaale/xh",
    "description": "Friendly and fast tool for sending HTTP requests",
-   "stars": 8369,
+   "stars": 8315,
    "archived": false,
    "pushedAt": "2026-12-06T22:48:34Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 9.4,
+   "health": 9.3,
    "signals": {
-    "commit_recency": 10,
+    "commit_recency": 9.8,
     "issue_resolution": 8.2,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.6
+    "release_cadence": 8.5
    },
    "language": {
     "name": "Rust",
@@ -2346,14 +2346,14 @@
   "Huachao/vscode-restclient": {
    "name": "Huachao/vscode-restclient",
    "description": "REST Client Extension for Visual Studio Code",
-   "stars": 6063,
+   "stars": 6065,
    "archived": false,
    "pushedAt": "2026-04-23T03:14:02Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 4.8,
+   "health": 4.7,
    "signals": {
-    "commit_recency": 1.4,
+    "commit_recency": 1.3,
     "issue_resolution": 5.4,
     "contributors": 10,
     "star_velocity": 8.7,
@@ -2381,9 +2381,9 @@
   "coollabsio/coolify": {
    "name": "coollabsio/coolify",
    "description": "An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers.",
-   "stars": 68107,
+   "stars": 68309,
    "archived": false,
-   "pushedAt": "2026-12-09T20:32:23Z",
+   "pushedAt": "2026-12-14T22:43:28Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 10,
@@ -2416,9 +2416,9 @@
   "dokku/dokku": {
    "name": "dokku/dokku",
    "description": "A docker-powered PaaS that helps you build and manage the lifecycle of applications",
-   "stars": 32261,
+   "stars": 32267,
    "archived": false,
-   "pushedAt": "2026-12-09T19:09:14Z",
+   "pushedAt": "2026-12-14T22:15:20Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.8,
@@ -2427,7 +2427,7 @@
     "issue_resolution": 9.9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.9
+    "release_cadence": 8.7
    },
    "language": {
     "name": "Go",
@@ -2451,9 +2451,9 @@
   "caprover/caprover": {
    "name": "caprover/caprover",
    "description": "Scalable PaaS (automated Docker+nginx) - aka Heroku on Steroids",
-   "stars": 15213,
+   "stars": 15212,
    "archived": false,
-   "pushedAt": "2026-12-06T19:42:31Z",
+   "pushedAt": "2026-12-14T05:16:15Z",
    "license": "Other",
    "spdx": null,
    "health": 9.8,
@@ -2486,15 +2486,15 @@
   "Dokploy/dokploy": {
    "name": "Dokploy/dokploy",
    "description": "Open Source Alternative to Vercel, Netlify and Heroku.",
-   "stars": 38984,
+   "stars": 39069,
    "archived": false,
-   "pushedAt": "2026-12-09T16:49:31Z",
+   "pushedAt": "2026-12-14T19:39:27Z",
    "license": "Other",
    "spdx": null,
-   "health": 9.5,
+   "health": 9.7,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 7.6,
+    "issue_resolution": 8.3,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -2515,24 +2515,24 @@
     404,
     255,
     237,
-    413
+    426
    ]
   },
   "basecamp/kamal": {
    "name": "basecamp/kamal",
    "description": "Deploy web apps anywhere.",
-   "stars": 14802,
+   "stars": 14812,
    "archived": false,
    "pushedAt": "2026-12-05T10:03:38Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 8.7,
+   "health": 8.6,
    "signals": {
-    "commit_recency": 8.6,
+    "commit_recency": 8.5,
     "issue_resolution": 8.9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 5.2
+    "release_cadence": 5.1
    },
    "language": {
     "name": "Ruby",
@@ -2556,9 +2556,9 @@
   "opennextjs/opennextjs-cloudflare": {
    "name": "opennextjs/opennextjs-cloudflare",
    "description": "Open Next.js adapter for Cloudflare",
-   "stars": 1923,
+   "stars": 1927,
    "archived": false,
-   "pushedAt": "2026-12-08T11:55:01Z",
+   "pushedAt": "2026-12-11T13:30:56Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.8,
@@ -2591,9 +2591,9 @@
   "supabase/supabase": {
    "name": "supabase/supabase",
    "description": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
-   "stars": 115941,
+   "stars": 115981,
    "archived": false,
-   "pushedAt": "2026-12-09T20:36:25Z",
+   "pushedAt": "2026-12-15T00:40:38Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.4,
@@ -2602,7 +2602,7 @@
     "issue_resolution": 9.4,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 6.6
+    "release_cadence": 6.5
    },
    "language": {
     "name": "TypeScript",
@@ -2626,9 +2626,9 @@
   "appwrite/appwrite": {
    "name": "appwrite/appwrite",
    "description": "The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",
-   "stars": 58894,
+   "stars": 58920,
    "archived": false,
-   "pushedAt": "2026-12-09T20:40:43Z",
+   "pushedAt": "2026-12-15T00:41:32Z",
    "license": "BSD 3-Clause \"New\" or \"Revised\" License",
    "spdx": "BSD-3-Clause",
    "health": 9.9,
@@ -2651,19 +2651,19 @@
     1743,
     1714,
     1402,
-    1649,
-    2006,
+    1650,
+    2017,
     4142,
-    4874,
-    5834
+    4886,
+    5860
    ]
   },
   "nhost/nhost": {
    "name": "nhost/nhost",
    "description": "The Open Source Firebase Alternative with GraphQL.",
-   "stars": 9403,
+   "stars": 9408,
    "archived": false,
-   "pushedAt": "2026-12-09T19:56:02Z",
+   "pushedAt": "2026-12-14T21:23:21Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.9,
@@ -2696,9 +2696,9 @@
   "parse-community/parse-server": {
    "name": "parse-community/parse-server",
    "description": "Parse Server for Node.js / Express",
-   "stars": 21402,
+   "stars": 21399,
    "archived": false,
-   "pushedAt": "2026-12-08T17:05:56Z",
+   "pushedAt": "2026-12-14T23:23:18Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.8,
@@ -2738,7 +2738,7 @@
    "spdx": "Apache-2.0",
    "health": 9.9,
    "signals": {
-    "commit_recency": 9.7,
+    "commit_recency": 9.6,
     "issue_resolution": 9.9,
     "contributors": 10,
     "star_velocity": 10,
@@ -2766,7 +2766,7 @@
   "pocketbase/pocketbase": {
    "name": "pocketbase/pocketbase",
    "description": "Open Source realtime backend in 1 file",
-   "stars": 61629,
+   "stars": 61531,
    "archived": true,
    "pushedAt": "2026-10-26T18:07:11Z",
    "license": "MIT License",
@@ -2803,7 +2803,7 @@
    "description": "An open, sub-millisecond, single-executable Firebase alternative with type-safe APIs, built-in WebAssembly runtime, realtime subscriptions, auth, MCP and admin UI built on Rust, SQLite (PG) & Wasmtime.",
    "stars": 5803,
    "archived": false,
-   "pushedAt": "2026-12-08T10:25:46Z",
+   "pushedAt": "2026-12-14T21:11:07Z",
    "license": "Open Software License 3.0",
    "spdx": "OSL-3.0",
    "health": 9.7,
@@ -2836,14 +2836,14 @@
   "instantdb/instant": {
    "name": "instantdb/instant",
    "description": "Instant is the best backend for AI-coded apps.  You get auth, permissions, storage, presence, and streams — everything you need to ship apps your users will love.",
-   "stars": 10591,
+   "stars": 10592,
    "archived": false,
    "pushedAt": "2026-11-05T06:28:59Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 7.9,
    "signals": {
-    "commit_recency": 9.1,
+    "commit_recency": 8.9,
     "issue_resolution": 8.5,
     "contributors": 10,
     "star_velocity": 10,
@@ -2871,18 +2871,18 @@
   "pubkey/rxdb": {
    "name": "pubkey/rxdb",
    "description": "The local-first database that runs on every JS runtime and replicates with your existing backend - no vendor, no lock-in - https://rxdb.info/",
-   "stars": 23455,
+   "stars": 23463,
    "archived": false,
-   "pushedAt": "2026-12-09T12:17:16Z",
+   "pushedAt": "2026-12-14T14:28:02Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
-   "health": 9.7,
+   "health": 10,
    "signals": {
     "commit_recency": 10,
     "issue_resolution": 9.9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.2
+    "release_cadence": 10
    },
    "language": {
     "name": "TypeScript",
@@ -2908,16 +2908,16 @@
    "description": "The agent platform built on sync.",
    "stars": 10448,
    "archived": false,
-   "pushedAt": "2026-12-07T18:28:32Z",
+   "pushedAt": "2026-12-12T16:03:10Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 8.8,
    "signals": {
-    "commit_recency": 8.2,
+    "commit_recency": 8.1,
     "issue_resolution": 8.3,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8
+    "release_cadence": 7.9
    },
    "language": {
     "name": "TypeScript",
@@ -2941,9 +2941,9 @@
   "hasura/graphql-engine": {
    "name": "hasura/graphql-engine",
    "description": "Blazing fast, instant realtime GraphQL APIs on all your data with fine grained access control, also trigger webhooks on database events.",
-   "stars": 32124,
+   "stars": 32121,
    "archived": false,
-   "pushedAt": "2026-12-09T20:20:26Z",
+   "pushedAt": "2026-12-14T22:04:28Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.3,
@@ -2976,9 +2976,9 @@
   "directus/directus": {
    "name": "directus/directus",
    "description": "The flexible backend for all your projects 🐰 Turn your DB into a headless CMS, admin panels, or apps with a custom UI, instant APIs, auth & more.",
-   "stars": 39075,
+   "stars": 39011,
    "archived": false,
-   "pushedAt": "2026-12-09T19:54:47Z",
+   "pushedAt": "2026-12-14T23:37:59Z",
    "license": "Other",
    "spdx": null,
    "health": 9.9,
@@ -3011,15 +3011,15 @@
   "knadh/listmonk": {
    "name": "knadh/listmonk",
    "description": "High performance, self-hosted, newsletter and mailing list manager with a modern dashboard. Single binary app.",
-   "stars": 24635,
+   "stars": 24699,
    "archived": false,
-   "pushedAt": "2026-12-06T02:16:40Z",
+   "pushedAt": "2026-12-14T18:54:38Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
-   "health": 10,
+   "health": 9.9,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 9.8,
+    "issue_resolution": 9.7,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -3046,9 +3046,9 @@
   "mautic/mautic": {
    "name": "mautic/mautic",
    "description": "Mautic: Open Source Marketing Automation Software.",
-   "stars": 11196,
+   "stars": 11221,
    "archived": false,
-   "pushedAt": "2026-12-09T19:21:16Z",
+   "pushedAt": "2026-12-14T21:25:47Z",
    "license": "Other",
    "spdx": null,
    "health": 10,
@@ -3064,26 +3064,26 @@
     "color": "#4F5D95"
    },
    "commits": [
-    279,
+    285,
     242,
     314,
-    286,
-    300,
+    288,
+    301,
     338,
-    1398,
-    1768,
-    670,
-    384,
-    699,
-    1790
+    1399,
+    1775,
+    1210,
+    1100,
+    1262,
+    2492
    ]
   },
   "pentacent/keila": {
    "name": "pentacent/keila",
    "description": "Open Source Newsletter Tool.",
-   "stars": 2279,
+   "stars": 2280,
    "archived": false,
-   "pushedAt": "2026-12-07T15:04:08Z",
+   "pushedAt": "2026-12-10T14:07:11Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.5,
@@ -3092,7 +3092,7 @@
     "issue_resolution": 8.2,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 9
+    "release_cadence": 8.9
    },
    "language": {
     "name": "Elixir",
@@ -3116,18 +3116,18 @@
   "calcom/cal.com": {
    "name": "calcom/cal.diy",
    "description": "Scheduling infrastructure for absolutely everyone.",
-   "stars": 50708,
+   "stars": 50842,
    "archived": false,
    "pushedAt": "2026-11-13T19:35:07Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 8.4,
+   "health": 8.3,
    "signals": {
-    "commit_recency": 9.3,
+    "commit_recency": 9.1,
     "issue_resolution": 8.7,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 2.2
+    "release_cadence": 2.1
    },
    "language": {
     "name": "TypeScript",
@@ -3151,18 +3151,18 @@
   "alextselegidis/easyappointments": {
    "name": "alextselegidis/easyappointments",
    "description": ":date: Easy!Appointments - Self Hosted Appointment Scheduler",
-   "stars": 4535,
+   "stars": 4544,
    "archived": false,
-   "pushedAt": "2026-12-07T13:48:31Z",
+   "pushedAt": "2026-12-14T16:55:49Z",
    "license": "GNU General Public License v3.0",
    "spdx": "GPL-3.0",
-   "health": 9.4,
+   "health": 9.3,
    "signals": {
-    "commit_recency": 9.3,
+    "commit_recency": 9.1,
     "issue_resolution": 9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.6
+    "release_cadence": 8.4
    },
    "language": {
     "name": "PHP",
@@ -3188,7 +3188,7 @@
    "description": "Rallly is an open-source scheduling and collaboration tool designed to make organizing events and meetings easier.",
    "stars": 5407,
    "archived": false,
-   "pushedAt": "2026-12-09T19:13:23Z",
+   "pushedAt": "2026-12-14T19:42:48Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 10,
@@ -3221,9 +3221,9 @@
   "formbricks/formbricks": {
    "name": "formbricks/formbricks",
    "description": "The Open Source Qualtrics Alternative",
-   "stars": 13351,
+   "stars": 13386,
    "archived": false,
-   "pushedAt": "2026-12-09T20:02:56Z",
+   "pushedAt": "2026-12-15T00:40:13Z",
    "license": "Other",
    "spdx": null,
    "health": 9.9,
@@ -3256,9 +3256,9 @@
   "JhumanJ/OpnForm": {
    "name": "OpnForm/OpnForm",
    "description": "Beautiful Open-Source Form Builder",
-   "stars": 4058,
+   "stars": 4070,
    "archived": false,
-   "pushedAt": "2026-12-09T13:07:32Z",
+   "pushedAt": "2026-12-14T17:53:12Z",
    "license": "Other",
    "spdx": null,
    "health": 9.9,
@@ -3291,15 +3291,15 @@
   "heyform/heyform": {
    "name": "heyform/heyform",
    "description": "Open-Source Form Builder",
-   "stars": 9106,
+   "stars": 9113,
    "archived": false,
-   "pushedAt": "2026-12-09T10:06:53Z",
+   "pushedAt": "2026-12-11T07:43:18Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.9,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 9.7,
+    "issue_resolution": 9.5,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -3326,9 +3326,9 @@
   "LimeSurvey/LimeSurvey": {
    "name": "LimeSurvey/LimeSurvey",
    "description": "🔥 LimeSurvey – A powerful, open-source survey platform. A free alternative to SurveyMonkey, Typeform, Qualtrics, and Google Forms, making it simple to create online surveys and forms with unmatched flexibility. Download at https://community.limesurvey.org",
-   "stars": 3814,
+   "stars": 3818,
    "archived": false,
-   "pushedAt": "2026-12-09T20:35:50Z",
+   "pushedAt": "2026-12-14T20:43:51Z",
    "license": "Other",
    "spdx": null,
    "health": 7.5,
@@ -3361,9 +3361,9 @@
   "CapSoftware/Cap": {
    "name": "CapSoftware/Cap",
    "description": "Open source Loom alternative. Beautiful, shareable screen recordings.",
-   "stars": 26144,
+   "stars": 26526,
    "archived": false,
-   "pushedAt": "2026-12-09T20:32:55Z",
+   "pushedAt": "2026-12-15T00:32:04Z",
    "license": "Other",
    "spdx": null,
    "health": 9.7,
@@ -3396,9 +3396,9 @@
   "obsproject/obs-studio": {
    "name": "obsproject/obs-studio",
    "description": "OBS Studio - Free and open source software for live streaming and screen recording",
-   "stars": 80703,
+   "stars": 80955,
    "archived": false,
-   "pushedAt": "2026-12-04T01:14:03Z",
+   "pushedAt": "2026-12-14T21:06:37Z",
    "license": "GNU General Public License v2.0",
    "spdx": "GPL-2.0",
    "health": 9.7,
@@ -3431,15 +3431,15 @@
   "ShareX/ShareX": {
    "name": "ShareX/ShareX",
    "description": "ShareX is a free and open-source application that enables users to capture or record any area of their screen with a single keystroke. It also supports uploading images, text, and various file types to a wide range of destinations.",
-   "stars": 42003,
+   "stars": 42245,
    "archived": false,
-   "pushedAt": "2026-12-01T12:54:22Z",
+   "pushedAt": "2026-12-12T06:26:52Z",
    "license": "GNU General Public License v3.0",
    "spdx": "GPL-3.0",
-   "health": 9.8,
+   "health": 9.7,
    "signals": {
-    "commit_recency": 9.7,
-    "issue_resolution": 9.2,
+    "commit_recency": 9.6,
+    "issue_resolution": 9.3,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -3466,9 +3466,9 @@
   "documenso/documenso": {
    "name": "documenso/documenso",
    "description": "The Open Source DocuSign Alternative.",
-   "stars": 16047,
+   "stars": 16102,
    "archived": false,
-   "pushedAt": "2026-12-09T14:54:11Z",
+   "pushedAt": "2026-12-14T21:53:39Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.6,
@@ -3501,9 +3501,9 @@
   "docusealco/docuseal": {
    "name": "docusealco/docuseal",
    "description": "Open source DocuSign alternative. Create, fill, and sign digital documents ✍️",
-   "stars": 19307,
+   "stars": 19341,
    "archived": false,
-   "pushedAt": "2026-12-07T10:46:52Z",
+   "pushedAt": "2026-12-14T09:12:15Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 8.1,
@@ -3536,15 +3536,15 @@
   "OpenSignLabs/OpenSign": {
    "name": "OpenSignLabs/OpenSign",
    "description": "🔥 The free & Open Source DocuSign alternative",
-   "stars": 7403,
+   "stars": 7436,
    "archived": false,
-   "pushedAt": "2026-12-09T16:40:40Z",
+   "pushedAt": "2026-12-14T13:10:18Z",
    "license": "Other",
    "spdx": null,
    "health": 9.1,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 5.7,
+    "issue_resolution": 5.6,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -3571,14 +3571,14 @@
   "spacebarchat/server": {
    "name": "spacebarchat/server",
    "description": "Spacebar server - A reimplementation of the Discord.com backend, built with Typescript and love",
-   "stars": 2228,
+   "stars": 2234,
    "archived": false,
    "pushedAt": "2026-12-05T13:28:03Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
-   "health": 8,
+   "health": 7.9,
    "signals": {
-    "commit_recency": 10,
+    "commit_recency": 9.7,
     "issue_resolution": 7.4,
     "contributors": 10,
     "star_velocity": 10,
@@ -3606,14 +3606,14 @@
   "koel/koel": {
    "name": "koel/koel",
    "description": "Music streaming solution that works.",
-   "stars": 17365,
+   "stars": 17367,
    "archived": false,
-   "pushedAt": "2026-12-06T01:31:15Z",
+   "pushedAt": "2026-12-14T13:54:45Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 9.9,
+   "health": 10,
    "signals": {
-    "commit_recency": 9.8,
+    "commit_recency": 10,
     "issue_resolution": 9.9,
     "contributors": 10,
     "star_velocity": 10,
@@ -3641,15 +3641,15 @@
   "ampache/ampache": {
    "name": "ampache/ampache",
    "description": "A web based audio/video streaming application and file manager allowing you to access your music & videos from anywhere, using almost any internet enabled device.",
-   "stars": 3847,
+   "stars": 3849,
    "archived": false,
-   "pushedAt": "2026-12-09T05:10:57Z",
+   "pushedAt": "2026-12-15T00:32:56Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.9,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 9.5,
+    "issue_resolution": 9.6,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -3676,15 +3676,15 @@
   "wallabag/wallabag": {
    "name": "wallabag/wallabag",
    "description": "wallabag is a self hostable application for saving web pages: Save and classify articles. Read them later. Freely.",
-   "stars": 13087,
+   "stars": 13095,
    "archived": false,
-   "pushedAt": "2026-12-09T15:24:10Z",
+   "pushedAt": "2026-12-14T08:37:15Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 9.7,
+   "health": 9.6,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 8.3,
+    "issue_resolution": 8.2,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -3711,9 +3711,9 @@
   "karakeep-app/karakeep": {
    "name": "karakeep-app/karakeep",
    "description": "A self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search",
-   "stars": 31144,
+   "stars": 31258,
    "archived": false,
-   "pushedAt": "2026-12-06T11:32:09Z",
+   "pushedAt": "2026-12-14T08:17:10Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.3,
@@ -3746,18 +3746,18 @@
   "linkwarden/linkwarden": {
    "name": "linkwarden/linkwarden",
    "description": "⚡️⚡️⚡️ Self-hosted collaborative bookmark manager to collect, read, annotate, and fully preserve what matters, all in one place.",
-   "stars": 20649,
+   "stars": 20701,
    "archived": false,
-   "pushedAt": "2026-12-07T20:06:42Z",
+   "pushedAt": "2026-12-14T22:24:54Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
-   "health": 9.5,
+   "health": 9.3,
    "signals": {
-    "commit_recency": 10,
+    "commit_recency": 9.7,
     "issue_resolution": 7.5,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 10
+    "release_cadence": 9.1
    },
    "language": {
     "name": "TypeScript",
@@ -3781,18 +3781,18 @@
   "sissbruecker/linkding": {
    "name": "sissbruecker/linkding",
    "description": "Self-hosted bookmark manager that is designed be to be minimal, fast, and easy to set up using Docker.",
-   "stars": 11502,
+   "stars": 11524,
    "archived": false,
-   "pushedAt": "2026-12-06T16:59:05Z",
+   "pushedAt": "2026-12-14T23:45:51Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.1,
    "signals": {
-    "commit_recency": 10,
+    "commit_recency": 9.8,
     "issue_resolution": 7.5,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 7.6
+    "release_cadence": 7.5
    },
    "language": {
     "name": "Python",
@@ -3816,9 +3816,9 @@
   "FreshRSS/FreshRSS": {
    "name": "FreshRSS/FreshRSS",
    "description": "A free, self-hostable news aggregator…",
-   "stars": 16752,
+   "stars": 16788,
    "archived": false,
-   "pushedAt": "2026-12-09T15:18:42Z",
+   "pushedAt": "2026-12-14T11:48:33Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.7,
@@ -3851,9 +3851,9 @@
   "miniflux/v2": {
    "name": "miniflux/v2",
    "description": "Minimalist and opinionated feed reader",
-   "stars": 10024,
+   "stars": 10036,
    "archived": false,
-   "pushedAt": "2026-12-09T04:17:17Z",
+   "pushedAt": "2026-12-13T22:32:41Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.7,
@@ -3886,18 +3886,18 @@
   "nkanaev/yarr": {
    "name": "nkanaev/yarr",
    "description": "yet another rss reader",
-   "stars": 4123,
+   "stars": 4130,
    "archived": false,
-   "pushedAt": "2026-12-08T22:02:29Z",
+   "pushedAt": "2026-12-14T23:29:18Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.6,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 9.7,
+    "issue_resolution": 9.9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 7.4
+    "release_cadence": 7.3
    },
    "language": {
     "name": "Go",
@@ -3921,18 +3921,18 @@
   "yang991178/fluent-reader": {
    "name": "yang991178/fluent-reader",
    "description": "Modern desktop RSS reader built with Electron, React, and Fluent UI",
-   "stars": 9833,
+   "stars": 9838,
    "archived": false,
    "pushedAt": "2026-10-29T21:21:13Z",
    "license": "BSD 3-Clause \"New\" or \"Revised\" License",
    "spdx": "BSD-3-Clause",
    "health": 8.4,
    "signals": {
-    "commit_recency": 8.9,
+    "commit_recency": 8.7,
     "issue_resolution": 4.8,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.9
+    "release_cadence": 8.7
    },
    "language": {
     "name": "TypeScript",
@@ -3956,15 +3956,15 @@
   "vrtmrz/obsidian-livesync": {
    "name": "vrtmrz/obsidian-livesync",
    "description": null,
-   "stars": 13184,
+   "stars": 13213,
    "archived": false,
-   "pushedAt": "2026-12-09T10:54:22Z",
+   "pushedAt": "2026-12-14T12:18:06Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.3,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 6.7,
+    "issue_resolution": 6.6,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -3991,7 +3991,7 @@
   "remotely-save/remotely-save": {
    "name": "remotely-save/remotely-save",
    "description": "Sync notes between local and cloud with smart conflict: S3 (Amazon S3/Cloudflare R2/Backblaze B2/...), Dropbox, webdav (NextCloud/InfiniCLOUD/Synology/...), OneDrive, Google Drive (GDrive), Box, pCloud, Yandex Disk, Koofr, Azure Blob Storage.",
-   "stars": 8399,
+   "stars": 8415,
    "archived": false,
    "pushedAt": "2024-11-10T10:16:22Z",
    "license": "Other",
@@ -4026,9 +4026,9 @@
   "Flow-Launcher/Flow.Launcher": {
    "name": "Flow-Launcher/Flow.Launcher",
    "description": ":mag: Quick file search & app launcher for Windows with community-made plugins",
-   "stars": 16224,
+   "stars": 16309,
    "archived": false,
-   "pushedAt": "2026-12-08T10:15:42Z",
+   "pushedAt": "2026-12-12T19:36:19Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.4,
@@ -4037,7 +4037,7 @@
     "issue_resolution": 8.7,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 7.8
+    "release_cadence": 7.6
    },
    "language": {
     "name": "C#",
@@ -4061,15 +4061,15 @@
   "microsoft/PowerToys": {
    "name": "microsoft/PowerToys",
    "description": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
-   "stars": 142005,
+   "stars": 142263,
    "archived": false,
-   "pushedAt": "2026-12-09T19:27:35Z",
+   "pushedAt": "2026-12-15T00:16:56Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.7,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 8.4,
+    "issue_resolution": 8.5,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -4101,13 +4101,13 @@
    "pushedAt": "2026-11-05T20:49:49Z",
    "license": "Other",
    "spdx": null,
-   "health": 9.3,
+   "health": 9.2,
    "signals": {
-    "commit_recency": 8.7,
+    "commit_recency": 8.5,
     "issue_resolution": 9.2,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 9
+    "release_cadence": 8.9
    },
    "language": {
     "name": "Python",
@@ -4131,9 +4131,9 @@
   "SigNoz/signoz": {
    "name": "SigNoz/signoz",
    "description": "SigNoz is an open-source, OpenTelemetry-native observability platform for your team and their AI agents. Get logs, metrics, and traces in one tool with features like APM, distributed tracing, log management, infra monitoring, etc. Combined with SigNoz MCP and a native AI teammate (in SigNoz Cloud) it helps you build more resilient apps.",
-   "stars": 32823,
+   "stars": 32845,
    "archived": false,
-   "pushedAt": "2026-12-09T17:20:03Z",
+   "pushedAt": "2026-12-14T19:21:54Z",
    "license": "Other",
    "spdx": null,
    "health": 9.5,
@@ -4166,9 +4166,9 @@
   "openobserve/openobserve": {
    "name": "openobserve/openobserve",
    "description": "Open source observability platform for logs, metrics, traces, RUM (web, android, ios), Session replay, pipelines, SLO and LLM observability. A sophisticated, simple and highly performant alternative to Datadog, Splunk, and Elasticsearch with 140x lower storage costs and single binary deployment.",
-   "stars": 23369,
+   "stars": 23430,
    "archived": false,
-   "pushedAt": "2026-12-09T20:38:36Z",
+   "pushedAt": "2026-12-15T00:24:44Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.9,
@@ -4201,9 +4201,9 @@
   "ClickHouse/ClickStack": {
    "name": "ClickHouse/ClickStack",
    "description": "Resolve production issues, fast. An open source observability platform unifying session replays, logs, metrics, traces and errors powered by ClickHouse and OpenTelemetry.",
-   "stars": 10116,
+   "stars": 10122,
    "archived": false,
-   "pushedAt": "2026-12-09T20:07:21Z",
+   "pushedAt": "2026-12-14T23:26:19Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.5,
@@ -4236,9 +4236,9 @@
   "coroot/coroot": {
    "name": "coroot/coroot",
    "description": "Coroot is an open-source observability and APM tool with AI-powered Root Cause Analysis. It combines metrics, logs, traces, continuous profiling, and SLO-based alerting with predefined dashboards and inspections.",
-   "stars": 8050,
+   "stars": 8051,
    "archived": false,
-   "pushedAt": "2026-12-08T21:05:57Z",
+   "pushedAt": "2026-12-14T16:57:12Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.4,
@@ -4271,9 +4271,9 @@
   "netdata/netdata": {
    "name": "netdata/netdata",
    "description": "Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE · OpenTelemetry · SNMP · NetFlow/IPFIX/sFlow · IPMI · Redfish · 2000+ integrations",
-   "stars": 81845,
+   "stars": 81913,
    "archived": false,
-   "pushedAt": "2026-12-09T15:15:47Z",
+   "pushedAt": "2026-12-15T00:16:04Z",
    "license": "GNU General Public License v3.0",
    "spdx": "GPL-3.0",
    "health": 9.9,
@@ -4306,9 +4306,9 @@
   "prometheus/prometheus": {
    "name": "prometheus/prometheus",
    "description": "The Prometheus monitoring system and time series database.",
-   "stars": 68492,
+   "stars": 68379,
    "archived": false,
-   "pushedAt": "2026-12-09T16:20:31Z",
+   "pushedAt": "2026-12-14T19:44:32Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.8,
@@ -4334,16 +4334,16 @@
     231,
     300,
     260,
-    402,
-    196
+    405,
+    198
    ]
   },
   "grafana/grafana": {
    "name": "grafana/grafana",
    "description": "The open and composable observability and data visualization platform. Visualize metrics, logs, and traces from multiple sources like Prometheus, Loki, Elasticsearch, InfluxDB, Postgres and many more. ",
-   "stars": 78570,
+   "stars": 78551,
    "archived": false,
-   "pushedAt": "2026-12-09T20:22:55Z",
+   "pushedAt": "2026-12-15T00:30:59Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.9,
@@ -4376,9 +4376,9 @@
   "VictoriaMetrics/VictoriaMetrics": {
    "name": "VictoriaMetrics/VictoriaMetrics",
    "description": "VictoriaMetrics: fast, cost-effective monitoring solution and time series database",
-   "stars": 18398,
+   "stars": 18355,
    "archived": false,
-   "pushedAt": "2026-12-09T19:00:11Z",
+   "pushedAt": "2026-12-14T18:23:15Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.7,
@@ -4411,18 +4411,18 @@
   "thanos-io/thanos": {
    "name": "thanos-io/thanos",
    "description": "Highly available Prometheus setup with long term storage capabilities. A CNCF Incubating project.",
-   "stars": 14303,
+   "stars": 14310,
    "archived": false,
-   "pushedAt": "2026-12-09T20:06:00Z",
+   "pushedAt": "2026-12-11T08:32:02Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
-   "health": 9.3,
+   "health": 9.2,
    "signals": {
-    "commit_recency": 9.6,
+    "commit_recency": 9.5,
     "issue_resolution": 7.9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.8
+    "release_cadence": 8.7
    },
    "language": {
     "name": "Go",
@@ -4446,9 +4446,9 @@
   "grafana/loki": {
    "name": "grafana/loki",
    "description": "Like Prometheus, but for logs.",
-   "stars": 29634,
+   "stars": 29599,
    "archived": false,
-   "pushedAt": "2026-12-09T20:28:14Z",
+   "pushedAt": "2026-12-15T00:06:53Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.8,
@@ -4481,9 +4481,9 @@
   "VictoriaMetrics/VictoriaLogs": {
    "name": "VictoriaMetrics/VictoriaLogs",
    "description": "Fast and easy to use database for logs, which can efficiently handle terabytes of logs",
-   "stars": 2602,
+   "stars": 2617,
    "archived": false,
-   "pushedAt": "2026-12-09T16:22:39Z",
+   "pushedAt": "2026-12-14T16:59:23Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.6,
@@ -4516,15 +4516,15 @@
   "parseablehq/parseable": {
    "name": "parseablehq/parseable",
    "description": "Parseable is an open source, unified infrastructure observability platform built in Rust on a data lake architecture. It tracks logs, metrics, traces, and events across apps, agents, and systems, reducing storage costs by up to 90% through columnar telemetry compression.",
-   "stars": 2595,
+   "stars": 2599,
    "archived": false,
-   "pushedAt": "2026-12-09T15:05:22Z",
+   "pushedAt": "2026-12-10T14:59:32Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
-   "health": 9.9,
+   "health": 10,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 9.6,
+    "issue_resolution": 9.8,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -4551,18 +4551,18 @@
   "jaegertracing/jaeger": {
    "name": "jaegertracing/jaeger",
    "description": "CNCF Jaeger, a Distributed Tracing Platform",
-   "stars": 23499,
+   "stars": 23517,
    "archived": false,
-   "pushedAt": "2026-12-09T19:30:18Z",
+   "pushedAt": "2026-12-14T16:48:08Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.5,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 8.5,
+    "issue_resolution": 8.4,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 9
+    "release_cadence": 8.9
    },
    "language": {
     "name": "Go",
@@ -4586,9 +4586,9 @@
   "apache/skywalking": {
    "name": "apache/skywalking",
    "description": "APM, Application Performance Monitoring System",
-   "stars": 25041,
+   "stars": 25047,
    "archived": false,
-   "pushedAt": "2026-12-09T12:32:15Z",
+   "pushedAt": "2026-12-15T00:34:47Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.8,
@@ -4597,7 +4597,7 @@
     "issue_resolution": 9.9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 9
+    "release_cadence": 8.9
    },
    "language": {
     "name": "Java",
@@ -4621,18 +4621,18 @@
   "grafana/tempo": {
    "name": "grafana/tempo",
    "description": "Grafana Tempo is a high volume, minimal dependency distributed tracing backend.",
-   "stars": 5614,
+   "stars": 5626,
    "archived": false,
-   "pushedAt": "2026-12-09T19:42:57Z",
+   "pushedAt": "2026-12-14T22:27:59Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
-   "health": 9.7,
+   "health": 9.9,
    "signals": {
     "commit_recency": 10,
     "issue_resolution": 9.6,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.7
+    "release_cadence": 10
    },
    "language": {
     "name": "Go",
@@ -4653,45 +4653,10 @@
     191
    ]
   },
-  "louislam/uptime-kuma": {
-   "name": "louislam/uptime-kuma",
-   "description": "A fancy self-hosted monitoring tool",
-   "stars": 95379,
-   "archived": false,
-   "pushedAt": "2026-12-09T00:04:28Z",
-   "license": "MIT License",
-   "spdx": "MIT",
-   "health": 9.7,
-   "signals": {
-    "commit_recency": 10,
-    "issue_resolution": 8.5,
-    "contributors": 10,
-    "star_velocity": 10,
-    "release_cadence": 10
-   },
-   "language": {
-    "name": "JavaScript",
-    "color": "#f1e05a"
-   },
-   "commits": [
-    223,
-    471,
-    119,
-    74,
-    45,
-    71,
-    39,
-    40,
-    69,
-    57,
-    116,
-    108
-   ]
-  },
   "opencode-ai/opencode": {
    "name": "opencode-ai/opencode",
    "description": "A powerful AI coding agent. Built for the terminal.",
-   "stars": 13967,
+   "stars": 13959,
    "archived": true,
    "pushedAt": "2025-09-18T02:54:28Z",
    "license": "MIT License",
@@ -4726,9 +4691,9 @@
   "charmbracelet/crush": {
    "name": "charmbracelet/crush",
    "description": "Glamourous agentic coding for all 💘",
-   "stars": 29322,
+   "stars": 29699,
    "archived": false,
-   "pushedAt": "2026-12-09T20:32:42Z",
+   "pushedAt": "2026-12-15T00:30:09Z",
    "license": "Other",
    "spdx": null,
    "health": 9.6,
@@ -4761,9 +4726,9 @@
   "sst/opencode": {
    "name": "anomalyco/opencode",
    "description": "The open source coding agent.",
-   "stars": 232041,
+   "stars": 233101,
    "archived": false,
-   "pushedAt": "2026-12-09T20:40:01Z",
+   "pushedAt": "2026-12-15T00:42:50Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.8,
@@ -4775,8 +4740,8 @@
     "release_cadence": 10
    },
    "language": {
-    "name": "TypeScript",
-    "color": "#3178c6"
+    "name": "Rust",
+    "color": "#dea584"
    },
    "commits": [
     1873,
@@ -4789,21 +4754,21 @@
     1582,
     1996,
     1504,
-    2007,
-    1852
+    2413,
+    4697
    ]
   },
   "Aider-AI/aider": {
    "name": "Aider-AI/aider",
    "description": "aider is AI pair programming in your terminal",
-   "stars": 50410,
+   "stars": 50472,
    "archived": false,
    "pushedAt": "2026-05-22T14:02:20Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 6.2,
    "signals": {
-    "commit_recency": 4.5,
+    "commit_recency": 4.3,
     "issue_resolution": 6.9,
     "contributors": 10,
     "star_velocity": 10,
@@ -4831,7 +4796,7 @@
   "atom/atom": {
    "name": "atom/atom",
    "description": ":atom: The hackable text editor",
-   "stars": 60659,
+   "stars": 60657,
    "archived": true,
    "pushedAt": "2023-01-03T10:49:48Z",
    "license": "MIT License",
@@ -4866,18 +4831,18 @@
   "pulsar-edit/pulsar": {
    "name": "pulsar-edit/pulsar",
    "description": "A Community-led Hyper-Hackable Text Editor",
-   "stars": 4217,
+   "stars": 4224,
    "archived": false,
-   "pushedAt": "2026-12-09T18:12:54Z",
+   "pushedAt": "2026-12-14T06:17:43Z",
    "license": "Other",
    "spdx": null,
    "health": 9.1,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 6.1,
+    "issue_resolution": 6.2,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 9
+    "release_cadence": 8.8
    },
    "language": {
     "name": "JavaScript",
@@ -4901,9 +4866,9 @@
   "zed-industries/zed": {
    "name": "zed-industries/zed",
    "description": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter.",
-   "stars": 96624,
+   "stars": 96860,
    "archived": false,
-   "pushedAt": "2026-12-09T20:28:20Z",
+   "pushedAt": "2026-12-14T19:06:31Z",
    "license": "Other",
    "spdx": null,
    "health": 9.8,
@@ -4936,9 +4901,9 @@
   "microsoft/vscode": {
    "name": "microsoft/vscode",
    "description": "Visual Studio Code",
-   "stars": 195562,
+   "stars": 195561,
    "archived": false,
-   "pushedAt": "2026-12-09T20:41:02Z",
+   "pushedAt": "2026-12-15T00:42:50Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.9,
@@ -4971,7 +4936,7 @@
   "request/request": {
    "name": "request/request",
    "description": "🏊🏾 Simplified HTTP request client.",
-   "stars": 25469,
+   "stars": 25466,
    "archived": false,
    "pushedAt": "2024-08-14T00:09:41Z",
    "license": "Apache License 2.0",
@@ -5006,7 +4971,7 @@
   "axios/axios": {
    "name": "axios/axios",
    "description": "Promise based HTTP client for the browser and node.js",
-   "stars": 109472,
+   "stars": 109396,
    "archived": false,
    "pushedAt": "2026-12-08T18:54:23Z",
    "license": "MIT License",
@@ -5041,9 +5006,9 @@
   "sindresorhus/got": {
    "name": "sindresorhus/got",
    "description": "🌐 Human-friendly and powerful HTTP request library for Node.js",
-   "stars": 14974,
+   "stars": 14975,
    "archived": false,
-   "pushedAt": "2026-12-09T19:20:04Z",
+   "pushedAt": "2026-12-13T14:25:45Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 10,
@@ -5076,9 +5041,9 @@
   "sindresorhus/ky": {
    "name": "sindresorhus/ky",
    "description": "🌳 Tiny & elegant JavaScript HTTP client based on the Fetch API",
-   "stars": 17329,
+   "stars": 17264,
    "archived": false,
-   "pushedAt": "2026-12-09T19:46:42Z",
+   "pushedAt": "2026-12-09T21:30:09Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 10,
@@ -5111,9 +5076,9 @@
   "nodejs/undici": {
    "name": "nodejs/undici",
    "description": "An HTTP/1.1 client, written from scratch for Node.js",
-   "stars": 7825,
+   "stars": 7827,
    "archived": false,
-   "pushedAt": "2026-12-09T15:48:39Z",
+   "pushedAt": "2026-12-15T00:03:03Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.8,
@@ -5146,7 +5111,7 @@
   "react/create-react-app": {
    "name": "react/create-react-app",
    "description": "Set up a modern web app by running one command.",
-   "stars": 103197,
+   "stars": 103190,
    "archived": false,
    "pushedAt": "2025-02-15T01:32:11Z",
    "license": "MIT License",
@@ -5181,9 +5146,9 @@
   "vitejs/vite": {
    "name": "vitejs/vite",
    "description": "Next generation frontend tooling. It's fast!",
-   "stars": 84574,
+   "stars": 84497,
    "archived": false,
-   "pushedAt": "2026-12-09T11:07:50Z",
+   "pushedAt": "2026-12-14T17:33:10Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.9,
@@ -5216,9 +5181,9 @@
   "vercel/next.js": {
    "name": "vercel/next.js",
    "description": "The React Framework",
-   "stars": 144060,
+   "stars": 144021,
    "archived": false,
-   "pushedAt": "2026-12-09T20:38:11Z",
+   "pushedAt": "2026-12-15T00:24:20Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.9,
@@ -5251,9 +5216,9 @@
   "remix-run/react-router": {
    "name": "remix-run/react-router",
    "description": "Declarative routing for React",
-   "stars": 56667,
+   "stars": 56669,
    "archived": false,
-   "pushedAt": "2026-12-09T19:32:28Z",
+   "pushedAt": "2026-12-14T22:22:09Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 10,
@@ -5286,7 +5251,7 @@
   "palantir/tslint": {
    "name": "palantir/tslint",
    "description": ":vertical_traffic_light: An extensible linter for the TypeScript language",
-   "stars": 5889,
+   "stars": 5887,
    "archived": true,
    "pushedAt": "2021-03-25T15:41:38Z",
    "license": "Apache License 2.0",
@@ -5321,9 +5286,9 @@
   "typescript-eslint/typescript-eslint": {
    "name": "typescript-eslint/typescript-eslint",
    "description": ":sparkles: Monorepo for all the tooling which enables ESLint to support TypeScript",
-   "stars": 16488,
+   "stars": 16492,
    "archived": false,
-   "pushedAt": "2026-12-09T09:12:35Z",
+   "pushedAt": "2026-12-14T23:55:19Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.9,
@@ -5356,15 +5321,15 @@
   "biomejs/biome": {
    "name": "biomejs/biome",
    "description": "A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP.",
-   "stars": 26421,
+   "stars": 26367,
    "archived": false,
-   "pushedAt": "2026-12-09T18:04:43Z",
+   "pushedAt": "2026-12-14T22:53:53Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
-   "health": 9.8,
+   "health": 9.9,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 9.2,
+    "issue_resolution": 9.3,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -5391,15 +5356,15 @@
   "oxc-project/oxc": {
    "name": "oxc-project/oxc",
    "description": "⚓ A collection of high-performance JavaScript tools.",
-   "stars": 23880,
+   "stars": 23850,
    "archived": false,
-   "pushedAt": "2026-12-09T20:38:38Z",
+   "pushedAt": "2026-12-15T00:12:27Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.7,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 8.6,
+    "issue_resolution": 8.7,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -5426,7 +5391,7 @@
   "ariya/phantomjs": {
    "name": "ariya/phantomjs",
    "description": "Scriptable Headless Browser",
-   "stars": 29398,
+   "stars": 29391,
    "archived": true,
    "pushedAt": "2022-11-26T19:43:12Z",
    "license": "BSD 3-Clause \"New\" or \"Revised\" License",
@@ -5461,9 +5426,9 @@
   "microsoft/playwright": {
    "name": "microsoft/playwright",
    "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
-   "stars": 102195,
+   "stars": 102522,
    "archived": false,
-   "pushedAt": "2026-12-09T20:30:23Z",
+   "pushedAt": "2026-12-15T00:14:56Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 10,
@@ -5496,9 +5461,9 @@
   "puppeteer/puppeteer": {
    "name": "puppeteer/puppeteer",
    "description": "JavaScript API for Chrome and Firefox",
-   "stars": 95952,
+   "stars": 95962,
    "archived": false,
-   "pushedAt": "2026-12-09T16:21:13Z",
+   "pushedAt": "2026-12-14T18:07:24Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 10,
@@ -5531,9 +5496,9 @@
   "SeleniumHQ/selenium": {
    "name": "SeleniumHQ/selenium",
    "description": "A browser automation framework and ecosystem.",
-   "stars": 34637,
+   "stars": 34660,
    "archived": false,
-   "pushedAt": "2026-12-09T19:07:50Z",
+   "pushedAt": "2026-12-15T00:42:50Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 10,
@@ -5566,7 +5531,7 @@
   "angular/protractor": {
    "name": "angular/protractor",
    "description": "E2E test framework for Angular apps",
-   "stars": 8651,
+   "stars": 8650,
    "archived": true,
    "pushedAt": "2023-05-24T20:07:37Z",
    "license": "MIT License",
@@ -5601,9 +5566,9 @@
   "cypress-io/cypress": {
    "name": "cypress-io/cypress",
    "description": "Fast, easy and reliable testing for anything that runs in a browser.",
-   "stars": 51092,
+   "stars": 51067,
    "archived": false,
-   "pushedAt": "2026-12-09T19:05:41Z",
+   "pushedAt": "2026-12-14T23:59:49Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.9,
@@ -5636,18 +5601,18 @@
   "webdriverio/webdriverio": {
    "name": "webdriverio/webdriverio",
    "description": "Next-gen browser and mobile automation test framework for Node.js",
-   "stars": 9898,
+   "stars": 9899,
    "archived": false,
-   "pushedAt": "2026-12-08T06:46:59Z",
+   "pushedAt": "2026-12-14T11:42:15Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 9.8,
+   "health": 9.7,
    "signals": {
-    "commit_recency": 10,
+    "commit_recency": 9.7,
     "issue_resolution": 9.7,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 9.1
+    "release_cadence": 8.9
    },
    "language": {
     "name": "TypeScript",
@@ -5671,7 +5636,7 @@
   "nativefier/nativefier": {
    "name": "nativefier/nativefier",
    "description": "Make any web page a desktop application",
-   "stars": 35180,
+   "stars": 35172,
    "archived": true,
    "pushedAt": "2023-09-29T13:45:16Z",
    "license": "MIT License",
@@ -5706,9 +5671,9 @@
   "tw93/Pake": {
    "name": "tw93/Pake",
    "description": "Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux.",
-   "stars": 64360,
+   "stars": 64459,
    "archived": false,
-   "pushedAt": "2026-12-07T11:48:09Z",
+   "pushedAt": "2026-12-14T16:08:31Z",
    "license": "GNU General Public License v3.0",
    "spdx": "GPL-3.0",
    "health": 10,
@@ -5741,9 +5706,9 @@
   "tauri-apps/tauri": {
    "name": "tauri-apps/tauri",
    "description": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend.",
-   "stars": 113595,
+   "stars": 113635,
    "archived": false,
-   "pushedAt": "2026-12-09T05:36:00Z",
+   "pushedAt": "2026-12-14T23:42:05Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.6,
@@ -5776,9 +5741,9 @@
   "electron/electron": {
    "name": "electron/electron",
    "description": ":electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS",
-   "stars": 124382,
+   "stars": 124348,
    "archived": false,
-   "pushedAt": "2026-12-09T20:41:56Z",
+   "pushedAt": "2026-12-14T23:07:51Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.9,
@@ -5811,7 +5776,7 @@
   "adobe/brackets": {
    "name": "adobe/brackets",
    "description": "An open source code editor for the web, written in JavaScript, HTML and CSS.",
-   "stars": 32952,
+   "stars": 32947,
    "archived": true,
    "pushedAt": "2022-06-12T08:19:24Z",
    "license": "MIT License",
@@ -5846,18 +5811,18 @@
   "phcode-dev/phoenix": {
    "name": "phcode-dev/phoenix",
    "description": "The text editor designed to make coding as simple and fun as playing a video game",
-   "stars": 3027,
+   "stars": 3025,
    "archived": false,
-   "pushedAt": "2026-12-08T15:37:07Z",
+   "pushedAt": "2026-12-14T18:13:08Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
-   "health": 8.6,
+   "health": 8.5,
    "signals": {
     "commit_recency": 10,
     "issue_resolution": 5.7,
     "contributors": 8,
     "star_velocity": 10,
-    "release_cadence": 8.8
+    "release_cadence": 8.7
    },
    "language": {
     "name": "JavaScript",
@@ -5881,7 +5846,7 @@
   "enzymejs/enzyme": {
    "name": "enzymejs/enzyme",
    "description": "JavaScript Testing utilities for React",
-   "stars": 19797,
+   "stars": 19789,
    "archived": false,
    "pushedAt": "2025-10-22T15:55:30Z",
    "license": "MIT License",
@@ -5916,18 +5881,18 @@
   "testing-library/react-testing-library": {
    "name": "testing-library/react-testing-library",
    "description": "🐐 Simple and complete React DOM testing utilities that encourage good testing practices.",
-   "stars": 19703,
+   "stars": 19712,
    "archived": false,
    "pushedAt": "2026-08-27T17:40:18Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 8.6,
+   "health": 8.5,
    "signals": {
-    "commit_recency": 7.1,
+    "commit_recency": 7,
     "issue_resolution": 9.2,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 7.1
+    "release_cadence": 7
    },
    "language": {
     "name": "JavaScript",
@@ -5951,15 +5916,15 @@
   "vitest-dev/vitest": {
    "name": "vitest-dev/vitest",
    "description": "Next generation testing framework powered by Vite.",
-   "stars": 17733,
+   "stars": 17607,
    "archived": false,
-   "pushedAt": "2026-12-09T15:38:30Z",
+   "pushedAt": "2026-12-14T13:14:47Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.8,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 9.1,
+    "issue_resolution": 9.2,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -5986,7 +5951,7 @@
   "sass/node-sass": {
    "name": "sass/node-sass",
    "description": ":rainbow: Node.js bindings to libsass",
-   "stars": 8431,
+   "stars": 8427,
    "archived": true,
    "pushedAt": "2024-07-24T21:59:31Z",
    "license": "MIT License",
@@ -6021,9 +5986,9 @@
   "sass/dart-sass": {
    "name": "sass/dart-sass",
    "description": "The reference implementation of Sass, written in Dart.",
-   "stars": 4243,
+   "stars": 4242,
    "archived": false,
-   "pushedAt": "2026-12-08T21:32:20Z",
+   "pushedAt": "2026-12-14T23:28:16Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.9,
@@ -6039,24 +6004,24 @@
     "color": "#00B4AB"
    },
    "commits": [
-    16,
+    18,
+    19,
+    9,
     8,
-    5,
-    8,
-    2,
     3,
-    7,
-    29,
+    3,
+    11,
+    30,
     21,
-    31,
+    43,
     24,
-    8
+    13
    ]
   },
   "vuejs/vuex": {
    "name": "vuejs/vuex",
    "description": "🗃️ Centralized State Management for Vue.js.",
-   "stars": 28275,
+   "stars": 28269,
    "archived": false,
    "pushedAt": "2024-09-25T13:26:41Z",
    "license": "MIT License",
@@ -6091,9 +6056,9 @@
   "vuejs/pinia": {
    "name": "vuejs/pinia",
    "description": "🍍 Intuitive, type safe, light and flexible Store for Vue using the composition api with DevTools support",
-   "stars": 14781,
+   "stars": 14784,
    "archived": false,
-   "pushedAt": "2026-12-08T09:14:05Z",
+   "pushedAt": "2026-12-14T09:01:00Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.7,
@@ -6102,7 +6067,7 @@
     "issue_resolution": 9.9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.5
+    "release_cadence": 8.3
    },
    "language": {
     "name": "TypeScript",
@@ -6126,7 +6091,7 @@
   "minio/minio": {
    "name": "minio/minio",
    "description": "MinIO is a high-performance, S3 compatible object store, open sourced under GNU AGPLv3 license.",
-   "stars": 61304,
+   "stars": 61207,
    "archived": true,
    "pushedAt": "2026-04-24T17:54:39Z",
    "license": "GNU Affero General Public License v3.0",
@@ -6161,9 +6126,9 @@
   "seaweedfs/seaweedfs": {
    "name": "seaweedfs/seaweedfs",
    "description": "SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling.",
-   "stars": 36492,
+   "stars": 36582,
    "archived": false,
-   "pushedAt": "2026-12-09T20:40:56Z",
+   "pushedAt": "2026-12-15T00:40:08Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.7,
@@ -6196,9 +6161,9 @@
   "rustfs/rustfs": {
    "name": "rustfs/rustfs",
    "description": "RustFS is an open-source, S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms such as MinIO and Ceph.",
-   "stars": 37089,
+   "stars": 37243,
    "archived": false,
-   "pushedAt": "2026-12-09T20:32:52Z",
+   "pushedAt": "2026-12-15T00:35:55Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.9,
@@ -6231,9 +6196,9 @@
   "ceph/ceph": {
    "name": "ceph/ceph",
    "description": "Ceph is a distributed object, block, and file storage platform ",
-   "stars": 17306,
+   "stars": 17327,
    "archived": false,
-   "pushedAt": "2026-12-09T19:24:45Z",
+   "pushedAt": "2026-12-14T23:27:25Z",
    "license": "Other",
    "spdx": null,
    "health": 7.5,
@@ -6259,14 +6224,119 @@
     1085,
     1164,
     1135,
-    1462,
-    1441
+    1467,
+    1464
+   ]
+  },
+  "deuxfleurs-org/garage": {
+   "name": "deuxfleurs-org/garage",
+   "description": "(Mirror) S3-compatible object store for small self-hosted geo-distributed deployments. Main repo: https://git.deuxfleurs.fr/Deuxfleurs/garage",
+   "stars": 5019,
+   "archived": false,
+   "pushedAt": "2026-12-14T15:16:43Z",
+   "license": "GNU Affero General Public License v3.0",
+   "spdx": "AGPL-3.0",
+   "health": 7.5,
+   "signals": {
+    "commit_recency": 10,
+    "issue_resolution": 5,
+    "contributors": 10,
+    "star_velocity": 10,
+    "release_cadence": 0
+   },
+   "language": {
+    "name": "Rust",
+    "color": "#dea584"
+   },
+   "commits": [
+    29,
+    65,
+    63,
+    23,
+    31,
+    39,
+    27,
+    12,
+    4,
+    88,
+    44,
+    62
+   ]
+  },
+  "pgsty/silo": {
+   "name": "pgsty/silo",
+   "description": "S3-Compatible Object Storage. A MinIO fork maintained by PGSTY",
+   "stars": 5021,
+   "archived": false,
+   "pushedAt": "2026-12-14T12:24:19Z",
+   "license": "GNU Affero General Public License v3.0",
+   "spdx": "AGPL-3.0",
+   "health": 7.9,
+   "signals": {
+    "commit_recency": 10,
+    "issue_resolution": 9.2,
+    "contributors": 0.5,
+    "star_velocity": 10,
+    "release_cadence": 10
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    2,
+    0,
+    2,
+    6,
+    15,
+    1,
+    5,
+    4,
+    161,
+    271,
+    136,
+    248
+   ]
+  },
+  "versity/versitygw": {
+   "name": "versity/versitygw",
+   "description": "A simple to deploy but feature rich S3 object storage server for your filesystem",
+   "stars": 3236,
+   "archived": false,
+   "pushedAt": "2026-12-14T23:27:04Z",
+   "license": "Apache License 2.0",
+   "spdx": "Apache-2.0",
+   "health": 9.8,
+   "signals": {
+    "commit_recency": 10,
+    "issue_resolution": 8.9,
+    "contributors": 10,
+    "star_velocity": 10,
+    "release_cadence": 10
+   },
+   "language": {
+    "name": "Go",
+    "color": "#00ADD8"
+   },
+   "commits": [
+    58,
+    93,
+    96,
+    144,
+    81,
+    62,
+    62,
+    46,
+    91,
+    221,
+    172,
+    173
    ]
   },
   "mislav/hub": {
    "name": "mislav/hub",
    "description": "A command-line tool that makes git easier to use with GitHub.",
-   "stars": 22951,
+   "stars": 22949,
    "archived": false,
    "pushedAt": "2024-02-02T21:00:44Z",
    "license": "MIT License",
@@ -6301,9 +6371,9 @@
   "cli/cli": {
    "name": "cli/cli",
    "description": "GitHub’s official command line tool",
-   "stars": 47636,
+   "stars": 47552,
    "archived": false,
-   "pushedAt": "2026-12-09T18:59:59Z",
+   "pushedAt": "2026-12-14T20:15:51Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.7,
@@ -6336,9 +6406,9 @@
   "hashicorp/terraform": {
    "name": "hashicorp/terraform",
    "description": "Terraform enables you to safely and predictably create, change, and improve infrastructure. It is a source-available tool that codifies APIs into declarative configuration files that can be shared amongst team members, treated as code, edited, reviewed, and versioned.",
-   "stars": 50542,
+   "stars": 50488,
    "archived": false,
-   "pushedAt": "2026-12-09T14:03:01Z",
+   "pushedAt": "2026-12-14T20:00:45Z",
    "license": "Other",
    "spdx": null,
    "health": 9.8,
@@ -6371,15 +6441,15 @@
   "opentofu/opentofu": {
    "name": "opentofu/opentofu",
    "description": "OpenTofu lets you declaratively manage your cloud infrastructure.",
-   "stars": 31141,
+   "stars": 31214,
    "archived": false,
-   "pushedAt": "2026-12-09T20:43:10Z",
+   "pushedAt": "2026-12-14T21:34:18Z",
    "license": "Mozilla Public License 2.0",
    "spdx": "MPL-2.0",
    "health": 9.7,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 8.4,
+    "issue_resolution": 8.3,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -6406,9 +6476,9 @@
   "pulumi/pulumi": {
    "name": "pulumi/pulumi",
    "description": "Pulumi - Infrastructure as Code in any programming language 🚀",
-   "stars": 25997,
+   "stars": 26004,
    "archived": false,
-   "pushedAt": "2026-12-09T20:37:25Z",
+   "pushedAt": "2026-12-14T22:07:10Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.6,
@@ -6441,18 +6511,18 @@
   "hashicorp/vault": {
    "name": "hashicorp/vault",
    "description": "A tool for secrets management, encryption as a service, and privileged access management",
-   "stars": 36622,
+   "stars": 36641,
    "archived": false,
    "pushedAt": "2026-12-08T03:13:52Z",
    "license": "Other",
    "spdx": null,
-   "health": 9.6,
+   "health": 9.4,
    "signals": {
-    "commit_recency": 10,
+    "commit_recency": 9.7,
     "issue_resolution": 8.2,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 10
+    "release_cadence": 9.1
    },
    "language": {
     "name": "Go",
@@ -6476,15 +6546,15 @@
   "openbao/openbao": {
    "name": "openbao/openbao",
    "description": "OpenBao is a software solution to manage, store, and distribute sensitive data including secrets, certificates, and keys.",
-   "stars": 9541,
+   "stars": 9622,
    "archived": false,
-   "pushedAt": "2026-12-04T15:33:35Z",
+   "pushedAt": "2026-12-11T14:03:02Z",
    "license": "Mozilla Public License 2.0",
    "spdx": "MPL-2.0",
    "health": 9.4,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 7.1,
+    "issue_resolution": 7,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -6511,9 +6581,9 @@
   "Infisical/infisical": {
    "name": "Infisical/infisical",
    "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
-   "stars": 33495,
+   "stars": 34110,
    "archived": false,
-   "pushedAt": "2026-12-09T20:12:04Z",
+   "pushedAt": "2026-12-15T00:29:24Z",
    "license": "Other",
    "spdx": null,
    "health": 9.6,
@@ -6551,12 +6621,12 @@
    "pushedAt": "2026-01-27T18:13:10Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
-   "health": 4.9,
+   "health": 4.8,
    "signals": {
-    "commit_recency": 1.3,
+    "commit_recency": 1.2,
     "issue_resolution": 6.8,
     "contributors": 10,
-    "star_velocity": 7.5,
+    "star_velocity": 7.4,
     "release_cadence": 0
    },
    "language": {
@@ -6581,18 +6651,18 @@
   "getsops/sops": {
    "name": "getsops/sops",
    "description": "Simple and flexible tool for managing secrets",
-   "stars": 24004,
+   "stars": 24044,
    "archived": false,
-   "pushedAt": "2026-12-07T19:29:53Z",
+   "pushedAt": "2026-12-14T22:06:33Z",
    "license": "Mozilla Public License 2.0",
    "spdx": "MPL-2.0",
    "health": 8.6,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 6,
+    "issue_resolution": 6.1,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 6.2
+    "release_cadence": 6
    },
    "language": {
     "name": "Go",
@@ -6605,25 +6675,25 @@
     38,
     53,
     61,
-    47,
-    31,
-    25,
-    8,
-    12,
-    8
+    48,
+    33,
+    26,
+    9,
+    17,
+    18
    ]
   },
   "FiloSottile/age": {
    "name": "FiloSottile/age",
    "description": "A simple, modern and secure encryption tool (and Go library) with small explicit keys, no config options, and UNIX-style composability.",
-   "stars": 24886,
+   "stars": 24888,
    "archived": false,
    "pushedAt": "2026-12-01T14:22:08Z",
    "license": "BSD 3-Clause \"New\" or \"Revised\" License",
    "spdx": "BSD-3-Clause",
-   "health": 9.8,
+   "health": 9.7,
    "signals": {
-    "commit_recency": 9.8,
+    "commit_recency": 9.6,
     "issue_resolution": 9.2,
     "contributors": 10,
     "star_velocity": 10,
@@ -6651,18 +6721,18 @@
   "bitnami/sealed-secrets": {
    "name": "bitnami/sealed-secrets",
    "description": "A Kubernetes controller and tool for one-way encrypted Secrets",
-   "stars": 9377,
+   "stars": 9381,
    "archived": false,
    "pushedAt": "2026-12-08T20:41:48Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
-   "health": 9.3,
+   "health": 9.2,
    "signals": {
-    "commit_recency": 8.9,
+    "commit_recency": 8.7,
     "issue_resolution": 9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.8
+    "release_cadence": 8.6
    },
    "language": {
     "name": "Go",
@@ -6686,18 +6756,18 @@
   "external-secrets/external-secrets": {
    "name": "external-secrets/external-secrets",
    "description": "External Secrets Operator reads information from a third-party service like AWS Secrets Manager and automatically injects the values as Kubernetes Secrets.",
-   "stars": 6993,
+   "stars": 7002,
    "archived": false,
-   "pushedAt": "2026-12-09T15:50:08Z",
+   "pushedAt": "2026-12-14T12:16:35Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
-   "health": 9.8,
+   "health": 9.7,
    "signals": {
     "commit_recency": 10,
     "issue_resolution": 9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 10
+    "release_cadence": 9.1
    },
    "language": {
     "name": "Go",
@@ -6721,9 +6791,9 @@
   "elastic/elasticsearch": {
    "name": "elastic/elasticsearch",
    "description": "Free and Open Source, Distributed, RESTful Search Engine",
-   "stars": 79199,
+   "stars": 79506,
    "archived": false,
-   "pushedAt": "2026-12-09T20:35:07Z",
+   "pushedAt": "2026-12-15T00:34:43Z",
    "license": "Other",
    "spdx": null,
    "health": 9.8,
@@ -6756,9 +6826,9 @@
   "opensearch-project/OpenSearch": {
    "name": "opensearch-project/OpenSearch",
    "description": "🔎 Open source distributed and RESTful search engine.",
-   "stars": 14132,
+   "stars": 14149,
    "archived": false,
-   "pushedAt": "2026-12-09T20:27:33Z",
+   "pushedAt": "2026-12-14T21:14:44Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.3,
@@ -6791,15 +6861,15 @@
   "meilisearch/meilisearch": {
    "name": "meilisearch/meilisearch",
    "description": "A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications.",
-   "stars": 60178,
+   "stars": 60217,
    "archived": false,
-   "pushedAt": "2026-12-09T17:09:38Z",
+   "pushedAt": "2026-12-14T17:04:46Z",
    "license": "Other",
    "spdx": null,
    "health": 9.8,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 9,
+    "issue_resolution": 8.9,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -6826,9 +6896,9 @@
   "apache/solr": {
    "name": "apache/solr",
    "description": "Apache Solr open-source search software",
-   "stars": 1714,
+   "stars": 1716,
    "archived": false,
-   "pushedAt": "2026-12-09T20:38:40Z",
+   "pushedAt": "2026-12-14T23:41:37Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 7.5,
@@ -6861,9 +6931,9 @@
   "vespa-engine/vespa": {
    "name": "vespa-engine/vespa",
    "description": "The AI search platform",
-   "stars": 7215,
+   "stars": 7216,
    "archived": false,
-   "pushedAt": "2026-12-09T20:15:04Z",
+   "pushedAt": "2026-12-14T22:14:28Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.6,
@@ -6896,18 +6966,18 @@
   "valeriansaliou/sonic": {
    "name": "valeriansaliou/sonic",
    "description": "🦔 Fast, lightweight & schema-less search backend. An alternative to Elasticsearch that runs on a few MBs of RAM.",
-   "stars": 21400,
+   "stars": 21404,
    "archived": false,
    "pushedAt": "2026-12-07T18:17:03Z",
    "license": "Mozilla Public License 2.0",
    "spdx": "MPL-2.0",
-   "health": 9.4,
+   "health": 9.3,
    "signals": {
-    "commit_recency": 10,
+    "commit_recency": 9.8,
     "issue_resolution": 8.4,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.2
+    "release_cadence": 8.1
    },
    "language": {
     "name": "Rust",
@@ -6931,18 +7001,18 @@
   "quickwit-oss/quickwit": {
    "name": "quickwit-oss/quickwit",
    "description": "Cloud-native OSS search engine for observability",
-   "stars": 11859,
+   "stars": 11867,
    "archived": false,
-   "pushedAt": "2026-12-09T19:43:41Z",
+   "pushedAt": "2026-12-14T10:59:11Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
-   "health": 9.3,
+   "health": 9.2,
    "signals": {
     "commit_recency": 10,
     "issue_resolution": 7.3,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.7
+    "release_cadence": 8.5
    },
    "language": {
     "name": "Rust",
@@ -6966,9 +7036,9 @@
   "ClickHouse/ClickHouse": {
    "name": "ClickHouse/ClickHouse",
    "description": "ClickHouse® is a real-time analytics database management system",
-   "stars": 51489,
+   "stars": 51514,
    "archived": false,
-   "pushedAt": "2026-12-09T20:40:40Z",
+   "pushedAt": "2026-12-15T00:43:38Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.6,
@@ -6984,26 +7054,26 @@
     "color": "#f34b7d"
    },
    "commits": [
-    3472,
-    4537,
+    3476,
+    4538,
     6348,
     10214,
     7495,
     8887,
-    11536,
-    15130,
-    18438,
-    18361,
-    16310,
-    17528
+    11537,
+    15164,
+    18482,
+    18415,
+    16469,
+    17968
    ]
   },
   "quickwit-oss/tantivy": {
    "name": "quickwit-oss/tantivy",
    "description": "Tantivy is a full-text search engine library inspired by Apache Lucene and written in Rust",
-   "stars": 16567,
+   "stars": 16586,
    "archived": false,
-   "pushedAt": "2026-12-09T15:55:10Z",
+   "pushedAt": "2026-12-14T16:59:31Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 8.5,
@@ -7012,7 +7082,7 @@
     "issue_resolution": 6.9,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 4.2
+    "release_cadence": 4
    },
    "language": {
     "name": "Rust",
@@ -7036,9 +7106,9 @@
   "apache/lucene": {
    "name": "apache/lucene",
    "description": "Apache Lucene open-source search software",
-   "stars": 3623,
+   "stars": 3629,
    "archived": false,
-   "pushedAt": "2026-12-09T14:15:39Z",
+   "pushedAt": "2026-12-14T09:14:41Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.6,
@@ -7071,9 +7141,9 @@
   "elastic/kibana": {
    "name": "elastic/kibana",
    "description": "Your window into all of your data",
-   "stars": 21420,
+   "stars": 21422,
    "archived": false,
-   "pushedAt": "2026-12-09T20:38:43Z",
+   "pushedAt": "2026-12-15T00:36:58Z",
    "license": "Other",
    "spdx": null,
    "health": 9.8,
@@ -7106,18 +7176,18 @@
   "opensearch-project/OpenSearch-Dashboards": {
    "name": "opensearch-project/OpenSearch-Dashboards",
    "description": "📊 Open source visualization dashboards for OpenSearch.",
-   "stars": 2154,
+   "stars": 2157,
    "archived": false,
-   "pushedAt": "2026-12-09T10:37:59Z",
+   "pushedAt": "2026-12-15T00:03:31Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
-   "health": 9.6,
+   "health": 9.4,
    "signals": {
     "commit_recency": 10,
     "issue_resolution": 7.8,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 10
+    "release_cadence": 9.1
    },
    "language": {
     "name": "TypeScript",
@@ -7141,9 +7211,9 @@
   "perses/perses": {
    "name": "perses/perses",
    "description": "The CNCF sandbox for observability visualisation. Supports Prometheus, Tempo, Loki, Pyroscope, and more!",
-   "stars": 2574,
+   "stars": 2584,
    "archived": false,
-   "pushedAt": "2026-12-09T17:03:37Z",
+   "pushedAt": "2026-12-14T22:43:14Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.3,
@@ -7152,7 +7222,7 @@
     "issue_resolution": 7.3,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 9
+    "release_cadence": 8.8
    },
    "language": {
     "name": "Go",
@@ -7176,9 +7246,9 @@
   "redis/redis": {
    "name": "redis/redis",
    "description": "For developers, who are building real-time data-driven applications, Redis is the preferred, fastest, and most feature-rich cache, data structure server, and document and vector query engine.",
-   "stars": 77983,
+   "stars": 77963,
    "archived": false,
-   "pushedAt": "2026-12-09T11:18:31Z",
+   "pushedAt": "2026-12-14T21:33:38Z",
    "license": "Other",
    "spdx": null,
    "health": 9.4,
@@ -7211,15 +7281,15 @@
   "valkey-io/valkey": {
    "name": "valkey-io/valkey",
    "description": "A flexible distributed key-value database that is optimized for caching and other realtime workloads.",
-   "stars": 28085,
+   "stars": 28061,
    "archived": false,
-   "pushedAt": "2026-12-09T17:52:23Z",
+   "pushedAt": "2026-12-14T21:18:09Z",
    "license": "BSD 3-Clause \"New\" or \"Revised\" License",
    "spdx": "BSD-3-Clause",
    "health": 9.2,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 6.1,
+    "issue_resolution": 5.9,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -7246,9 +7316,9 @@
   "microsoft/garnet": {
    "name": "microsoft/garnet",
    "description": "Garnet is a remote cache-store from Microsoft Research that offers strong performance (throughput and latency), scalability, storage, recovery, cluster sharding, key migration, and replication features. Garnet can work with existing Redis clients.",
-   "stars": 12116,
+   "stars": 12126,
    "archived": false,
-   "pushedAt": "2026-12-09T12:09:04Z",
+   "pushedAt": "2026-12-15T00:38:53Z",
    "license": "MIT License",
    "spdx": "MIT",
    "health": 9.8,
@@ -7281,18 +7351,18 @@
   "apache/kvrocks": {
    "name": "apache/kvrocks",
    "description": "Apache Kvrocks is a distributed key value NoSQL database that uses RocksDB as storage engine and is compatible with Redis protocol.",
-   "stars": 4524,
+   "stars": 4530,
    "archived": false,
-   "pushedAt": "2026-12-09T19:05:41Z",
+   "pushedAt": "2026-12-14T09:26:00Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.3,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 8.3,
+    "issue_resolution": 8.2,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 7.6
+    "release_cadence": 7.4
    },
    "language": {
     "name": "C++",
@@ -7316,9 +7386,9 @@
   "dragonflydb/dragonfly": {
    "name": "dragonflydb/dragonfly",
    "description": "A modern replacement for Redis and Memcached",
-   "stars": 32078,
+   "stars": 32039,
    "archived": false,
-   "pushedAt": "2026-12-09T18:44:12Z",
+   "pushedAt": "2026-12-14T17:29:28Z",
    "license": "Other",
    "spdx": null,
    "health": 9.9,
@@ -7351,9 +7421,9 @@
   "mongodb/mongo": {
    "name": "mongodb/mongo",
    "description": "The MongoDB Database",
-   "stars": 28814,
+   "stars": 28749,
    "archived": false,
-   "pushedAt": "2026-12-09T20:03:57Z",
+   "pushedAt": "2026-12-14T23:58:40Z",
    "license": "Other",
    "spdx": null,
    "health": 7.5,
@@ -7386,14 +7456,14 @@
   "FerretDB/FerretDB": {
    "name": "FerretDB/FerretDB",
    "description": "A truly Open Source MongoDB alternative",
-   "stars": 11120,
+   "stars": 11121,
    "archived": false,
    "pushedAt": "2026-11-20T10:29:21Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 5.5,
    "signals": {
-    "commit_recency": 1.6,
+    "commit_recency": 1.5,
     "issue_resolution": 7.8,
     "contributors": 10,
     "star_velocity": 10,
@@ -7421,14 +7491,14 @@
   "cockroachdb/cockroach": {
    "name": "cockroachdb/cockroach",
    "description": "CockroachDB — the cloud native, distributed SQL database designed for high availability, effortless scale, and control over data placement.",
-   "stars": 32673,
+   "stars": 32675,
    "archived": false,
    "pushedAt": "2026-12-09T16:18:50Z",
    "license": "Other",
    "spdx": null,
    "health": 8.3,
    "signals": {
-    "commit_recency": 9.8,
+    "commit_recency": 9.7,
     "issue_resolution": 9.3,
     "contributors": 10,
     "star_velocity": 10,
@@ -7456,9 +7526,9 @@
   "pingcap/tidb": {
    "name": "pingcap/tidb",
    "description": "TiDB is built for agentic workloads that grow unpredictably, with ACID guarantees and native support for transactions, analytics, and vector search. No data silos. No noisy neighbors. No infrastructure ceiling.",
-   "stars": 40826,
+   "stars": 40832,
    "archived": false,
-   "pushedAt": "2026-12-09T19:38:24Z",
+   "pushedAt": "2026-12-14T23:31:42Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 9.1,
@@ -7467,7 +7537,7 @@
     "issue_resolution": 7.7,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 7.1
+    "release_cadence": 7
    },
    "language": {
     "name": "Go",
@@ -7491,9 +7561,9 @@
   "yugabyte/yugabyte-db": {
    "name": "yugabyte/yugabyte-db",
    "description": "YugabyteDB - the cloud native distributed SQL database for mission-critical applications.",
-   "stars": 10689,
+   "stars": 10695,
    "archived": false,
-   "pushedAt": "2026-12-09T20:42:01Z",
+   "pushedAt": "2026-12-15T00:31:19Z",
    "license": "Other",
    "spdx": null,
    "health": 9.4,
@@ -7526,9 +7596,9 @@
   "akka/akka-core": {
    "name": "akka/akka-core",
    "description": "A platform to build and run apps that are elastic, agile, and resilient. SDK, libraries, and hosted environments.",
-   "stars": 13298,
+   "stars": 13297,
    "archived": false,
-   "pushedAt": "2026-12-07T06:18:07Z",
+   "pushedAt": "2026-12-14T15:48:32Z",
    "license": "Other",
    "spdx": null,
    "health": 9.8,
@@ -7561,15 +7631,15 @@
   "apache/pekko": {
    "name": "apache/pekko",
    "description": "Build highly concurrent, distributed, and resilient message-driven applications using Java/Scala",
-   "stars": 1679,
+   "stars": 1683,
    "archived": false,
-   "pushedAt": "2026-12-09T20:22:15Z",
+   "pushedAt": "2026-12-14T21:24:27Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
-   "health": 8.2,
+   "health": 8.1,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 8.3,
+    "issue_resolution": 8.1,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 0
@@ -7596,9 +7666,9 @@
   "apache/superset": {
    "name": "apache/superset",
    "description": "Apache Superset is a Data Visualization and Data Exploration Platform",
-   "stars": 75867,
+   "stars": 75922,
    "archived": false,
-   "pushedAt": "2026-12-09T20:28:41Z",
+   "pushedAt": "2026-12-15T00:27:15Z",
    "license": "Apache License 2.0",
    "spdx": "Apache-2.0",
    "health": 10,
@@ -7631,9 +7701,9 @@
   "plausible/analytics": {
    "name": "plausible/analytics",
    "description": "Open source, privacy-first web analytics. Lightweight, cookie-free Google Analytics alternative. Self-hosted or cloud.",
-   "stars": 30062,
+   "stars": 30105,
    "archived": false,
-   "pushedAt": "2026-12-09T19:01:24Z",
+   "pushedAt": "2026-12-14T18:45:05Z",
    "license": "GNU Affero General Public License v3.0",
    "spdx": "AGPL-3.0",
    "health": 9.9,
@@ -7666,15 +7736,15 @@
   "umami-software/umami": {
    "name": "umami-software/umami",
    "description": "Umami is a privacy-first web and product analytics platform. Traffic, campaigns, behavior, conversions, and revenue in one place. No cookies, no surveillance, self-hosted or in the cloud.",
-   "stars": 40693,
+   "stars": 40804,
    "archived": false,
-   "pushedAt": "2026-12-08T20:29:54Z",
+   "pushedAt": "2026-12-14T22:18:32Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 10,
+   "health": 9.9,
    "signals": {
-    "commit_recency": 10,
-    "issue_resolution": 9.9,
+    "commit_recency": 9.7,
+    "issue_resolution": 9.8,
     "contributors": 10,
     "star_velocity": 10,
     "release_cadence": 10
@@ -7701,9 +7771,9 @@
   "PostHog/posthog": {
    "name": "PostHog/posthog",
    "description": ":hedgehog: PostHog is the leading platform for building self-driving products. Our developer tools – AI observability, analytics, session replay, flags, experiments, error tracking, logs, and more – capture all the context agents need to diagnose problems, uncover opportunities, and ship fixes. Steer it all from Slack, web, desktop, or the MCP.",
-   "stars": 41464,
+   "stars": 41558,
    "archived": false,
-   "pushedAt": "2026-12-09T17:33:24Z",
+   "pushedAt": "2026-12-14T17:27:32Z",
    "license": "Other",
    "spdx": null,
    "health": 9.6,
@@ -7736,9 +7806,9 @@
   "emqx/emqx": {
    "name": "emqx/emqx",
    "description": "The most scalable and reliable MQTT broker for AI, IoT, IIoT and connected vehicles",
-   "stars": 16995,
+   "stars": 17013,
    "archived": false,
-   "pushedAt": "2026-12-09T19:07:18Z",
+   "pushedAt": "2026-12-14T21:30:30Z",
    "license": "Other",
    "spdx": null,
    "health": 9.9,
@@ -7765,15 +7835,15 @@
     878,
     1315,
     1200,
-    698
+    710
    ]
   },
   "eclipse-mosquitto/mosquitto": {
    "name": "eclipse-mosquitto/mosquitto",
    "description": "Eclipse Mosquitto - An open source MQTT broker",
-   "stars": 11551,
+   "stars": 11564,
    "archived": false,
-   "pushedAt": "2026-12-04T08:18:00Z",
+   "pushedAt": "2026-12-10T10:47:02Z",
    "license": "Other",
    "spdx": null,
    "health": 8,
@@ -7806,18 +7876,18 @@
   "nanomq/nanomq": {
    "name": "nanomq/nanomq",
    "description": "An ultra-lightweight and blazing-fast Messaging  Bus/MQTT Broker for Edge & SDV",
-   "stars": 2674,
+   "stars": 2679,
    "archived": false,
-   "pushedAt": "2026-12-07T00:27:55Z",
+   "pushedAt": "2026-12-14T00:27:25Z",
    "license": "MIT License",
    "spdx": "MIT",
-   "health": 9.7,
+   "health": 9.6,
    "signals": {
     "commit_recency": 10,
-    "issue_resolution": 9.3,
+    "issue_resolution": 9.2,
     "contributors": 10,
     "star_velocity": 10,
-    "release_cadence": 8.6
+    "release_cadence": 8.5
    },
    "language": {
     "name": "C",

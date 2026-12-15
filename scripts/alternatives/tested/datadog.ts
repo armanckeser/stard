@@ -21,8 +21,7 @@ export const datadog: Tested = {
   tools: [
     {
       repo: "coroot/coroot", name: "Coroot", version: "1.30.1", license: "Apache 2.0", install: "https://docs.coroot.com/installation/docker/",
-      containers: 5, firstScreenSeconds: 138, idleMb: 794, loadMb: 883,
-      failure: { state: "yes", text: "Opened an incident" }, logs: { state: "yes", text: "From containers" }, traces: { state: "some", text: "Per service" }, alerts: { state: "yes", text: "Ready on install" },
+      cells: [{ state: "yes", text: "Opened an incident" }, { mb: 883, bar: true }, { mb: 794 }, "5", { seconds: 138 }, { state: "yes", text: "From containers" }, { state: "some", text: "Per service" }, { state: "yes", text: "Ready on install" }],
       verdict: "The only tool that told us checkout was broken before we asked.",
       image: shot("coroot", "Coroot's application list for the demo shop: shop-checkout-1 is marked red with 15% errors, storefront shows 3%, and the Incidents menu has one open incident.", "Coroot after 14 minutes. Nobody configured the 15% error rate, the postgres detection or the open incident."),
       body: [
@@ -33,8 +32,7 @@ export const datadog: Tested = {
     },
     {
       repo: "SigNoz/signoz", name: "SigNoz", version: "0.154.0", license: "MIT, except the ee/ and cmd/enterprise/ folders", install: "https://signoz.io/docs/install/docker/",
-      containers: 5, firstScreenSeconds: 109, idleMb: 669, loadMb: 1201,
-      failure: { state: "yes", text: "15.5% on checkout" }, logs: { state: "yes", text: "OpenTelemetry" }, traces: { state: "yes", text: "OpenTelemetry" }, alerts: { state: "no", text: "None to start" },
+      cells: [{ state: "yes", text: "15.5% on checkout" }, { mb: 1201, bar: true }, { mb: 669 }, "5", { seconds: 109 }, { state: "yes", text: "OpenTelemetry" }, { state: "yes", text: "OpenTelemetry" }, { state: "no", text: "None to start" }],
       verdict: "The closest to Datadog APM, and the hungriest of the five.",
       image: shot("signoz", "A SigNoz trace of one failed purchase: a flame graph and a waterfall of 16 spans across storefront, catalog and checkout, with the three failing spans in red.", "One failed purchase in SigNoz. The red bars lead straight to the checkout service."),
       body: [
@@ -45,8 +43,7 @@ export const datadog: Tested = {
     },
     {
       repo: "openobserve/openobserve", name: "OpenObserve", version: "1.2.0", license: "AGPL 3.0", install: "https://openobserve.ai/docs/getting-started/",
-      containers: 1, firstScreenSeconds: 15, idleMb: 435, loadMb: 664,
-      failure: { state: "yes", text: "553 error traces" }, logs: { state: "yes", text: "OpenTelemetry" }, traces: { state: "yes", text: "OpenTelemetry" }, alerts: { state: "no", text: "None to start" },
+      cells: [{ state: "yes", text: "553 error traces" }, { mb: 664, bar: true }, { mb: 435 }, "1", { seconds: 15 }, { state: "yes", text: "OpenTelemetry" }, { state: "yes", text: "OpenTelemetry" }, { state: "no", text: "None to start" }],
       verdict: "Logs, metrics and traces from a single docker run.",
       image: shot("openobserve", "OpenObserve's trace list for the demo shop: 17.8 thousand traces, 553 of them errors, with charts for rate, errors and duration above the list.", "OpenObserve after 15 minutes of shop traffic, with the 553 failed purchases one click away."),
       body: [
@@ -57,8 +54,7 @@ export const datadog: Tested = {
     },
     {
       repo: "grafana/grafana", with: ["prometheus/prometheus", "grafana/loki"], name: "Grafana + Prometheus + Loki", version: "13.4.0, 3.17.0, 3.7.11", license: "AGPL 3.0 (Grafana, Loki), Apache 2.0 (Prometheus)", install: "https://grafana.com/docs/loki/latest/setup/install/docker/",
-      containers: 3, firstScreenSeconds: 24, idleMb: 493, loadMb: 519,
-      failure: { state: "yes", text: "582 error logs" }, logs: { state: "yes", text: "OpenTelemetry" }, traces: { state: "no", text: "Needs Tempo" }, alerts: { state: "no", text: "None to start" },
+      cells: [{ state: "yes", text: "582 error logs" }, { mb: 519, bar: true }, { mb: 493 }, "3", { seconds: 24 }, { state: "yes", text: "OpenTelemetry" }, { state: "no", text: "Needs Tempo" }, { state: "no", text: "None to start" }],
       verdict: "Steady on memory, and everything past the basics is yours to build.",
       image: shot("grafana", "Grafana's Logs Drilldown page with one row per shop service: log volume charts, 582 errors for checkout and for storefront, and the latest log lines.", "Grafana's Logs Drilldown groups the shop's logs by service. We wrote no queries for this page."),
       body: [
@@ -69,8 +65,7 @@ export const datadog: Tested = {
     },
     {
       repo: "netdata/netdata", name: "Netdata", version: "2.13.0", license: "GPL 3.0 agent, dashboard under Netdata's own NCUL1 license", install: "https://learn.netdata.cloud/docs/netdata-agent/installation/docker",
-      containers: 1, firstScreenSeconds: 9, idleMb: 165, loadMb: 186,
-      failure: { state: "no", text: "Not visible" }, logs: { state: "no", text: "Needs sign-in" }, traces: { state: "no", text: "Not in this setup" }, alerts: { state: "yes", text: "60 running" },
+      cells: [{ state: "no", text: "Not visible" }, { mb: 186, bar: true }, { mb: 165 }, "1", { seconds: 9 }, { state: "no", text: "Needs sign-in" }, { state: "no", text: "Not in this setup" }, { state: "yes", text: "60 running" }],
       verdict: "The lightest of the five, and with default settings the failing checkouts never showed up.",
       image: shot("netdata", "Netdata's Containers page listing CPU, memory and network use for each demo shop container by name.", "Netdata's container view. CPU, memory and network for every shop container, and no sign that checkout is failing. Checkout shows 0% CPU because four purchases a second barely register."),
       body: [
@@ -80,6 +75,8 @@ export const datadog: Tested = {
       annoyance: "The first screen asks you to sign in to Netdata Cloud. The way past is a small \"Skip and use the dashboard anonymously\" link at the bottom of the page. The Logs tab then stays locked until you sign in and connect the agent.",
     },
   ],
+  tableTitle: "What we measured",
+  columns: ["Shows failed checkouts", "RAM, shop running", "RAM, idle", "Containers", "First useful screen", "Logs", "Traces", "Alert rules"],
   tableNote: "All five collected metrics. Less RAM is better. RAM is the median across all of a tool's containers. \"First useful screen\" counts from the install command, with the images already downloaded, until the shop's data is on screen (for Netdata, until the host's charts are).",
   untested: {
     "ClickHouse/ClickStack": "Logs, metrics, traces and session replay on ClickHouse. Formerly HyperDX.",
