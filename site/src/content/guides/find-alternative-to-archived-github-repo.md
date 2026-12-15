@@ -80,6 +80,8 @@ The first four run in a browser like File Browser does. The last three are deskt
 
 RustFS, SeaweedFS and Ceph store objects behind an S3 API, as MinIO does. JuiceFS is a file system that keeps data in an S3 store you already run, so skip JuiceFS here. rclone copies files between storage services, so use rclone to move your buckets to the new server.
 
+We then ran five S3 servers on one machine and measured RAM, setup time, an S3 check and an rclone move of 3,000 files for each: [MinIO alternatives, tested](/alternatives/repo/minio/minio/).
+
 | Project | Stars | License | Last release |
 |---|---|---|---|
 | [RustFS](https://github.com/rustfs/rustfs) | 37,240 | Apache-2.0 | 2026-11-26 |

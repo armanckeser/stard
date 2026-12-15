@@ -1,0 +1,51 @@
+name: s3bench
+x-cap: &cap
+  mem_limit: 2g
+services:
+  source:
+    <<: *cap
+    image: pgsty/silo:RELEASE.2026-12-07T07-00-00Z
+    command: server /data
+    environment: { MINIO_ROOT_USER: benchkey, MINIO_ROOT_PASSWORD: benchsecret123 }
+    volumes: [src:/data]
+    profiles: [source]
+  silo:
+    <<: *cap
+    image: pgsty/silo:RELEASE.2026-12-07T07-00-00Z
+    command: server /data --console-address :9001
+    environment: { MINIO_ROOT_USER: benchkey, MINIO_ROOT_PASSWORD: benchsecret123 }
+    ports: ["19001:9001"]
+    volumes: [silo:/data]
+    profiles: [silo]
+  rustfs:
+    <<: *cap
+    image: rustfs/rustfs:1.0.7
+    environment: { RUSTFS_ACCESS_KEY: benchkey, RUSTFS_SECRET_KEY: benchsecret123, RUSTFS_CONSOLE_ENABLE: "true" }
+    ports: ["19011:9001"]
+    volumes: [rustfs:/data]
+    profiles: [rustfs]
+  seaweedfs:
+    <<: *cap
+    image: chrislusf/seaweedfs:4.57
+    command: server -dir=/data -s3 -s3.config=/etc/s3.json -s3.port=9000
+    ports: ["19021:9333"]
+    volumes: [seaweed:/data, ./seaweed.json:/etc/s3.json:ro]
+    profiles: [seaweedfs]
+  garage:
+    <<: *cap
+    image: dxflrs/garage:v2.6.0
+    volumes: [garage:/var/lib/garage, ./garage.toml:/etc/garage.toml:ro]
+    profiles: [garage]
+  versitygw:
+    <<: *cap
+    image: versity/versitygw:v1.12.0
+    command: --access benchkey --secret benchsecret123 --port :9000 --webui :7071 --webui-gateways http://localhost:19032 posix --versioning-dir /vers /data
+    ports: ["19031:7071", "19032:9000"]
+    volumes: [vgw:/data, vgwv:/vers]
+    profiles: [versitygw]
+  client:
+    image: s3bench-client
+    build: { context: ., dockerfile_inline: "FROM python:3.12-slim\nRUN pip install -q boto3\n" }
+    volumes: [./:/bench, work:/work]
+    profiles: [client]
+volumes: { src: {}, silo: {}, rustfs: {}, seaweed: {}, garage: {}, vgw: {}, vgwv: {}, work: {} }

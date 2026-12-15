@@ -281,6 +281,9 @@ export const DEAD: DeadRepo[] = [
     { repo: "seaweedfs/seaweedfs", platforms: "Self-hosted" },
     { repo: "rustfs/rustfs", platforms: "Self-hosted" },
     { repo: "ceph/ceph", platforms: "Self-hosted", note: "A larger system built for clusters." },
+    { repo: "deuxfleurs-org/garage", platforms: "Self-hosted" },
+    { repo: "pgsty/silo", platforms: "Self-hosted", note: "A community fork of MinIO's own code." },
+    { repo: "versity/versitygw", platforms: "Self-hosted" },
   ] },
   { repo: "mislav/hub", job: "GitHub from the command line", picks: [
     { repo: "cli/cli", platforms: "Command line" },

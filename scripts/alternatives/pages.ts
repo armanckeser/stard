@@ -7,12 +7,13 @@ import type { Facts } from "./refresh.ts";
 import FACTS from "./facts.json" with { type: "json" };
 import { testedHtml, type Tested } from "./tested/render.ts";
 import { datadog } from "./tested/datadog.ts";
+import { minio } from "./tested/minio.ts";
 import { escapeXml as esc } from "../../server/cards.ts";
 import { sparkline } from "../../worker/src/repo-health.ts";
 import { SITE_ORIGIN as SITE } from "../../server/site.ts";
 
-/** The product pages whose picks were installed and measured by hand, by slug. */
-const TESTED: Record<string, Tested> = { datadog };
+/** The pages whose picks were installed and measured by hand, by product slug or dead repo. */
+const TESTED: Record<string, Tested> = { datadog, "minio/minio": minio };
 
 const YEAR = 365 * 86_400_000;
 const OSI = new Set(["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0", "GPL-2.0", "GPL-3.0", "LGPL-2.1", "LGPL-3.0", "AGPL-3.0", "EPL-2.0", "Unlicense", "0BSD"]);
@@ -158,6 +159,11 @@ function build(repos: Record<string, Facts>, fetchedAt: string): (Page | TestedP
     const target = repos[dead.repo];
     const rows = rank(dead.picks, repos, fetchedAt);
     if (!target || isLive(target, fetchedAt) || !rows.length) continue;
+    const tested = TESTED[dead.repo];
+    if (tested) {
+      pages.push({ group: "Dead or archived repos", path: `/alternatives/repo/${slug(dead.repo)}/`, rows, h1: tested.h1, tested });
+      continue;
+    }
     const state = target.archived ? `archived on GitHub (last push ${day(target.pushedAt)})` : `quiet: no push since ${day(target.pushedAt)}`;
     pages.push({
       group: "Dead or archived repos", path: `/alternatives/repo/${slug(dead.repo)}/`, rows,
@@ -252,6 +258,6 @@ export function alternativesPages(data: { fetchedAt: string; repos: Record<strin
   return {
     pages: [index(pages, fetchedAt), ...rendered],
     sitemap: ["/alternatives/", ...pages.map((page) => page.path)],
-    top: ["/", "/organize", "/guides/", "/alternatives/", ...top, "/alternatives/repo/opencode-ai/opencode/", "/alternatives/permissive/hashicorp/terraform/", "/alternatives/permissive/redis/redis/"],
+    top: ["/", "/organize", "/guides/", "/alternatives/", ...top, "/alternatives/repo/opencode-ai/opencode/", "/alternatives/repo/minio/minio/", "/alternatives/permissive/hashicorp/terraform/", "/alternatives/permissive/redis/redis/"],
   };
 }
