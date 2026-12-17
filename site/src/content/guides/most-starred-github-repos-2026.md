@@ -1,6 +1,6 @@
 ---
 title: "Most starred GitHub repos of 2026, and of all time · Stard"
-description: "The most starred GitHub repos created in 2026 and the most starred of all time, from GitHub search on 2026-12-02, plus the one search query that keeps the list current."
+description: "The most starred GitHub repos created in 2026 and of all time, from GitHub search on 2026-12-02, plus the search query that keeps the list current."
 ogTitle: "Most starred GitHub repos of 2026"
 ogDescription: "The most starred GitHub repos created in 2026 and the most starred of all time, from GitHub search on 2026-12-02, plus the one search query that keeps the list current."
 order: 11

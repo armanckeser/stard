@@ -1,5 +1,5 @@
 ---
-title: "Archived GitHub repo? How to find a maintained alternative · Stard"
+title: "Archived GitHub repo? Find a maintained alternative"
 description: "Your app's GitHub repo got archived or abandoned. Check for an active fork, then find a maintained alternative. Worked through with File Browser and MinIO."
 ogTitle: "Your app's GitHub repo got archived. Now what?"
 ogDescription: "Check for an active fork, find a maintained alternative, then vet the replacement. Worked through with File Browser and MinIO."

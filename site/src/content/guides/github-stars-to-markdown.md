@@ -1,5 +1,5 @@
 ---
-title: "Turn your GitHub stars into a Markdown list, awesome-list style · Stard"
+title: "Turn your GitHub stars into a Markdown list · Stard"
 description: "Turn every repo you starred into a Markdown list with one GitHub CLI command, grouped by language, or into image cards for your GitHub profile README."
 ogTitle: "Your GitHub stars as a Markdown list"
 ogDescription: "One command for a flat list, one for a list grouped by language, and cards for your profile README."

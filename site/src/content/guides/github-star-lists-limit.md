@@ -1,5 +1,5 @@
 ---
-title: "GitHub star Lists limit: why you can't make more than 32 Lists · Stard"
+title: "GitHub star Lists limit: 32 Lists, and what to do · Stard"
 description: "GitHub caps every account at 32 star Lists, on free and paid plans. How to organize hundreds of stars anyway: broad Lists, plus tags, notes and ratings."
 ogTitle: "GitHub caps star Lists at 32. Here is how to work with the cap"
 ogDescription: "Broad Lists for the jobs you do, tags for everything else, and the dead repos cleared out first."

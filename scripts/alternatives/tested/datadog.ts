@@ -5,8 +5,8 @@ import type { Tested } from "./render.ts";
 const shot = (file: string, alt: string, caption: string) => ({ src: `/alternatives/datadog/${file}.webp`, width: 1280, height: 800, alt, caption });
 
 export const datadog: Tested = {
-  title: "5 open-source Datadog alternatives we ran and measured (2026) · Stard",
-  description: "We ran Coroot, SigNoz, OpenObserve, Grafana and Netdata against the same broken demo shop. RAM, setup time, screenshots, and which tool raised the alarm by itself.",
+  title: "5 open-source Datadog alternatives, tested (2026) · Stard",
+  description: "We ran Coroot, SigNoz, OpenObserve, Grafana and Netdata against one broken demo shop: RAM, setup time, screenshots, and which tool raised the alarm by itself.",
   h1: "Open-source Datadog alternatives, tested on the same broken shop",
   sub: "We installed five on one laptop in December 2026 and pointed each at a small web shop where 15% of checkouts fail.",
   picks: [

@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { fakeGitHub, unreachable } from "./fake-github.test-helper.ts";
 import type { HealthStore, RepoHealth } from "./repo-health.ts";
 import { WRITTEN_AT } from "./edge-cache.ts";
-import { repoPages, type RepoPageDeps } from "./repo-page.ts";
+import { clip, repoPages, type RepoPageDeps } from "./repo-page.ts";
 
 // A page per repo, for people who search a repo's stars (worker/src/repo-page.ts).
 // GitHub is faked at fetch with invented Greendale repos.
@@ -40,7 +40,7 @@ describe("a repo's page", () => {
     const reply = await open("/repo/inspector-spacetime/constables");
     const page = await reply.text();
     expect(reply.status).toBe(200);
-    expect(page).toContain("<title>constables star history, health score and similar repos · Stard</title>");
+    expect(page).toContain("<title>constables star history, health score and similar repos</title>");
     expect(page).toMatch(/<dt>HP<\/dt><dd>\d+<\/dd>/);
     expect(page).toContain("<svg");
     expect(page).toContain('href="/run"');
@@ -176,7 +176,7 @@ describe("with the static site", () => {
     const reply = (await repoPages(new URL("https://stard.example/repo/inspector-spacetime/constables"), { ...deps(), site: site({ "/repo/_frame/index.html": frame }) }))!;
     const page = await reply.text();
     expect(page).toContain('<nav class="side">Guides</nav>');
-    expect(page).toContain("<title>constables star history, health score and similar repos · Stard</title>");
+    expect(page).toContain("<title>constables star history, health score and similar repos</title>");
     expect(page).toContain("+114 stars in the last 4 weeks");
     expect(page).not.toContain("<!--stard:");
   });
@@ -184,4 +184,13 @@ describe("with the static site", () => {
 
 test("leaves any other /repo address to the site", async () => {
   expect(await repoPages(new URL("https://stard.example/repos"), deps())).toBeNull();
+});
+
+describe("clip", () => {
+  test("cuts a long description at a word, under the limit, with an ellipsis", () => {
+    const out = clip("word ".repeat(60), 160);
+    expect(out.length).toBeLessThanOrEqual(160);
+    expect(out.endsWith("word…")).toBe(true);
+    expect(clip("short", 160)).toBe("short");
+  });
 });

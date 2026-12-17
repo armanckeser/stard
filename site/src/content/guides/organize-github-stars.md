@@ -1,5 +1,5 @@
 ---
-title: "How to organize your GitHub stars (a system that holds up at 500+ stars) · Stard"
+title: "How to organize your GitHub stars, even 500+ of them · Stard"
 description: "A five-step system for GitHub stars: Lists for the jobs you do, tags across Lists, ratings and notes, pruning dead repos, and an AI agent for the first pass."
 ogTitle: "Organize your GitHub stars in five steps"
 ogDescription: "Lists for jobs, tags for detail, a rating and a note per repo, and the dead repos gone."
