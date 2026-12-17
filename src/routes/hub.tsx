@@ -3,6 +3,7 @@ import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
 import { Figure } from "@/components/battle/figure";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { HomeAbout } from "@/components/home-about";
 import { CARD_ORIGIN, validLogin } from "@/lib/published-list";
 import { fetchPlayer, type Player } from "@/lib/run";
 import { CLASSES, defaultLook } from "../../server/character";
@@ -85,11 +86,12 @@ function HubPage() {
         </p>
       )}
       {login && <Hub key={login.toLowerCase()} login={login} />}
-      <p className="text-center text-sm text-muted-foreground">
+      {!login && <HomeAbout />}
+      {login && <p className="text-center text-sm text-muted-foreground">
         Guides: <a href="/guides/github-wrapped-stars/" className="underline-offset-4 hover:underline">GitHub Wrapped 2026</a>
         {" · "}<a href="/guides/github-profile-readme-cards/" className="underline-offset-4 hover:underline">profile README cards</a>
         {" · "}<a href="/guides/" className="underline-offset-4 hover:underline">all guides</a>
-      </p>
+      </p>}
     </div>
   );
 }
