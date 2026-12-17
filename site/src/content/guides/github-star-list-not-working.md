@@ -1,5 +1,5 @@
 ---
-title: "GitHub star Lists not working? Fixes for the common problems · Stard"
+title: "GitHub star Lists not working? Common fixes · Stard"
 description: "Can't add a repo to a GitHub star List, the Lists menu is empty, or a repo drops out after a refresh? The causes people report, and what to try."
 ogTitle: "GitHub star Lists not working"
 ogDescription: "Can't add a repo to a GitHub star List, the Lists menu is empty, or a repo drops out after a refresh? The causes people report, and what to try."

@@ -1,6 +1,6 @@
 ---
-title: "GitHub readme stats not working? Why the card is broken and what to use now · Stard"
-description: "Your github-readme-stats card shows a broken image or an error? The public Vercel deployment is paused. Here are the working fixes: a maintained instance, a GitHub Action, or your own deployment."
+title: "GitHub readme stats not working? Why, and what to use now"
+description: "Your github-readme-stats card shows a broken image? The public Vercel deployment is paused. Fixes: a maintained instance, a GitHub Action, or your own deploy."
 ogTitle: "GitHub readme stats not working"
 ogDescription: "Your github-readme-stats card shows a broken image or an error? The public Vercel deployment is paused. Here are the working fixes: a maintained instance, a GitHub Action, or your own deployment."
 order: 8

@@ -1,6 +1,6 @@
 ---
-title: "Add cards to your GitHub profile README (and what to do when stats cards break) · Stard"
-description: "Set up a GitHub profile README, add cards for your top repos, reviews and Lists with a generator, and fix broken readme stats images: rate limits, caching, paused deployments."
+title: "GitHub profile README cards, and fixes for broken stats"
+description: "Set up a GitHub profile README, add cards for your top repos, reviews and Lists, and fix broken readme stats images: rate limits, caching, paused deploys."
 ogTitle: "Add cards to your GitHub profile README"
 ogDescription: "The setup, a readme generator, copyable Markdown, and fixes for broken stats images."
 ogImage: "https://stard.armanckeser.com/guides/img/top-four-card.jpg"

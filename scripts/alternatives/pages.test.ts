@@ -6,6 +6,13 @@ const at = "2026-12-01T00:00:00Z";
 const repo = (name: string, over: Partial<Facts>): Facts => ({ name, description: null, stars: 100, archived: false, pushedAt: "2026-11-01T00:00:00Z", license: null, spdx: "MIT", health: 5, signals: {}, ...over });
 
 describe("alternatives lists", () => {
+  it("keeps every title to 60 characters and every description to 160, so search results show them whole", () => {
+    for (const page of alternativesPages().pages) {
+      expect(page.title.length, page.title).toBeLessThanOrEqual(60);
+      expect(page.description.length, page.description).toBeLessThanOrEqual(160);
+    }
+  });
+
   it("leaves archived and year-quiet repos off a list", () => {
     expect(isLive(repo("a/a", { archived: true }), at)).toBe(false);
     expect(isLive(repo("a/b", { pushedAt: "2025-11-01T00:00:00Z" }), at)).toBe(false);

@@ -311,7 +311,9 @@ export function repoView(node: FactsNode, health: RepoHealth, top: TopRepo[], no
     (others.length ? `<h2>More of the most-starred repos</h2>${topList(others)}` : "");
 
   // Search shows GitHub's own result beside this one, so the title and description lead with what GitHub doesn't show.
-  const description = `${full} star history (${stars} stars), a health score of ${score.score.toFixed(1)}/10 (${state}), a year of commits and releases, and similar repos.${node.description ? ` ${node.description.slice(0, 100)}` : ""}`;
+  // Search results cut a description past about 160 characters, so GitHub's own text gets what room is left.
+  const facts = `${full} star history (${stars} stars), a health score of ${score.score.toFixed(1)}/10 (${state}), a year of commits and releases, and similar repos.`;
+  const description = clip(node.description ? `${facts} ${node.description}` : facts, 160);
   const data = {
     "@context": "https://schema.org",
     "@type": "SoftwareSourceCode",
@@ -325,7 +327,10 @@ export function repoView(node: FactsNode, health: RepoHealth, top: TopRepo[], no
     ...(health.lastCommit ? { dateModified: health.lastCommit } : {}),
     interactionStatistic: { "@type": "InteractionCounter", interactionType: "https://schema.org/LikeAction", userInteractionCount: node.stargazerCount },
   };
-  return { title: `${name} star history, health score and similar repos · Stard`, description, path: indexed(full) ? `/repo/${full}` : null, body, data };
+  // Search results cut a title past about 60 characters: the first of these that fits.
+  const title = [`${name} star history, health score and similar repos`, `${name} star history and health score · Stard`, `${name} star history and health score`, `${name} star history · Stard`]
+    .find((option) => option.length <= 60) ?? `${name} star history`;
+  return { title, description, path: indexed(full) ? `/repo/${full}` : null, body, data };
 }
 
 async function sitemap(origin: string, deps: RepoPageDeps): Promise<Response> {
@@ -360,4 +365,12 @@ export async function repoPages(url: URL, deps: RepoPageDeps): Promise<Response 
     owner ? PAGE_LIFETIME : LIST_LIFETIME,
     deps,
   );
+}
+
+/** The text cut at the last word that fits in `max` characters, with an ellipsis when cut. */
+export function clip(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(" ");
+  return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s,.;:]+$/, "")}…`;
 }

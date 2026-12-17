@@ -1,5 +1,5 @@
 ---
-title: "GitHub profile README examples and templates you can copy · Stard"
+title: "GitHub profile README examples and templates to copy · Stard"
 description: "Three GitHub profile README templates you can paste today: a short intro, a projects-first layout and a card layout, with notes on what each one says about you."
 ogTitle: "GitHub profile README examples you can copy"
 ogDescription: "Three GitHub profile README templates you can paste today: a short intro, a projects-first layout and a card layout, with notes on what each one says about you."

@@ -20,6 +20,27 @@ const OSI = new Set(["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC",
 const PERMISSIVE = new Set(["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "Unlicense", "0BSD"]);
 
 type Row = CatalogPick & { facts: Facts };
+// Search results cut titles past about 60 characters and descriptions past about 160.
+const TITLE_MAX = 60;
+const DESCRIPTION_MAX = 160;
+
+/** The title with " · Stard" when that fits, else the bare title, else the shorter fallback. */
+export function fit(title: string, shorter = title): string {
+  for (const option of [`${title} · Stard`, title, `${shorter} · Stard`, shorter]) if (option.length <= TITLE_MAX) return option;
+  return shorter;
+}
+
+/** The lead-in and as many names as fit in a description, ending in a full stop. */
+export function upTo(lead: string, names: string[]): string {
+  let out = "";
+  for (const name of names) {
+    const next = out ? `${out}, ${name}` : name;
+    if (`${lead}${next}.`.length > DESCRIPTION_MAX) break;
+    out = next;
+  }
+  return `${lead}${out || names[0]}.`;
+}
+
 type Page = { path: string; title: string; description: string; h1: string; answer: string; body: string; rows: Row[]; group: string; head: string };
 type TestedPage = { path: string; rows: Row[]; group: string; h1: string; tested: Tested };
 
@@ -147,8 +168,8 @@ function build(repos: Record<string, Facts>, fetchedAt: string): (Page | TestedP
     }
     pages.push({
       group: "Paid products", path: `/alternatives/${product.slug}/`, rows,
-      title: `${rows.length} open-source ${product.name} alternatives, ranked by GitHub health (${new Date(fetchedAt).getUTCFullYear()}) · Stard`,
-      description: `Open-source alternatives to ${product.name} for ${product.kind}, ranked by repo health: ${rows.map((row) => row.facts.name.split("/")[1]).join(", ")}. Stars, license and last push from GitHub.`,
+      title: fit(`${rows.length} open-source ${product.name} alternatives (${new Date(fetchedAt).getUTCFullYear()})`),
+      description: upTo(`Open-source alternatives to ${product.name} for ${product.kind}, ranked by repo health: `, rows.map((row) => row.facts.name.split("/")[1])),
       h1: `Open-source alternatives to ${product.name}`,
       head: `<p class="sub">Paid product for ${esc(product.kind)}</p>`,
       answer: `The healthiest open-source alternative to ${esc(product.name)} for ${esc(product.kind)} right now is ${lead(rows[0])}. Also worth a look: ${others(rows)}.`,
@@ -167,8 +188,8 @@ function build(repos: Record<string, Facts>, fetchedAt: string): (Page | TestedP
     const state = target.archived ? `archived on GitHub (last push ${day(target.pushedAt)})` : `quiet: no push since ${day(target.pushedAt)}`;
     pages.push({
       group: "Dead or archived repos", path: `/alternatives/repo/${slug(dead.repo)}/`, rows,
-      title: `${target.name.split("/")[1]} alternatives: live repos for ${dead.job} · Stard`,
-      description: `${target.name} is ${target.archived ? "archived" : "no longer updated"}. Live repos that do the same job, ranked by health: ${rows.map((row) => row.facts.name).join(", ")}.`,
+      title: fit(`${target.name.split("/")[1]} alternatives: live repos for ${dead.job}`, `${target.name.split("/")[1]} alternatives: maintained repos (${new Date(fetchedAt).getUTCFullYear()})`),
+      description: upTo(`${target.name} is ${target.archived ? "archived" : "no longer updated"}. Live repos for the same job, by health: `, rows.map((row) => row.facts.name.split("/")[1])),
       h1: `Alternatives to ${target.name}`,
       head: targetRow(target, fetchedAt, ""),
       answer: `${esc(target.name)} is ${state}. For ${esc(dead.job)}, the healthiest live repo is ${lead(rows[0])}${rows.length > 1 ? `. Also worth a look: ${others(rows)}` : ""}.`,
@@ -184,8 +205,8 @@ function build(repos: Record<string, Facts>, fetchedAt: string): (Page | TestedP
     const weak = rows.some((row) => row.facts.spdx && !PERMISSIVE.has(row.facts.spdx));
     pages.push({
       group: "Permissive-license alternatives", path: `/alternatives/permissive/${slug(entry.repo)}/`, rows,
-      title: `${rows.length} ${name} alternatives with a permissive license, ranked by GitHub health (${new Date(fetchedAt).getUTCFullYear()}) · Stard`,
-      description: `${target.name} uses the ${entry.license}. Alternatives for ${entry.job} under permissive licenses, ranked by repo health: ${rows.map((row) => row.facts.name).join(", ")}.`,
+      title: fit(`${name} alternatives with a permissive license (${new Date(fetchedAt).getUTCFullYear()})`, `${name} alternatives, permissive license (${new Date(fetchedAt).getUTCFullYear()})`),
+      description: upTo(`${target.name} uses the ${entry.license}. Permissive picks for ${entry.job}, by health: `, rows.map((row) => row.facts.name.split("/")[1])),
       h1: `${name} alternatives with a permissive license`,
       head: targetRow(target, fetchedAt, `<span class="pill flag">${esc(entry.license)}</span>`),
       answer: `${esc(target.name)} ships under the ${esc(entry.license)}. For ${esc(entry.job)} under a permissive license, the healthiest pick is ${lead(rows[0])}${rows.length > 1 ? `. Also worth a look: ${others(rows)}` : ""}.`,

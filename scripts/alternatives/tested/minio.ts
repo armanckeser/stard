@@ -7,7 +7,7 @@ const all = { state: "yes", text: "6 of 6" } as const;
 
 export const minio: Tested = {
   title: "MinIO alternatives tested: RustFS, SeaweedFS, Garage (2026)",
-  description: "MinIO is archived. We ran RustFS, SeaweedFS, Garage, Silo and Versity S3 Gateway on one machine: RAM, setup time, an S3 check, and an rclone move of 3,000 files.",
+  description: "MinIO is archived. We ran RustFS, SeaweedFS, Garage, Silo and Versity S3 Gateway: RAM, setup time, an S3 check, and an rclone move of 3,000 files.",
   h1: "MinIO alternatives, tested: five S3 servers we ran and measured",
   sub: "We ran five on one laptop on December 14, 2026, with the same S3 check and the same 3,000-file bucket to migrate.",
   picks: [

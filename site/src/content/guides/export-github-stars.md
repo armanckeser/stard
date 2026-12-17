@@ -1,5 +1,5 @@
 ---
-title: "How to export your GitHub stars to JSON or CSV, with dates and Lists · Stard"
+title: "Export your GitHub stars to JSON or CSV, with Lists · Stard"
 description: "Export every repo you starred on GitHub with one command: JSON with the date you starred each repo, CSV for a spreadsheet, and your star Lists through GraphQL."
 ogTitle: "Export your GitHub stars: JSON, CSV and Lists"
 ogDescription: "One GitHub CLI command per format, plus a backup that keeps your tags, notes and ratings."

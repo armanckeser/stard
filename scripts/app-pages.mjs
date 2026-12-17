@@ -24,12 +24,12 @@ export function appPages(routeFiles) {
 /** Titles and descriptions for the pages people search for; the rest keep the front page's. */
 export const PAGE_HEADS = {
   "hub.html": {
-    title: "Stard: GitHub Wrapped, profile README cards, Lists and a card game from your stars",
+    title: "Stard: GitHub stars manager, Wrapped, README cards, a game",
     description: "Type a GitHub username: see your 2026 Wrapped, make profile README cards, sort your stars into Lists, or play a card battle with them. No sign-in.",
   },
   "organize.html": {
     title: "Organize your GitHub stars into Lists · Stard",
-    description: "Sort your GitHub stars into Lists with tags, notes and 1 to 5 ratings, and see which starred repos are dead. Free and open source: run with npx or self-host with Docker.",
+    description: "Sort your GitHub stars into Lists with tags, notes and 1 to 5 ratings, and find the dead repos. Free and open source: run with npx or self-host with Docker.",
   },
   "run.html": {
     title: "Play a card battle with your GitHub stars · Stard",
@@ -37,7 +37,7 @@ export const PAGE_HEADS = {
   },
   "compose.html": {
     title: "GitHub profile README cards from your stars · Stard",
-    description: "Cards for your GitHub profile README: your top four repos, short reviews and your Lists. Copy the Markdown into your profile repo. Type a GitHub username, no sign-in.",
+    description: "Cards for your GitHub profile README: your top four repos, short reviews and your Lists. Copy the Markdown into your profile. Type a username, no sign-in.",
   },
   "explore.html": {
     title: "Charts of your GitHub stars · Stard",

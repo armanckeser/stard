@@ -1,6 +1,6 @@
 ---
-title: "GitHub Wrapped 2026: your year in review, from your stars · Stard"
-description: "GitHub has no official Wrapped. Make your GitHub Wrapped 2026 from the repos you starred, with a card for your profile README. No token needed. Plus commands for your commit year."
+title: "GitHub Wrapped 2026: your year in review from your stars"
+description: "GitHub has no official Wrapped. Make your GitHub Wrapped 2026 from the repos you starred, with a card for your profile README. No token needed."
 ogTitle: "GitHub Wrapped 2026 for your stars"
 ogDescription: "Your year of GitHub stars on one card. Public stars only, no sign-in."
 ogImage: "https://stard.armanckeser.com/guides/img/wrapped-deck-simonw.jpg"
