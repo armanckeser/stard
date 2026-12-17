@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { PAGE_HEADS, appPages, pageHtml } from "./app-pages.mjs";
@@ -30,6 +31,14 @@ describe("pageHtml", () => {
     expect(page).toContain("<title>Organize your GitHub stars into Lists · Stard</title>");
     expect(page).toContain(`<meta name="description" content="${PAGE_HEADS["organize.html"].description}"`);
     expect(page).toContain('<meta property="og:title" content="Organize your GitHub stars into Lists · Stard"');
+  });
+
+  // OpenSEO audit 12-14: / and /organize had the same text, so neither ranked on its own.
+  it("gives the organizer page its own text, apart from the home page's", () => {
+    const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+    const page = pageHtml(html, "organize.html");
+    expect(page).toContain("<h1>Organize your GitHub stars into Lists</h1>");
+    expect(page).not.toContain("<h1>Stard: a GitHub stars manager</h1>");
   });
 
   // Search Console: "Duplicate, Google chose different canonical than user" for /hub.

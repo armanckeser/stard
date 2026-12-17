@@ -29,6 +29,11 @@ export const PAGE_HEADS = {
   },
   "organize.html": {
     title: "Organize your GitHub stars into Lists · Stard",
+    // The organizer has its own crawler text, so search engines don't see two copies of the home page.
+    body: `<h1>Organize your GitHub stars into Lists</h1>
+        <p>The Stard organizer: a table of every repo you starred, with stars, language and last push. Type a GitHub username to load public stars, no sign-in.</p>
+        <p>Select repos to move them into GitHub Lists in bulk, and add tags, notes and 1 to 5 ratings. Run Stard yourself with <code>npx github-stars-organizer</code> or Docker to get a health score for every star, find the archived repos and sync every change back to GitHub.</p>
+        <p><a href="/">What Stard does</a> · <a href="/guides/organize-github-stars/">How to organize 500+ stars</a> · <a href="/alternatives/">Open-source alternatives</a></p>`,
     description: "Sort your GitHub stars into Lists with tags, notes and 1 to 5 ratings, and find the dead repos. Free and open source: run with npx or self-host with Docker.",
   },
   "run.html": {
@@ -54,6 +59,7 @@ export function pageHtml(html, page) {
   let out = page === "hub.html" ? html : html.replace(/(rel="canonical" href="[^"]*?)\/?"/, `$1/${path}"`).replace(/(property="og:url" content="[^"]*?)\/?"/, `$1/${path}"`);
   const head = PAGE_HEADS[page];
   if (!head) return out;
+  if (head.body) out = out.replace(/(<main[^>]*>)[\s\S]*?(<\/main>)/, `$1\n        ${head.body}\n      $2`);
   const title = attribute(head.title);
   const description = attribute(head.description);
   out = out.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`);
