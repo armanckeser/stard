@@ -4,24 +4,20 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Repo } from "@/lib/collections";
 import { scoreHealth } from "@/lib/score-health";
-import { repoFields } from "./fields";
 import { RepoTable } from "./repo-table";
-import { parseView } from "./view";
 
 const server = vi.hoisted(() => ({ finishScoring: () => {} }));
 vi.mock("@/lib/api", () => ({ apiRefreshHealth: () => new Promise((resolve) => { server.finishScoring = () => resolve({ scored: 0, total: 0 }); }) }));
 vi.mock("@/lib/local-sync", () => ({}));
-
-const FIELDS = repoFields();
 
 const repo = (name: string, facts: Partial<Repo> = {}) => ({
   id: name, full_name: name, description: null, url: `https://github.com/acme/${name}`, language: null, stars: 0, forks: 0, topics: null, notes: null,
   starred_at: null, pushed_at: null, usefulness_rating: null, health_score: null, is_archived: false, ...facts,
 }) as Repo;
 
-function Table({ repos, params = {} }: { repos: Repo[]; params?: Record<string, unknown> }) {
-  const [state, setState] = useState(() => parseView(params, FIELDS));
-  return <RepoTable repos={repos} fields={FIELDS} state={state} onStateChange={setState} onOpen={() => {}} renderActions={() => null} renderBulkActions={() => null} />;
+function Table({ repos, params: start = {} }: { repos: Repo[]; params?: Record<string, unknown> }) {
+  const [params, setParams] = useState(start);
+  return <RepoTable repos={repos} params={params} onParamsChange={setParams} onOpen={() => {}} renderActions={() => null} renderBulkActions={() => null} />;
 }
 
 const shown = () => screen.getAllByRole("link").map((link) => link.textContent);
@@ -85,12 +81,23 @@ describe("the stars table", () => {
     vi.stubGlobal("matchMedia", () => ({ matches: false, addEventListener: () => {}, removeEventListener: () => {} }));
     const onOpen = vi.fn();
     const repos = [repo("cli"), repo("other")];
-    const props = { repos, fields: FIELDS, onStateChange: () => {}, onOpen, renderActions: () => null, renderBulkActions: () => null };
-    const { rerender } = render(<RepoTable {...props} state={parseView({}, FIELDS)} />);
+    const props = { repos, onParamsChange: () => {}, onOpen, renderActions: () => null, renderBulkActions: () => null };
+    const { rerender } = render(<RepoTable {...props} params={{}} />);
     fireEvent.click(screen.getByRole("checkbox", { name: /other/ }));
-    rerender(<RepoTable {...props} state={parseView({ search: "cli" }, FIELDS)} />);
-    fireEvent.click(screen.getByRole("listitem"));
+    rerender(<RepoTable {...props} params={{ search: "cli" }} />);
+    fireEvent.click(screen.getByRole("row"));
     expect(onOpen).toHaveBeenCalledWith(repos[0]);
+  });
+
+  it("says so when there are no repos at all", () => {
+    render(<Table repos={[]} />);
+    expect(screen.getByText("No repos here yet.")).toBeTruthy();
+  });
+
+  it("clears the filters that match nothing and keeps the sort someone chose", async () => {
+    render(<Table repos={[repo("a", { language: "Go", stars: 1 }), repo("b", { language: "Go", stars: 2 })]} params={{ sort: "stars-low", language: "+Rust" }} />);
+    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    expect(shown()).toEqual(["a", "b"]);
   });
 
   it("shows the archived repos when nothing else is in the way", () => {
@@ -148,7 +155,7 @@ describe("the stars table", () => {
   it("redraws only the row that was ticked", () => {
     const renderActions = vi.fn(() => null);
     const repos = [repo("a"), repo("b"), repo("c")];
-    render(<RepoTable repos={repos} fields={FIELDS} state={parseView({}, FIELDS)} onStateChange={() => {}} onOpen={() => {}} renderActions={renderActions} renderBulkActions={() => null} />);
+    render(<RepoTable repos={repos} params={{}} onParamsChange={() => {}} onOpen={() => {}} renderActions={renderActions} renderBulkActions={() => null} />);
     renderActions.mockClear();
     fireEvent.click(screen.getByRole("checkbox", { name: "Select b" }));
     expect(renderActions).toHaveBeenCalledTimes(1);

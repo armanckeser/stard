@@ -1,58 +1,10 @@
+import { z } from "zod";
+import { countScale, DEFAULT_DATE_PRESETS, defineView, type Scale } from "@armanckeser/dataview";
 import type { Repo, StarList } from "@/lib/collections";
 import { FRESHNESS_BUCKETS, freshnessOf } from "@/lib/freshness";
 import { HEALTH_BANDS, healthBand } from "@/lib/health-band";
 
-/** How a number's slider moves: whole steps from 0 to `steps`, each standing for a value. */
-export interface Scale {
-  min: number;
-  max: number;
-  steps: number;
-  bins: number;
-  /** The smallest difference someone can type. */
-  precision: number;
-  toValue: (step: number) => number;
-  toStep: (value: number) => number;
-}
-
-export interface Grouping {
-  of: (repo: Repo) => string[];
-  /** Groups in this order, the same way round as the column's "highest" or "newest" first. Without one, the biggest group leads. */
-  order?: readonly { id: string; label: string; note?: string; color?: string }[];
-  /** The heading over repos that belong to no group. */
-  rest: string;
-  restFirst?: boolean;
-}
-
-interface FieldBase {
-  id: string;
-  label: string;
-  /** Its name in the page's address, as a filter and as a group. */
-  param: string;
-  group?: Grouping;
-}
-
-export interface TextField extends FieldBase {
-  kind: "text";
-  value: (repo: Repo) => string | null;
-}
-export interface NumberField extends FieldBase {
-  kind: "number";
-  value: (repo: Repo) => number | null;
-  scale: (repos: Repo[]) => Scale;
-}
-export interface SetField extends FieldBase {
-  kind: "set";
-  value: (repo: Repo) => string | null;
-  values: (repo: Repo) => string[];
-  /** What a filter can pick, where that is more than `values`. */
-  pickable?: (repo: Repo) => string[];
-  nameOf: (value: string) => string;
-}
-export interface DateField extends FieldBase {
-  kind: "date";
-  value: (repo: Repo) => string | null;
-}
-export type Field = TextField | NumberField | SetField | DateField;
+// What the stars table can sort, filter and group by, on @armanckeser/dataview.
 
 export type ListContext = {
   lists: StarList[];
@@ -61,6 +13,7 @@ export type ListContext = {
 };
 
 export const HEALTH = "health_score";
+export const NOUN = { one: "repo", many: "repos" };
 
 export function topicsOf(repo: Repo): string[] {
   return repo.topics?.split(",").map((topic) => topic.trim()).filter(Boolean) ?? [];
@@ -74,78 +27,84 @@ const ratingScale = (): Scale => ({
   min: 1, max: 5, steps: 4, bins: 5, precision: 1, toValue: (step) => step + 1, toStep: (value) => value - 1,
 });
 
-const STEPS_PER_TENFOLD = 10;
+const PUSH_PERIODS = FRESHNESS_BUCKETS.map(({ id, period }) => ({ value: id, label: period }));
 
-// Stars run from 0 to hundreds of thousands, so equal steps multiply instead of add.
-function countScale(read: (repo: Repo) => number) {
-  return (repos: Repo[]): Scale => {
-    const max = repos.reduce((top, repo) => Math.max(top, read(repo)), 1);
-    // Whole numbers only, each once: two steps on the same count would trap the arrow keys between them.
-    const stops = [0];
-    for (let step = 0; stops[stops.length - 1] < max; step++) {
-      const stop = Math.min(max, Math.round(Number((10 ** (step / STEPS_PER_TENFOLD)).toPrecision(2))));
-      if (stop > stops[stops.length - 1]) stops.push(stop);
-    }
-    const steps = stops.length - 1;
-    return {
-      min: 0, max, steps, bins: 20, precision: 1,
-      toStep: (value) => {
-        const above = stops.findIndex((stop) => stop > value);
-        return above < 0 ? steps : above - 1 + (value - stops[above - 1]) / (stops[above] - stops[above - 1]);
-      },
-      toValue: (step) => {
-        const below = Math.min(steps - 1, Math.floor(step));
-        return Math.round(stops[below] + (stops[below + 1] - stops[below]) * (step - below));
-      },
-    };
-  };
-}
+// Explore's chart and this filter share the buckets, so a bar's count matches the rows its link opens.
+const DATE_PRESETS = [
+  ...DEFAULT_DATE_PRESETS.filter((preset) => preset.id !== "year"),
+  ...FRESHNESS_BUCKETS.map(({ id, period }) => ({
+    id, label: period, test: (moment: number | null, now: number) => freshnessOf(moment === null ? null : new Date(moment).toISOString(), now) === id,
+  })),
+];
 
-const PUSH_PERIODS = FRESHNESS_BUCKETS.map(({ id, period }) => ({ id, label: period }));
+export const HIDDEN_AT_FIRST = ["starred_at", "lists", "topics", "forks", "usefulness_rating"];
 
-const NO_LIST = "none";
-
-const own = (value: string) => value;
-
-export function repoFields(listContext?: ListContext): Field[] {
+/** `scored` is false while no repo has a health score and none is on the way: grouping by health would make one pile. */
+export function repoView(listContext?: ListContext, { scored = true } = {}) {
   const listName = new Map(listContext?.lists.map((list) => [list.id, list.name]));
   const listsOf = (repo: Repo) => listContext?.listIdsByRepo.get(repo.id)?.filter((id) => listName.has(id)) ?? [];
-  // Repos in no List count as being in this one, so that pile can be picked beside real Lists.
-  const listsOrNone = (repo: Repo) => { const ids = listsOf(repo); return ids.length ? ids : [NO_LIST]; };
-  const nameOfList = (id: string) => (id === NO_LIST ? "Not in any list" : listName.get(id) ?? "A deleted list");
 
-  return [
-    { id: "full_name", label: "Repository", kind: "text", param: "full_name", value: (repo) => repo.full_name },
-    {
-      id: HEALTH, label: "Health", kind: "number", param: "health", value: (repo) => repo.health_score, scale: healthScale,
-      group: { of: (repo) => (repo.health_score === null ? [] : [healthBand(repo.health_score).id]), order: HEALTH_BANDS, rest: "Not scored yet" },
-    },
-    { id: "stars", label: "Stars", kind: "number", param: "stars", value: (repo) => repo.stars, scale: countScale((repo) => repo.stars) },
-    {
-      id: "language", label: "Language", kind: "set", param: "language", value: (repo) => repo.language,
-      values: (repo) => (repo.language ? [repo.language] : []), nameOf: own,
-      group: { of: (repo) => (repo.language ? [repo.language] : []), rest: "No language" },
-    },
-    {
-      id: "pushed_at", label: "Last push", kind: "date", param: "freshness", value: (repo) => repo.pushed_at,
-      group: { of: (repo) => (repo.pushed_at ? [freshnessOf(repo.pushed_at)] : []), order: PUSH_PERIODS, rest: "Never pushed" },
-    },
-    { id: "starred_at", label: "Starred", kind: "date", param: "starred", value: (repo) => repo.starred_at },
-    ...(listContext
-      ? [{
-          id: "lists", label: "List", kind: "set", param: "lists",
-          value: (repo) => { const [first] = listsOf(repo); return first ? nameOfList(first) : null; },
-          values: listsOf, pickable: listsOrNone, nameOf: nameOfList,
-          // GitHub's own stars page can't show the repos in no List; people open this view to sort that pile.
-          group: { of: listsOf, rest: "Not in any list", restFirst: true },
-        } satisfies SetField]
-      : []),
-    {
-      id: "topics", label: "Topics", kind: "set", param: "topics", value: (repo) => topicsOf(repo)[0] ?? null,
-      values: topicsOf, nameOf: own,
-      group: { of: (repo) => topicsOf(repo).slice(0, 1), rest: "No topics" },
-    },
-    { id: "forks", label: "Forks", kind: "number", param: "forks", value: (repo) => repo.forks, scale: countScale((repo) => repo.forks) },
-    { id: "usefulness_rating", label: "Rating", kind: "number", param: "rating", value: (repo) => repo.usefulness_rating || null, scale: ratingScale },
-  ];
+  return defineView<Repo>({
+    fields: (f) => [
+      f.text({ id: "full_name", label: "Repository", get: (repo) => repo.full_name }),
+      f.number({
+        id: HEALTH, label: "Health", param: "health", get: (repo) => repo.health_score, scale: healthScale,
+        group: scored
+          ? { key: (repo) => (repo.health_score === null ? null : healthBand(repo.health_score).id), order: HEALTH_BANDS.map(({ id, label, note, color }) => ({ value: id, label, note, color })), rest: "Not scored yet" }
+          : undefined,
+      }),
+      f.number({ id: "stars", label: "Stars", get: (repo) => repo.stars, scale: (repos) => countScale(repos.map((repo) => repo.stars)) }),
+      f.option({ id: "language", label: "Language", get: (repo) => repo.language, group: { rest: "No language" } }),
+      f.date({
+        id: "pushed_at", label: "Last push", param: "freshness", get: (repo) => repo.pushed_at, presets: DATE_PRESETS,
+        group: { key: (repo) => (repo.pushed_at ? freshnessOf(repo.pushed_at) : null), order: PUSH_PERIODS, rest: "Never pushed" },
+      }),
+      f.date({ id: "starred_at", label: "Starred", param: "starred", get: (repo) => repo.starred_at, presets: DATE_PRESETS }),
+      ...(listContext
+        ? [f.option({
+            id: "lists", label: "List", get: listsOf, nameOf: (id) => listName.get(id) ?? "A deleted list",
+            // GitHub's own stars page can't show the repos in no List; people open this view to sort that pile.
+            none: { label: "Not in any list" }, group: { restFirst: true },
+          })]
+        : []),
+      f.option({ id: "topics", label: "Topics", get: topicsOf, group: { key: (repo) => topicsOf(repo)[0] ?? null, rest: "No topics" } }),
+      f.number({ id: "forks", label: "Forks", get: (repo) => repo.forks, scale: (repos) => countScale(repos.map((repo) => repo.forks)) }),
+      f.number({ id: "usefulness_rating", label: "Rating", param: "rating", get: (repo) => repo.usefulness_rating || null, scale: ratingScale }),
+    ],
+    defaults: { sort: { field: "stars", dir: "desc" } },
+    search: (repo) => [repo.description, repo.language, repo.topics, repo.notes],
+    tieBreak: (a, b) => b.stars - a.stars,
+  });
 }
+
+/* ---------- archived repos, which the table leaves out until asked ---------- */
+
+export type Archived = "hide" | "show" | "only";
+const ARCHIVED_PARAM = { show: "+true,+false", only: "+true" };
+
+export function archivedOf(raw: unknown): Archived {
+  if (raw === undefined || raw === "+false" || raw === "-true") return "hide";
+  return raw === "+true" || raw === "-false" ? "only" : "show";
+}
+
+export const archivedParam = (archived: Archived): Record<string, string> => (archived === "hide" ? {} : { archived: ARCHIVED_PARAM[archived] });
+
+export const withArchived = (repos: Repo[], archived: Archived) =>
+  archived === "show" ? repos : repos.filter((repo) => repo.is_archived === (archived === "only"));
+
+/* ---------- the page's address ---------- */
+
+const value = z.union([z.string(), z.number()]).optional();
+const range = (name: string) => ({ [`${name}Min`]: value, [`${name}Max`]: value });
+
+// Older links named a field by its id: health_score-low, health_scoreMin, usefulness_ratingMax.
+export const tableSearchSchema = z.object({
+  sort: value, group: value, search: value, archived: value,
+  language: value, topics: value, lists: value, freshness: value, starred: value,
+  ...range("health"), ...range("health_score"), ...range("stars"), ...range("forks"), ...range("rating"), ...range("usefulness_rating"),
+  ...range("freshness"), ...range("starred"),
+});
+
+/** The router quotes a string that reads as a number, so a range's ends go back as numbers. */
+export const toSearch = (params: Record<string, string>): Record<string, string | number> =>
+  Object.fromEntries(Object.entries(params).map(([key, raw]) => [key, /(Min|Max)$/.test(key) && raw !== "" && !Number.isNaN(Number(raw)) ? Number(raw) : raw]));

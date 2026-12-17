@@ -22,9 +22,8 @@ import {
 } from "@/lib/collections";
 import { RepoBulkActions } from "@/components/repo-table/bulk-actions";
 import { AgentTip, TokenTip } from "@/components/header-tips";
-import { repoFields } from "@/components/repo-table/fields";
+import { tableSearchSchema } from "@/components/repo-table/fields";
 import { RepoTable } from "@/components/repo-table/repo-table";
-import { parseView, serializeView, tableSearchSchema, type ViewState } from "@/components/repo-table/view";
 
 export const searchSchema = tableSearchSchema.extend({
   // Whose stars to show: read once by DemoUserForm when the page opens.
@@ -118,11 +117,10 @@ export function AllStarsPage() {
     return map;
   }, [listItems]);
 
-  const fields = useMemo(() => repoFields({ lists: lists ?? [], listIdsByRepo }), [lists, listIdsByRepo]);
-  const viewState = useMemo(() => parseView(searchParams, fields), [searchParams, fields]);
-  const handleViewStateChange = useCallback(
-    (next: ViewState) => navigate({ to: ".", search: serializeView(next, fields), replace: true }),
-    [navigate, fields],
+  const listContext = useMemo(() => ({ lists: lists ?? [], listIdsByRepo }), [lists, listIdsByRepo]);
+  const handleParamsChange = useCallback(
+    (search: Record<string, string | number>) => navigate({ to: ".", search, replace: true }),
+    [navigate],
   );
 
   async function handleImport() {
@@ -231,9 +229,9 @@ export function AllStarsPage() {
 
       <RepoTable
         repos={allRepos}
-        fields={fields}
-        state={viewState}
-        onStateChange={handleViewStateChange}
+        listContext={listContext}
+        params={searchParams}
+        onParamsChange={handleParamsChange}
         onOpen={setDetailRepo}
         renderActions={renderActions}
         renderBulkActions={(selectedRepos, clearSelection) => (
