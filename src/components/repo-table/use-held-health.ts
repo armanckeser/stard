@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
+import { filterRows, type View, type ViewState } from "@armanckeser/dataview";
 import type { Repo } from "@/lib/collections";
-import { HEALTH, type Field } from "./fields";
-import { filterRepos, type ViewState } from "./view";
+import { HEALTH } from "./fields";
 
 const snapshot = (repos: Repo[]) => new Map(repos.map((repo) => [repo.id, repo.health_score]));
 
@@ -9,15 +9,16 @@ const snapshot = (repos: Repo[]) => new Map(repos.map((repo) => [repo.id, repo.h
  * Scores keep arriving while someone reads. When the view is sorted, filtered or grouped by health, the rows keep
  * the places they had until that person asks for the new order or changes the view.
  */
-export function useHeldHealth(repos: Repo[], fields: Field[], state: ViewState) {
-  const usesHealth = state.sort.field === HEALTH || state.group === HEALTH || HEALTH in state.filters;
-  const view = JSON.stringify([state.sort, state.group, state.filters, state.archived, state.search]);
-  const [held, setHeld] = useState(() => ({ view, scores: snapshot(repos) }));
+/** `archived` is the app's own part of the view: which archived repos show. */
+export function useHeldHealth(repos: Repo[], view: View<Repo>, state: ViewState, archived: string) {
+  const usesHealth = state.sort?.field === HEALTH || state.group === HEALTH || HEALTH in state.filters;
+  const key = JSON.stringify([state.sort, state.group, state.filters, state.search, archived]);
+  const [held, setHeld] = useState(() => ({ key, scores: snapshot(repos) }));
 
-  if (held.view !== view) {
-    setHeld({ view, scores: snapshot(repos) });
+  if (held.key !== key) {
+    setHeld({ key, scores: snapshot(repos) });
   } else if (usesHealth && repos.some((repo) => !held.scores.has(repo.id))) {
-    setHeld({ view, scores: new Map([...snapshot(repos), ...held.scores]) });
+    setHeld({ key, scores: new Map([...snapshot(repos), ...held.scores]) });
   }
 
   return useMemo(() => {
@@ -30,8 +31,8 @@ export function useHeldHealth(repos: Repo[], fields: Field[], state: ViewState) 
       return { ...repo, health_score: score };
     });
     // A score for a repo this view leaves out changes nothing on screen.
-    const inView = new Set([...filterRepos(placed, fields, state), ...filterRepos(repos, fields, state)].map((repo) => repo.id));
+    const inView = new Set([...filterRows(view, placed, state), ...filterRows(view, repos, state)].map((repo) => repo.id));
     const waiting = [...changed].filter((id) => inView.has(id)).length;
-    return { placed, waiting, release: () => setHeld({ view, scores: snapshot(repos) }) };
-  }, [repos, fields, state, held, usesHealth, view]);
+    return { placed, waiting, release: () => setHeld({ key, scores: snapshot(repos) }) };
+  }, [repos, view, state, held, usesHealth, key]);
 }

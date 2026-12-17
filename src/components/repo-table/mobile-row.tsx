@@ -3,7 +3,7 @@ import { Star } from "lucide-react";
 import type { Repo } from "@/lib/collections";
 import { healthBand } from "@/lib/health-band";
 import { cn } from "@/lib/utils";
-import { Checkbox } from "./controls";
+import { Checkbox } from "@armanckeser/dataview/ui";
 
 export interface MobileRowState {
   selected: boolean;
@@ -37,7 +37,7 @@ export function RepoMobileRow({
           checked={state.selected}
           onCheckedChange={state.toggleSelected}
           aria-label={`Select ${repo.full_name}`}
-          className="size-5 rounded-md after:-inset-3"
+          className="size-5! rounded-md! after:-inset-3!"
         />
       </span>
       <div className="min-w-0 flex-1">

@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
+import { type Field, momentOf, valuesOf } from "@armanckeser/dataview";
 import { Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Repo } from "@/lib/collections";
 import { healthBand } from "@/lib/health-band";
 import { useScoringHealth } from "@/lib/score-health";
 import { cn } from "@/lib/utils";
-import { topicsOf, type Field } from "./fields";
+import { topicsOf } from "./fields";
 
 const HEALTHY = "healthy";
 
@@ -26,9 +27,9 @@ export function HealthScore({ score }: { score: number | null }) {
   );
 }
 
-function relativeDate(moment: string | null): string {
-  if (!moment) return "";
-  const days = Math.floor((Date.now() - new Date(moment).getTime()) / 86400000);
+function relativeDate(moment: number | null): string {
+  if (moment === null) return "";
+  const days = Math.floor((Date.now() - moment) / 86400000);
   if (days < 1) return "today";
   if (days < 30) return `${days}d ago`;
   const months = Math.floor(days / 30);
@@ -69,7 +70,7 @@ function Several({ names }: { names: string[] }) {
 
 const quiet = (content: ReactNode) => <span className="text-muted-foreground">{content}</span>;
 
-export function RepoCell({ field, repo, onOpen }: { field: Field; repo: Repo; onOpen: (repo: Repo) => void }) {
+export function RepoCell({ field, repo, onOpen }: { field: Field<Repo>; repo: Repo; onOpen: (repo: Repo) => void }) {
   switch (field.id) {
     case "full_name": return <RepoName repo={repo} onOpen={onOpen} />;
     case "health_score": return <HealthScore score={repo.health_score} />;
@@ -79,8 +80,8 @@ export function RepoCell({ field, repo, onOpen }: { field: Field; repo: Repo; on
         ? <span className="inline-flex items-center gap-1">{repo.usefulness_rating}<Star className="size-3 fill-primary text-primary" /></span>
         : null;
   }
-  if (field.kind === "date") return quiet(relativeDate(field.value(repo)));
-  if (field.kind === "set") return <Several names={field.values(repo).map(field.nameOf)} />;
-  if (field.kind === "number") return field.value(repo)?.toLocaleString();
-  return field.value(repo);
+  if (field.kind === "date") return quiet(relativeDate(momentOf(field.get(repo))));
+  if (field.kind === "option") return <Several names={valuesOf(field, repo).map(field.nameOf ?? String)} />;
+  if (field.kind === "number") return field.get(repo)?.toLocaleString();
+  return field.get(repo);
 }

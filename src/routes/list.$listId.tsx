@@ -14,11 +14,8 @@ import {
   type Repo,
 } from "@/lib/collections";
 import { RepoBulkActions } from "@/components/repo-table/bulk-actions";
-import { repoFields } from "@/components/repo-table/fields";
+import { tableSearchSchema } from "@/components/repo-table/fields";
 import { RepoTable } from "@/components/repo-table/repo-table";
-import { parseView, serializeView, tableSearchSchema, type ViewState } from "@/components/repo-table/view";
-
-const FIELDS = repoFields();
 
 export const Route = createFileRoute("/list/$listId")({
   component: ListDetailPage,
@@ -62,9 +59,8 @@ function ListDetailPage() {
     return map;
   }, [itemsInList]);
 
-  const viewState = useMemo(() => parseView(searchParams, FIELDS), [searchParams]);
-  const handleViewStateChange = useCallback(
-    (next: ViewState) => navigate({ to: "/list/$listId", params: { listId }, search: serializeView(next, FIELDS), replace: true }),
+  const handleParamsChange = useCallback(
+    (search: Record<string, string | number>) => navigate({ to: "/list/$listId", params: { listId }, search, replace: true }),
     [navigate, listId],
   );
 
@@ -175,9 +171,8 @@ function ListDetailPage() {
       <RepoTable
         key={listId}
         repos={repos}
-        fields={FIELDS}
-        state={viewState}
-        onStateChange={handleViewStateChange}
+        params={searchParams}
+        onParamsChange={handleParamsChange}
         onOpen={setDetailRepo}
         renderActions={renderActions}
         renderBulkActions={(selectedRepos, clearSelection) => (

@@ -3,6 +3,9 @@
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/space-grotesk";
 
+/* The stars table's parts come from this package; Tailwind skips node_modules unless told. */
+@source "../node_modules/@armanckeser/dataview/dist";
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -154,18 +157,6 @@ button, [role="button"], [role="menuitem"] {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* The selection bar rises from the bottom edge it lives on and drops back there. */
-.selection-bar {
-  opacity: 0;
-  transform: translateY(calc(100% + 0.5rem));
-  transition: transform 160ms var(--ease-out), opacity 120ms ease-out;
-}
-.selection-bar[data-open] {
-  opacity: 1;
-  transform: none;
-  transition: transform 260ms var(--ease-out), opacity 160ms ease-out;
-}
-
 .mobile-row {
   transition: background-color 120ms ease-out;
   -webkit-user-select: none;
@@ -178,13 +169,6 @@ button, [role="button"], [role="menuitem"] {
   background-color: color-mix(in oklab, var(--primary) 9%, transparent);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .selection-bar,
-  .selection-bar[data-open] {
-    transform: none;
-    transition: opacity 150ms ease;
-  }
-}
 @media (prefers-reduced-transparency: reduce) {
   .selection-bar [role="toolbar"] {
     background: var(--popover);
