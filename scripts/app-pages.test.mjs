@@ -38,7 +38,19 @@ describe("pageHtml", () => {
     const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
     const page = pageHtml(html, "organize.html");
     expect(page).toContain("<h1>Organize your GitHub stars into Lists</h1>");
-    expect(page).not.toContain("<h1>Stard: a GitHub stars manager</h1>");
+    expect(page).not.toContain("<h2>Stard: a GitHub stars manager</h2>");
+  });
+
+  // A visitor lands on /hub, a crawler without JavaScript reads index.html: both must say the same thing.
+  it("shows people the same headings, text and links on the hub as index.html shows crawlers", () => {
+    const html = readFileSync(new URL("../index.html", import.meta.url), "utf8").match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
+    const app = readFileSync(new URL("../src/components/home-about.tsx", import.meta.url), "utf8") + readFileSync(new URL("../src/routes/hub.tsx", import.meta.url), "utf8");
+    const plain = (text) => text.replace(/<[^>]+>/g, "").replace(/&#39;|'/g, "'").replace(/\s+/g, " ").trim();
+    for (const [, block] of html.matchAll(/<(?:h1|h2|p|li)>([\s\S]*?)<\/(?:h1|h2|p|li)>/g)) {
+      const words = plain(block);
+      for (const piece of words.split(/(?<=[.?!])\s+/)) expect(plain(app.replace(/\{" "\}/g, " ")), piece).toContain(piece.replace(/\s+$/, ""));
+    }
+    for (const [, href] of html.matchAll(/href="([^"]+)"/g)) expect(app).toContain(`href="${href}"`);
   });
 
   // Search Console: "Duplicate, Google chose different canonical than user" for /hub.
