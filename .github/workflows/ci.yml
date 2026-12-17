@@ -24,6 +24,8 @@ jobs:
       # The content pages: guides, blog and alternatives, as static HTML (site/).
       - run: npm ci --prefix site
       - run: npm run build --prefix site
+      # astro build skips TypeScript; this catches a wrong prop type before the live pages show it.
+      - run: npm run check --prefix site
 
   test:
     runs-on: ubuntu-latest
