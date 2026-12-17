@@ -6,6 +6,9 @@ import { routeTree } from "./routeTree.gen";
 import "./index.css";
 import "./lib/session";
 import "./lib/collections";
+import { countRefVisit } from "./lib/events";
+
+countRefVisit();
 
 // BASE_URL is Vite's `base`: "/" normally, "/github-stars-organizer/" for the
 // demo on GitHub Pages, which serves a project site under the repo name.

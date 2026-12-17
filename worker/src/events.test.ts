@@ -22,6 +22,13 @@ describe("POST /api/event", () => {
     expect(events.points).toEqual([{ blobs: ["run_started", "news.ycombinator.com", HOST], doubles: [0], indexes: ["run_started"] }]);
   });
 
+  it("counts a visit under the ?ref= name a post linked with (#181)", async () => {
+    const events = memoryDataset();
+    const { status } = await callWorker("/api/event", { event: "ref_visit", from: "ig-2026-12-16-1" }, { EVENTS: events });
+    expect(status).toBe(204);
+    expect(events.points).toEqual([{ blobs: ["ref_visit", "ig-2026-12-16-1", HOST], doubles: [0], indexes: ["ref_visit"] }]);
+  });
+
   it("keeps the round a run reached", async () => {
     const events = memoryDataset();
     await callWorker("/api/event", { event: "round_reached", round: 2 }, { EVENTS: events });
