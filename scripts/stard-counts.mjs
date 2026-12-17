@@ -34,6 +34,15 @@ GROUP BY day, event, round
 ORDER BY day
 FORMAT JSON`;
 
+/** Visits per ?ref= name (blob2), most first: which post sent people. */
+export const refsQuery = (days) =>
+  `SELECT blob2 AS ref, sum(_sample_interval) AS n
+FROM ${DATASET}
+WHERE timestamp > NOW() - INTERVAL '${days}' DAY AND blob1 = 'ref_visit'
+GROUP BY ref
+ORDER BY n DESC
+FORMAT JSON`;
+
 /**
  * The SQL API's JSON answer as counts per day and column title. Numbers can arrive as
  * text (ClickHouse writes 64-bit integers as strings), so each is read with Number.
@@ -82,14 +91,14 @@ export function table(counts, stars, first, last) {
   return [line(header), ...rows.map(line)].join("\n");
 }
 
-async function readCounts(days) {
+async function readCounts(days, query = countsQuery) {
   const account = process.env.CLOUDFLARE_ACCOUNT_ID;
   const token = process.env.CLOUDFLARE_API_TOKEN;
   if (!account || !token) throw new Error("Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (Account Analytics: Read).");
   const response = await fetch(`https://api.cloudflare.com/client/v4/accounts/${account}/analytics_engine/sql`, {
     method: "POST",
     headers: { Authorization: `Bearer ${token}` },
-    body: countsQuery(days),
+    body: query(days),
   });
   const text = await response.text();
   if (!response.ok) throw new Error(`Cloudflare answered ${response.status}: ${text}`);
@@ -112,6 +121,8 @@ async function main() {
   const first = new Date(Date.now() - (days - 1) * DAY_MS).toISOString().slice(0, 10);
   const counts = countsByDay(await readCounts(days));
   console.log(table(counts, readStars(), first, last));
+  const refs = (await readCounts(days, refsQuery)).data;
+  if (refs.length) console.log(`\nVisits by ?ref=\n${refs.map((row) => `${String(Number(row.n)).padStart(6)}  ${row.ref}`).join("\n")}`);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {

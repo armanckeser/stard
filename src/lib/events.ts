@@ -13,6 +13,18 @@ function referringHost(): string {
   }
 }
 
+// A post links with ?ref=<name> (ig-2026-12-16-1), so the Monday report can rank posts by visits.
+const REF = /^[a-z0-9-]{1,40}$/;
+
+/** Counts a visit that came with ?ref=, once per page load. The name is all that is sent. */
+export function countRefVisit(search = window.location.search): void {
+  if (import.meta.env.VITE_DEMO !== "1") return;
+  const ref = new URLSearchParams(search).get("ref")?.toLowerCase();
+  if (!ref || !REF.test(ref)) return;
+  const body: EventBody = { event: "ref_visit", from: ref };
+  navigator.sendBeacon?.(`${CARD_ORIGIN}${EVENT_PATH}`, JSON.stringify(body));
+}
+
 /** Counts one step of a run. `from` is sent with `run_started` only, the step a visit begins with. */
 export function countEvent(event: BrowserEvent, round?: number): void {
   if (import.meta.env.VITE_DEMO !== "1") return;

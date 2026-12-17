@@ -6,8 +6,8 @@
 /** Counted by the Worker itself, where the step happens: a team saved, a team link opened. */
 export const WORKER_EVENTS = ["team_saved", "team_opened"] as const;
 
-/** Sent by the Play screen (src/lib/events.ts), which plays the run in the browser. */
-export const BROWSER_EVENTS = ["run_started", "round_reached", "run_finished", "challenge_copied", "challenge_started", "reply_copied"] as const;
+/** Sent by the Play screen (src/lib/events.ts), which plays the run in the browser; ref_visit by any page opened with ?ref=. */
+export const BROWSER_EVENTS = ["run_started", "round_reached", "run_finished", "challenge_copied", "challenge_started", "reply_copied", "ref_visit"] as const;
 
 export const EVENTS = [...BROWSER_EVENTS, ...WORKER_EVENTS] as const;
 
