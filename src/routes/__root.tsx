@@ -48,7 +48,8 @@ function RootLayout() {
     <>
       <div className="rounded-lg p-3 space-y-0.5">
         <NavLink to="/hub" icon={<House className="w-4 h-4" />} label="Home" />
-        <NavLink to="/" icon={<Star className="w-4 h-4" />} label="All Stars" />
+        {/* The demo opens "/" on the hub, so its stars table lives at /organize. */}
+        <NavLink to={DEMO ? "/organize" : "/"} icon={<Star className="w-4 h-4" />} label="All Stars" />
         <NavLink to="/explore" icon={<Compass className="w-4 h-4" />} label="Explore" />
         <NavLink to="/compose" icon={<FileText className="w-4 h-4" />} label="Profile" />
         <NavLink to="/run" icon={<Gamepad2 className="w-4 h-4" />} label="Play" />

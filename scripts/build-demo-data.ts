@@ -26,11 +26,20 @@ if (!token) {
 // and a burst of health batches with a 403 secondary rate limit, so a failed
 // request gets a few retries before the build gives up.
 async function graphql<T>(query: string, variables: Record<string, unknown>, attempt = 1): Promise<T> {
-  const response = await fetch("https://api.github.com/graphql", {
-    method: "POST",
-    headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ query, variables }),
-  });
+  let response: Response;
+  try {
+    response = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: { Authorization: `bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ query, variables }),
+    });
+  } catch (error) {
+    // A dropped socket ("other side closed") throws instead of answering: retry that too.
+    if (attempt >= 4) throw error;
+    console.warn(`${(error as Error).message}, retrying in ${2 * attempt}s (${attempt}/3)`);
+    await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
+    return graphql(query, variables, attempt + 1);
+  }
   const json = (await response.json().catch(() => ({}))) as { data?: T; errors?: { message: string }[] };
   if (response.ok && !json.errors?.length && json.data) return json.data;
   const reason = json.errors?.[0]?.message ?? `GitHub returned ${response.status}`;
