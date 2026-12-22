@@ -14,23 +14,24 @@ const REPO = "armanckeser/stard";
 const DEFAULT_DAYS = 14;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-/** The table's columns, left to right, each a count of one event (and round). */
+/** The table's columns, left to right, each a count of one event (and round, or won). Wins are counted since 2026-12-22 and read 0 before. */
 export const COLUMNS = [
   { title: "Runs", event: "run_started" },
   { title: "Round 2", event: "round_reached", round: 2 },
   { title: "Finished", event: "run_finished" },
+  { title: "Runs won", event: "run_finished", won: 1 },
   { title: "Links saved", event: "team_saved" },
   { title: "Links opened", event: "team_opened" },
   { title: "Challenges copied", event: "challenge_copied" },
   { title: "Challenges started", event: "challenge_started" },
 ];
 
-/** Every event per day and round. A point stands for `_sample_interval` points once Cloudflare samples. */
+/** Every event per day, round and won. A point stands for `_sample_interval` points once Cloudflare samples. */
 export const countsQuery = (days) =>
-  `SELECT formatDateTime(timestamp, '%Y-%m-%d') AS day, blob1 AS event, double1 AS round, sum(_sample_interval) AS n
+  `SELECT formatDateTime(timestamp, '%Y-%m-%d') AS day, blob1 AS event, double1 AS round, double2 AS won, sum(_sample_interval) AS n
 FROM ${DATASET}
 WHERE timestamp > NOW() - INTERVAL '${days}' DAY
-GROUP BY day, event, round
+GROUP BY day, event, round, won
 ORDER BY day
 FORMAT JSON`;
 
@@ -46,17 +47,19 @@ FORMAT JSON`;
 /**
  * The SQL API's JSON answer as counts per day and column title. Numbers can arrive as
  * text (ClickHouse writes 64-bit integers as strings), so each is read with Number.
- * @param {{ data: { day: string; event: string; round: number | string; n: number | string }[] }} answer
+ * @param {{ data: { day: string; event: string; round: number | string; won: number | string; n: number | string }[] }} answer
  * @returns {Map<string, Record<string, number>>}
  */
 export function countsByDay(answer) {
   const days = new Map();
   for (const row of answer.data) {
-    const column = COLUMNS.find((each) => each.event === row.event && (each.round === undefined || each.round === Number(row.round)));
-    if (!column) continue;
-    const counts = days.get(row.day) ?? {};
-    counts[column.title] = (counts[column.title] ?? 0) + Number(row.n);
-    days.set(row.day, counts);
+    // A won run counts under both Finished and Runs won.
+    for (const column of COLUMNS) {
+      if (column.event !== row.event || (column.round ?? Number(row.round)) !== Number(row.round) || (column.won ?? Number(row.won)) !== Number(row.won)) continue;
+      const counts = days.get(row.day) ?? {};
+      counts[column.title] = (counts[column.title] ?? 0) + Number(row.n);
+      days.set(row.day, counts);
+    }
   }
   return days;
 }

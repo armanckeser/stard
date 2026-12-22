@@ -25,10 +25,13 @@ export function countRefVisit(search = window.location.search): void {
   navigator.sendBeacon?.(`${CARD_ORIGIN}${EVENT_PATH}`, JSON.stringify(body));
 }
 
-/** Counts one step of a run. `from` is sent with `run_started` only, the step a visit begins with. */
-export function countEvent(event: BrowserEvent, round?: number): void {
+/**
+ * Counts one step of a run. `from` is sent with `run_started` only, the step a visit begins
+ * with; `won` with `run_finished`, since a run that ends in round 5 may be won or lost.
+ */
+export function countEvent(event: BrowserEvent, round?: number, won?: boolean): void {
   if (import.meta.env.VITE_DEMO !== "1") return;
-  const body: EventBody = { event, round, from: event === "run_started" ? referringHost() : undefined };
+  const body: EventBody = { event, round, won: won === undefined ? undefined : won ? 1 : 0, from: event === "run_started" ? referringHost() : undefined };
   // A string goes as text/plain, which needs no preflight; a lost beacon is a lost count, never an error.
   navigator.sendBeacon?.(`${CARD_ORIGIN}${EVENT_PATH}`, JSON.stringify(body));
 }

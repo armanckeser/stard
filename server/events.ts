@@ -14,8 +14,8 @@ export const EVENTS = [...BROWSER_EVENTS, ...WORKER_EVENTS] as const;
 export type StardEvent = (typeof EVENTS)[number];
 export type BrowserEvent = (typeof BROWSER_EVENTS)[number];
 
-/** What the Play screen posts to /api/event, as text so `sendBeacon` needs no preflight. */
-export type EventBody = { event: BrowserEvent; round?: number; from?: string };
+/** What the Play screen posts to /api/event, as text so `sendBeacon` needs no preflight. `won` goes with run_finished only. */
+export type EventBody = { event: BrowserEvent; round?: number; won?: 0 | 1; from?: string };
 
 export const EVENT_PATH = "/api/event";
 

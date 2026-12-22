@@ -2,11 +2,11 @@ import { BROWSER_EVENTS, EVENT_PATH, MAX_COUNTED_ROUND, type StardEvent } from "
 
 // Counters (server/events.ts), written to Workers Analytics Engine as one data point each:
 //   blob1 the event, blob2 the site the run came from ("" when none), blob3 the host it ran on,
-//   double1 the round (0 when the event has none), index1 the event.
+//   double1 the round (0 when the event has none), double2 1 for a finished run that was won, index1 the event.
 // The dataset is a binding (wrangler.toml); a Worker without it (tests, a self-hosted
 // Worker) counts nothing and answers the same.
 //
-//   POST /api/event {event, round?, from?}   204, once the event is one the Play screen sends
+//   POST /api/event {event, round?, won?, from?}   204, once the event is one the Play screen sends
 
 export const EVENT_ROUTE = new RegExp(`^${EVENT_PATH}$`);
 
@@ -16,7 +16,7 @@ const BAD_REQUEST = 400;
 const MAX_BODY_CHARS = 512;
 const HOSTNAME = /^[a-z0-9.-]{1,253}$/;
 
-type Detail = { round?: number; from?: string };
+type Detail = { round?: number; won?: 0 | 1; from?: string };
 export type CountEvent = (event: StardEvent, detail?: Detail) => void;
 
 /** Counts events into the dataset, each marked with the host it happened on. */
@@ -24,7 +24,7 @@ export function counterFor(dataset: AnalyticsEngineDataset | undefined, host: st
   return (event, detail = {}) => {
     if (!dataset) return;
     try {
-      dataset.writeDataPoint({ blobs: [event, detail.from ?? "", host], doubles: [detail.round ?? 0], indexes: [event] });
+      dataset.writeDataPoint({ blobs: [event, detail.from ?? "", host], doubles: [detail.round ?? 0, detail.won ?? 0], indexes: [event] });
     } catch (error) {
       // A count is never worth failing the request it rides on.
       console.error(error);
@@ -46,10 +46,11 @@ function eventIn(text: string): { event: StardEvent; detail: Detail } {
   if (!fields) throw new Refused("An event is a JSON object.");
   const event = BROWSER_EVENTS.find((name) => name === fields.event);
   if (!event) throw new Refused("Not an event Stard counts.");
-  const { round, from } = fields;
+  const { round, won, from } = fields;
   if (round !== undefined && (typeof round !== "number" || !Number.isInteger(round) || round < 1 || round > MAX_COUNTED_ROUND)) throw new Refused(`A round is 1 to ${MAX_COUNTED_ROUND}.`);
+  if (won !== undefined && won !== 0 && won !== 1) throw new Refused("A run is won (1) or not (0).");
   if (from !== undefined && (typeof from !== "string" || (from !== "" && !HOSTNAME.test(from)))) throw new Refused("Where a run came from is a host name.");
-  return { event, detail: { round, from } };
+  return { event, detail: { round, won, from } };
 }
 
 export async function eventResponse(request: Request, count: CountEvent): Promise<Response> {
