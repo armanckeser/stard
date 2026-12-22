@@ -19,20 +19,26 @@ describe("POST /api/event", () => {
     const events = memoryDataset();
     const { status } = await callWorker("/api/event", { event: "run_started", from: "news.ycombinator.com" }, { EVENTS: events });
     expect(status).toBe(204);
-    expect(events.points).toEqual([{ blobs: ["run_started", "news.ycombinator.com", HOST], doubles: [0], indexes: ["run_started"] }]);
+    expect(events.points).toEqual([{ blobs: ["run_started", "news.ycombinator.com", HOST], doubles: [0, 0], indexes: ["run_started"] }]);
   });
 
   it("counts a visit under the ?ref= name a post linked with (#181)", async () => {
     const events = memoryDataset();
     const { status } = await callWorker("/api/event", { event: "ref_visit", from: "ig-2026-12-16-1" }, { EVENTS: events });
     expect(status).toBe(204);
-    expect(events.points).toEqual([{ blobs: ["ref_visit", "ig-2026-12-16-1", HOST], doubles: [0], indexes: ["ref_visit"] }]);
+    expect(events.points).toEqual([{ blobs: ["ref_visit", "ig-2026-12-16-1", HOST], doubles: [0, 0], indexes: ["ref_visit"] }]);
   });
 
   it("keeps the round a run reached", async () => {
     const events = memoryDataset();
     await callWorker("/api/event", { event: "round_reached", round: 2 }, { EVENTS: events });
-    expect(events.points).toEqual([{ blobs: ["round_reached", "", HOST], doubles: [2], indexes: ["round_reached"] }]);
+    expect(events.points).toEqual([{ blobs: ["round_reached", "", HOST], doubles: [2, 0], indexes: ["round_reached"] }]);
+  });
+
+  it("keeps whether a finished run was won", async () => {
+    const events = memoryDataset();
+    await callWorker("/api/event", { event: "run_finished", round: 5, won: 1 }, { EVENTS: events });
+    expect(events.points).toEqual([{ blobs: ["run_finished", "", HOST], doubles: [5, 1], indexes: ["run_finished"] }]);
   });
 
   it.each([
@@ -41,6 +47,7 @@ describe("POST /api/event", () => {
     ["a round below 1", { event: "round_reached", round: 0 }, "A round is 1 to 20."],
     ["a round past 20", { event: "round_reached", round: 21 }, "A round is 1 to 20."],
     ["a round that isn't whole", { event: "round_reached", round: 2.5 }, "A round is 1 to 20."],
+    ["a win that isn't 1 or 0", { event: "run_finished", round: 5, won: 100 }, "A run is won (1) or not (0)."],
     ["a page address as the site", { event: "run_started", from: "news.ycombinator.com/item?id=1" }, "Where a run came from is a host name."],
     ["markup as the site", { event: "run_started", from: "<script>" }, "Where a run came from is a host name."],
     ["a body that isn't an object", "run_started", "An event is a JSON object."],

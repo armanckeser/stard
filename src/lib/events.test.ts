@@ -43,6 +43,15 @@ describe("countEvent", () => {
     expect(sent).toEqual([{ url: `${CARD_ORIGIN}/api/event`, body: { event: "round_reached", round: 3 } }]);
   });
 
+  it("sends whether a finished run was won", () => {
+    // Regression guarded: a run that ended in round 5 counting the same at 5 wins and at 3 losses.
+    const sent = recordBeacons("");
+    vi.stubEnv("VITE_DEMO", "1");
+    countEvent("run_finished", 5, true);
+    countEvent("run_finished", 5, false);
+    expect(sent.map(({ body }) => body)).toEqual([{ event: "run_finished", round: 5, won: 1 }, { event: "run_finished", round: 5, won: 0 }]);
+  });
+
   it("sends an empty site when the visit came from nowhere", () => {
     const sent = recordBeacons("");
     vi.stubEnv("VITE_DEMO", "1");

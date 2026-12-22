@@ -225,9 +225,10 @@ function RunPage() {
     countEvent("round_reached", openedRound);
   }, [seed, openedRound, search.against]);
   const endedRound = phase.kind === "end" ? phase.round.number : null;
+  const won = wins >= WINS_TO_FINISH;
   useEffect(() => {
-    if (endedRound !== null) countEvent("run_finished", endedRound);
-  }, [seed, endedRound]);
+    if (endedRound !== null) countEvent("run_finished", endedRound, won);
+  }, [seed, endedRound, won]);
 
   const [drawer, drawerRef] = useHeight();
   // The shop rises at the start of each round and folds down to its tab when the player wants the board.

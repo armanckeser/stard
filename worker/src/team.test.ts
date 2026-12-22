@@ -493,7 +493,7 @@ describe("the team counters", () => {
     const events = memoryDataset();
     const { status } = await callWorker(`/team?t=${encodeURIComponent(token)}`, undefined, { EVENTS: events });
     expect(status).toBe(200);
-    expect(events.points).toEqual([{ blobs: ["team_opened", "", "stars-demo.example"], doubles: [0], indexes: ["team_opened"] }]);
+    expect(events.points).toEqual([{ blobs: ["team_opened", "", "stars-demo.example"], doubles: [0, 0], indexes: ["team_opened"] }]);
   });
 
   it("doesn't count a link whose team can't be opened", async () => {
