@@ -471,9 +471,10 @@ test("a challenge goes from one run's end to the friend's own run against that t
   await expect.poll(() => distinct().length).toBe(2);
 
   const [mine, friends] = distinct();
-  expect(mine).toMatchObject({ login: "abed", seed: expect.stringMatching(/^[0-9a-f]{32}$/) });
+  // A seed starts with the level played: 1 until this browser wins a run (src/lib/level.ts), then 2.
+  expect(mine).toMatchObject({ login: "abed", seed: expect.stringMatching(/^1\.[0-9a-f]{32}$/) });
   expect(mine.against).toBeUndefined();
-  expect(friends).toMatchObject({ login: "annie", against: TOKEN, seed: expect.stringMatching(/^[0-9a-f]{32}$/) });
+  expect(friends).toMatchObject({ login: "annie", against: TOKEN, seed: expect.stringMatching(/^2\.[0-9a-f]{32}$/) });
   expect(friends.seed).not.toBe(mine.seed);
 });
 
@@ -590,7 +591,8 @@ test("Customize your team deals the next run with the picked deck and ace, and i
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "New run" }).click();
   await expect(page.getByLabel(/ cards on the board$/).locator("visible=true")).toBeVisible({ timeout: 30_000 });
-  expect(poolChoices).toEqual([`web-tools|${secondAce}`]);
+  // Each pick reads its cards at once, so New run finds them read and asks for nothing more.
+  expect(poolChoices).toEqual(["web-tools|null", `web-tools|${secondAce}`]);
   await fightToEnd(page);
   await expect.poll(() => saves.length).toBeGreaterThan(firstRun);
   expect(saves.at(-1)).toMatchObject({ deck: "web-tools", ace: secondAce, look: { class: "scout" } });
