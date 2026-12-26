@@ -5,10 +5,13 @@ import { Toaster } from "sonner";
 import { routeTree } from "./routeTree.gen";
 import "./index.css";
 import "./lib/session";
-import "./lib/collections";
 import { countRefVisit } from "./lib/events";
+import { APP_MODE } from "./lib/mode";
 
 countRefVisit();
+// These builds open on the owner's stars, so the sync starts with the app. The demo's front page
+// doesn't show any, so there each screen loads them.
+if (APP_MODE !== "demo") void import("./lib/collections");
 
 // BASE_URL is Vite's `base`: "/" normally, "/github-stars-organizer/" for the
 // demo on GitHub Pages, which serves a project site under the repo name.

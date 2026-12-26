@@ -31,7 +31,7 @@ site/.astro
 server/.env
 server/.env.*
 !server/.env.example
-src/lib/demo/demo-data.json
+src/lib/demo/
 
 # Demo Lists Worker
 worker/.wrangler

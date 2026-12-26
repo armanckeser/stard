@@ -17,6 +17,8 @@ vi.mock("@/lib/mode", () => ({ APP_MODE: "demo" }));
 vi.mock("@/lib/demo", () => ({
   DEMO: true,
   demoSnapshotUser: "site-owner",
+}));
+vi.mock("@/lib/demo-seed", () => ({
   demoSeed: () => ({
     repos: [{ id: "1", github_id: 1, name: "stard", full_name: "armanckeser/stard", owner: "armanckeser", url: "https://github.com/armanckeser/stard", stars: 9, forks: 0, is_archived: false, pushed_at: new Date().toISOString() }],
     lists: [{ id: "L1", name: "Owner's List", is_private: false }],
@@ -50,7 +52,7 @@ it("opens every page with the name typed on the home page", async () => {
   const field = async (label: string) => ((await screen.findByLabelText(label)) as HTMLInputElement).value;
 
   // Before a name is typed: the star link is there although the owner starred Stard, and the Lists say whose they are.
-  expect(screen.getAllByRole("link", { name: "Star Stard" }).length).toBeGreaterThan(0);
+  expect((await screen.findAllByRole("link", { name: "Star Stard" }, { timeout: 30_000 })).length).toBeGreaterThan(0);
   expect(screen.getAllByText("An example: @site-owner's Lists.").length).toBeGreaterThan(0);
   await go("/run");
   expect(await field("Your GitHub username")).toBe("");
