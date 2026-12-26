@@ -6,7 +6,8 @@ import { Star, Compass, ListTree, Plus, Menu, History, FileText, Swords, Gamepad
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
-import { DEMO } from "../lib/demo";
+import { DEMO, demoSnapshotUser } from "../lib/demo";
+import { useShownUser } from "../lib/visitor";
 import { APP_MODE } from "../lib/mode";
 import { DemoCredit } from "@/components/demo-credit";
 import { useSignInEnabled } from "../lib/session";
@@ -24,6 +25,10 @@ function RootLayout() {
   const { data: allListItems } = useLiveQuery((q) =>
     q.from({ listItemCollection }).select(({ listItemCollection }) => listItemCollection),
   );
+
+  // Until a visitor's stars are loaded, the demo's Lists are its owner's.
+  const shown = useShownUser();
+  const example = DEMO && shown !== null && shown === demoSnapshotUser;
 
   const [creating, setCreating] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -65,6 +70,7 @@ function RootLayout() {
             <Plus className="w-4 h-4" />
           </Button>
         </div>
+        {example && <p className="mb-2 px-2 text-xs text-muted-foreground">An example: @{shown}'s Lists.</p>}
         {creating && (
           <form onSubmit={(e) => { e.preventDefault(); handleCreate(); }} className="mb-2">
             <Input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="List name" autoFocus
@@ -81,7 +87,7 @@ function RootLayout() {
           ))}
         </div>
       </div>
-      <StarThisRepo />
+      {DEMO ? <a href={`https://github.com/${SELF}`} target="_blank" rel="noopener" className={STAR_CLASS}>{STAR_LABEL}</a> : <StarThisRepo />}
       {DEMO ? <DemoCredit /> : <AboutLine />}
     </>
   );
@@ -155,19 +161,17 @@ function AboutLine() {
 
 const SELF = "armanckeser/stard";
 
-// Stars the repo with the app's own token; the demo has no token, so it links
-// to the repo page. Hidden once the repo is among the stars on screen.
+const STAR_CLASS = "mx-3 flex items-center gap-2 rounded-md px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-60";
+const STAR_LABEL = <><MarkGithubIcon size={14} /> Star Stard</>;
+
+// Stars the repo with the app's own token. Hidden once the repo is among your stars. The demo
+// has no token and shows other people's stars, so there the button is a link that always stays.
 function StarThisRepo() {
   const { data: starred } = useLiveQuery((q) =>
     q.from({ repoCollection }).select(({ repoCollection }) => ({ full_name: repoCollection.full_name })),
   );
   const [state, setState] = useState<"idle" | "busy" | "done">("idle");
   if (state === "done" || (starred ?? []).some((r) => r.full_name.toLowerCase() === SELF)) return null;
-  const className = "mx-3 flex items-center gap-2 rounded-md px-3 py-2 text-left text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-foreground disabled:opacity-60";
-  const label = <><MarkGithubIcon size={14} /> Star Stard</>;
-  if (DEMO) {
-    return <a href={`https://github.com/${SELF}`} target="_blank" rel="noopener" className={className}>{label}</a>;
-  }
   async function star() {
     setState("busy");
     try {
@@ -180,5 +184,5 @@ function StarThisRepo() {
       setState("idle");
     }
   }
-  return <button type="button" onClick={star} disabled={state === "busy"} className={className}>{label}</button>;
+  return <button type="button" onClick={star} disabled={state === "busy"} className={STAR_CLASS}>{STAR_LABEL}</button>;
 }

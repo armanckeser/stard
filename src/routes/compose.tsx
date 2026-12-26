@@ -17,8 +17,9 @@ import { RepoPickerSheet } from "@/components/compose/repo-picker-sheet";
 import { SectionList } from "@/components/compose/section-list";
 import { profilePrompt } from "@/lib/agent-prompt";
 import { listCollection, listItemCollection, repoCollection } from "@/lib/collections";
-import { DEMO, demoUser } from "@/lib/demo";
-import { loadUserStars } from "@/lib/demo-load-user";
+import { DEMO } from "@/lib/demo";
+import { showUser } from "@/lib/show-user";
+import { sameLogin, saveLogin, shownUser, useShownUser, visitorLogin } from "@/lib/visitor";
 import { defaultCharacter } from "../../server/character";
 import {
   DEFAULT_RATING_MIN,
@@ -42,8 +43,9 @@ export const Route = createFileRoute("/compose")({
 const SUBHEAD = "text-xs font-medium uppercase tracking-wider text-muted-foreground";
 
 // Kept while the app is open, so leaving to rate a repo and coming back loses nothing.
-// A reload starts over; saved profiles come with publishing (issue #40).
-let kept: Composition | null = null;
+// A reload starts over; saved profiles come with publishing (issue #40). Edits point at repos, so
+// they only fit the stars they were made with.
+let kept: { stars: string | null; composition: Composition } | null = null;
 
 function ComposePage() {
   const { data: repos } = useLiveQuery((q) => q.from({ repoCollection }).select(({ repoCollection }) => repoCollection));
@@ -52,7 +54,11 @@ function ComposePage() {
 
   // Fixed when the screen opens, so a README doesn't change under you as time passes.
   const [now] = useState(() => Date.now());
-  const [edited, setEditedState] = useState<Composition | null>(kept);
+  const [edited, setEditedState] = useState<Composition | null>(() => (kept && sameLogin(kept.stars, shownUser()) ? kept.composition : null));
+  // The demo holds one person's stars at a time: an example until the visitor's own are loaded.
+  const shown = useShownUser();
+  const asked = Route.useSearch().user;
+  const [visitor, setVisitor] = useState(() => (DEMO && visitorLogin(asked)) || "");
   // One pane at a time on a phone; both side by side from lg up.
   // The demo opens on someone else's stars, so a visitor starts where they put in their own name.
   const [pane, setPane] = useState<"edit" | "readme">(DEMO ? "edit" : "readme");
@@ -64,16 +70,19 @@ function ComposePage() {
   const allRepos = useMemo(() => repos ?? [], [repos]);
   const repoById = useMemo(() => new Map(allRepos.map((r) => [r.id, r])), [allRepos]);
   // Until something is changed, the profile follows the stars: best-rated four, one section per List.
-  const composition = useMemo(() => edited ?? defaultComposition(allLists, allRepos, demoUser.current ?? ""), [edited, allLists, allRepos]);
+  const composition = useMemo(() => edited ?? defaultComposition(allLists, allRepos, visitor), [edited, allLists, allRepos, visitor]);
+  // The cards name the person whose repos they show, never a name whose stars aren't loaded.
+  const signed = useMemo(() => (shown ? { ...composition, login: shown } : composition), [composition, shown]);
 
   const composed = useMemo(
-    () => composeMarkdown(composition, { repos: allRepos, lists: allLists, listItems: listItems ?? [] }, now),
-    [composition, allRepos, allLists, listItems, now],
+    () => composeMarkdown(signed, { repos: allRepos, lists: allLists, listItems: listItems ?? [] }, now),
+    [signed, allRepos, allLists, listItems, now],
   );
 
   function update(change: (c: Composition) => Composition) {
-    kept = change(composition);
-    setEditedState(kept);
+    const next = change(composition);
+    kept = { stars: shown, composition: next };
+    setEditedState(next);
   }
   function startOver() {
     kept = null;
@@ -111,43 +120,36 @@ function ComposePage() {
   const login = composition.login.trim();
   const loginOk = validLogin(login);
 
-  // The demo holds one person's stars at a time; a README signed by anyone else would show that person's repos.
-  const [shown, setShown] = useState(demoUser.current);
   const [loadStatus, setLoadStatus] = useState("");
-  const [loadingStars, setLoadingStars] = useState(false);
-  const otherUser = DEMO && loginOk && login.toLowerCase() !== (shown ?? "").toLowerCase();
+  const [loadingStars, setLoadingStars] = useState(() => DEMO && visitor !== "" && !sameLogin(visitor, shown));
+  const otherUser = DEMO && !sameLogin(login, shown);
 
-  async function loadStars() {
-    if (!otherUser || loadingStars) return;
+  async function loadStars(name: string) {
     setLoadingStars(true);
+    setLoadStatus("Reading stars...");
     try {
-      await loadUserStars(login, setLoadStatus);
-      demoUser.current = login;
-      setShown(login);
+      await showUser(name, setLoadStatus);
+      setVisitor(name);
       setLoadStatus("");
       startOver();
+      return true;
     } catch (error) {
       setLoadStatus(error instanceof Error ? error.message : "Couldn't read those stars.");
+      return false;
     } finally {
       setLoadingStars(false);
     }
   }
 
-  // Opened from the hub with ?user=: that person's stars, loaded once.
-  const asked = Route.useSearch().user;
+  async function submitLogin(event: React.FormEvent) {
+    event.preventDefault();
+    if (otherUser && loginOk && !loadingStars && (await loadStars(login))) saveLogin(login);
+  }
+
+  // Opened from the hub with ?user=, or after typing a name on another page: that person's stars.
   useEffect(() => {
-    if (!DEMO || !asked || asked.toLowerCase() === (demoUser.current ?? "").toLowerCase()) return;
-    setLoadingStars(true);
-    loadUserStars(asked, setLoadStatus)
-      .then(() => {
-        demoUser.current = asked;
-        setShown(asked);
-        setLoadStatus("");
-        startOver();
-      })
-      .catch((error: unknown) => setLoadStatus(error instanceof Error ? error.message : "Couldn't read those stars."))
-      .finally(() => setLoadingStars(false));
-    // Runs once, for the address the page was opened with.
+    if (loadingStars) void loadStars(visitor);
+    // Runs once, for the name the page was opened with.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -181,7 +183,7 @@ function ComposePage() {
               <Label htmlFor="compose-login">GitHub username</Label>
               <Help label="About the username">Each card is signed with this name. Without a username the README is plain text with no cards.</Help>
             </div>
-            <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); void loadStars(); }}>
+            <form className="flex gap-2" onSubmit={submitLogin}>
               <Input
                 id="compose-login"
                 value={composition.login}
@@ -193,18 +195,18 @@ function ComposePage() {
                 aria-invalid={login !== "" && !loginOk}
                 onChange={(e) => update((c) => ({ ...c, login: e.target.value.replace(/^@/, "") }))}
               />
-              {otherUser && (
+              {otherUser && loginOk && (
                 <Button type="submit" disabled={loadingStars}>{loadingStars ? "Loading..." : "Load"}</Button>
               )}
             </form>
-            {!loginOk && (
+            {!loginOk && !(DEMO && login === "") && (
               <p className="text-xs text-muted-foreground">
                 {login === "" ? "Add your username to turn the sections below into cards." : "That isn't a GitHub username."}
               </p>
             )}
             {otherUser && (
               <p className="text-xs text-muted-foreground" role="status">
-                {loadStatus || `The sections below are @${shown}'s stars. Load @${login}'s to make a README from them.`}
+                {loadStatus || (login === "" ? `An example from @${shown}'s stars. Type your username to make yours.` : `The sections below are @${shown}'s stars. Load @${login}'s to make a README from them.`)}
               </p>
             )}
           </div>
@@ -247,7 +249,7 @@ function ComposePage() {
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
-            {composition.sections.length === 0 ? (
+            {loadingStars ? null : composition.sections.length === 0 ? (
               <p className="rounded-lg border border-dashed px-3 py-6 text-center text-sm text-muted-foreground">
                 Nothing in this profile yet. Add your top four to begin.
               </p>
@@ -257,15 +259,15 @@ function ComposePage() {
                 counts={composed.counts}
                 lists={allLists}
                 repos={repoById}
-                login={login}
+                login={signed.login}
                 onChange={(sections) => update((c) => ({ ...c, sections }))}
                 onPick={setPickingFor}
                 markdownFor={(section) =>
-                  composeMarkdown({ ...composition, sections: [section], options: { ...composition.options, credit: false } }, { repos: allRepos, lists: allLists, listItems: listItems ?? [] }, now).markdown
+                  composeMarkdown({ ...signed, sections: [section], options: { ...composition.options, credit: false } }, { repos: allRepos, lists: allLists, listItems: listItems ?? [] }, now).markdown
                 }
               />
             )}
-            {leftOutLabel && (
+            {leftOutLabel && !loadingStars && (
               <button
                 type="button"
                 onClick={() => setLeftOutOpen(true)}
@@ -328,7 +330,9 @@ function ComposePage() {
             </div>
           </div>
           <div className="p-4 sm:p-6">
-            {format === "preview" ? (
+            {loadingStars ? (
+              <p className="text-sm text-muted-foreground">Reading @{login}'s stars...</p>
+            ) : format === "preview" ? (
               <ReadmePreview markdown={composed.markdown} />
             ) : (
               <pre className="whitespace-pre-wrap break-all font-mono text-xs leading-relaxed">{composed.markdown}</pre>

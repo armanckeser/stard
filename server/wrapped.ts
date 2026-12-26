@@ -193,7 +193,7 @@ export const alivePercent = (stats: Pick<WrappedStats, "count" | "alive">) => (s
 
 /** One line for a post: "412 repos, mostly Rust, peak in March." */
 export function summaryLine(stats: WrappedStats): string {
-  if (stats.count === 0) return `No public stars in ${stats.year} yet.`;
+  if (stats.count === 0) return `No public stars in ${stats.year}${stats.soFar ? " yet" : ""}.`;
   const parts = [`${countText(stats)} ${stats.count === 1 ? "repo" : "repos"}`];
   if (stats.languages[0]) parts.push(`mostly ${stats.languages[0].name}`);
   if (stats.busiest !== null && stats.count > 1) parts.push(`peak in ${MONTHS[stats.busiest]}`);

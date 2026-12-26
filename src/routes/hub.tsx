@@ -4,8 +4,11 @@ import { Figure } from "@/components/battle/figure";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { HomeAbout } from "@/components/home-about";
+import { StarStard } from "@/components/star-stard";
+import { DEMO } from "@/lib/demo";
 import { CARD_ORIGIN, validLogin } from "@/lib/published-list";
 import { fetchPlayer, type Player } from "@/lib/run";
+import { saveLogin, savedLogin } from "@/lib/visitor";
 import { CLASSES, defaultLook } from "../../server/character";
 import type { WrappedStats } from "../../server/wrapped";
 
@@ -14,26 +17,8 @@ import type { WrappedStats } from "../../server/wrapped";
 // game's, several seconds cold) never holds up the others, and every button works
 // before anything has loaded.
 
-const LAST_LOGIN = "stard.hub.login";
-const EXAMPLES = ["sindresorhus", "torvalds", "gaearon"];
+const EXAMPLES = ["sindresorhus", "antfu", "gaearon"];
 const Lineup3D = lazy(() => import("@/components/battle/lineup3d"));
-
-function remembered(): string | undefined {
-  try {
-    const kept = localStorage.getItem(LAST_LOGIN);
-    return kept && validLogin(kept) ? kept : undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-function remember(login: string) {
-  try {
-    localStorage.setItem(LAST_LOGIN, login);
-  } catch {
-    // Not kept past this visit; the address still carries the name.
-  }
-}
 
 export const Route = createFileRoute("/hub")({
   component: HubPage,
@@ -45,12 +30,12 @@ export const Route = createFileRoute("/hub")({
 function HubPage() {
   const search = Route.useSearch();
   const navigate = useNavigate();
-  const login = search.user ?? remembered();
+  const login = search.user ?? savedLogin();
   const [typed, setTyped] = useState(login ?? "");
 
   // Only a name typed here is remembered: a shared link or an example is someone else's hub.
   function go(name: string, own: boolean) {
-    if (own) remember(name);
+    if (own) saveLogin(name);
     setTyped(name);
     // The search box glides from the middle of the page to the top as the hub builds.
     void navigate({ to: "/hub", search: { user: name }, viewTransition: true });
@@ -205,7 +190,7 @@ function Hub({ login }: { login: string }) {
           {lists.state === "ok" && (
             <div className="hub-in space-y-2">
               <p><span className="font-display text-4xl font-bold">{lists.value.lists.length}</span> <span className="text-sm text-muted-foreground">Lists · {lists.value.lists.reduce((n, l) => n + l.repoGithubIds.length, 0)} repos sorted</span></p>
-              {lists.value.lists.length === 0 && <p className="text-sm text-muted-foreground">No Lists yet. Stard suggests some from your stars.</p>}
+              {lists.value.lists.length === 0 && <p className="text-sm text-muted-foreground">No Lists yet. See all your stars in one table, and which repos are archived.</p>}
               {lists.value.lists.slice(0, 3).map((list) => (
                 <div key={list.name} className="flex justify-between gap-3 rounded-md bg-muted/40 px-3 py-2 text-sm font-medium">
                   <span className="truncate">{list.name}</span>
@@ -216,6 +201,7 @@ function Hub({ login }: { login: string }) {
           )}
         </Room>
       </div>
+      {DEMO && <p className="text-center"><StarStard /></p>}
     </>
   );
 }

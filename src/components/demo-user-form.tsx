@@ -1,50 +1,56 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { demoSnapshotUser, demoUser } from "@/lib/demo";
-import { loadUserStars } from "@/lib/demo-load-user";
+import { demoSnapshotUser } from "@/lib/demo";
+import { showUser } from "@/lib/show-user";
+import { sameLogin, saveLogin, shownUser, useShownUser, visitorLogin } from "@/lib/visitor";
 
 // Demo only: stands in for "Import Stars", which needs the server and a token.
 export function DemoUserForm() {
   const [username, setUsername] = useState("");
-  const [showing, setShowing] = useState(demoSnapshotUser);
+  const showing = useShownUser();
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
 
-  // A card in someone's README links here with ?user=<their name>, so a visitor lands on that person's stars.
+  // A card in someone's README links here with ?user=<their name>, so a visitor lands on that person's
+  // stars; without one, on their own once they have typed a name anywhere.
   useEffect(() => {
-    const linked = new URLSearchParams(window.location.search).get("user");
-    if (linked && linked.toLowerCase() !== demoSnapshotUser?.toLowerCase()) void handleLoad(linked);
+    const wanted = visitorLogin(new URLSearchParams(window.location.search).get("user"));
+    if (wanted && !sameLogin(wanted, shownUser())) void load(wanted);
     // Runs once, for the address the page was opened with.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  async function handleLoad(typed = username) {
-    const name = typed.trim().replace(/^@/, "");
-    if (!name) return;
+  async function load(name: string) {
     setLoading(true);
     setStatus("Reading stars...");
     try {
-      const loaded = await loadUserStars(name, setStatus);
-      setShowing(name);
-      demoUser.current = name;
+      const loaded = await showUser(name, setStatus);
       setUsername("");
       setStatus(
         loaded.lists === "unavailable"
           ? `${loaded.stars} recent stars from @${name}. Couldn't read their Lists.`
           : `${loaded.stars} recent stars and ${loaded.lists} Lists from @${name}.`,
       );
+      return true;
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Couldn't read those stars.");
+      return false;
     } finally {
       setLoading(false);
     }
   }
 
+  async function submit(event: React.FormEvent) {
+    event.preventDefault();
+    const name = username.trim().replace(/^@/, "");
+    if (!name) return;
+    if (await load(name)) saveLogin(name);
+  }
+
   return (
     <div className="flex flex-col gap-1.5 sm:items-end">
       <form
-        onSubmit={(e) => { e.preventDefault(); handleLoad(); }}
+        onSubmit={submit}
         className="flex w-full items-center gap-2 sm:w-auto"
       >
         <Input
@@ -63,7 +69,7 @@ export function DemoUserForm() {
         </Button>
       </form>
       <span className="text-xs text-muted-foreground">
-        {status || (showing ? `Showing @${showing}` : "")}
+        {status || (!showing ? "" : showing === demoSnapshotUser ? `An example: @${showing}'s stars` : `Showing @${showing}`)}
       </span>
     </div>
   );

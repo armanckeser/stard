@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { RefreshCw } from "lucide-react";
 import { repoCollection, listCollection, listItemCollection, tagCollection, repoTagCollection } from "../lib/collections";
 import { DEMO } from "../lib/demo";
+import { DemoUserForm } from "@/components/demo-user-form";
 import { scoreHealth } from "../lib/score-health";
 import { FRESHNESS_BUCKETS, freshnessOf, starsLink } from "../lib/freshness";
 import { CHART_COLORS } from "@/components/explore/chart-colors";
@@ -183,10 +184,10 @@ function ExplorePage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-display font-bold tracking-tight">Explore</h1>
         {/* Scoring needs the server and a token; the demo's scores come baked in. */}
-        {!DEMO && (
+        {DEMO ? <DemoUserForm /> : (
           <div className="flex items-center gap-3">
             {refreshResult && <span className="text-xs text-muted-foreground">{refreshResult}</span>}
             <Button onClick={handleRefreshHealth} disabled={refreshing} variant="outline" size="sm">

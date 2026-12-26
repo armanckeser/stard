@@ -46,8 +46,8 @@ const typeName = (stats: WrappedStats) => CLASSES[typeOf(stats)].label.toUpperCa
 /** The friendly line under the star type. */
 export function typeLine(stats: WrappedStats): string {
   if (stats.starType?.line) return stats.starType.line;
-  if (stats.count === 0) return `No public stars in ${stats.year} yet. One star starts the deck.`;
-  return `${countText(stats)} ${stats.count === 1 ? "star" : "stars"} so far. Every pick counts.`;
+  if (stats.count === 0) return `No public stars in ${stats.year}${stats.soFar ? " yet. One star starts the deck" : ""}.`;
+  return `${countText(stats)} ${stats.count === 1 ? "star" : "stars"}${stats.soFar ? " so far" : ""}. Every pick counts.`;
 }
 
 export function rarity(count: number): string {
@@ -298,7 +298,7 @@ export function posterSvg(d: Deck): string {
       line +
       text(60, 590, 24, `stard.armanckeser.com/wrapped/${d.login}`) +
       `<circle cx="960" cy="420" r="280"/>` +
-      avatarCircle("me", 960, 150, 90, d.avatar, c.bg, 10) +
+      avatarCircle("me", 960, 185, 90, d.avatar, c.bg, 10) +
       text(960, 470, fitDisplay(count, 420, 200), count, { font: DISPLAY, anchor: "middle", fill: c.bg }) +
       text(960, 540, 30, `${d.stats.count === 1 ? "star" : "stars"} in ${d.stats.year}`, { anchor: "middle", fill: c.bg }) +
       brand(1160, 70, 28),
