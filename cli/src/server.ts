@@ -4,10 +4,9 @@ import { openBattleThread, parseBattleComment, parseChallenge, postBattleComment
 import { serveStatic } from "@hono/node-server/serve-static";
 import { computeHealthScore } from "../../server/health.ts";
 import {
-  GitHubError, starredPages, topicsOf, fetchHealthNodes,
+  GitHubError, topicsOf, fetchHealthNodes,
   createList, updateList, deleteList, changeRepoList, unstar, starSelf, similarTo, tokenInfo, type GitHubClient,
 } from "../../server/github.ts";
-import { fetchViewerLists } from "../../server/github-lists.ts";
 import {
   LOCAL_APP_SIGNATURE,
   type GitHubRepo, type ImportResponse, type HealthRequest, type HealthResponse, type HealthScore,
@@ -18,7 +17,7 @@ import {
 import { buildBackup, InvalidBackupError, parseBackup, parseBackUpRequest, type BackupSummary, type RestorePlan } from "../../src/lib/backup.ts";
 import { BackupNotFoundError, type BackupStore } from "./backup-store.ts";
 import { applyRestore, previewRestore, refuseOtherAccounts, RestoreRefusedError } from "./restore.ts";
-import { readGitHubSnapshot } from "./snapshot.ts";
+import { readGitHub, readGitHubSnapshot, type GitHubRead } from "./snapshot.ts";
 
 // The npx CLI's localhost server: the app's static files plus a stateless proxy
 // to GitHub that holds the user's token. The browser owns every row, so each
@@ -28,7 +27,14 @@ const HEALTH_BATCH_SIZE = 20;
 const HEALTH_BATCH_SPACING_MS = 1000;
 const DAY_MS = 86_400_000;
 
-export type LocalServerOptions = { github: GitHubClient; token: string; appDir: string; port: number; store: BackupStore; login: string };
+/** How long the launch backup's read is new enough to be the first import too. */
+const LAUNCH_READ_MS = 60_000;
+
+export type LocalServerOptions = {
+  github: GitHubClient; token: string; appDir: string; port: number; store: BackupStore; login: string;
+  /** What the launch backup just read, so opening the app doesn't read it all again. */
+  launchRead?: GitHubRead;
+};
 
 // The token can unstar and delete Lists, so only this app's own pages may call
 // the API. Checking Host stops DNS rebinding (a hostile name resolving to
@@ -90,7 +96,7 @@ function statusOf(error: Error): number {
   return 500;
 }
 
-export function createLocalServer({ github, token, appDir, port, store, login }: LocalServerOptions): Hono {
+export function createLocalServer({ github, token, appDir, port, store, login, launchRead }: LocalServerOptions): Hono {
   const app = new Hono();
   app.use("*", sameOriginOnly(port));
 
@@ -104,11 +110,18 @@ export function createLocalServer({ github, token, appDir, port, store, login }:
 
   api.get("/ping", (c) => c.json<PingResponse>({ app: LOCAL_APP_SIGNATURE }));
 
+  // Used once, and dropped by the first request that may change GitHub, so an import never brings back what the user just removed.
+  let unusedRead = launchRead;
+  api.use(async (c, next) => {
+    if (c.req.method !== "GET" && !c.req.path.endsWith("/import")) unusedRead = undefined;
+    await next();
+  });
+
   api.post("/import", async (c) => {
-    const repos: GitHubRepo[] = [];
-    for await (const edges of starredPages(github)) repos.push(...edges.map(toGitHubRepo));
-    const lists = await fetchViewerLists(github.graphql);
-    return c.json<ImportResponse>({ repos, lists });
+    const ready = unusedRead && Date.now() - unusedRead.readAt < LAUNCH_READ_MS ? unusedRead : null;
+    unusedRead = undefined;
+    const { stars, lists } = ready ?? (await readGitHub(github));
+    return c.json<ImportResponse>({ repos: stars.map(toGitHubRepo), lists });
   });
 
   api.post("/health", async (c) => {

@@ -8,7 +8,12 @@ import { toListRows } from "./github-list-rows";
 // which holds one, and the health score is left out.
 const MAX_PAGES = 5;
 
-export type LoadedUser = { stars: number; lists: number | "unavailable" };
+export type LoadedUser = {
+  stars: number;
+  lists: number | "unavailable";
+  /** Why some of the stars couldn't be read; null when all of them were. */
+  missed: string | null;
+};
 
 // Null when the Worker can't be reached, as on a copy of the demo without one:
 // the stars still load, just without Lists.
@@ -32,29 +37,22 @@ type RestStar = {
   };
 };
 
-export async function loadUserStars(username: string, onProgress: (status: string) => void): Promise<LoadedUser> {
-  // Started first and awaited last: GitHub takes seconds to answer the Lists query.
-  const listsRequest = fetchLists(username);
-  const stars: RestStar[] = [];
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    const response = await fetch(
-      `https://api.github.com/users/${encodeURIComponent(username)}/starred?per_page=100&page=${page}`,
-      { headers: { Accept: "application/vnd.github.star+json" } },
-    );
-    if (response.status === 404) throw new Error(`No GitHub user called ${username}.`);
-    if (response.status === 403 || response.status === 429) {
-      throw new Error("GitHub's limit for signed-out requests is 60 an hour. Try again later, or self-host it.");
-    }
-    if (!response.ok) throw new Error(`GitHub returned ${response.status}.`);
-    const pageStars = (await response.json()) as RestStar[];
-    stars.push(...pageStars);
-    onProgress(`Read ${stars.length} stars...`);
-    if (pageStars.length < 100) break;
+async function readPage(username: string, page: number): Promise<{ stars: RestStar[]; lastPage: number }> {
+  const response = await fetch(
+    `https://api.github.com/users/${encodeURIComponent(username)}/starred?per_page=100&page=${page}`,
+    { headers: { Accept: "application/vnd.github.star+json" } },
+  );
+  if (response.status === 404) throw new Error(`No GitHub user called ${username}.`);
+  if (response.status === 403 || response.status === 429) {
+    throw new Error("GitHub's limit for signed-out requests is 60 an hour. Try again later, or self-host it.");
   }
-  if (stars.length === 0) throw new Error(`${username} hasn't starred anything public.`);
+  if (!response.ok) throw new Error(`GitHub returned ${response.status}.`);
+  const lastPage = Number(/[?&]page=(\d+)[^>]*>; rel="last"/.exec(response.headers.get("link") ?? "")?.[1] ?? page);
+  return { stars: (await response.json()) as RestStar[], lastPage };
+}
 
-  const now = new Date().toISOString();
-  const repos: Repo[] = stars.map(({ starred_at, repo: r }) => ({
+function toRepo({ starred_at, repo: r }: RestStar, importedAt: string): Repo {
+  return {
     id: String(r.id),
     github_id: r.id,
     node_id: r.node_id,
@@ -71,15 +69,25 @@ export async function loadUserStars(username: string, onProgress: (status: strin
     starred_at,
     notes: null,
     usefulness_rating: null,
-    imported_at: now,
+    imported_at: importedAt,
     health_score: null,
     health_data: null,
     health_refreshed_at: null,
     is_archived: r.archived,
     pushed_at: r.pushed_at,
     created_at: r.created_at,
-  }));
+  };
+}
 
+/** Puts the first 100 stars on screen as soon as they arrive, then the rest together, then the Lists. */
+export async function loadUserStars(username: string, onProgress: (status: string) => void): Promise<LoadedUser> {
+  // Started first and awaited last: GitHub takes seconds to answer the Lists query.
+  const listsRequest = fetchLists(username);
+  const first = await readPage(username, 1);
+  if (first.stars.length === 0) throw new Error(`${username} hasn't starred anything public.`);
+
+  const now = new Date().toISOString();
+  const repos = first.stars.map((star) => toRepo(star, now));
   // Children first, so nothing points at a repo or list that is already gone.
   for (const collection of [repoTagCollection, listItemCollection, listCollection, repoCollection]) {
     const keys = [...collection.keys()];
@@ -87,11 +95,34 @@ export async function loadUserStars(username: string, onProgress: (status: strin
   }
   repoCollection.insert(repos);
 
+  let missed: string | null = null;
+  const lastPage = Math.min(first.lastPage, MAX_PAGES);
+  if (lastPage > 1) {
+    onProgress(`Read ${repos.length} stars, reading more...`);
+    const pages = await Promise.allSettled(Array.from({ length: lastPage - 1 }, (_, index) => readPage(username, index + 2)));
+    const seen = new Set(repos.map((repo) => repo.id));
+    const rest: Repo[] = [];
+    for (const page of pages) {
+      if (page.status === "rejected") {
+        missed ??= page.reason instanceof Error ? page.reason.message : "Couldn't read the rest.";
+        continue;
+      }
+      for (const star of page.value.stars) {
+        // A repo starred during the read pushes the last row of a page onto the next one too.
+        if (seen.has(String(star.repo.id))) continue;
+        seen.add(String(star.repo.id));
+        rest.push(toRepo(star, now));
+      }
+    }
+    if (rest.length > 0) repoCollection.insert(rest);
+    repos.push(...rest);
+  }
+
   onProgress("Reading Lists...");
   const publicLists = await listsRequest;
-  if (publicLists === null) return { stars: repos.length, lists: "unavailable" };
+  if (publicLists === null) return { stars: repos.length, lists: "unavailable", missed };
   const rows = toListRows(publicLists, new Map(repos.map((r) => [r.github_id, r.id])));
   if (rows.lists.length > 0) listCollection.insert(rows.lists);
   if (rows.list_items.length > 0) listItemCollection.insert(rows.list_items);
-  return { stars: repos.length, lists: rows.lists.length };
+  return { stars: repos.length, lists: rows.lists.length, missed };
 }

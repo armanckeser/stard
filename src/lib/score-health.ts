@@ -3,7 +3,7 @@ import { apiRefreshHealth } from "./api";
 import { scoreHealthLocally, type HealthSummary } from "./local-sync";
 import { APP_MODE } from "./mode";
 
-// Scoring runs for up to half a minute and outlives the page that started it, so whether it runs is kept here.
+// Scoring takes minutes for a big account and outlives the page that started it, so whether it runs is kept here.
 let running = 0;
 const listeners = new Set<() => void>();
 

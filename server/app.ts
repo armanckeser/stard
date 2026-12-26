@@ -5,9 +5,9 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { createAuth, type Auth } from "./auth.ts";
 import { computeHealthScore } from "./health.ts";
 import {
-  createGitHubClient, starredPages, topicsOf, fetchHealthNodes,
+  createGitHubClient, readStars, newestStars, starCount, topicsOf, fetchHealthNodes,
   createList, updateList, deleteList, changeRepoList, unstar, starSelf, similarTo, tokenInfo,
-  GitHubError, type GitHubClient,
+  GitHubError, type GitHubClient, type StarredEdge,
 } from "./github.ts";
 import { fetchViewerLists } from "./github-lists.ts";
 
@@ -127,8 +127,8 @@ export function createApp(options: AppOptions): Hono {
     finishedAt?: string;
   };
 
-  // One import at a time, run in the background. Paging through GitHub takes
-  // about 30s for a few hundred stars, which is longer than a phone browser will
+  // One import at a time, run in the background. Reading thousands
+  // of stars and Lists from GitHub can take longer than a phone browser will
   // hold a request open, so the request only starts the job and the UI polls
   // GET /api/import-stars for the outcome. New rows reach the UI through Electric.
   let importJob: ImportJob | null = null;
@@ -137,22 +137,12 @@ export function createApp(options: AppOptions): Hono {
     const github = createGitHubClient(token, options.githubApiUrl);
     const client = await pool.connect();
     try {
-      let pass = await importStarPages(github, client, full, job);
-      if (!pass.complete) {
-        // The quick pass only sees new stars. When the count here differs from
-        // GitHub's, something was unstarred on GitHub (#191), so read them all.
-        const { viewer } = await github.graphql<{ viewer: { starredRepositories: { totalCount: number } } }>(
-          "query { viewer { starredRepositories { totalCount } } }",
-        );
-        const { rows } = await client.query("SELECT count(*)::int AS n FROM repos");
-        if (rows[0].n !== viewer.starredRepositories.totalCount) {
-          job.imported = 0;
-          pass = await importStarPages(github, client, true, job);
-        }
-      }
-      // A repo GitHub no longer lists as starred goes, as an unstar in this app does.
-      if (pass.complete) {
-        await client.query("DELETE FROM repos WHERE NOT (github_id = ANY($1::int[]))", [pass.seen]);
+      if (full || !(await importNewStars(github, client, job))) {
+        const stars = await readStars(github);
+        job.imported = 0;
+        await saveStars(client, stars, job);
+        // A repo GitHub no longer lists as starred goes, as an unstar in this app does.
+        await client.query("DELETE FROM repos WHERE NOT (github_id = ANY($1::int[]))", [stars.map((edge) => edge.node.databaseId)]);
       }
       job.lists = await importGitHubLists(github, client);
       job.status = "done";
@@ -165,36 +155,39 @@ export function createApp(options: AppOptions): Hono {
     }
   }
 
-  /** Upserts starred repos, newest first. Stops at the first known page unless `full`. */
-  async function importStarPages(github: GitHubClient, client: DbClient, full: boolean, job: ImportJob) {
-    const seen: number[] = [];
-    for await (const edges of starredPages(github)) {
-      let reachedKnown = false;
-      for (const edge of edges) {
-        const n = edge.node;
-        const { rows } = await client.query(
-          `INSERT INTO repos (github_id, node_id, name, full_name, owner, description, url, homepage, language, stars, forks, topics, starred_at, is_archived, pushed_at, created_at)
-           VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
-           ON CONFLICT (github_id) DO UPDATE SET
-             node_id=EXCLUDED.node_id, stars=EXCLUDED.stars, forks=EXCLUDED.forks,
-             description=EXCLUDED.description, topics=EXCLUDED.topics, language=EXCLUDED.language,
-             is_archived=EXCLUDED.is_archived, pushed_at=EXCLUDED.pushed_at
-           RETURNING (xmax = 0) AS inserted`,
-          [n.databaseId, n.id, n.name, n.nameWithOwner, n.owner.login,
-           n.description, n.url, n.homepageUrl, n.primaryLanguage?.name ?? null,
-           n.stargazerCount, n.forkCount, topicsOf(n), edge.starredAt,
-           n.isArchived ?? false, n.pushedAt ?? null, n.createdAt ?? null],
-        );
-        seen.push(n.databaseId);
-        job.imported++;
-        if (!rows[0].inserted) reachedKnown = true;
-      }
-      // Stars come newest first, so once a page holds a repo we already had,
-      // everything after it is already stored too. A full import keeps going to
-      // refresh star counts and descriptions on the older ones.
-      if (!full && reachedKnown) return { seen, complete: false };
+  /**
+   * The quick pass: the 100 newest stars in one call. False when that can't be all that changed, so every star has to
+   * be read: none of them was here already, so there may be more new ones, or the count here differs from GitHub's,
+   * so something was unstarred on GitHub (#191).
+   */
+  async function importNewStars(github: GitHubClient, client: DbClient, job: ImportJob): Promise<boolean> {
+    if (!(await saveStars(client, await newestStars(github), job))) return false;
+    const { rows } = await client.query("SELECT count(*)::int AS n FROM repos");
+    return rows[0].n === await starCount(github);
+  }
+
+  /** Upserts starred repos; true when at least one was already here. */
+  async function saveStars(client: DbClient, stars: StarredEdge[], job: ImportJob): Promise<boolean> {
+    let reachedKnown = false;
+    for (const edge of stars) {
+      const n = edge.node;
+      const { rows } = await client.query(
+        `INSERT INTO repos (github_id, node_id, name, full_name, owner, description, url, homepage, language, stars, forks, topics, starred_at, is_archived, pushed_at, created_at)
+         VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16)
+         ON CONFLICT (github_id) DO UPDATE SET
+           node_id=EXCLUDED.node_id, stars=EXCLUDED.stars, forks=EXCLUDED.forks,
+           description=EXCLUDED.description, topics=EXCLUDED.topics, language=EXCLUDED.language,
+           is_archived=EXCLUDED.is_archived, pushed_at=EXCLUDED.pushed_at
+         RETURNING (xmax = 0) AS inserted`,
+        [n.databaseId, n.id, n.name, n.nameWithOwner, n.owner.login,
+         n.description, n.url, n.homepageUrl, n.primaryLanguage?.name ?? null,
+         n.stargazerCount, n.forkCount, topicsOf(n), edge.starredAt,
+         n.isArchived ?? false, n.pushedAt ?? null, n.createdAt ?? null],
+      );
+      job.imported++;
+      if (!rows[0].inserted) reachedKnown = true;
     }
-    return { seen, complete: true };
+    return reachedKnown;
   }
 
   app.post("/api/import-stars", async (c) => {

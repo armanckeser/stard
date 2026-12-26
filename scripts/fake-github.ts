@@ -257,6 +257,28 @@ export async function startFakeGitHub(seed: FakeSeed = defaultSeed(), port = 0):
       send(response, 200, { items });
       return;
     }
+    if (request.method === "GET" && url.pathname === "/user/starred") {
+      const number = Number(url.searchParams.get("page") ?? 1);
+      const last = Math.max(1, Math.ceil(starred().length / PAGE_SIZE));
+      const stars = starred().slice((number - 1) * PAGE_SIZE, number * PAGE_SIZE).map((repo) => {
+        const node = repoNode(repo);
+        return {
+          starred_at: repo.starredAt,
+          repo: {
+            id: repo.databaseId, node_id: repo.id, name: repo.name, full_name: node.nameWithOwner, owner: node.owner,
+            description: node.description, html_url: node.url, homepage: "", language: node.primaryLanguage.name,
+            stargazers_count: repo.stars, forks_count: node.forkCount, topics: node.repositoryTopics.nodes.map(({ topic }) => topic.name),
+            archived: node.isArchived, pushed_at: node.pushedAt, created_at: node.createdAt,
+          },
+        };
+      });
+      response.writeHead(200, {
+        "Content-Type": "application/json",
+        ...(number < last && { Link: `<http://127.0.0.1/user/starred?per_page=${PAGE_SIZE}&page=${number + 1}>; rel="next", <http://127.0.0.1/user/starred?per_page=${PAGE_SIZE}&page=${last}>; rel="last"` }),
+      });
+      response.end(JSON.stringify(stars));
+      return;
+    }
     const unstarMatch = url.pathname.match(/^\/user\/starred\/([^/]+)\/([^/]+)$/);
     if (request.method === "PUT" && unstarMatch) {
       const [, owner, name] = unstarMatch.map(decodeURIComponent);

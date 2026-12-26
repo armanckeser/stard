@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, test } from "vitest";
-import { changeRepoList, createGitHubClient, GitHubError, type GitHubClient } from "./github.ts";
+import { changeRepoList, createGitHubClient, GitHubError, readStars, starredPages, type GitHubClient, type StarredEdge } from "./github.ts";
 import { startFakeGitHub, type FakeGitHub } from "../scripts/fake-github.ts";
 
 let fake: FakeGitHub;
@@ -104,5 +104,83 @@ describe("createGitHubClient", () => {
 
     expect(error).toBeInstanceOf(GitHubError);
     expect((error as GitHubError).message).toBe("GitHub can't be reached. Check your internet connection.");
+  });
+});
+
+describe("readStars", () => {
+  const PAGE = (page: number) => `/user/starred?per_page=100&page=${page}`;
+
+  /** `github`, with each star page passed through `answer` first; null lets the page through. */
+  function onPage(github: GitHubClient, answer: (path: string) => Response | null | void): GitHubClient {
+    return { ...github, get: async (path, accept) => answer(path) ?? github.get(path, accept) };
+  }
+
+  async function manyStars(): Promise<GitHubClient> {
+    fake = await startFakeGitHub({ repoCount: 1250, lists: [] });
+    return createGitHubClient("fake-token", fake.url);
+  }
+
+  const idsInOrder = () => fake.starred().map((repo) => repo.databaseId);
+
+  test("readStars_returns_every_star_once_newest_first_with_the_fields_the_app_stores", async () => {
+    const stars = await readStars(await manyStars());
+
+    expect(stars.map((edge) => edge.node.databaseId)).toEqual(idsInOrder());
+    const slow: StarredEdge[] = [];
+    for await (const edges of starredPages(createGitHubClient("fake-token", fake.url))) slow.push(...edges);
+    expect(stars[0]).toEqual({ ...slow[0], node: { ...slow[0].node, latestRelease: undefined } });
+  });
+
+  test("readStars_reads_a_failed_page_again", async () => {
+    const github = await manyStars();
+    let failed = false;
+    const stars = await readStars(onPage(github, (path) => {
+      if (path !== PAGE(7) || failed) return null;
+      failed = true;
+      return new Response("{}", { status: 502 });
+    }));
+
+    expect(stars.map((edge) => edge.node.databaseId)).toEqual(idsInOrder());
+  });
+
+  test("readStars_reads_the_slow_way_when_a_page_keeps_failing", async () => {
+    const github = await manyStars();
+    const stars = await readStars(onPage(github, (path) => (path === PAGE(7) ? new Response("{}", { status: 502 }) : null)));
+
+    expect(stars.map((edge) => edge.node.databaseId)).toEqual(idsInOrder());
+  });
+
+  test("readStars_misses_no_star_when_another_is_unstarred_during_the_read", async () => {
+    // Unstarring moves every later star up a place, so the first of page 2 lands on page 1, already read.
+    const github = await manyStars();
+    const stars = await readStars(onPage(github, (path) => {
+      if (path === PAGE(2)) fake.repos[0].starredAt = null;
+    }));
+
+    expect(stars.map((edge) => edge.node.databaseId)).toEqual(idsInOrder());
+  });
+
+  test("readStars_lists_no_star_twice_when_one_is_added_during_the_read", async () => {
+    const github = await manyStars();
+    fake.repos[600].starredAt = null;
+    const stars = await readStars(onPage(github, (path) => {
+      if (path === PAGE(2)) fake.repos[600].starredAt = "2026-12-01T00:00:00Z";
+    }));
+
+    const ids = stars.map((edge) => edge.node.databaseId);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toHaveLength(1249);
+  });
+
+  test("readStars_stops_with_a_reason_and_no_more_calls_when_the_rate_limit_is_used_up", async () => {
+    const github = await manyStars();
+    let calls = 0;
+    const limited = onPage(github, () => {
+      calls++;
+      return new Response("{}", { status: 403, headers: { "x-ratelimit-remaining": "0" } });
+    });
+
+    await expect(readStars(limited)).rejects.toThrow("GitHub's rate limit is used up for now and resets within an hour.");
+    expect(calls).toBe(1);
   });
 });

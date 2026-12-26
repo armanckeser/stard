@@ -111,7 +111,10 @@ const STARRED_REPOS_QUERY = `
   }
 `;
 
-/** The viewer's stars, newest first, one page of 100 at a time. Stop early by breaking out. */
+/**
+ * The viewer's stars through GraphQL, newest first, one page of 100 at a time. The only read with the last
+ * release date, but each page takes seconds and waits for the one before; readStars is the fast one.
+ */
 export async function* starredPages(client: GitHubClient): AsyncGenerator<StarredEdge[]> {
   let after: string | null = null;
   do {
@@ -120,6 +123,96 @@ export async function* starredPages(client: GitHubClient): AsyncGenerator<Starre
     yield connection.edges;
     after = connection.pageInfo.hasNextPage ? connection.pageInfo.endCursor : null;
   } while (after);
+}
+
+type RestStar = {
+  starred_at: string;
+  repo: {
+    id: number; node_id: string; name: string; full_name: string; owner: { login: string };
+    description: string | null; html_url: string; homepage: string | null; language: string | null;
+    stargazers_count: number; forks_count: number; topics?: string[]; archived: boolean;
+    pushed_at: string | null; created_at: string | null;
+  };
+};
+
+function edgeOf({ starred_at, repo }: RestStar): StarredEdge {
+  return {
+    starredAt: starred_at,
+    node: {
+      databaseId: repo.id, id: repo.node_id, name: repo.name, nameWithOwner: repo.full_name, owner: { login: repo.owner.login },
+      description: repo.description, url: repo.html_url, homepageUrl: repo.homepage || null,
+      primaryLanguage: repo.language ? { name: repo.language } : null, stargazerCount: repo.stargazers_count, forkCount: repo.forks_count,
+      repositoryTopics: { nodes: (repo.topics ?? []).map((name) => ({ topic: { name } })) },
+      isArchived: repo.archived, pushedAt: repo.pushed_at, createdAt: repo.created_at,
+    },
+  };
+}
+
+const RATE_LIMITED = 429;
+
+function isRateLimit(response: Response): boolean {
+  return response.status === RATE_LIMITED
+    || (response.status === 403 && (response.headers.get("x-ratelimit-remaining") === "0" || response.headers.has("retry-after")));
+}
+
+async function starredPage(client: GitHubClient, page: number): Promise<{ edges: StarredEdge[]; lastPage: number }> {
+  const response = await client.get(`/user/starred?per_page=100&page=${page}`, "application/vnd.github.star+json");
+  if (isRateLimit(response)) throw new GitHubError(RATE_LIMITED, "GitHub's rate limit is used up for now and resets within an hour. Try again then.");
+  if (!response.ok) throw new GitHubError(response.status, `GitHub returned ${response.status}.`);
+  const lastPage = Number(/[?&]page=(\d+)[^>]*>; rel="last"/.exec(response.headers.get("link") ?? "")?.[1] ?? page);
+  return { edges: ((await response.json()) as RestStar[]).map(edgeOf), lastPage };
+}
+
+/** The 100 newest stars, in one call. */
+export async function newestStars(client: GitHubClient): Promise<StarredEdge[]> {
+  return (await starredPage(client, 1)).edges;
+}
+
+export async function starCount(client: GitHubClient): Promise<number> {
+  const { viewer } = await client.graphql<{ viewer: { starredRepositories: { totalCount: number } } }>(
+    "query { viewer { starredRepositories { totalCount } } }",
+  );
+  return viewer.starredRepositories.totalCount;
+}
+
+const PAGES_AT_ONCE = 10;
+
+async function starsByPage(client: GitHubClient): Promise<StarredEdge[]> {
+  // One page failing among many is common enough on a big account to be worth a second try.
+  const read = (page: number) => starredPage(client, page).catch((error: unknown) => {
+    if (error instanceof GitHubError && error.status === RATE_LIMITED) throw error;
+    return starredPage(client, page);
+  });
+  const first = await read(1);
+  const pages = [first.edges];
+  for (let next = 2; next <= first.lastPage; next += PAGES_AT_ONCE) {
+    const count = Math.min(PAGES_AT_ONCE, first.lastPage - next + 1);
+    const batch = await Promise.all(Array.from({ length: count }, (_, index) => read(next + index)));
+    pages.push(...batch.map((page) => page.edges));
+  }
+  // A star added during the read pushes the last row of a page onto the next one too.
+  return [...new Map(pages.flat().map((edge) => [edge.node.databaseId, edge])).values()];
+}
+
+/**
+ * Every star of the viewer, newest first, or an error; never a part of them, because callers delete what is missing.
+ *
+ * Reads REST pages side by side. The count is read before them: fewer rows than that means a repo slipped between two
+ * pages when another was unstarred, or REST hides one from this token. Then, or when REST refuses the token, the
+ * slower one-page-at-a-time read decides.
+ */
+export async function readStars(client: GitHubClient): Promise<StarredEdge[]> {
+  const count = await starCount(client);
+  try {
+    const stars = await starsByPage(client);
+    if (stars.length >= count) return stars;
+  } catch (error) {
+    if (error instanceof GitHubError && error.status === RATE_LIMITED) throw error;
+    console.warn("Reading stars side by side failed, so reading them one page at a time:", error);
+  }
+  const stars: StarredEdge[] = [];
+  for await (const edges of starredPages(client)) stars.push(...edges);
+  return stars;
 }
 
 export function topicsOf(node: StarredRepoNode): string {

@@ -21,7 +21,7 @@ the best match is quiet or archived, or its last release is over a year old, say
 and check whether a current alternative has overtaken it before you recommend it. The
 user wants their own picks first, but not stale ones. If nothing fits, suggest
 something else as usual. The search reads a copy on disk and needs no running server; the first
-search of the day reads from GitHub and takes about 30 seconds for 500 stars. Add
+search of the day reads from GitHub and takes about 40 seconds for 500 stars. Add
 `--json` for machine-readable output.
 
 If the user wants this every time, offer to add this line to their `CLAUDE.md` or
@@ -70,7 +70,7 @@ Every request except `GET` needs `Content-Type: application/json`, including `DE
 ## Clean up abandoned stars
 
 1. `POST /health` with `{repos: [{node_id, stars, health_refreshed_at: null}]}` scores
-   repos 0 to 10. It takes about a second per 20 repos.
+   repos 0 to 10. It takes about 3 seconds per 20 repos.
 2. List archived repos and low scores with their last push date, and let the user pick.
 3. Unstar only the repos the user named: `POST /unstar` `{owner, name}`.
 

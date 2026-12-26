@@ -23,7 +23,8 @@ const SHORT_VIEW = 50;
 const WIDTHS: Record<string, number> = { health_score: 112, stars: 108, language: 132, pushed_at: 124, starred_at: 116, lists: 170, topics: 150, forks: 104, usefulness_rating: 108 };
 const NAME_MIN_WIDTH = 280;
 const EDGE_WIDTH = 44;
-const SCORED_PER_SECOND = 20;
+/** Measured: 20 repos take GitHub 2.1 to 2.4 seconds, then a second goes by before the next 20. */
+const SCORED_PER_SECOND = 6;
 const ROW_FOCUS = "outline-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
 const HIDDEN_KEY = "stard-hidden-columns";
