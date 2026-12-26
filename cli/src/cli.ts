@@ -122,7 +122,7 @@ async function search(words: string[], options: { refresh?: boolean; json?: bool
   if (options.refresh || isStale(index, now.getTime())) {
     const github = createGitHubClient(await resolveToken());
     // stderr, so --json output stays parseable.
-    console.error("Reading your stars and Lists from GitHub (once a day; about 30 seconds for 500 stars)...");
+    console.error("Reading your stars and Lists from GitHub (once a day; about 40 seconds for 500 stars)...");
     index = await buildIndex(github, await signedInAs(github), now);
     await saveIndex(home, index);
   }

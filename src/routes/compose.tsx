@@ -128,9 +128,9 @@ function ComposePage() {
     setLoadingStars(true);
     setLoadStatus("Reading stars...");
     try {
-      await showUser(name, setLoadStatus);
+      const { missed } = await showUser(name, setLoadStatus);
       setVisitor(name);
-      setLoadStatus("");
+      setLoadStatus(missed ?? "");
       startOver();
       return true;
     } catch (error) {

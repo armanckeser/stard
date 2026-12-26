@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import { createGitHubClient } from "../../server/github.ts";
 import { startFakeGitHub, type FakeGitHub } from "../../scripts/fake-github.ts";
 import type { Backup, BackupSummary, RestorePlan } from "../../src/lib/backup.ts";
-import type { BackupsResponse, RestoreResult } from "../../src/lib/local-api.ts";
+import type { BackupsResponse, ImportResponse, RestoreResult } from "../../src/lib/local-api.ts";
 import { launch } from "./launch.ts";
 
 const PORT = 5185;
@@ -141,6 +141,27 @@ describe("restore", () => {
 
     expect(result.status).toBe(404);
     expect(fake.writes).toEqual([]);
+  });
+});
+
+describe("import", () => {
+  const imported = async () => (await call<ImportResponse>("POST", "import", {})).json;
+
+  test("import_uses_the_launch_backups_read_once_then_reads_github_again", async () => {
+    // Regression guarded: opening the app read every star a second time, right after the backup had.
+    fake.failNext("starredRepositories");
+
+    const first = await imported();
+    expect(first.repos).toHaveLength(230);
+    expect(first.lists.map((list) => list.repos.length)).toEqual([150, 2]);
+
+    expect((await call("POST", "import", {})).status).toBe(502);
+  });
+
+  test("import_reads_github_again_when_something_was_changed_since_the_launch_backup", async () => {
+    await call("POST", "unstar", { owner: "greendale", name: "project-0" });
+
+    expect((await imported()).repos).toHaveLength(229);
   });
 });
 

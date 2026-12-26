@@ -26,11 +26,10 @@ export function DemoUserForm() {
     try {
       const loaded = await showUser(name, setStatus);
       setUsername("");
-      setStatus(
-        loaded.lists === "unavailable"
-          ? `${loaded.stars} recent stars from @${name}. Couldn't read their Lists.`
-          : `${loaded.stars} recent stars and ${loaded.lists} Lists from @${name}.`,
-      );
+      const read = loaded.lists === "unavailable"
+        ? `${loaded.stars} recent stars from @${name}. Couldn't read their Lists.`
+        : `${loaded.stars} recent stars and ${loaded.lists} Lists from @${name}.`;
+      setStatus(loaded.missed ? `${read} Couldn't read the rest: ${loaded.missed}` : read);
       return true;
     } catch (error) {
       setStatus(error instanceof Error ? error.message : "Couldn't read those stars.");

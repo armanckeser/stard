@@ -238,6 +238,18 @@ describe("unstarring", () => {
     expect(await rows("SELECT 1 FROM repos")).toHaveLength(4);
   });
 
+  test("import_keeps_every_repo_when_a_full_read_fails_partway", async () => {
+    // A read that stops early must never look like the user removed the stars it didn't reach.
+    const { fake, call, rows } = await setUp();
+    fake.repos.find((repo) => repo.databaseId === 1003)!.starredAt = null;
+    fake.failNext("starredRepositories");
+
+    const { json } = await call("POST", "/api/import-stars?wait=1", { full: true });
+
+    expect(json.status).toBe("error");
+    expect(await rows("SELECT 1 FROM repos")).toHaveLength(5);
+  });
+
   test("unstar_keeps_the_repo_when_github_cannot_be_reached", async () => {
     // Regression guarded: a failed unstar deleted the repo here (and its tags,
     // rating and notes) while it stayed starred on GitHub.

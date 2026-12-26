@@ -114,7 +114,7 @@ and `githubListId` is a List's `id`. The server re-reads the repo's Lists from G
 changes only the one you name.
 
 Health scores run 0 to 10. `/health` scores 20 repos per GitHub request with a second
-between requests, so all your stars at once can take a few minutes.
+between requests, about 6 repos a second, so 1,000 stars take about 3 minutes.
 
 ## Example: sort one repo into a List
 
