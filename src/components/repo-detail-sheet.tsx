@@ -12,6 +12,7 @@ import { repoCollection, listItemCollection, type Repo, type StarList, type List
 import { useIsDesktop } from "@/hooks/use-media-query";
 import { confirmUnstar } from "@/lib/unstar";
 import { SimilarRepos } from "./similar-repos";
+import { RepoTags } from "./tag-input";
 
 interface RepoDetailSheetProps {
   repo: Repo | null;
@@ -255,6 +256,7 @@ export function RepoDetailSheet({ repo, lists, listItems, open, onOpenChange }: 
           <section>
             <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">Organization</h3>
             <div className="space-y-3">
+              <RepoTags repo={repo} />
               {lists.length > 0 && (
                 <div>
                   <span className="text-sm text-muted-foreground block mb-1.5">Lists</span>

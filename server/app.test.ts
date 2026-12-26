@@ -265,6 +265,22 @@ describe("unstarring", () => {
   });
 });
 
+describe("tags", () => {
+  test("import_keeps_a_repos_tags_and_unstarring_drops_them", async () => {
+    const { call, rows, repoId } = await setUp();
+    const tag = { id: "5b0a4f5e-0c64-4c7e-9b7e-3f1f0a4b7c11", name: "postgres", color: "#00d47e" };
+    const id = await repoId(1003);
+    expect((await call("POST", "/api/tags", tag)).status).toBe(200);
+    expect((await call("POST", "/api/repo_tags", { id: "5b0a4f5e-0c64-4c7e-9b7e-3f1f0a4b7c12", repo_id: id, tag_id: tag.id })).status).toBe(200);
+
+    await call("POST", "/api/import-stars?wait=1", { full: true });
+    expect(await rows("SELECT repo_id FROM repo_tags")).toEqual([{ repo_id: id }]);
+
+    await call("POST", `/api/repos/${id}/unstar`);
+    expect(await rows("SELECT repo_id FROM repo_tags")).toEqual([]);
+  });
+});
+
 describe("starring Stard", () => {
   test("starSelf_stars_only_the_stars_organizer_repo", async () => {
     const { fake, call } = await setUp();

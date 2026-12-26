@@ -1,7 +1,7 @@
 import { memo, type ReactNode, type RefObject, useEffect, useMemo, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { toast } from "sonner";
-import { type Field, type Group, type Params, readAddress, type ViewState, writeAddress } from "@armanckeser/dataview";
+import { type Field, type Group, type Params, readAddress, valuesOf, type ViewState, writeAddress } from "@armanckeser/dataview";
 import { DataViewProvider, type RowProps, type RowSelection, useDataView, useDataViewContext, useRows, useSelection } from "@armanckeser/dataview/react";
 import { ariaSort, Checkbox, Choice, ColumnHeading, FilterChips, GroupHeading, type MenuFor, NoRows, preloadFilters, SearchField, SelectionBar, TextButton, ViewMenu, formatNumber } from "@armanckeser/dataview/ui";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/compon
 import { useIsDesktop } from "@/hooks/use-media-query";
 import type { Repo } from "@/lib/collections";
 import { CAN_SCORE_HEALTH, scoreHealth, useScoringHealth } from "@/lib/score-health";
+import { useTags } from "@/lib/tags";
 import { cn } from "@/lib/utils";
 import { RepoCell } from "./columns";
 import { type Archived, archivedOf, archivedParam, HEALTH, HIDDEN_AT_FIRST, type ListContext, NOUN, repoView, toSearch, withArchived } from "./fields";
@@ -20,7 +21,7 @@ const ROWS_AT_ONCE = 60;
 const GROUP_PREVIEW = 5;
 /** A view this short shows its groups whole, so a small List or a search hides nothing. */
 const SHORT_VIEW = 50;
-const WIDTHS: Record<string, number> = { health_score: 112, stars: 108, language: 132, pushed_at: 124, starred_at: 116, lists: 170, topics: 150, forks: 104, usefulness_rating: 108 };
+const WIDTHS: Record<string, number> = { health_score: 112, stars: 108, language: 132, pushed_at: 124, starred_at: 116, lists: 170, tags: 160, topics: 150, forks: 104, usefulness_rating: 108 };
 const NAME_MIN_WIDTH = 280;
 const EDGE_WIDTH = 44;
 /** Measured: 20 repos take GitHub 2.1 to 2.4 seconds, then a second goes by before the next 20. */
@@ -80,7 +81,8 @@ export function RepoTable({ repos, listContext, params, onParamsChange, onOpen, 
   const scoring = useScoringHealth();
   // Nothing has a score and none is on the way, so sorting, filtering or grouping by health would do nothing.
   const noScores = !scoring && repos.length > 0 && repos.every((repo) => repo.health_score === null);
-  const view = useMemo(() => repoView(listContext, { scored: !noScores }), [listContext, noScores]);
+  const tags = useTags();
+  const view = useMemo(() => repoView(listContext, { scored: !noScores, tags }), [listContext, noScores, tags]);
   const startGroup = useStartGroup(repos);
   const [hidden, setHidden] = useState(keptHidden);
   const base = useMemo<ViewState>(() => ({
@@ -353,10 +355,10 @@ const DesktopRow = memo(function DesktopRow({ repo, selected, columns, toggle, o
   );
 });
 
-const PhoneRow = memo(function PhoneRow({ repo, selected, selecting, toggle, renderActions, ...row }: Omit<RowItemProps, "onOpen"> & { selecting: boolean }) {
+const PhoneRow = memo(function PhoneRow({ repo, selected, selecting, tags, toggle, renderActions, ...row }: Omit<RowItemProps, "onOpen"> & { selecting: boolean; tags: string }) {
   return (
     <li {...row} className={cn("mobile-row", ROW_FOCUS)}>
-      <RepoMobileRow repo={repo} state={{ selected, toggleSelected: () => toggle(repo.id), selecting }} actions={renderActions(repo)} />
+      <RepoMobileRow repo={repo} tags={tags} state={{ selected, toggleSelected: () => toggle(repo.id), selecting }} actions={renderActions(repo)} />
     </li>
   );
 });
@@ -440,6 +442,8 @@ function PhoneList(body: BodyProps) {
   const dv = useDataViewContext<Repo>();
   const { sections, ids, end, toggleOpen, showAll } = useSections(groups, rows, viewKey);
   const grid = useRepoRows(ids, body, 0);
+  const field = dv.view.field("tags");
+  const tagField = field?.kind === "option" ? field : undefined;
   const dot = dv.state.group === HEALTH ? "border border-muted-foreground" : undefined;
 
   return (
@@ -459,6 +463,7 @@ function PhoneList(body: BodyProps) {
                 repo={live(repo)}
                 selected={selection.isSelected(repo.id)}
                 selecting={selection.selecting}
+                tags={tagField ? valuesOf(tagField, repo).map((id) => tagField.nameOf?.(id) ?? id).join(", ") : ""}
                 toggle={selection.toggle}
                 renderActions={renderActions}
               />

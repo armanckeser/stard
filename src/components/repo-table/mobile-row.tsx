@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Star } from "lucide-react";
+import { Star, Tag } from "lucide-react";
 import type { Repo } from "@/lib/collections";
 import { healthBand } from "@/lib/health-band";
 import { cn } from "@/lib/utils";
@@ -17,10 +17,13 @@ const compact = new Intl.NumberFormat(undefined, { notation: "compact", maximumF
 // One repo on a phone: the name and what it is first, the numbers in one quiet line under it.
 export function RepoMobileRow({
   repo,
+  tags,
   state,
   actions,
 }: {
   repo: Repo;
+  /** The names of the repo's tags; empty when there are none. */
+  tags: string;
   state: MobileRowState;
   actions?: ReactNode;
 }) {
@@ -71,6 +74,12 @@ export function RepoMobileRow({
             </span>
           )}
         </div>
+        {tags && (
+          <p className="mt-1.5 flex items-center gap-1 text-xs text-muted-foreground">
+            <Tag aria-label="Tags" className="size-3 shrink-0" />
+            <span className="truncate">{tags}</span>
+          </p>
+        )}
       </div>
       {actions && (
         <div className={cn("shrink-0 transition-opacity", state.selecting && "pointer-events-none opacity-0")} onClick={(e) => e.stopPropagation()}>

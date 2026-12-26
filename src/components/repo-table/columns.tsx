@@ -81,7 +81,11 @@ export function RepoCell({ field, repo, onOpen }: { field: Field<Repo>; repo: Re
         : null;
   }
   if (field.kind === "date") return quiet(relativeDate(momentOf(field.get(repo))));
-  if (field.kind === "option") return <Several names={valuesOf(field, repo).map(field.nameOf ?? String)} />;
+  if (field.kind === "option") {
+    const names = valuesOf(field, repo).map((value) => field.nameOf?.(value) ?? value);
+    // Someone's own short words: as many as fit say more than the first and a count.
+    return field.id === "tags" ? names.join(", ") : <Several names={names} />;
+  }
   if (field.kind === "number") return field.get(repo)?.toLocaleString();
   return field.get(repo);
 }
