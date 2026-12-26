@@ -210,7 +210,6 @@ h2{font-size:18px;margin:32px 0 8px}
 .grow i{flex:1;height:4px;border-radius:2px;background:linear-gradient(90deg,#3a4048,#f5c84b)}
 .grow .now{color:#f5c84b;font-size:22px}
 form{display:flex;gap:8px;flex-wrap:wrap}
-.next + form{margin-top:32px}
 form input{flex:1;min-width:180px;padding:12px;border-radius:8px;border:1px solid #262b31;background:#161a1f;color:#f2f0eb;font:inherit}
 button{cursor:pointer;font:inherit}
 form button{padding:10px 16px;border-radius:8px;border:1px solid #262b31;background:#161a1f;color:#f2f0eb;font-weight:700}
@@ -321,13 +320,14 @@ function yearPage(d: Deck): string {
   const body =
     `<h1>${escapeXml(login)}'s ${stats.year} in GitHub stars${stats.soFar ? " so far" : ""}</h1>` +
     `<div class="deck">${slides}</div>` +
+    // Right under the first card: most people here followed a friend's link.
+    `<h2>Make yours</h2>${makeYours()}` +
     (d.stories?.length ? `<ul class="stories" aria-label="Star stories">${d.stories.map((story) => `<li>${escapeXml(story.text)}</li>`).join("")}</ul>` : "") +
     `<div class="share">` +
     `<a class="button icon" href="https://x.com/intent/tweet?text=${encodeURIComponent(post)}" aria-label="Post on X" title="Post on X">${X_LOGO}</a>` +
     `<a class="button icon" href="https://bsky.app/intent/compose?text=${encodeURIComponent(post)}" aria-label="Post on Bluesky" title="Post on Bluesky">${BLUESKY_LOGO}</a>` +
     `<button type="button" class="button" data-copy="${escapeXml(snippet)}" title="Copy the Markdown for your profile README">${COPY_ICON} README</button></div>` +
-    `<div class="next"><a class="button primary" href="/organize?user=${escapeXml(login)}">${escapeXml(sortText)}</a></div>` +
-    makeYours();
+    `<div class="next"><a class="button primary" href="/organize?user=${escapeXml(login)}">${escapeXml(sortText)}</a></div>`;
   return page(
     {
       title: `${login}'s ${stats.year} in GitHub stars · Stard`,

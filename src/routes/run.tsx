@@ -19,10 +19,10 @@ import { Checks } from "@/components/run/checks";
 import { useMediaQuery } from "@/hooks/use-media-query";
 import { RunEnd } from "@/components/run/run-end";
 import { Shop } from "@/components/run/shop";
-import { demoUser } from "@/lib/demo";
 import { readNextRound, readRun } from "@/lib/run-reads";
 import { countEvent } from "@/lib/events";
 import { validLogin } from "@/lib/published-list";
+import { saveLogin, visitorLogin } from "@/lib/visitor";
 import { playLevel } from "@/lib/level";
 import { LOSSES_TO_END, NEW_TALLY, REROLL_COST, ROUND_GOLD, WINS_TO_FINISH, WIN_GOLD, costOf, newRunSeed, rangeOf, type Player, type RunFighter, type Unit } from "@/lib/run";
 import { NO_RUN, idOf, offerAt, runReducer, sceneOf, type Fought } from "@/lib/run-state";
@@ -156,7 +156,7 @@ function useFullscreen(): [boolean, ((element: HTMLElement | null) => void), (()
 
 function RunPage() {
   const search = Route.useSearch();
-  const [login, setLogin] = useState(search.me ?? search.name ?? demoUser.current ?? "");
+  const [login, setLogin] = useState(visitorLogin(search.me ?? search.name) ?? "");
   // Once, before anything is dealt: the class from a Wrapped link becomes the pick for that login.
   useState(() => {
     if (search.class && search.me && validLogin(search.me)) pickFor(search.me.trim(), { klass: search.class });
@@ -324,7 +324,7 @@ function RunPage() {
 
       {!player && (
         <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-black/45 p-4">
-          <RunStart login={login} onLogin={setLogin} onStart={start} loading={phase.kind === "loading-run"} error={phase.kind === "failed" ? phase.message : ""} starting={linked} className={`${PANEL} w-full max-w-sm p-5`} />
+          <RunStart login={login} onLogin={setLogin} onStart={(who) => { saveLogin(who); start(who); }} loading={phase.kind === "loading-run"} error={phase.kind === "failed" ? phase.message : ""} starting={linked} className={`${PANEL} w-full max-w-sm p-5`} />
           <NotAffiliated />
         </div>
       )}

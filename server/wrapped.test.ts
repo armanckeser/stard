@@ -76,6 +76,8 @@ describe("wrappedStats", () => {
     expect(stats).toMatchObject({ count: 0, busiest: null, languages: [], earlyFind: null, alive: 0 });
     expect(alivePercent(stats)).toBeNull();
     expect(summaryLine(stats)).toBe("No public stars in 2026 yet.");
+    // From January 2027 the year is over, so "yet" would promise stars that can't come.
+    expect(summaryLine(wrappedStats([], Date.parse("2027-01-01T00:00:00Z")))).toBe("No public stars in 2026.");
   });
 
   test("says so far until the year is over", () => {

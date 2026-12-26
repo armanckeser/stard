@@ -4,6 +4,7 @@ import { useState, useMemo, useCallback, useEffect } from "react";
 import { z } from "zod";
 import { ChevronDown, Download } from "lucide-react";
 import { DEMO } from "@/lib/demo";
+import { sameLogin, savedLogin, useShownUser } from "@/lib/visitor";
 import { APP_MODE } from "@/lib/mode";
 import { importFromGitHub } from "@/lib/local-sync";
 import { scoreHealth, useScoringHealth } from "@/lib/score-health";
@@ -79,6 +80,22 @@ async function importLocal(setProgress: (text: string) => void) {
   setProgress("Reading your stars and Lists from GitHub...");
   const { stars, lists } = await importFromGitHub();
   setProgress(`Read ${stars} stars and ${lists} lists.`);
+}
+
+// The most stars the demo loads for a visitor (demo-load-user.ts reads five pages of 100).
+const MAX_STARS = 500;
+
+/** The demo's first line about the stars on screen: how many are archived, when any are. */
+function StarsLine({ repos }: { repos: Repo[] }) {
+  const shown = useShownUser();
+  const archived = repos.filter((repo) => repo.is_archived).length;
+  if (archived === 0) return `${repos.length} starred repositories`;
+  const whose = shown && !sameLogin(shown, savedLogin()) ? `@${shown}'s` : "your";
+  return (
+    <>
+      {archived} of {whose} {repos.length} {repos.length === MAX_STARS ? "latest stars" : "stars"} {archived === 1 ? "is" : "are"} archived.
+    </>
+  );
 }
 
 /** The stars table, at "/" and at /organize (routes/organize.tsx). */
@@ -179,7 +196,7 @@ export function AllStarsPage() {
               All Stars
             </h1>
             <p className="text-sm text-muted-foreground">
-              {allRepos.length} starred repositories
+              {DEMO ? <StarsLine repos={allRepos} /> : `${allRepos.length} starred repositories`}
             </p>
           </div>
           <PlayFirst />

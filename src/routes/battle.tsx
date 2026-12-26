@@ -12,11 +12,11 @@ import { MatchList } from "@/components/battle/match-list";
 import { StarStard } from "@/components/star-stard";
 import { RepoCard } from "@/components/battle/repo-card";
 import { battleText } from "@/lib/challenge";
-import { demoSnapshotUser, demoUser } from "@/lib/demo";
 import { CAN_PLAY, challenge, playingAs } from "@/lib/game-api";
 import { APP_URL, CARD_ORIGIN, validLogin } from "@/lib/published-list";
 import { APP_MODE } from "@/lib/mode";
 import { PLAY_ORIGIN } from "@/lib/run";
+import { visitorLogin } from "@/lib/visitor";
 import type { BattleResult, Fighter, Side } from "../../server/battle";
 import { CLASSES, defaultCharacter, readLook, type Character } from "../../server/character";
 
@@ -179,7 +179,7 @@ function BattlePage() {
   const search = Route.useSearch();
   const navigate = useNavigate({ from: "/battle" });
   const [me, setMe] = useState<string | null>(null);
-  const [a, setA] = useState(search.a ?? search.me ?? demoUser.current ?? "");
+  const [a, setA] = useState(visitorLogin(search.a ?? search.me) ?? "");
   const [b, setB] = useState(search.b ?? "");
   const [battle, setBattle] = useState<Battle | null>(null);
   const [error, setError] = useState("");
@@ -268,10 +268,9 @@ function BattlePage() {
   const share = said ? `[![${said}](${CARD_ORIGIN}/api/card/battle.svg?${query})](${link})` : "";
 
   // The next step for someone who opened a shared battle: their own team against the winner.
-  // The username fields hold the shared link's two sides, and the demo starts on its owner's stars,
-  // so "you" is only an account this copy plays as, the link's `me`, or a username the visitor loaded.
-  const loaded = demoUser.current !== demoSnapshotUser ? demoUser.current : null;
-  const you = [me, search.me, loaded].find((login) => login && validLogin(login)) ?? null;
+  // The username fields hold the shared link's two sides, so "you" is only an account this copy
+  // plays as, the link's `me`, or the visitor's own name from another page.
+  const you = [me, search.me, visitorLogin()].find((login) => login && validLogin(login)) ?? null;
   const inBattle = you !== null && battle !== null && [battle.a.login, battle.b.login].some((login) => login.toLowerCase() === you.toLowerCase());
   function takeOn(login: string) {
     if (you) return void navigate({ search: { a: you, b: login, me: search.me } });
