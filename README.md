@@ -44,7 +44,7 @@
 I starred hundreds of repos over the years and could never find anything again. GitHub has Lists now, but sorting 500 stars into them one dropdown at a time is nobody's idea of a weekend, and a good chunk of what I had starred was dead anyway. Stard started as Stars Organizer to fix that:
 
 - **GitHub Lists.** Sort stars into your Lists by hand, or let Claude Code or Codex suggest Lists and do the sorting. Every change syncs back to GitHub.
-- **Tags, notes and 1–5 ratings** on top of your stars, searchable and filterable.
+- **Tags, notes and 1–5 ratings** on top of your stars. Search finds tags and notes, and the table filters by tag or rating.
 - **Dead repos flagged.** Every repo gets a health score, and the abandoned repos come with active alternatives.
 - **Yours to run.** `npx` on your machine, or self-host with Docker. Your token stays on your own machine or server.
 
@@ -175,7 +175,7 @@ The page has a card for your README, buttons to post it on X or Bluesky, and a l
 | **Lists** | Your GitHub Lists, plus a "Not in any list" pile to sort. Every change syncs back to GitHub. |
 | **Health score** | 0 to 10 from last commit, closed vs open issues, contributors, star growth and last release. Archived repos score 0. |
 | **Similar repos** | For any star, and active alternatives for the ones nobody maintains anymore. |
-| **Tags, ratings, notes** | On top of your stars, searchable and filterable. |
+| **Tags, ratings, notes** | On top of your stars, with as many tags as you like. Search finds tags and notes, and the table filters by tag or rating. |
 | **Explore** | Charts of your stars by language, health and last commit, and what kinds of repos you starred over time. |
 | **Profile** | Your top four, your reviews and your Lists as cards for a GitHub README, with archived and quiet repos left out. Copy or download the Markdown. |
 | **Play** | A run in the browser: buy cards drawn from your stars, place them on a board, build sets and pick boosts, and fight other teams, until 5 wins or 3 losses. [Play one](https://stard.armanckeser.com/run). |

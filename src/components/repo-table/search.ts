@@ -2,7 +2,7 @@
 // stays apart from the table (fields.ts) and does without zod.
 
 const RANGES = ["health", "health_score", "stars", "forks", "rating", "usefulness_rating", "freshness", "starred"] as const;
-const KEYS = ["sort", "group", "search", "archived", "language", "topics", "lists", "freshness", "starred"] as const;
+const KEYS = ["sort", "group", "search", "archived", "language", "topics", "lists", "tags", "freshness", "starred"] as const;
 
 type Key = (typeof KEYS)[number] | `${(typeof RANGES)[number]}${"Min" | "Max"}`;
 // Older links named a field by its id: health_score-low, health_scoreMin, usefulness_ratingMax.

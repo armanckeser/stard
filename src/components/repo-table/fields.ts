@@ -1,6 +1,7 @@
 import { countScale, DEFAULT_DATE_PRESETS, defineView, type Scale } from "@armanckeser/dataview";
 import type { Repo, StarList } from "@/lib/collections";
 import { FRESHNESS_BUCKETS, freshnessOf } from "@/lib/freshness";
+import type { TagContext } from "@/lib/tags";
 import { HEALTH_BANDS, healthBand } from "@/lib/health-band";
 
 // What the stars table can sort, filter and group by, on @armanckeser/dataview.
@@ -39,9 +40,14 @@ const DATE_PRESETS = [
 export const HIDDEN_AT_FIRST = ["starred_at", "lists", "topics", "forks", "usefulness_rating"];
 
 /** `scored` is false while no repo has a health score and none is on the way: grouping by health would make one pile. */
-export function repoView(listContext?: ListContext, { scored = true } = {}) {
+export function repoView(listContext?: ListContext, { scored = true, tags }: { scored?: boolean; tags?: TagContext } = {}) {
   const listName = new Map(listContext?.lists.map((list) => [list.id, list.name]));
   const listsOf = (repo: Repo) => listContext?.listIdsByRepo.get(repo.id)?.filter((id) => listName.has(id)) ?? [];
+
+  const tagName = new Map(tags?.tags.map((tag) => [tag.id, tag.name]));
+  const tagsOf = (repo: Repo) => (tags?.tagIdsByRepo.get(repo.id) ?? [])
+    .filter((id) => tagName.has(id))
+    .sort((a, b) => tagName.get(a)!.localeCompare(tagName.get(b)!));
 
   return defineView<Repo>({
     fields: (f) => [
@@ -66,12 +72,16 @@ export function repoView(listContext?: ListContext, { scored = true } = {}) {
             none: { label: "Not in any list" }, group: { restFirst: true },
           })]
         : []),
+      // Until a repo has a tag, the column would be empty and its filter would have nothing to pick.
+      ...(tagName.size > 0
+        ? [f.option({ id: "tags", label: "Tags", get: tagsOf, nameOf: (id) => tagName.get(id) ?? "A deleted tag", none: { label: "No tags" }, group: { rest: "No tags" } })]
+        : []),
       f.option({ id: "topics", label: "Topics", get: topicsOf, group: { key: (repo) => topicsOf(repo)[0] ?? null, rest: "No topics" } }),
       f.number({ id: "forks", label: "Forks", get: (repo) => repo.forks, scale: (repos) => countScale(repos.map((repo) => repo.forks)) }),
       f.number({ id: "usefulness_rating", label: "Rating", param: "rating", get: (repo) => repo.usefulness_rating || null, scale: ratingScale }),
     ],
     defaults: { sort: { field: "stars", dir: "desc" } },
-    search: (repo) => [repo.description, repo.language, repo.topics, repo.notes],
+    search: (repo) => [repo.description, repo.language, repo.topics, repo.notes, ...tagsOf(repo).map((id) => tagName.get(id)!)],
     tieBreak: (a, b) => b.stars - a.stars,
   });
 }

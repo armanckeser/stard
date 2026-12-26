@@ -1,5 +1,5 @@
-import type { ComponentProps } from "react";
-import { ListMinus, ListPlus, Star, StarOff } from "lucide-react";
+import { useState, type ComponentProps } from "react";
+import { ListMinus, ListPlus, Star, StarOff, Tag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -9,6 +9,8 @@ import {
   DropdownMenuTrigger,
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { TagInput } from "@/components/tag-input";
 import {
   repoCollection,
   listItemCollection,
@@ -49,6 +51,7 @@ export function RepoBulkActions({
           clearSelection={clearSelection}
         />
       )}
+      <BulkTag selectedRepos={selectedRepos} clearSelection={clearSelection} />
       <BulkRate selectedRepos={selectedRepos} clearSelection={clearSelection} />
       <BulkUnstar
         selectedRepos={selectedRepos}
@@ -106,6 +109,21 @@ function BulkAddToList({
         ))}
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+function BulkTag({ selectedRepos, clearSelection }: { selectedRepos: Repo[]; clearSelection: () => void }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger render={<BarButton aria-label="Add a tag" title="Add a tag" />}>
+        <Tag />
+        <span className="hidden sm:inline">Tag</span>
+      </PopoverTrigger>
+      <PopoverContent side="top" align="center" sideOffset={10} className="w-64 p-2">
+        <TagInput repos={selectedRepos} autoFocus onAdded={() => { setOpen(false); clearSelection(); }} />
+      </PopoverContent>
+    </Popover>
   );
 }
 

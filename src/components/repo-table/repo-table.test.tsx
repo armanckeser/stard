@@ -9,6 +9,7 @@ import { RepoTable } from "./repo-table";
 const server = vi.hoisted(() => ({ finishScoring: () => {} }));
 vi.mock("@/lib/api", () => ({ apiRefreshHealth: () => new Promise((resolve) => { server.finishScoring = () => resolve({ scored: 0, total: 0 }); }) }));
 vi.mock("@/lib/local-sync", () => ({}));
+vi.mock("@/lib/tags", () => { const none = { tags: [], tagIdsByRepo: new Map() }; return { useTags: () => none }; });
 
 const repo = (name: string, facts: Partial<Repo> = {}) => ({
   id: name, full_name: name, description: null, url: `https://github.com/acme/${name}`, language: null, stars: 0, forks: 0, topics: null, notes: null,
