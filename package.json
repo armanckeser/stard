@@ -17,7 +17,7 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
-    "@armanckeser/dataview": "https://github.com/armanckeser/dataview/releases/download/v0.0.3/armanckeser-dataview-0.0.3.tgz",
+    "@armanckeser/dataview": "https://github.com/armanckeser/dataview/releases/download/v0.0.4/armanckeser-dataview-0.0.4.tgz",
     "@base-ui/react": "^1.4.1",
     "@dnd-kit/core": "^6.3.1",
     "@dnd-kit/sortable": "^10.0.0",
