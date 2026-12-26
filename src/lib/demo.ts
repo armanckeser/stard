@@ -7,21 +7,8 @@ import { APP_MODE } from "./mode";
 
 export const DEMO = APP_MODE === "demo";
 
-type DemoSnapshot = {
-  user: string;
-  generated_at: string;
-  repos: Record<string, unknown>[];
-  lists: Record<string, unknown>[];
-  list_items: Record<string, unknown>[];
-};
+// Its owner's name comes in a file of its own, so a page that only needs the name doesn't load the
+// stars (demo-seed.ts). A glob, so a normal build, which never runs the script, still compiles.
+const owners = import.meta.glob<{ user: string }>("./demo/demo-user.json", { eager: true, import: "default" });
 
-// A glob rather than a plain import so a normal build, which never runs the
-// snapshot script, still compiles when the file does not exist.
-const snapshotModules = import.meta.glob<DemoSnapshot>("./demo/demo-data.json", { eager: true, import: "default" });
-const snapshot: DemoSnapshot | undefined = DEMO ? Object.values(snapshotModules)[0] : undefined;
-
-export const demoSnapshotUser = snapshot?.user ?? null;
-
-export function demoSeed(): Record<string, readonly Record<string, unknown>[]> {
-  return { repos: snapshot?.repos ?? [], lists: snapshot?.lists ?? [], list_items: snapshot?.list_items ?? [] };
-}
+export const demoSnapshotUser = DEMO ? (Object.values(owners)[0]?.user ?? null) : null;

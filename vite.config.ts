@@ -54,6 +54,10 @@ export default defineConfig({
   resolve: {
     alias: [
       { find: "@", replacement: path.resolve(__dirname, "./src") },
+      ...(LOCAL_BUILD || process.env.VITE_DEMO === "1" ? [{
+        find: /^@tanstack\/electric-db-collection$/,
+        replacement: path.resolve(__dirname, "./src/lib/no-electric.ts"),
+      }] : []),
       ...(LOCAL_BUILD ? [] : [{
         find: /^@tanstack\/browser-db-sqlite-persistence$/,
         replacement: path.resolve(__dirname, "./src/lib/no-browser-persistence.ts"),

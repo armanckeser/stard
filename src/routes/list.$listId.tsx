@@ -14,12 +14,12 @@ import {
   type Repo,
 } from "@/lib/collections";
 import { RepoBulkActions } from "@/components/repo-table/bulk-actions";
-import { tableSearchSchema } from "@/components/repo-table/fields";
+import { tableSearch } from "@/components/repo-table/search";
 import { RepoTable } from "@/components/repo-table/repo-table";
 
 export const Route = createFileRoute("/list/$listId")({
   component: ListDetailPage,
-  validateSearch: tableSearchSchema,
+  validateSearch: tableSearch,
 });
 
 function ListDetailPage() {

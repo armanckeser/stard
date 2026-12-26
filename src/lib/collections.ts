@@ -2,7 +2,7 @@ import { createCollection, createTransaction, localOnlyCollectionOptions } from 
 import type { CollectionConfig } from "@tanstack/react-db";
 import { electricCollectionOptions } from "@tanstack/electric-db-collection";
 import { apiPost, apiDelete, apiPatch, apiCreateList, apiDeleteList, apiUpdateList, apiUnstarRepo, apiAddRepoToList, apiRemoveRepoFromList } from "./api";
-import { demoSeed } from "./demo";
+import { demoSeed } from "./demo-seed";
 import { localApi } from "./local-api";
 import { APP_MODE } from "./mode";
 import { reportingFailure } from "./write-errors";

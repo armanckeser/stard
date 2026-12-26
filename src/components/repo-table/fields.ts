@@ -1,4 +1,3 @@
-import { z } from "zod";
 import { countScale, DEFAULT_DATE_PRESETS, defineView, type Scale } from "@armanckeser/dataview";
 import type { Repo, StarList } from "@/lib/collections";
 import { FRESHNESS_BUCKETS, freshnessOf } from "@/lib/freshness";
@@ -92,18 +91,7 @@ export const archivedParam = (archived: Archived): Record<string, string> => (ar
 export const withArchived = (repos: Repo[], archived: Archived) =>
   archived === "show" ? repos : repos.filter((repo) => repo.is_archived === (archived === "only"));
 
-/* ---------- the page's address ---------- */
-
-const value = z.union([z.string(), z.number()]).optional();
-const range = (name: string) => ({ [`${name}Min`]: value, [`${name}Max`]: value });
-
-// Older links named a field by its id: health_score-low, health_scoreMin, usefulness_ratingMax.
-export const tableSearchSchema = z.object({
-  sort: value, group: value, search: value, archived: value,
-  language: value, topics: value, lists: value, freshness: value, starred: value,
-  ...range("health"), ...range("health_score"), ...range("stars"), ...range("forks"), ...range("rating"), ...range("usefulness_rating"),
-  ...range("freshness"), ...range("starred"),
-});
+/* ---------- the page's address (its keys are in search.ts) ---------- */
 
 /** The router quotes a string that reads as a number, so a range's ends go back as numbers. */
 export const toSearch = (params: Record<string, string>): Record<string, string | number> =>

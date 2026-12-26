@@ -134,5 +134,6 @@ const repoIdByGithubId = new Map(repos.map((r) => [r.github_id, r.id]));
 const { lists, list_items } = toListRows((await fetchPublicLists(graphql, user)).map(toPublicList), repoIdByGithubId);
 
 mkdirSync("src/lib/demo", { recursive: true });
+writeFileSync("src/lib/demo/demo-user.json", JSON.stringify({ user }));
 writeFileSync(outFile, JSON.stringify({ user, generated_at: now, repos, lists, list_items }));
 console.log(`Wrote ${outFile}: ${repos.length} stars, ${lists.length} lists, ${list_items.length} list items for @${user}.`);
