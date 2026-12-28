@@ -12,6 +12,7 @@ import { MatchList } from "@/components/battle/match-list";
 import { StarStard } from "@/components/star-stard";
 import { RepoCard } from "@/components/battle/repo-card";
 import { battleText } from "@/lib/challenge";
+import { countEvent } from "@/lib/events";
 import { CAN_PLAY, challenge, playingAs } from "@/lib/game-api";
 import { APP_URL, CARD_ORIGIN, validLogin } from "@/lib/published-list";
 import { APP_MODE } from "@/lib/mode";
@@ -223,6 +224,7 @@ function BattlePage() {
         setBattle(body);
         setPhase(search.play ? "fight" : "teams");
         setStep(0);
+        countEvent("battle_started");
       })
       .catch((cause: unknown) => !stale && setError(cause instanceof Error && cause.message !== "Failed to fetch" ? cause.message : "The battle couldn't start. Check the connection and try again."))
       .finally(() => !stale && setLoading(false));
