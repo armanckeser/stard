@@ -214,7 +214,7 @@ function DeadRoom({ login, dead }: { login: string; dead: Read<DeadStars> }) {
   const archived = dead.state === "ok" ? dead.value.archived : [];
   const swaps = archived.flatMap((repo) => replacementsFor(repo.full_name).slice(0, 1).map((pick) => ({ repo, pick }))).slice(0, 3);
   return (
-    <section className="grid gap-4 rounded-xl border bg-card p-4 md:grid-cols-[1fr_1.4fr] md:items-center">
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-4 rounded-xl border bg-card p-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-center">
       <div className="space-y-3">
         <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Dead stars</h3>
         {dead.state === "reading" && <Waiting height="h-14" line="Looking for dead repos" />}
@@ -231,9 +231,9 @@ function DeadRoom({ login, dead }: { login: string; dead: Read<DeadStars> }) {
         <ul className="hub-in space-y-2 text-sm">
           {swaps.map(({ repo, pick }) => (
             <li key={repo.id} className="flex items-center gap-2 rounded-md bg-muted/40 px-3 py-2 font-medium">
-              <span className="min-w-0 flex-1 truncate text-muted-foreground line-through">{repo.full_name}</span>
+              <span className="min-w-0 flex-1 truncate text-muted-foreground line-through">{repo.name}</span>
               <span aria-label="now use">→</span>
-              <span className="min-w-0 flex-1 truncate">{pick.name}</span>
+              <span className="min-w-0 flex-1 truncate">{pick.name.endsWith(`/${repo.name}`) ? pick.name : pick.name.split("/")[1]}</span>
             </li>
           ))}
         </ul>
