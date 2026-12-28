@@ -25,6 +25,7 @@ export const COLUMNS = [
   { title: "Challenges copied", event: "challenge_copied" },
   { title: "Challenges started", event: "challenge_started" },
   { title: "Dead checks", event: "dead_checked" },
+  { title: "Battles", event: "battle_started" },
 ];
 
 /** Every event per day, round and won. A point stands for `_sample_interval` points once Cloudflare samples. */
