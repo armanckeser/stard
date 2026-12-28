@@ -55,7 +55,7 @@ const MIN_STARS = 10;
 const DAY_MS = 86_400_000;
 const MIN_SCORE = 2.5;
 const LIST_NAME = /awesome|dotfiles|^\.?config|examples|templates|cookbook|tips|resources|curated|^free-for/i;
-const LIST_DESCRIPTION = /curated list|list of|collection of|my (dotfiles|config|setup)/i;
+const LIST_DESCRIPTION = /curated list|list of|collection of|\bcollect(s|ed) |\btutorials?\b|my (dotfiles|config|setup)/i;
 
 // Topics that say little about what a repo does: languages, platforms and
 // labels that thousands of unrelated repos carry. Searching on these alone

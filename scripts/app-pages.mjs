@@ -24,8 +24,16 @@ export function appPages(routeFiles) {
 /** Titles and descriptions for the pages people search for; the rest keep the front page's. */
 export const PAGE_HEADS = {
   "hub.html": {
-    title: "Stard: GitHub stars manager, Wrapped, README cards, a game",
-    description: "Type a GitHub username: see your 2026 Wrapped, make profile README cards, sort your stars into Lists, or play a card battle with them. No sign-in.",
+    title: "Stard: find the dead repos in your GitHub stars",
+    description: "Type a GitHub username to see which starred repos were archived and what to use now. Then sort your stars into Lists. Free, open source, no sign-in.",
+  },
+  "dead.html": {
+    title: "Dead GitHub stars checker: find archived repos · Stard",
+    body: `<h1>Find the dead repos in your GitHub stars</h1>
+        <p>Type a GitHub username to see which starred repos were archived or have had no push in 2 years, and what to use now. No sign-in.</p>
+        <p>Replacements for the best-known archived repos are picked by hand: Atom, neofetch, MinIO, Watchtower, File Browser, Create React App, react-beautiful-dnd and more. For the rest, Stard searches GitHub for a live repo that does the same job.</p>
+        <p><a href="/">What Stard does</a> · <a href="/guides/find-alternative-to-archived-github-repo/">How to replace an archived repo</a> · <a href="/alternatives/">Open-source alternatives</a></p>`,
+    description: "Type a GitHub username to see which starred repos were archived, and live replacements to switch to. Free, open source, no sign-in.",
   },
   "organize.html": {
     title: "Organize your GitHub stars into Lists · Stard",

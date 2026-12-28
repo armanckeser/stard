@@ -1,12 +1,14 @@
 // Reads every repo the catalog names from GitHub and scores each one's health with the
 // server's own formula, into scripts/alternatives/facts.json. Any token works: all of
-// the data is public.
+// the data is public. Also writes src/data/replacements.json: what the dead stars page
+// offers for each archived repo in catalog.ts and replacements.ts, dead picks left out.
 //
 //   GITHUB_TOKEN=$(gh auth token) npx tsx scripts/alternatives/refresh.ts
 
 import { writeFileSync } from "node:fs";
 import { computeHealthScore, type HealthRepoNode } from "../../server/health.ts";
 import { DEAD, LICENSED, PRODUCTS } from "./catalog.ts";
+import { REPLACEMENTS } from "./replacements.ts";
 
 export type Facts = {
   name: string;
@@ -73,3 +75,20 @@ for (let i = 0; i < all.length; i += 10) {
 }
 writeFileSync("scripts/alternatives/facts.json", JSON.stringify({ fetchedAt: new Date().toISOString(), repos: facts }, null, 1) + "\n");
 console.log(`${Object.keys(facts).length} of ${all.length} repos`);
+
+const picksFor = Object.fromEntries([...DEAD.map((dead) => [dead.repo, dead.picks.slice(0, 3).map((pick) => pick.repo)] as const), ...Object.entries(REPLACEMENTS)]);
+const unread = [...new Set(Object.values(picksFor).flat())].filter((repo) => !facts[repo]);
+const picks: Record<string, Facts> = { ...facts };
+for (let i = 0; i < unread.length; i += 10) {
+  for (const [repo, node] of Object.entries(await batch(token, unread.slice(i, i + 10)))) if (node) picks[repo] = toFacts(node);
+}
+const YEAR_MS = 365 * 24 * 3600 * 1000;
+const alive = (pick: Facts | undefined): pick is Facts => Boolean(pick && !pick.archived && pick.pushedAt && Date.now() - Date.parse(pick.pushedAt) < YEAR_MS);
+const replacements = Object.fromEntries(
+  Object.entries(picksFor)
+    .map(([dead, repos]) => [dead.toLowerCase(), repos.map((repo) => picks[repo]).filter(alive).map(({ name, stars, description }) => ({ name, stars, description }))] as const)
+    .filter(([, live]) => live.length > 0)
+    .sort(([a], [b]) => a.localeCompare(b)),
+);
+writeFileSync("src/data/replacements.json", JSON.stringify(replacements, null, 1) + "\n");
+console.log(`${Object.keys(replacements).length} of ${Object.keys(picksFor).length} archived repos have a live replacement`);

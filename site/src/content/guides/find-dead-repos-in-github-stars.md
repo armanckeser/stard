@@ -7,7 +7,7 @@ order: 6
 card: "Find the dead repos in your stars"
 blurb: "Archived repos, repos gone quiet, and a health score."
 h1: "Find the dead repos in your stars"
-lede: "Stars pile up for years, and a good share end up pointing at repos nobody maintains. Two commands with the <a href=\"https://cli.github.com/\">GitHub CLI</a> find most of them."
+lede: "Stars pile up for years, and a good share end up pointing at repos nobody maintains. <a href=\"/dead\">Check your stars in the browser</a>, or list them with two <a href=\"https://cli.github.com/\">GitHub CLI</a> commands."
 more:
   - ["/guides/find-alternative-to-archived-github-repo/", "replace an archived repo"]
   - ["/guides/organize-github-stars/", "organize your stars"]

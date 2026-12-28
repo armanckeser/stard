@@ -1,27 +1,30 @@
 <h1 align="center"><img src="public/favicon.svg" alt="" width="64" /><br>Stard</h1>
 
-<p align="center"><b>Make your GitHub stars useful</b></p>
+<p align="center"><b>Find the dead repos in your GitHub stars</b></p>
 
-<p align="center">Type any GitHub username. No sign-in.</p>
+<p align="center">See what to use now, then sort the rest. Type any GitHub username, no sign-in.</p>
 
 <p align="center">
-  <a href="https://stard.armanckeser.com/"><img src="img/hub.gif" alt="Typing a GitHub username on the Stard home page: the search box moves up, the character appears, and four rooms fill in: the 2026 Wrapped card, the character with three creatures on the arena, a top-four card for the profile README, and the user's Lists" width="880" /></a>
+  <a href="https://stard.armanckeser.com/dead"><img src="img/dead-stars.png" alt="Stard checking 487 GitHub stars: 13 are archived repos, each listed next to live repos that do the same job, such as microsoft/agent-framework for microsoft/autogen" width="880" /></a>
 </p>
 
 <table align="center">
   <tr>
-    <th width="25%"><a href="#github-wrapped-2026-for-your-stars">Wrapped</a></th>
-    <th width="25%"><a href="#play-with-them">Play</a></th>
-    <th width="25%"><a href="#profile-readme-cards">README cards</a></th>
-    <th width="25%"><a href="#organize-your-stars">Organize</a></th>
+    <th width="20%"><a href="https://stard.armanckeser.com/dead">Dead stars</a></th>
+    <th width="20%"><a href="#github-wrapped-2026-for-your-stars">Wrapped</a></th>
+    <th width="20%"><a href="#play-with-them">Play</a></th>
+    <th width="20%"><a href="#profile-readme-cards">README cards</a></th>
+    <th width="20%"><a href="#organize-your-stars">Organize</a></th>
   </tr>
   <tr>
+    <td>The archived repos you starred, with live replacements.</td>
     <td>Your year in stars on one card, and the class you star like.</td>
     <td>Every repo you starred becomes a card. Build a team and beat other developers.</td>
     <td>Your top four, reviews and Lists as cards for your GitHub profile.</td>
     <td>Sort stars into GitHub Lists, add tags and notes, and spot dead repos. Runs with <code>npx</code> or Docker.</td>
   </tr>
   <tr>
+    <td align="center"><a href="https://stard.armanckeser.com/dead">Check my stars</a></td>
     <td align="center"><a href="https://stard.armanckeser.com/wrapped">See my year</a></td>
     <td align="center"><a href="https://stard.armanckeser.com/run">Play</a></td>
     <td align="center"><a href="https://stard.armanckeser.com/compose">Make my cards</a></td>

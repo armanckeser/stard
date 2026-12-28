@@ -1,12 +1,12 @@
 // What the front page says under the search box. index.html carries the same words for visitors
 // without JavaScript, so people and search engines read one page (scripts/app-pages.test.mjs checks).
 const FEATURES = [
+  ["Dead repos", "The archived repos you starred, with live replacements."],
   ["GitHub Lists", "Sort stars in bulk, or let an AI agent do the first pass."],
   ["Tags and ratings", "Notes and 1 to 5 stars, past GitHub's 32-List cap."],
-  ["Dead repos", "A health score for every star, with live alternatives."],
   ["Yours to run", "npx github-stars-organizer or Docker."],
 ];
-const LINKS = [["/organize", "Open the organizer"], ["/guides/", "Guides"], ["/alternatives/", "Alternatives"], ["https://github.com/armanckeser/stard", "GitHub"]];
+const LINKS = [["/dead", "Check your stars"], ["/organize", "Open the organizer"], ["/guides/", "Guides"], ["/alternatives/", "Alternatives"], ["https://github.com/armanckeser/stard", "GitHub"]];
 
 export function HomeAbout() {
   return (

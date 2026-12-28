@@ -1,0 +1,1930 @@
+{
+ "acdlite/recompose": [
+  {
+   "name": "streamich/react-use",
+   "stars": 43953,
+   "description": "React Hooks — 👍"
+  }
+ ],
+ "adobe/brackets": [
+  {
+   "name": "phcode-dev/phoenix",
+   "stars": 3033,
+   "description": "The text editor designed to make coding as simple and fun as playing a video game"
+  },
+  {
+   "name": "zed-industries/zed",
+   "stars": 97729,
+   "description": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter."
+  },
+  {
+   "name": "microsoft/vscode",
+   "stars": 194787,
+   "description": "Visual Studio Code"
+  }
+ ],
+ "afnetworking/afnetworking": [
+  {
+   "name": "Alamofire/Alamofire",
+   "stars": 42394,
+   "description": "Elegant HTTP Networking in Swift"
+  }
+ ],
+ "albumentations-team/albumentations": [
+  {
+   "name": "albumentations-team/AlbumentationsX",
+   "stars": 614,
+   "description": "Image augmentation for computer vision. AGPL-3.0-only or commercial licensing."
+  },
+  {
+   "name": "pytorch/vision",
+   "stars": 18092,
+   "description": "Datasets, Transforms and Models specific to Computer Vision"
+  }
+ ],
+ "alibaba/easyexcel": [
+  {
+   "name": "apache/fesod",
+   "stars": 6320,
+   "description": "Fast. Easy. Done. Processing spreadsheets without worrying about large files causing OOM."
+  }
+ ],
+ "alibaba/fastjson": [
+  {
+   "name": "alibaba/fastjson2",
+   "stars": 4440,
+   "description": "🚄 FASTJSON2 is a Java JSON  library with excellent performance."
+  }
+ ],
+ "allenai/allennlp": [
+  {
+   "name": "huggingface/transformers",
+   "stars": 170437,
+   "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. "
+  },
+  {
+   "name": "explosion/spaCy",
+   "stars": 34177,
+   "description": "💫 Industrial-strength Natural Language Processing (NLP) in Python"
+  }
+ ],
+ "android/sunflower": [
+  {
+   "name": "android/nowinandroid",
+   "stars": 22246,
+   "description": "A fully functional Android app built entirely with Kotlin and Jetpack Compose"
+  }
+ ],
+ "angular-translate/angular-translate": [
+  {
+   "name": "ngx-translate/core",
+   "stars": 4659,
+   "description": "The internationalization (i18n) library for Angular"
+  }
+ ],
+ "angular-ui/bootstrap": [
+  {
+   "name": "ng-bootstrap/ng-bootstrap",
+   "stars": 8207,
+   "description": "Angular powered Bootstrap"
+  }
+ ],
+ "angular/angular.js": [
+  {
+   "name": "angular/angular",
+   "stars": 101645,
+   "description": "Deliver web apps with confidence 🚀"
+  }
+ ],
+ "angular/material": [
+  {
+   "name": "angular/components",
+   "stars": 25050,
+   "description": "Component infrastructure and Material Design components for Angular"
+  }
+ ],
+ "angular/protractor": [
+  {
+   "name": "microsoft/playwright",
+   "stars": 103668,
+   "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. "
+  },
+  {
+   "name": "cypress-io/cypress",
+   "stars": 51128,
+   "description": "Fast, easy and reliable testing for anything that runs in a browser."
+  },
+  {
+   "name": "webdriverio/webdriverio",
+   "stars": 9911,
+   "description": "Next-gen browser and mobile automation test framework for Node.js"
+  }
+ ],
+ "antonosika/gpt-engineer": [
+  {
+   "name": "Aider-AI/aider",
+   "stars": 50632,
+   "description": "aider is AI pair programming in your terminal"
+  }
+ ],
+ "apache/incubator-weex": [
+  {
+   "name": "react/react-native",
+   "stars": 127254,
+   "description": "A framework for building native applications using React"
+  }
+ ],
+ "apache/mxnet": [
+  {
+   "name": "pytorch/pytorch",
+   "stars": 106486,
+   "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration"
+  }
+ ],
+ "ariya/phantomjs": [
+  {
+   "name": "microsoft/playwright",
+   "stars": 103668,
+   "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. "
+  },
+  {
+   "name": "puppeteer/puppeteer",
+   "stars": 96012,
+   "description": "JavaScript API for Chrome and Firefox"
+  },
+  {
+   "name": "SeleniumHQ/selenium",
+   "stars": 34683,
+   "description": "A browser automation framework and ecosystem."
+  }
+ ],
+ "assaf/zombie": [
+  {
+   "name": "jsdom/jsdom",
+   "stars": 21789,
+   "description": "A JavaScript implementation of many parts of a web browser engine, for use with Node.js"
+  },
+  {
+   "name": "microsoft/playwright",
+   "stars": 103668,
+   "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. "
+  }
+ ],
+ "astral-sh/rye": [
+  {
+   "name": "astral-sh/uv",
+   "stars": 93965,
+   "description": "An extremely fast Python package and project manager, written in Rust."
+  }
+ ],
+ "atlassian/react-beautiful-dnd": [
+  {
+   "name": "atlassian/pragmatic-drag-and-drop",
+   "stars": 12811,
+   "description": "Fast drag and drop for any experience on any tech stack"
+  },
+  {
+   "name": "clauderic/dnd-kit",
+   "stars": 18128,
+   "description": "The modern toolkit for building drag and drop interfaces"
+  }
+ ],
+ "atom/atom": [
+  {
+   "name": "pulsar-edit/pulsar",
+   "stars": 4235,
+   "description": "A Community-led Hyper-Hackable Text Editor"
+  },
+  {
+   "name": "zed-industries/zed",
+   "stars": 97729,
+   "description": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter."
+  },
+  {
+   "name": "microsoft/vscode",
+   "stars": 194787,
+   "description": "Visual Studio Code"
+  }
+ ],
+ "atomiks/tippyjs": [
+  {
+   "name": "floating-ui/floating-ui",
+   "stars": 33156,
+   "description": "A JavaScript library to position floating elements and create interactions for them."
+  }
+ ],
+ "babel/babel-eslint": [
+  {
+   "name": "babel/babel",
+   "stars": 44118,
+   "description": "🐠 Babel is a compiler for writing next generation JavaScript."
+  }
+ ],
+ "babel/babel-preset-env": [
+  {
+   "name": "babel/babel",
+   "stars": 44118,
+   "description": "🐠 Babel is a compiler for writing next generation JavaScript."
+  }
+ ],
+ "benbusby/whoogle-search": [
+  {
+   "name": "searxng/searxng",
+   "stars": 40904,
+   "description": "SearXNG is a free internet metasearch engine which aggregates results from various search services and databases. Users are neither tracked nor profiled."
+  }
+ ],
+ "binux/pyspider": [
+  {
+   "name": "scrapy/scrapy",
+   "stars": 66047,
+   "description": "Scrapy, a fast high-level web crawling & scraping framework for Python."
+  }
+ ],
+ "blueimp/jquery-file-upload": [
+  {
+   "name": "transloadit/uppy",
+   "stars": 31138,
+   "description": "The next open source file uploader for web browsers :dog: "
+  },
+  {
+   "name": "pqina/filepond",
+   "stars": 16404,
+   "description": "🌊 A flexible and fun JavaScript file upload library"
+  }
+ ],
+ "boltdb/bolt": [
+  {
+   "name": "etcd-io/bbolt",
+   "stars": 9950,
+   "description": "An embedded key/value database for Go."
+  }
+ ],
+ "boostio/boostnote-legacy": [
+  {
+   "name": "laurent22/joplin",
+   "stars": 57855,
+   "description": "Joplin - the privacy-focused note taking app with sync capabilities for Windows, macOS, Linux, Android and iOS."
+  },
+  {
+   "name": "siyuan-note/siyuan",
+   "stars": 47878,
+   "description": "An open-source, privacy-first, self-hosted knowledge workspace where humans and AI agents work together 开源、隐私优先、自托管的知识工作空间，让人与智能体在此协作"
+  }
+ ],
+ "boot2docker/boot2docker": [
+  {
+   "name": "abiosoft/colima",
+   "stars": 32171,
+   "description": "Container runtimes on macOS (and Linux) with minimal setup"
+  },
+  {
+   "name": "lima-vm/lima",
+   "stars": 22754,
+   "description": "Linux virtual machines, with a focus on running containers"
+  }
+ ],
+ "burntsushi/xsv": [
+  {
+   "name": "dathere/qsv",
+   "stars": 3940,
+   "description": "Blazing-fast, Neuro-symbolic Data-Wrangling toolkit"
+  }
+ ],
+ "casperjs/casperjs": [
+  {
+   "name": "microsoft/playwright",
+   "stars": 103668,
+   "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. "
+  },
+  {
+   "name": "puppeteer/puppeteer",
+   "stars": 96012,
+   "description": "JavaScript API for Chrome and Firefox"
+  }
+ ],
+ "chainlit/chainlit": [
+  {
+   "name": "gradio-app/gradio",
+   "stars": 44440,
+   "description": "Build and share delightful machine learning apps, all in Python. 🌟 Star to support our work!"
+  },
+  {
+   "name": "streamlit/streamlit",
+   "stars": 47037,
+   "description": "Streamlit — The agent-native framework for data apps and dashboards."
+  }
+ ],
+ "chanzhaoyu/chatgpt-web": [
+  {
+   "name": "open-webui/open-webui",
+   "stars": 162293,
+   "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)"
+  },
+  {
+   "name": "lobehub/lobehub",
+   "stars": 86978,
+   "description": "🤯 LobeHub - Super-Agents on Your Team. Add super-agents to the chats your team already uses.They take on work by themselves and get better every week."
+  }
+ ],
+ "checkly/headless-recorder": [
+  {
+   "name": "microsoft/playwright",
+   "stars": 103668,
+   "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. "
+  }
+ ],
+ "codemirror/codemirror5": [
+  {
+   "name": "microsoft/monaco-editor",
+   "stars": 47095,
+   "description": "A browser based code editor"
+  }
+ ],
+ "codeseven/toastr": [
+  {
+   "name": "sweetalert2/sweetalert2",
+   "stars": 18107,
+   "description": "✨ A beautiful, responsive, highly customizable and accessible (WAI-ARIA) replacement for JavaScript's popup boxes. Zero dependencies. 🇺🇦🇪🇺"
+  }
+ ],
+ "codota/tabnine": [
+  {
+   "name": "continuedev/continue",
+   "stars": 36749,
+   "description": "open-source coding agent"
+  }
+ ],
+ "consensys-archive/truffle": [
+  {
+   "name": "NomicFoundation/hardhat",
+   "stars": 8533,
+   "description": "Hardhat is a development environment to compile, deploy, test, and debug your Ethereum software. "
+  },
+  {
+   "name": "foundry-rs/foundry",
+   "stars": 10822,
+   "description": "Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust."
+  }
+ ],
+ "containrrr/watchtower": [
+  {
+   "name": "nicholas-fedor/watchtower",
+   "stars": 5042,
+   "description": "Automate Docker container updates"
+  },
+  {
+   "name": "crazy-max/diun",
+   "stars": 5199,
+   "description": "Receive notifications when an image is updated on a Docker registry"
+  },
+  {
+   "name": "getwud/wud",
+   "stars": 4382,
+   "description": "Keep your containers up-to-date!"
+  }
+ ],
+ "conventional-changelog-archived-repos/validate-commit-msg": [
+  {
+   "name": "conventional-changelog/commitlint",
+   "stars": 18882,
+   "description": "📓 Lint commit messages"
+  }
+ ],
+ "coreos/fleet": [
+  {
+   "name": "kubernetes/kubernetes",
+   "stars": 127950,
+   "description": "Production-Grade Container Scheduling and Management"
+  },
+  {
+   "name": "hashicorp/nomad",
+   "stars": 17191,
+   "description": "Nomad is an easy-to-use, flexible, and performant workload orchestrator that can deploy a mix of microservice, batch, containerized, and non-containerized applications. Nomad is easy to operate and scale and has native Consul and Vault integrations."
+  }
+ ],
+ "coreos/go-etcd": [
+  {
+   "name": "etcd-io/etcd",
+   "stars": 52892,
+   "description": "Distributed reliable key-value store for the most critical data of a distributed system"
+  }
+ ],
+ "cubiq/iscroll": [
+  {
+   "name": "darkroomengineering/lenis",
+   "stars": 18059,
+   "description": "Smooth scroll as it should be"
+  }
+ ],
+ "daytonaio/daytona": [
+  {
+   "name": "e2b-dev/E2B",
+   "stars": 15399,
+   "description": "Open-source, secure environment with real-world tools for enterprise-grade agents."
+  },
+  {
+   "name": "coder/coder",
+   "stars": 17729,
+   "description": "Secure environments for developers and their agents"
+  }
+ ],
+ "dnspy/dnspy": [
+  {
+   "name": "dnSpyEx/dnSpy",
+   "stars": 11730,
+   "description": "Unofficial revival of the well known .NET debugger and assembly editor, dnSpy"
+  },
+  {
+   "name": "icsharpcode/ILSpy",
+   "stars": 27425,
+   "description": ".NET Decompiler with support for PDB generation, ReadyToRun, Metadata (&more) - cross-platform!"
+  }
+ ],
+ "docker-archive-public/docker.kitematic": [
+  {
+   "name": "portainer/portainer",
+   "stars": 39083,
+   "description": "Making Docker and Kubernetes management easy."
+  },
+  {
+   "name": "jesseduffield/lazydocker",
+   "stars": 53675,
+   "description": "The lazier way to manage everything docker"
+  }
+ ],
+ "docker-archive/libcontainer": [
+  {
+   "name": "opencontainers/runc",
+   "stars": 13644,
+   "description": "CLI tool for spawning and running containers according to the OCI specification"
+  }
+ ],
+ "dotnet-architecture/eshoponcontainers": [
+  {
+   "name": "dotnet/eShop",
+   "stars": 11086,
+   "description": "A reference .NET application implementing an eCommerce site"
+  }
+ ],
+ "dotnet/coreclr": [
+  {
+   "name": "dotnet/runtime",
+   "stars": 18575,
+   "description": ".NET is a cross-platform runtime for cloud, mobile, desktop, and IoT apps."
+  }
+ ],
+ "dotnet/corefx": [
+  {
+   "name": "dotnet/runtime",
+   "stars": 18575,
+   "description": ".NET is a cross-platform runtime for cloud, mobile, desktop, and IoT apps."
+  }
+ ],
+ "dream-num/luckysheet": [
+  {
+   "name": "dream-num/univer",
+   "stars": 32787,
+   "description": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core."
+  }
+ ],
+ "dvdzkwsk/react-redux-starter-kit": [
+  {
+   "name": "vitejs/vite",
+   "stars": 85093,
+   "description": "Next generation frontend tooling. It's fast!"
+  },
+  {
+   "name": "reduxjs/redux-toolkit",
+   "stars": 11247,
+   "description": "The official, opinionated, batteries-included toolset for efficient Redux development"
+  }
+ ],
+ "dylanaraps/neofetch": [
+  {
+   "name": "fastfetch-cli/fastfetch",
+   "stars": 25752,
+   "description": "A maintained, feature-rich and performance oriented, neofetch like system information tool."
+  }
+ ],
+ "eczarny/spectacle": [
+  {
+   "name": "rxhanson/Rectangle",
+   "stars": 30577,
+   "description": "Move and resize windows on macOS with keyboard shortcuts and snap areas"
+  }
+ ],
+ "enzymejs/enzyme": [
+  {
+   "name": "testing-library/react-testing-library",
+   "stars": 19718,
+   "description": "🐐 Simple and complete React DOM testing utilities that encourage good testing practices."
+  },
+  {
+   "name": "vitest-dev/vitest",
+   "stars": 17701,
+   "description": "Next generation testing framework powered by Vite."
+  }
+ ],
+ "erming/shout": [
+  {
+   "name": "thelounge/thelounge",
+   "stars": 6392,
+   "description": "💬  ‎ Modern, responsive, cross-platform, self-hosted web IRC client"
+  }
+ ],
+ "facebookarchive/asyncdisplaykit": [
+  {
+   "name": "TextureGroup/Texture",
+   "stars": 8188,
+   "description": "Smooth asynchronous user interfaces for iOS apps."
+  }
+ ],
+ "facebookarchive/draft-js": [
+  {
+   "name": "meta/lexical",
+   "stars": 24125,
+   "description": "Lexical is an extensible text editor framework that provides excellent reliability, accessibility and performance."
+  },
+  {
+   "name": "ueberdosis/tiptap",
+   "stars": 39396,
+   "description": "The headless rich text editor framework for web artisans."
+  }
+ ],
+ "facebookarchive/flux": [
+  {
+   "name": "reduxjs/redux-toolkit",
+   "stars": 11247,
+   "description": "The official, opinionated, batteries-included toolset for efficient Redux development"
+  },
+  {
+   "name": "pmndrs/zustand",
+   "stars": 59177,
+   "description": "🐻 Bear necessities for state management in React"
+  }
+ ],
+ "facebookarchive/nuclide": [
+  {
+   "name": "microsoft/vscode",
+   "stars": 194787,
+   "description": "Visual Studio Code"
+  }
+ ],
+ "facebookarchive/prepack": [
+  {
+   "name": "terser/terser",
+   "stars": 9378,
+   "description": "🗜 JavaScript parser, mangler and compressor toolkit for ES6+"
+  },
+  {
+   "name": "swc-project/swc",
+   "stars": 34238,
+   "description": "Rust-based platform for the Web"
+  }
+ ],
+ "facebookarchive/rebound-js": [
+  {
+   "name": "pmndrs/react-spring",
+   "stars": 29424,
+   "description": "✌️ A spring physics based React animation library"
+  }
+ ],
+ "facebookexperimental/recoil": [
+  {
+   "name": "pmndrs/jotai",
+   "stars": 21401,
+   "description": "👻 Primitive and flexible state management for React"
+  },
+  {
+   "name": "pmndrs/zustand",
+   "stars": 59177,
+   "description": "🐻 Bear necessities for state management in React"
+  }
+ ],
+ "facebookresearch/detectron": [
+  {
+   "name": "facebookresearch/detectron2",
+   "stars": 35041,
+   "description": "Detectron2 is a platform for object detection, segmentation and other visual recognition tasks."
+  }
+ ],
+ "facebookresearch/detr": [
+  {
+   "name": "roboflow/rf-detr",
+   "stars": 10448,
+   "description": "RF-DETR is a real-time object detection and segmentation model architecture developed by Roboflow, SOTA on COCO, designed for fine-tuning. [ICLR 2026] "
+  }
+ ],
+ "facebookresearch/fairseq": [
+  {
+   "name": "huggingface/transformers",
+   "stars": 170437,
+   "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. "
+  }
+ ],
+ "fdehau/tui-rs": [
+  {
+   "name": "ratatui/ratatui",
+   "stars": 23701,
+   "description": "A Rust crate for cooking up terminal user interfaces (TUIs) 👨‍🍳🐀 https://ratatui.rs"
+  }
+ ],
+ "filebrowser/filebrowser": [
+  {
+   "name": "gtsteffaniak/filebrowser",
+   "stars": 9788,
+   "description": "📂 Web File Browser"
+  }
+ ],
+ "filosottile/gvt": [
+  {
+   "name": "golang/go",
+   "stars": 138672,
+   "description": "The Go programming language"
+  }
+ ],
+ "flowiseai/flowise": [
+  {
+   "name": "langflow-ai/langflow",
+   "stars": 157559,
+   "description": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows."
+  },
+  {
+   "name": "langgenius/dify",
+   "stars": 163851,
+   "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack."
+  }
+ ],
+ "flutter-team-archive/plugins": [
+  {
+   "name": "flutter/packages",
+   "stars": 5365,
+   "description": "A collection of useful packages maintained by the Flutter team"
+  }
+ ],
+ "formidablelabs/radium": [
+  {
+   "name": "vanilla-extract-css/vanilla-extract",
+   "stars": 10461,
+   "description": "Zero-runtime Stylesheets-in-TypeScript"
+  }
+ ],
+ "frctl/fractal": [
+  {
+   "name": "storybookjs/storybook",
+   "stars": 92111,
+   "description": "Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation"
+  }
+ ],
+ "fzaninotto/faker": [
+  {
+   "name": "FakerPHP/Faker",
+   "stars": 4006,
+   "description": "Faker is a PHP library that generates fake data for you"
+  }
+ ],
+ "gitsquared/edex-ui": [
+  {
+   "name": "ghostty-org/ghostty",
+   "stars": 65513,
+   "description": "👻 Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration."
+  },
+  {
+   "name": "aristocratos/btop",
+   "stars": 35879,
+   "description": "A monitor of resources"
+  }
+ ],
+ "go-yaml/yaml": [
+  {
+   "name": "goccy/go-yaml",
+   "stars": 2251,
+   "description": "YAML support for the Go language"
+  }
+ ],
+ "golang/dep": [
+  {
+   "name": "golang/go",
+   "stars": 138672,
+   "description": "The Go programming language"
+  }
+ ],
+ "google-fabric/velocity-react": [
+  {
+   "name": "motiondivision/motion",
+   "stars": 37561,
+   "description": "A modern animation library for React and JavaScript"
+  }
+ ],
+ "google-research/bert": [
+  {
+   "name": "huggingface/transformers",
+   "stars": 170437,
+   "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. "
+  }
+ ],
+ "google/gumbo-parser": [
+  {
+   "name": "lexbor/lexbor",
+   "stars": 2169,
+   "description": "Lexbor is development of an open source HTML Renderer library. https://lexbor.com"
+  }
+ ],
+ "google/incremental-dom": [
+  {
+   "name": "lit/lit",
+   "stars": 21945,
+   "description": "Lit is a simple library for building fast, lightweight web components."
+  }
+ ],
+ "google/iosched": [
+  {
+   "name": "android/nowinandroid",
+   "stars": 22246,
+   "description": "A fully functional Android app built entirely with Kotlin and Jetpack Compose"
+  }
+ ],
+ "google/web-starter-kit": [
+  {
+   "name": "vitejs/vite",
+   "stars": 85093,
+   "description": "Next generation frontend tooling. It's fast!"
+  }
+ ],
+ "google/zx": [
+  {
+   "name": "dsherret/dax",
+   "stars": 1512,
+   "description": "Cross-platform shell tools for Deno and Node.js inspired by zx."
+  },
+  {
+   "name": "sindresorhus/execa",
+   "stars": 7733,
+   "description": "Process execution for humans"
+  }
+ ],
+ "googlechromelabs/sw-precache": [
+  {
+   "name": "GoogleChrome/workbox",
+   "stars": 13093,
+   "description": "📦 Workbox: JavaScript libraries for Progressive Web Apps"
+  }
+ ],
+ "googlecontainertools/kaniko": [
+  {
+   "name": "moby/buildkit",
+   "stars": 10505,
+   "description": "concurrent, cache-efficient, and Dockerfile-agnostic builder toolkit"
+  },
+  {
+   "name": "podman-container-tools/buildah",
+   "stars": 9238,
+   "description": "A tool that facilitates building OCI images."
+  }
+ ],
+ "gotwarlost/istanbul": [
+  {
+   "name": "istanbuljs/istanbuljs",
+   "stars": 1109,
+   "description": "monorepo containing the various nuts and bolts that facilitate istanbul.js test instrumentation"
+  },
+  {
+   "name": "vitest-dev/vitest",
+   "stars": 17701,
+   "description": "Next generation testing framework powered by Vite."
+  }
+ ],
+ "h2oai/h2ogpt": [
+  {
+   "name": "open-webui/open-webui",
+   "stars": 162293,
+   "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)"
+  }
+ ],
+ "homebrew/legacy-homebrew": [
+  {
+   "name": "Homebrew/brew",
+   "stars": 50652,
+   "description": "🍺 The Package Manager for Everywhere"
+  }
+ ],
+ "horovod/horovod": [
+  {
+   "name": "pytorch/pytorch",
+   "stars": 106486,
+   "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration"
+  }
+ ],
+ "hubspot/odometer": [
+  {
+   "name": "barvian/number-flow",
+   "stars": 8112,
+   "description": "An animated number component for React, Vue, Svelte, and TS/JS."
+  }
+ ],
+ "huggingface/text-generation-inference": [
+  {
+   "name": "vllm-project/vllm",
+   "stars": 99741,
+   "description": "A high-throughput and memory-efficient inference and serving engine for LLMs"
+  },
+  {
+   "name": "sgl-project/sglang",
+   "stars": 40255,
+   "description": "SGLang is a high-performance serving framework for large language models and multimodal models."
+  }
+ ],
+ "humansignal/labelimg": [
+  {
+   "name": "HumanSignal/label-studio",
+   "stars": 28936,
+   "description": "Label Studio is a multi-type data labeling and annotation tool with standardized output format"
+  }
+ ],
+ "inconshreveable/ngrok": [
+  {
+   "name": "fatedier/frp",
+   "stars": 111322,
+   "description": "A fast reverse proxy to help you expose a local server behind a NAT or firewall to the internet."
+  },
+  {
+   "name": "cloudflare/cloudflared",
+   "stars": 17125,
+   "description": "Cloudflare Tunnel client"
+  }
+ ],
+ "insin/nwb": [
+  {
+   "name": "vitejs/vite",
+   "stars": 85093,
+   "description": "Next generation frontend tooling. It's fast!"
+  }
+ ],
+ "jessesquires/jsqmessagesviewcontroller": [
+  {
+   "name": "MessageKit/MessageKit",
+   "stars": 6274,
+   "description": "A community-driven replacement for JSQMessagesViewController"
+  }
+ ],
+ "jina-ai/serve": [
+  {
+   "name": "bentoml/BentoML",
+   "stars": 8999,
+   "description": "The easiest way to serve AI apps and models - Build Model Inference APIs, Job queues, LLM apps, Multi-model pipelines, and more!"
+  },
+  {
+   "name": "ray-project/ray",
+   "stars": 44664,
+   "description": "Ray is an AI compute engine. Ray consists of a core distributed runtime and a set of AI Libraries for accelerating ML workloads."
+  }
+ ],
+ "joypixels/emojione": [
+  {
+   "name": "jdecked/twemoji",
+   "stars": 1983,
+   "description": "Emoji for everyone."
+  },
+  {
+   "name": "googlefonts/noto-emoji",
+   "stars": 5232,
+   "description": "Noto Emoji fonts"
+  }
+ ],
+ "jscs-dev/node-jscs": [
+  {
+   "name": "eslint/eslint",
+   "stars": 27834,
+   "description": "Find and fix problems in your JavaScript code."
+  },
+  {
+   "name": "biomejs/biome",
+   "stars": 26585,
+   "description": "A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP."
+  }
+ ],
+ "json-iterator/go": [
+  {
+   "name": "bytedance/sonic",
+   "stars": 9689,
+   "description": "A blazingly fast JSON serializing & deserializing library"
+  },
+  {
+   "name": "goccy/go-json",
+   "stars": 3787,
+   "description": "Fast JSON encoder/decoder compatible with encoding/json for Go"
+  }
+ ],
+ "julien-duponchelle/docker-osx": [
+  {
+   "name": "abiosoft/colima",
+   "stars": 32171,
+   "description": "Container runtimes on macOS (and Linux) with minimal setup"
+  }
+ ],
+ "kazupon/vue-i18n": [
+  {
+   "name": "intlify/vue-i18n",
+   "stars": 2723,
+   "description": "Vue I18n for Vue 3"
+  }
+ ],
+ "keystonejs/keystone-classic": [
+  {
+   "name": "keystonejs/keystone",
+   "stars": 10012,
+   "description": "The superpowered headless CMS for Node.js — built with GraphQL and React"
+  }
+ ],
+ "kubernetes-retired/dashboard": [
+  {
+   "name": "kubernetes-sigs/headlamp",
+   "stars": 7838,
+   "description": "A Kubernetes web UI that is fully-featured, user-friendly and extensible"
+  },
+  {
+   "name": "derailed/k9s",
+   "stars": 35374,
+   "description": "🐶 Kubernetes CLI To Manage Your Clusters In Style!"
+  }
+ ],
+ "kubernetes/ingress-nginx": [
+  {
+   "name": "envoyproxy/gateway",
+   "stars": 3237,
+   "description": "Manages Envoy Proxy as a Standalone or Kubernetes-based Application Gateway"
+  },
+  {
+   "name": "traefik/traefik",
+   "stars": 66219,
+   "description": "The Cloud Native Application Proxy"
+  }
+ ],
+ "laher/goxc": [
+  {
+   "name": "goreleaser/goreleaser",
+   "stars": 16222,
+   "description": "Release engineering, simplified"
+  }
+ ],
+ "level/levelup": [
+  {
+   "name": "Level/level",
+   "stars": 1672,
+   "description": "Universal abstract-level database for Node.js and browsers."
+  }
+ ],
+ "lighttable/lighttable": [
+  {
+   "name": "zed-industries/zed",
+   "stars": 97729,
+   "description": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter."
+  },
+  {
+   "name": "microsoft/vscode",
+   "stars": 194787,
+   "description": "Visual Studio Code"
+  }
+ ],
+ "liximomo/vue-function-api": [
+  {
+   "name": "vuejs/core",
+   "stars": 55567,
+   "description": "🖖 Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web."
+  }
+ ],
+ "localstack/localstack": [
+  {
+   "name": "getmoto/moto",
+   "stars": 8784,
+   "description": "A library that allows you to easily mock out tests based on AWS infrastructure."
+  }
+ ],
+ "material-components/material-components-web": [
+  {
+   "name": "mui/material-ui",
+   "stars": 99603,
+   "description": "Material UI: Comprehensive React component library that implements Google's Material Design. Free forever."
+  },
+  {
+   "name": "vuetifyjs/vuetify",
+   "stars": 41060,
+   "description": "🐉 Vue Component Framework"
+  }
+ ],
+ "matrix-org/synapse": [
+  {
+   "name": "element-hq/synapse",
+   "stars": 4909,
+   "description": "Synapse: Matrix homeserver written in Python/Twisted + Rust"
+  }
+ ],
+ "matsuridayo/nekoray": [
+  {
+   "name": "throneproj/Throne",
+   "stars": 9362,
+   "description": "Cross-platform GUI proxy utility (Empowered by sing-box)"
+  }
+ ],
+ "maybe-finance/maybe": [
+  {
+   "name": "we-promise/sure",
+   "stars": 19776,
+   "description": "The personal finance app for everyone (by everyone)"
+  },
+  {
+   "name": "actualbudget/actual",
+   "stars": 31088,
+   "description": "A local-first personal finance app"
+  }
+ ],
+ "meta/flipper": [
+  {
+   "name": "infinitered/reactotron",
+   "stars": 15604,
+   "description": "A desktop app for inspecting your React JS and React Native projects. macOS, Linux, and Windows."
+  }
+ ],
+ "meta/react-devtools": [
+  {
+   "name": "react/react",
+   "stars": 251675,
+   "description": "The library for web and native user interfaces."
+  }
+ ],
+ "meta/stetho": [
+  {
+   "name": "ChuckerTeam/chucker",
+   "stars": 4602,
+   "description": "🔎 An HTTP inspector for Android & OkHTTP (like Charles but on device)"
+  }
+ ],
+ "microsoft/autogen": [
+  {
+   "name": "microsoft/agent-framework",
+   "stars": 527,
+   "description": "A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Python and .NET."
+  },
+  {
+   "name": "ag2ai/ag2",
+   "stars": 5154,
+   "description": "AG2 (formerly AutoGen): The Open-Source AgentOS.Join us at: https://discord.gg/sNGSwQME3x"
+  }
+ ],
+ "microsoft/cntk": [
+  {
+   "name": "pytorch/pytorch",
+   "stars": 106486,
+   "description": "Tensors and Dynamic neural networks in Python with strong GPU acceleration"
+  }
+ ],
+ "microsoft/nni": [
+  {
+   "name": "optuna/optuna",
+   "stars": 15314,
+   "description": "A hyperparameter optimization framework"
+  },
+  {
+   "name": "ray-project/ray",
+   "stars": 44664,
+   "description": "Ray is an AI compute engine. Ray consists of a core distributed runtime and a set of AI Libraries for accelerating ML workloads."
+  }
+ ],
+ "minio/minio": [
+  {
+   "name": "seaweedfs/seaweedfs",
+   "stars": 36799,
+   "description": "SeaweedFS is a distributed storage system for object storage (S3), file systems, Iceberg table buckets, and Lance vector buckets, designed to handle billions of files with O(1) disk access and effortless horizontal scaling."
+  },
+  {
+   "name": "rustfs/rustfs",
+   "stars": 37619,
+   "description": "RustFS is an open-source, S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms such as MinIO and Ceph."
+  },
+  {
+   "name": "ceph/ceph",
+   "stars": 17368,
+   "description": "Ceph is a distributed object, block, and file storage platform "
+  }
+ ],
+ "mislav/hub": [
+  {
+   "name": "cli/cli",
+   "stars": 47863,
+   "description": "GitHub’s official command line tool"
+  }
+ ],
+ "mitchellh/gox": [
+  {
+   "name": "goreleaser/goreleaser",
+   "stars": 16222,
+   "description": "Release engineering, simplified"
+  }
+ ],
+ "mitchellh/mapstructure": [
+  {
+   "name": "go-viper/mapstructure",
+   "stars": 491,
+   "description": "Go library for decoding generic map values into native Go structures and vice versa."
+  }
+ ],
+ "moonshotai/kimi-cli": [
+  {
+   "name": "MoonshotAI/kimi-code",
+   "stars": 8505,
+   "description": "Kimi Code CLI  —  The Starting Point for Next-Gen Agents"
+  }
+ ],
+ "moox/phenomic": [
+  {
+   "name": "withastro/astro",
+   "stars": 64955,
+   "description": "The web framework for content-driven websites."
+  },
+  {
+   "name": "vercel/next.js",
+   "stars": 144137,
+   "description": "The React Framework"
+  }
+ ],
+ "mozilla/deepspeech": [
+  {
+   "name": "ggml-org/whisper.cpp",
+   "stars": 56527,
+   "description": "Port of OpenAI's Whisper model in C/C++"
+  },
+  {
+   "name": "SYSTRAN/faster-whisper",
+   "stars": 27887,
+   "description": "Faster Whisper transcription with CTranslate2"
+  }
+ ],
+ "mozilla/send": [
+  {
+   "name": "timvisee/send",
+   "stars": 5992,
+   "description": ":mailbox_with_mail: Simple, private file sharing. Mirror of https://gitlab.com/timvisee/send"
+  },
+  {
+   "name": "schlagmichdoch/PairDrop",
+   "stars": 12125,
+   "description": "PairDrop: Transfer Files Cross-Platform. No Setup, No Signup."
+  }
+ ],
+ "nativefier/nativefier": [
+  {
+   "name": "tw93/Pake",
+   "stars": 64827,
+   "description": "Turn any website into a lightweight desktop app with one command, on macOS, Windows and Linux."
+  },
+  {
+   "name": "tauri-apps/tauri",
+   "stars": 114312,
+   "description": "Build smaller, faster, and more secure desktop and mobile applications with a web frontend."
+  },
+  {
+   "name": "electron/electron",
+   "stars": 124695,
+   "description": ":electron: Build cross-platform desktop apps with JavaScript, HTML, and CSS"
+  }
+ ],
+ "netflix/conductor": [
+  {
+   "name": "conductor-oss/conductor",
+   "stars": 32615,
+   "description": "Durable workflow and agent orchestration. Open-source durable execution for workflows, microservices, and AI agents. Created at Netflix."
+  }
+ ],
+ "nhn/tui.calendar": [
+  {
+   "name": "fullcalendar/fullcalendar",
+   "stars": 20859,
+   "description": "Full-sized drag & drop event calendar in JavaScript"
+  },
+  {
+   "name": "schedule-x/schedule-x",
+   "stars": 2629,
+   "description": "JavaScript event calendar. Modern alternative to fullcalendar and react-big-calendar."
+  }
+ ],
+ "nhn/tui.editor": [
+  {
+   "name": "Milkdown/milkdown",
+   "stars": 12159,
+   "description": "🍼 Plugin driven WYSIWYG  markdown editor framework."
+  },
+  {
+   "name": "ueberdosis/tiptap",
+   "stars": 39396,
+   "description": "The headless rich text editor framework for web artisans."
+  }
+ ],
+ "node-gh/gh": [
+  {
+   "name": "cli/cli",
+   "stars": 47863,
+   "description": "GitHub’s official command line tool"
+  }
+ ],
+ "nodejs/node-v0.x-archive": [
+  {
+   "name": "nodejs/node",
+   "stars": 122757,
+   "description": "Node.js JavaScript runtime ✨🐢🚀✨"
+  }
+ ],
+ "not-kennethreitz/envoy": [
+  {
+   "name": "amoffat/sh",
+   "stars": 7244,
+   "description": "Python process launching"
+  }
+ ],
+ "npm/npm": [
+  {
+   "name": "npm/cli",
+   "stars": 10325,
+   "description": "the package manager for JavaScript"
+  }
+ ],
+ "nuxt/vue-meta": [
+  {
+   "name": "unjs/unhead",
+   "stars": 1322,
+   "description": "The full stack <head> package for any framework."
+  }
+ ],
+ "nvidia/nvidia-docker": [
+  {
+   "name": "NVIDIA/nvidia-container-toolkit",
+   "stars": 4693,
+   "description": "Build and run containers leveraging NVIDIA GPUs"
+  }
+ ],
+ "nvie/gitflow": [
+  {
+   "name": "CJ-Systems/gitflow-cjs",
+   "stars": 123,
+   "description": "CJS Edition of the git extensions to provide high-level repository operations for Vincent Driessen's branching model"
+  }
+ ],
+ "nylas/nylas-mail": [
+  {
+   "name": "Foundry376/Mailspring",
+   "stars": 18151,
+   "description": ":love_letter: A beautiful, fast and fully open source mail client for Mac, Windows and Linux."
+  },
+  {
+   "name": "thunderbird/thunderbird-android",
+   "stars": 14466,
+   "description": "Thunderbird for Android – Open Source Email App for Android (fka K-9 Mail)"
+  }
+ ],
+ "onivim/oni": [
+  {
+   "name": "neovide/neovide",
+   "stars": 15384,
+   "description": "No Nonsense Neovim Client in Rust"
+  },
+  {
+   "name": "zed-industries/zed",
+   "stars": 97729,
+   "description": "Code at the speed of thought – Zed is a high-performance, multiplayer code editor from the creators of Atom and Tree-sitter."
+  }
+ ],
+ "openai/gym": [
+  {
+   "name": "Farama-Foundation/Gymnasium",
+   "stars": 12960,
+   "description": "A standard API for single-agent reinforcement learning environments, with popular reference environments and related utilities (formerly Gym)"
+  }
+ ],
+ "opencode-ai/opencode": [
+  {
+   "name": "charmbracelet/crush",
+   "stars": 29881,
+   "description": "Glamourous agentic coding for all 💘"
+  },
+  {
+   "name": "anomalyco/opencode",
+   "stars": 237008,
+   "description": "The open source coding agent."
+  },
+  {
+   "name": "Aider-AI/aider",
+   "stars": 50632,
+   "description": "aider is AI pair programming in your terminal"
+  }
+ ],
+ "palantir/tslint": [
+  {
+   "name": "typescript-eslint/typescript-eslint",
+   "stars": 16523,
+   "description": ":sparkles: Monorepo for all the tooling which enables ESLint to support TypeScript"
+  },
+  {
+   "name": "biomejs/biome",
+   "stars": 26585,
+   "description": "A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP."
+  },
+  {
+   "name": "oxc-project/oxc",
+   "stars": 24068,
+   "description": "⚓ A collection of high-performance JavaScript tools."
+  }
+ ],
+ "paularmstrong/normalizr": [
+  {
+   "name": "reduxjs/redux-toolkit",
+   "stars": 11247,
+   "description": "The official, opinionated, batteries-included toolset for efficient Redux development"
+  },
+  {
+   "name": "TanStack/db",
+   "stars": 4021,
+   "description": "The reactive client store for your API."
+  }
+ ],
+ "paularmstrong/swig": [
+  {
+   "name": "mozilla/nunjucks",
+   "stars": 9015,
+   "description": "A powerful templating engine with inheritance, asynchronous control, and more (jinja2 inspired)"
+  }
+ ],
+ "pedronauck/docz": [
+  {
+   "name": "storybookjs/storybook",
+   "stars": 92111,
+   "description": "Storybook is the industry standard workshop for building, documenting, and testing UI components in isolation"
+  },
+  {
+   "name": "meta/docusaurus",
+   "stars": 67015,
+   "description": "Easy to maintain open source documentation websites."
+  }
+ ],
+ "phpoffice/phpexcel": [
+  {
+   "name": "PHPOffice/PhpSpreadsheet",
+   "stars": 14017,
+   "description": "A pure PHP library for reading and writing spreadsheet files"
+  }
+ ],
+ "picocss/pico": [
+  {
+   "name": "knadh/oat",
+   "stars": 5776,
+   "description": "Ultra-lightweight, zero dependency, semantic HTML, CSS, JS UI library. ~10KB min+gz."
+  },
+  {
+   "name": "jgthms/bulma",
+   "stars": 50008,
+   "description": "Modern CSS framework based on Flexbox"
+  }
+ ],
+ "powerlevel9k/powerlevel9k": [
+  {
+   "name": "starship/starship",
+   "stars": 61450,
+   "description": "☄🌌️  The minimal, blazing-fast, and infinitely customizable prompt for any shell!"
+  }
+ ],
+ "prinzhorn/skrollr": [
+  {
+   "name": "darkroomengineering/lenis",
+   "stars": 18059,
+   "description": "Smooth scroll as it should be"
+  },
+  {
+   "name": "greensock/GSAP",
+   "stars": 33218,
+   "description": "GSAP (GreenSock Animation Platform): high-performance JavaScript animation for anything JavaScript can touch. 100% free, including every plugin."
+  }
+ ],
+ "prisma/prisma1": [
+  {
+   "name": "prisma/orm",
+   "stars": 47779,
+   "description": "The Prisma ORM: write your application in TypeScript with human-readable queries instead of SQL. Host your database on Prisma Postgres and your app on Prisma Compute."
+  }
+ ],
+ "pydantic/fastui": [
+  {
+   "name": "zauberzeug/nicegui",
+   "stars": 16430,
+   "description": "Create web-based user interfaces with Python. The nice way."
+  },
+  {
+   "name": "reflex-dev/reflex",
+   "stars": 29130,
+   "description": "🕸️ Web apps in pure Python 🐍"
+  }
+ ],
+ "railsware/upterm": [
+  {
+   "name": "ghostty-org/ghostty",
+   "stars": 65513,
+   "description": "👻 Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration."
+  },
+  {
+   "name": "wezterm/wezterm",
+   "stars": 30127,
+   "description": "A GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust"
+  }
+ ],
+ "rakyll/boom": [
+  {
+   "name": "grafana/k6",
+   "stars": 32634,
+   "description": "A modern load testing tool, using Go and JavaScript"
+  },
+  {
+   "name": "hatoo/oha",
+   "stars": 10838,
+   "description": "Ohayou(おはよう), HTTP load generator, inspired by rakyll/hey with tui animation."
+  }
+ ],
+ "react-dnd/dnd-core": [
+  {
+   "name": "clauderic/dnd-kit",
+   "stars": 18128,
+   "description": "The modern toolkit for building drag and drop interfaces"
+  }
+ ],
+ "react/create-react-app": [
+  {
+   "name": "vitejs/vite",
+   "stars": 85093,
+   "description": "Next generation frontend tooling. It's fast!"
+  },
+  {
+   "name": "vercel/next.js",
+   "stars": 144137,
+   "description": "The React Framework"
+  },
+  {
+   "name": "remix-run/react-router",
+   "stars": 56674,
+   "description": "Declarative routing for React"
+  }
+ ],
+ "reactive-extensions/rxjs": [
+  {
+   "name": "ReactiveX/rxjs",
+   "stars": 31759,
+   "description": "A reactive programming library for JavaScript"
+  }
+ ],
+ "reactjs/react-autocomplete": [
+  {
+   "name": "downshift-js/downshift",
+   "stars": 12299,
+   "description": "🏎 A set of primitives to build simple, flexible, WAI-ARIA compliant React autocomplete, combobox or select dropdown components."
+  },
+  {
+   "name": "adobe/react-spectrum",
+   "stars": 16180,
+   "description": "A collection of libraries and tools that help you build adaptive, accessible, and robust user experiences."
+  }
+ ],
+ "reactjs/react-router-redux": [
+  {
+   "name": "remix-run/react-router",
+   "stars": 56674,
+   "description": "Declarative routing for React"
+  }
+ ],
+ "redpanda-data/redpanda": [
+  {
+   "name": "apache/kafka",
+   "stars": 34563,
+   "description": "Apache Kafka - A distributed event streaming platform"
+  }
+ ],
+ "request/request": [
+  {
+   "name": "axios/axios",
+   "stars": 109622,
+   "description": "Promise based HTTP client for the browser and node.js"
+  },
+  {
+   "name": "sindresorhus/got",
+   "stars": 14965,
+   "description": "🌐 Human-friendly and powerful HTTP request library for Node.js"
+  },
+  {
+   "name": "sindresorhus/ky",
+   "stars": 17274,
+   "description": "🌳 Tiny & elegant JavaScript HTTP client based on the Fetch API"
+  }
+ ],
+ "reworkd/agentgpt": [
+  {
+   "name": "Significant-Gravitas/AutoGPT",
+   "stars": 188788,
+   "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access."
+  }
+ ],
+ "rhasspy/piper": [
+  {
+   "name": "OHF-Voice/piper1-gpl",
+   "stars": 6781,
+   "description": "Fast and local neural text-to-speech engine"
+  }
+ ],
+ "rkt/rkt": [
+  {
+   "name": "podman-container-tools/podman",
+   "stars": 33635,
+   "description": "Podman: A tool for managing OCI containers and pods."
+  },
+  {
+   "name": "containerd/containerd",
+   "stars": 21666,
+   "description": "An open and reliable container runtime"
+  }
+ ],
+ "rome/tools": [
+  {
+   "name": "biomejs/biome",
+   "stars": 26585,
+   "description": "A toolchain for web projects, aimed to provide functionalities to maintain them. Biome offers formatter and linter, usable via CLI and LSP."
+  }
+ ],
+ "roocodeinc/roo-code": [
+  {
+   "name": "cline/cline",
+   "stars": 72403,
+   "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant."
+  },
+  {
+   "name": "Kilo-Org/kilocode",
+   "stars": 28423,
+   "description": "Kilo is the all-in-one agentic engineering platform. Build, ship, and iterate faster with the most popular open source coding agent."
+  }
+ ],
+ "sass/node-sass": [
+  {
+   "name": "sass/dart-sass",
+   "stars": 4252,
+   "description": "The reference implementation of Sass, written in Dart."
+  }
+ ],
+ "schickling/chromeless": [
+  {
+   "name": "microsoft/playwright",
+   "stars": 103668,
+   "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. "
+  },
+  {
+   "name": "puppeteer/puppeteer",
+   "stars": 96012,
+   "description": "JavaScript API for Chrome and Firefox"
+  }
+ ],
+ "seatgeek/fuzzywuzzy": [
+  {
+   "name": "rapidfuzz/RapidFuzz",
+   "stars": 4270,
+   "description": "Rapid fuzzy string matching in Python using various string metrics"
+  }
+ ],
+ "segmentio/myth": [
+  {
+   "name": "postcss/postcss",
+   "stars": 29014,
+   "description": "Transforming styles with JS plugins"
+  },
+  {
+   "name": "parcel-bundler/lightningcss",
+   "stars": 7764,
+   "description": "An extremely fast CSS parser, transformer, bundler, and minifier written in Rust."
+  }
+ ],
+ "selectize/selectize.js": [
+  {
+   "name": "orchidjs/tom-select",
+   "stars": 2250,
+   "description": "Tom Select is a lightweight (~16kb gzipped) hybrid of a textbox and select box. Forked from selectize.js to provide a framework agnostic autocomplete widget with native-feeling keyboard navigation. Useful for tagging, contact lists, etc."
+  }
+ ],
+ "shoelace-style/shoelace": [
+  {
+   "name": "shoelace-style/webawesome",
+   "stars": 1431,
+   "description": "Build better with Web Awesome, the open source library of web components from Font Awesome. Upgrade to Pro and ship websites faster!"
+  }
+ ],
+ "shopify/dashing": [
+  {
+   "name": "glanceapp/glance",
+   "stars": 38822,
+   "description": "A self-hosted dashboard that puts all your feeds in one place"
+  },
+  {
+   "name": "gethomepage/homepage",
+   "stars": 34284,
+   "description": "A highly customizable homepage (or startpage / application dashboard) with Docker and service API integrations."
+  }
+ ],
+ "shopify/draggable": [
+  {
+   "name": "SortableJS/Sortable",
+   "stars": 31200,
+   "description": "Reorderable drag-and-drop lists for modern browsers and touch devices. No jQuery or framework required."
+  },
+  {
+   "name": "clauderic/dnd-kit",
+   "stars": 18128,
+   "description": "The modern toolkit for building drag and drop interfaces"
+  }
+ ],
+ "siddharthvaddem/openscreen": [
+  {
+   "name": "getopenscreen/openscreen",
+   "stars": 10091,
+   "description": "Record your screen, ship a demo. Free and open-source, GPU-accelerated, no watermarks, no subscriptions. Windows, macOS, Linux. Actively maintained."
+  }
+ ],
+ "simulatedgreg/electron-vue": [
+  {
+   "name": "alex8088/electron-vite",
+   "stars": 5657,
+   "description": "Next generation Electron build tooling based on Vite 新一代 Electron 开发构建工具，支持源代码保护"
+  }
+ ],
+ "sivel/speedtest-cli": [
+  {
+   "name": "librespeed/speedtest-cli",
+   "stars": 870,
+   "description": "Command line client for LibreSpeed"
+  }
+ ],
+ "slatedocs/slate": [
+  {
+   "name": "scalar/scalar",
+   "stars": 16604,
+   "description": "Scalar is an open-source API platform:　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　🌐 Modern REST API Client　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　📖 Beautiful API References　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　　✨ 1st-Class OpenAPI/Swagger Support"
+  },
+  {
+   "name": "Redocly/redoc",
+   "stars": 26081,
+   "description": "📘  OpenAPI/Swagger-generated API Reference Documentation"
+  }
+ ],
+ "square/javapoet": [
+  {
+   "name": "palantir/javapoet",
+   "stars": 393,
+   "description": "Java library used to generate Java source files."
+  }
+ ],
+ "streisandeffect/streisand": [
+  {
+   "name": "trailofbits/algo",
+   "stars": 30590,
+   "description": "Set up a personal VPN in the cloud"
+  }
+ ],
+ "surmon-china/vue-awesome-swiper": [
+  {
+   "name": "nolimits4web/swiper",
+   "stars": 41931,
+   "description": "Most modern mobile touch slider with hardware accelerated transitions"
+  }
+ ],
+ "tabbyml/tabby": [
+  {
+   "name": "continuedev/continue",
+   "stars": 36749,
+   "description": "open-source coding agent"
+  },
+  {
+   "name": "ollama/ollama",
+   "stars": 191663,
+   "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models."
+  }
+ ],
+ "tambo-ai/tambo": [
+  {
+   "name": "CopilotKit/CopilotKit",
+   "stars": 39430,
+   "description": "The Frontend Stack for Agents & Generative UI. React, Angular, Mobile, Slack, and more.  Makers of the AG-UI Protocol"
+  }
+ ],
+ "tensorflow/tensor2tensor": [
+  {
+   "name": "huggingface/transformers",
+   "stars": 170437,
+   "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. "
+  }
+ ],
+ "tensorzero/tensorzero": [
+  {
+   "name": "BerriAI/litellm",
+   "stars": 66266,
+   "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]"
+  }
+ ],
+ "thedevdojo/voyager": [
+  {
+   "name": "filamentphp/filament",
+   "stars": 32799,
+   "description": "An open-source framework for building polished, maintainable business software with Laravel."
+  }
+ ],
+ "timarney/react-app-rewired": [
+  {
+   "name": "vitejs/vite",
+   "stars": 85093,
+   "description": "Next generation frontend tooling. It's fast!"
+  }
+ ],
+ "tink-crypto/tink": [
+  {
+   "name": "tink-crypto/tink-java",
+   "stars": 322,
+   "description": "Java implementation of Tink"
+  }
+ ],
+ "tteck/proxmox": [
+  {
+   "name": "community-scripts/ProxmoxVE",
+   "stars": 30446,
+   "description": "Proxmox VE Helper-Scripts (Community Edition) "
+  }
+ ],
+ "turbolinks/turbolinks": [
+  {
+   "name": "hotwired/turbo",
+   "stars": 7412,
+   "description": "The speed of a single-page web application without having to write any JavaScript"
+  }
+ ],
+ "vanna-ai/vanna": [
+  {
+   "name": "Canner/WrenAI",
+   "stars": 18647,
+   "description": "GenBI (Generative BI) for AI agents, an open-source, governed text-to-SQL through an open context layer that turns natural-language questions into trusted dashboards, charts, and SQL across 20+ data sources, such as BigQuery, Snowflake, PostgreSQL, ClickHouse, Amazon Redshift, Databricks and more."
+  }
+ ],
+ "vercel/commerce": [
+  {
+   "name": "medusajs/medusa",
+   "stars": 37939,
+   "description": "The world's most flexible commerce platform for agents and developers"
+  },
+  {
+   "name": "saleor/saleor",
+   "stars": 23688,
+   "description": "Saleor Core: the high performance, composable, headless commerce API."
+  }
+ ],
+ "vercel/hyper": [
+  {
+   "name": "ghostty-org/ghostty",
+   "stars": 65513,
+   "description": "👻 Ghostty is a fast, feature-rich, and cross-platform terminal emulator that uses platform-native UI and GPU acceleration."
+  },
+  {
+   "name": "wezterm/wezterm",
+   "stars": 30127,
+   "description": "A GPU-accelerated cross-platform terminal emulator and multiplexer written by @wez and implemented in Rust"
+  },
+  {
+   "name": "kovidgoyal/kitty",
+   "stars": 36256,
+   "description": "If you live in the terminal, kitty is made for you! Cross-platform, fast, feature-rich, GPU based."
+  }
+ ],
+ "vercel/pkg": [
+  {
+   "name": "yao-pkg/pkg",
+   "stars": 938,
+   "description": "Package your Node.js project into an executable"
+  }
+ ],
+ "vim-syntastic/syntastic": [
+  {
+   "name": "dense-analysis/ale",
+   "stars": 14026,
+   "description": "Check syntax in Vim/Neovim asynchronously and fix files, with Language Server Protocol (LSP) support"
+  }
+ ],
+ "visjs/vis": [
+  {
+   "name": "visjs/vis-network",
+   "stars": 3658,
+   "description": ":dizzy: Display dynamic, automatically organised, customizable network views."
+  }
+ ],
+ "vuejs/vuex": [
+  {
+   "name": "vuejs/pinia",
+   "stars": 14797,
+   "description": "🍍 Intuitive, type safe, light and flexible Store for Vue using the composition api with DevTools support"
+  }
+ ],
+ "vurtun/nuklear": [
+  {
+   "name": "Immediate-Mode-UI/Nuklear",
+   "stars": 11588,
+   "description": "A single-header ANSI C immediate mode cross-platform GUI library"
+  }
+ ],
+ "web3/web3.js": [
+  {
+   "name": "wevm/viem",
+   "stars": 3647,
+   "description": "TypeScript Interface for Ethereum"
+  },
+  {
+   "name": "ethers-io/ethers.js",
+   "stars": 8733,
+   "description": "Complete Ethereum library and wallet implementation in JavaScript."
+  }
+ ],
+ "webpack/webpack-hot-middleware": [
+  {
+   "name": "webpack/webpack-dev-middleware",
+   "stars": 2508,
+   "description": "A development middleware for webpack"
+  }
+ ],
+ "welldone-software/why-did-you-render": [
+  {
+   "name": "aidenybai/react-scan",
+   "stars": 21886,
+   "description": "Scan and fix React performance issues"
+  }
+ ],
+ "whisky-app/whisky": [
+  {
+   "name": "Gcenx/macOS_Wine_builds",
+   "stars": 839,
+   "description": "The Official Winehq macOS Packages"
+  },
+  {
+   "name": "utmapp/UTM",
+   "stars": 37657,
+   "description": "Virtual machines for iOS and macOS"
+  }
+ ],
+ "withspectrum/spectrum": [
+  {
+   "name": "discourse/discourse",
+   "stars": 48235,
+   "description": "A platform for community discussion. Free, open, simple."
+  },
+  {
+   "name": "flarum/flarum",
+   "stars": 16454,
+   "description": "Simple forum software for building great communities."
+  }
+ ],
+ "wkhtmltopdf/wkhtmltopdf": [
+  {
+   "name": "Kozea/WeasyPrint",
+   "stars": 9874,
+   "description": "The awesome document factory"
+  },
+  {
+   "name": "gotenberg/gotenberg",
+   "stars": 13857,
+   "description": "A Docker-based API for PDF: convert documents, HTML and web pages, then merge, sign and archive."
+  }
+ ],
+ "wsdjeg/spacevim": [
+  {
+   "name": "LazyVim/LazyVim",
+   "stars": 28087,
+   "description": "Neovim config for the lazy"
+  },
+  {
+   "name": "AstroNvim/AstroNvim",
+   "stars": 14506,
+   "description": "AstroNvim is an aesthetic and feature-rich neovim config that is extensible and easy to use with a great set of plugins "
+  }
+ ],
+ "zincsearch/zincsearch": [
+  {
+   "name": "openobserve/openobserve",
+   "stars": 23524,
+   "description": "Open source observability platform for logs, metrics, traces, RUM (web, android, ios), Session replay, pipelines, SLO and LLM observability. A sophisticated, simple and highly performant alternative to Datadog, Splunk, and Elasticsearch with 140x lower storage costs and single binary deployment."
+  },
+  {
+   "name": "meilisearch/meilisearch",
+   "stars": 60349,
+   "description": "A lightning-fast search engine API bringing AI-powered hybrid search to your sites and applications."
+  }
+ ],
+ "zzzgydi/clash-verge": [
+  {
+   "name": "clash-verge-rev/clash-verge-rev",
+   "stars": 168190,
+   "description": "A modern GUI client based on Tauri, designed to run in Windows, macOS and Linux for tailored proxy experience"
+  }
+ ]
+}

@@ -1,6 +1,7 @@
 import { repoCollection, listCollection, listItemCollection, repoTagCollection, type Repo } from "./collections";
 import type { PublicList } from "../../server/github-lists";
 import { toListRows } from "./github-list-rows";
+import { readPage, type RestStar } from "./public-stars";
 
 // Unauthenticated requests get 60 an hour per IP, so the demo reads at most the
 // 500 most recent stars (5 requests). Lists and the health score both need
@@ -25,30 +26,6 @@ async function fetchLists(username: string): Promise<PublicList[] | null> {
   } catch {
     return null;
   }
-}
-
-type RestStar = {
-  starred_at: string;
-  repo: {
-    id: number; node_id: string; name: string; full_name: string; owner: { login: string };
-    description: string | null; html_url: string; homepage: string | null; language: string | null;
-    stargazers_count: number; forks_count: number; topics?: string[]; archived: boolean;
-    pushed_at: string | null; created_at: string | null;
-  };
-};
-
-async function readPage(username: string, page: number): Promise<{ stars: RestStar[]; lastPage: number }> {
-  const response = await fetch(
-    `https://api.github.com/users/${encodeURIComponent(username)}/starred?per_page=100&page=${page}`,
-    { headers: { Accept: "application/vnd.github.star+json" } },
-  );
-  if (response.status === 404) throw new Error(`No GitHub user called ${username}.`);
-  if (response.status === 403 || response.status === 429) {
-    throw new Error("GitHub's limit for signed-out requests is 60 an hour. Try again later, or self-host it.");
-  }
-  if (!response.ok) throw new Error(`GitHub returned ${response.status}.`);
-  const lastPage = Number(/[?&]page=(\d+)[^>]*>; rel="last"/.exec(response.headers.get("link") ?? "")?.[1] ?? page);
-  return { stars: (await response.json()) as RestStar[], lastPage };
 }
 
 function toRepo({ starred_at, repo: r }: RestStar, importedAt: string): Repo {
