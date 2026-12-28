@@ -14,7 +14,7 @@ more:
   - ["/guides/export-github-stars/", "export your stars"]
   - ["/guides/github-star-lists-limit/", "the 32-List limit"]
 jsonLd:
-  - "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Find dead and archived repos in your GitHub stars\",\"datePublished\":\"2026-11-29\",\"author\":{\"@type\":\"Person\",\"name\":\"Armanc Keser\",\"url\":\"https://github.com/armanckeser\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Stard\",\"url\":\"https://stard.armanckeser.com/\"}}"
+  - "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"Find dead and archived repos in your GitHub stars\",\"datePublished\":\"2026-11-29\",\"dateModified\":\"2026-12-28\",\"author\":{\"@type\":\"Person\",\"name\":\"Armanc Keser\",\"url\":\"https://github.com/armanckeser\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Stard\",\"url\":\"https://stard.armanckeser.com/\"}}"
 ---
 ## Archived repos
 
@@ -33,6 +33,17 @@ gh api "user/starred?per_page=100" --paginate \
 ```
 
 Change the date to a year before today. Dates compare as text, so any ISO date works.
+
+## How to tell if an open source project is abandoned
+
+Open the repo on GitHub and check four things:
+
+1. **The banner.** "This repository has been archived by the owner" means the work has stopped.
+2. **The README.** Look for "maintenance mode", "no longer maintained" or a link to a successor near the top.
+3. **The issues.** Sort by newest. Recent bug reports with no reply from a maintainer are the strongest sign on a repo that isn't archived.
+4. **The commits.** Skip the bot commits and find the last change a person made.
+
+If the project is abandoned, [look for an active fork or a replacement](/guides/find-alternative-to-archived-github-repo/).
 
 ## A quiet repo can still be fine
 
