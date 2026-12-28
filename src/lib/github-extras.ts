@@ -1,7 +1,7 @@
 import type { Repo } from "./collections";
 import { APP_MODE } from "./mode";
 import { localApi, type TokenResponse } from "./local-api";
-import { findSimilar, readmeLead, type SearchItem, type SimilarRepo } from "../../server/similar";
+import { findSimilar, readmeLead, type SearchItem, type SimilarRepo, type SimilarSource } from "../../server/similar";
 
 // GitHub lookups the app makes on request rather than on import: repos similar
 // to a star, and which token the app is using. Each mode reaches GitHub its own
@@ -34,13 +34,18 @@ async function demoReadme(fullName: string): Promise<string | null> {
   return response.ok ? readmeLead(await response.text()) : null;
 }
 
+/** Repos like `source`, asked of GitHub by this browser with no token, whichever build this is. */
+export async function searchSimilar(source: SimilarSource): Promise<SimilarRepo[]> {
+  return findSimilar({ ...source, readme: await demoReadme(source.full_name) }, demoSearch);
+}
+
 export async function fetchSimilar(repo: Repo): Promise<SimilarRepo[]> {
   const source = {
     full_name: repo.full_name, description: repo.description, language: repo.language,
     topics: repo.topics, stars: repo.stars,
   };
   if (APP_MODE === "local") return (await localApi.similar({ repo: source })).similar;
-  if (APP_MODE === "demo") return findSimilar({ ...source, readme: await demoReadme(repo.full_name) }, demoSearch);
+  if (APP_MODE === "demo") return searchSimilar(source);
   return (await json<{ similar: SimilarRepo[] }>(await fetch(`${API_URL}/api/repos/${repo.id}/similar`))).similar;
 }
 

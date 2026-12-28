@@ -1,6 +1,6 @@
 import { createRootRoute, Outlet, Link, useRouterState } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { Star, Compass, Menu, History, FileText, Swords, Gamepad2, House } from "lucide-react";
+import { Star, Compass, Menu, History, FileText, Swords, Gamepad2, House, Ghost } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { DEMO } from "../lib/demo";
@@ -25,6 +25,7 @@ function RootLayout() {
     <>
       <div className="rounded-lg p-3 space-y-0.5">
         <NavLink to="/hub" icon={<House className="w-4 h-4" />} label="Home" />
+        {DEMO && <NavLink to="/dead" icon={<Ghost className="w-4 h-4" />} label="Dead Stars" />}
         {/* The demo opens "/" on the hub, so its stars table lives at /organize. */}
         <NavLink to={DEMO ? "/organize" : "/"} icon={<Star className="w-4 h-4" />} label="All Stars" />
         <NavLink to="/explore" icon={<Compass className="w-4 h-4" />} label="Explore" />

@@ -7,6 +7,7 @@ import { HomeAbout } from "@/components/home-about";
 import { StarStard } from "@/components/star-stard";
 import { DEMO } from "@/lib/demo";
 import { CARD_ORIGIN, validLogin } from "@/lib/published-list";
+import { readDeadStars, replacementsFor, type DeadStars } from "@/lib/dead-stars";
 import { fetchPlayer, type Player } from "@/lib/run";
 import { saveLogin, savedLogin } from "@/lib/visitor";
 import { CLASSES, defaultLook } from "../../server/character";
@@ -51,8 +52,8 @@ function HubPage() {
     <div className={`mx-auto max-w-5xl space-y-4 ${login ? "" : "flex min-h-[70dvh] flex-col justify-center"}`}>
       {!login && (
         <div className="space-y-2 text-center">
-          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">See what your GitHub stars add up to</h1>
-          <p className="mx-auto max-w-md text-muted-foreground">Your year in stars, a deck for the card game, cards for your profile README, and your stars sorted into Lists.</p>
+          <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Find the dead repos in your GitHub stars</h1>
+          <p className="mx-auto max-w-md text-muted-foreground">See which starred repos were archived, and what to use now. Then sort the rest, see your year in stars, make README cards or play with them.</p>
         </div>
       )}
       <form onSubmit={open} className="mx-auto flex w-full max-w-xl gap-2" style={{ viewTransitionName: "hub-search" }}>
@@ -113,6 +114,7 @@ function Hub({ login }: { login: string }) {
   const player = useRead<Player>(() => fetchPlayer(login));
   const year = useRead<{ stats: WrappedStats }>(() => json(`/api/wrapped/stats?user=${encodeURIComponent(login)}`));
   const lists = useRead<{ lists: GitHubList[] }>(() => json(`/api/lists?user=${encodeURIComponent(login)}`));
+  const dead = useRead<DeadStars>(() => readDeadStars(login));
   const [wrappedDrawn, setWrappedDrawn] = useState(false);
   const [topDrawn, setTopDrawn] = useState(false);
 
@@ -145,6 +147,8 @@ function Hub({ login }: { login: string }) {
           </p>
         </div>
       </section>
+
+      <DeadRoom login={login} dead={dead} />
 
       <div className="grid gap-3 md:grid-cols-2">
         <Room title={`${year.state === "ok" ? year.value.stats.year : ""} Wrapped`.trim()} actions={<a className="hub-button hub-go" href={`/wrapped/${login}`}>See my year →</a>}>
@@ -203,6 +207,38 @@ function Hub({ login }: { login: string }) {
       </div>
       {DEMO && <p className="text-center"><StarStard /></p>}
     </>
+  );
+}
+
+function DeadRoom({ login, dead }: { login: string; dead: Read<DeadStars> }) {
+  const archived = dead.state === "ok" ? dead.value.archived : [];
+  const swaps = archived.flatMap((repo) => replacementsFor(repo.full_name).slice(0, 1).map((pick) => ({ repo, pick }))).slice(0, 3);
+  return (
+    <section className="grid gap-4 rounded-xl border bg-card p-4 md:grid-cols-[1fr_1.4fr] md:items-center">
+      <div className="space-y-3">
+        <h3 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Dead stars</h3>
+        {dead.state === "reading" && <Waiting height="h-14" line="Looking for dead repos" />}
+        {dead.state === "failed" && <p className="text-sm text-muted-foreground">Your stars couldn't be checked. Try again later.</p>}
+        {dead.state === "ok" && (
+          <p className="hub-in">
+            <span className="font-display text-4xl font-bold">{archived.length}</span>{" "}
+            <span className="text-sm text-muted-foreground">of {dead.value.more ? "your oldest " : ""}{dead.value.read.toLocaleString("en-US")} stars are archived repos</span>
+          </p>
+        )}
+        <Link className="hub-button hub-go" to="/dead" search={{ user: login }}>See what to use now</Link>
+      </div>
+      {swaps.length > 0 && (
+        <ul className="hub-in space-y-2 text-sm">
+          {swaps.map(({ repo, pick }) => (
+            <li key={repo.id} className="flex items-center gap-2 rounded-md bg-muted/40 px-3 py-2 font-medium">
+              <span className="min-w-0 flex-1 truncate text-muted-foreground line-through">{repo.full_name}</span>
+              <span aria-label="now use">→</span>
+              <span className="min-w-0 flex-1 truncate">{pick.name}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
   );
 }
 

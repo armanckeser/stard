@@ -41,10 +41,10 @@ describe("the launch report", () => {
 
   it("prints every day, zeros on a quiet one, and ? for stars GitHub didn't give", () => {
     expect(table(countsByDay(ANSWER), null, "2026-11-14", "2026-11-16")).toBe([
-      "Day         Runs  Round 2  Finished  Runs won  Links saved  Links opened  Challenges copied  Challenges started  Stars",
-      "2026-11-14     0        0         0         0            0             0                  0                   0      ?",
-      "2026-11-15   120       97        53        30           50             0                  0                   0      ?",
-      "2026-11-16     0        0         0         0            0             9                  4                   0      ?",
+      "Day         Runs  Round 2  Finished  Runs won  Links saved  Links opened  Challenges copied  Challenges started  Dead checks  Stars",
+      "2026-11-14     0        0         0         0            0             0                  0                   0            0      ?",
+      "2026-11-15   120       97        53        30           50             0                  0                   0            0      ?",
+      "2026-11-16     0        0         0         0            0             9                  4                   0            0      ?",
     ].join("\n"));
   });
 

@@ -1,6 +1,6 @@
 # github-stars-organizer
 
-Search, tag, rate and sort your GitHub stars into Lists that sync back to GitHub.
+Find the dead repos in your GitHub stars, then tag, rate and sort the rest into Lists that sync back to GitHub.
 
 ```bash
 npx github-stars-organizer

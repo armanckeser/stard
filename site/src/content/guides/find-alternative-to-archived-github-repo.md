@@ -16,6 +16,8 @@ more:
 jsonLd:
   - "{\"@context\":\"https://schema.org\",\"@type\":\"TechArticle\",\"headline\":\"How to find a maintained alternative to an archived GitHub repo\",\"datePublished\":\"2026-12-14\",\"dateModified\":\"2026-12-14\",\"image\":\"https://stard.armanckeser.com/guides/img/stars-sorted-by-health.webp\",\"author\":{\"@type\":\"Person\",\"name\":\"Armanc Keser\",\"url\":\"https://github.com/armanckeser\"},\"publisher\":{\"@type\":\"Organization\",\"name\":\"Stard\",\"url\":\"https://stard.armanckeser.com/\"}}"
 ---
+**Quick check:** [type your GitHub username](/dead) to see every archived repo in your stars, with replacements for the best-known.
+
 ## Two projects archived in 2026
 
 **File Browser** (35,806 stars) went into maintenance-only mode in March, as [the author's goodbye post](https://hacdias.com/2026/07/28/filebrowser/) explains. The [README](https://github.com/filebrowser/filebrowser) says the repo is archived on September 1, 2026, and GitHub's own timestamp is August 31, 08:25 UTC. The last release was v2.63.23 on July 27. Two known security problems stay unfixed, and the README tells people to keep File Browser off the open internet.
