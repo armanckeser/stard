@@ -1,6 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Figure } from "@/components/battle/figure";
+import { LineupScene, strongestOf } from "@/components/battle/lineup-scene";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { HomeAbout } from "@/components/home-about";
@@ -9,6 +10,7 @@ import { DEMO } from "@/lib/demo";
 import { CARD_ORIGIN, validLogin } from "@/lib/published-list";
 import { readDeadStars, replacementsFor, type DeadStars } from "@/lib/dead-stars";
 import { fetchPlayer, type Player } from "@/lib/run";
+import { useRead, type Read } from "@/lib/use-read";
 import { saveLogin, savedLogin } from "@/lib/visitor";
 import { CLASSES, defaultLook } from "../../server/character";
 import type { WrappedStats } from "../../server/wrapped";
@@ -19,7 +21,6 @@ import type { WrappedStats } from "../../server/wrapped";
 // before anything has loaded.
 
 const EXAMPLES = ["sindresorhus", "antfu", "gaearon"];
-const Lineup3D = lazy(() => import("@/components/battle/lineup3d"));
 
 export const Route = createFileRoute("/hub")({
   component: HubPage,
@@ -74,32 +75,12 @@ function HubPage() {
       {login && <Hub key={login.toLowerCase()} login={login} />}
       {!login && <HomeAbout />}
       {login && <p className="text-center text-sm text-muted-foreground">
-        Guides: <a href="/guides/github-wrapped-stars/" className="underline-offset-4 hover:underline">GitHub Wrapped 2026</a>
-        {" · "}<a href="/guides/github-profile-readme-cards/" className="underline-offset-4 hover:underline">profile README cards</a>
-        {" · "}<a href="/guides/" className="underline-offset-4 hover:underline">all guides</a>
+        Guides: <a href={`${CARD_ORIGIN}/guides/github-wrapped-stars/`} className="underline-offset-4 hover:underline">GitHub Wrapped 2026</a>
+        {" · "}<a href={`${CARD_ORIGIN}/guides/github-profile-readme-cards/`} className="underline-offset-4 hover:underline">profile README cards</a>
+        {" · "}<a href={`${CARD_ORIGIN}/guides/`} className="underline-offset-4 hover:underline">all guides</a>
       </p>}
     </div>
   );
-}
-
-type Read<T> = { state: "reading" } | { state: "ok"; value: T } | { state: "failed" };
-
-/** One read for the hub, started when the hub opens. */
-function useRead<T>(read: () => Promise<T>): Read<T> {
-  const [result, setResult] = useState<Read<T>>({ state: "reading" });
-  useEffect(() => {
-    let live = true;
-    read().then(
-      (value) => live && setResult({ state: "ok", value }),
-      () => live && setResult({ state: "failed" }),
-    );
-    return () => {
-      live = false;
-    };
-    // The hub is keyed by login, so each read runs once per hub.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-  return result;
 }
 
 async function json<T>(path: string): Promise<T> {
@@ -124,7 +105,7 @@ function Hub({ login }: { login: string }) {
   const type = year.state === "ok" ? year.value.stats.starType : null;
   const color = type ? CLASSES[type.klass].color : character ? CLASSES[character.klass].color : "#3a4049";
   const team = player.state === "ok" ? player.value.team : [];
-  const strongest = [...team].sort((a, b) => b.level - a.level).slice(0, 3);
+  const strongest = strongestOf(player);
   const topFour = team.filter((t) => !t.fullName.toLowerCase().startsWith(`${login.toLowerCase()}/`)).sort((a, b) => b.stars - a.stars).slice(0, 4);
 
   return (
@@ -151,19 +132,13 @@ function Hub({ login }: { login: string }) {
       <DeadRoom login={login} dead={dead} />
 
       <div className="grid gap-3 md:grid-cols-2">
-        <Room title={`${year.state === "ok" ? year.value.stats.year : ""} Wrapped`.trim()} actions={<a className="hub-button hub-go" href={`/wrapped/${login}`}>See my year →</a>}>
+        <Room title={`${year.state === "ok" ? year.value.stats.year : ""} Wrapped`.trim()} actions={<a className="hub-button hub-go" href={`${CARD_ORIGIN}/wrapped/${login}`}>See my year →</a>}>
           {!wrappedDrawn && <Waiting height="h-44" line="Counting your year" />}
           <img src={`${CARD_ORIGIN}/api/card/wrapped/poster.png?user=${encodeURIComponent(login)}`} alt={`${login}'s year in GitHub stars`} onLoad={() => setWrappedDrawn(true)} className={wrappedDrawn ? "hub-in w-full rounded-lg" : "hidden"} />
         </Room>
 
         <Room title="Play" actions={<><Link className="hub-button hub-go" to="/run" search={{ me: login }}>Play</Link><Link className="hub-button" to="/battle" search={{ a: login }}>Battle a friend</Link></>}>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-[#080b0f]">
-            <Suspense fallback={null}>
-              <Lineup3D look={look} cards={strongest} />
-            </Suspense>
-            {player.state === "reading" && <p className="absolute inset-x-0 bottom-2 text-center text-xs text-white/70">Dealing your cards…</p>}
-            {player.state === "failed" && <p className="absolute inset-x-0 bottom-2 text-center text-xs text-white/70">Your cards couldn't be read. Play still works.</p>}
-          </div>
+          <LineupScene login={login} player={player} className="aspect-[16/10] rounded-lg" />
           {strongest.length > 0 && (
             <div className="hub-in grid grid-cols-3 gap-2 text-center">
               {[strongest[1], strongest[0], strongest[2]].map((card, i) =>

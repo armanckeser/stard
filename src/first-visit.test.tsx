@@ -51,9 +51,11 @@ it("opens every page with the name typed on the home page", async () => {
   const go = (to: string) => act(async () => { await router.navigate({ to }); });
   const field = async (label: string) => ((await screen.findByLabelText(label)) as HTMLInputElement).value;
 
-  // Before a name is typed: the star link is there although the owner starred Stard, and the Lists say whose they are.
+  // Before a name is typed: the star link is there although the owner starred Stard, and the Lists, on the Stars pages only, say whose they are.
   expect((await screen.findAllByRole("link", { name: "Star Stard" }, { timeout: 30_000 })).length).toBeGreaterThan(0);
-  expect(screen.getAllByText("An example: @site-owner's Lists.").length).toBeGreaterThan(0);
+  expect(screen.queryByText("An example: @site-owner's Lists.")).toBeNull();
+  await go("/dead");
+  expect((await screen.findAllByText("An example: @site-owner's Lists.")).length).toBeGreaterThan(0);
   await go("/run");
   expect(await field("Your GitHub username")).toBe("");
   await go("/battle");

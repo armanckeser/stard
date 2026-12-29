@@ -170,7 +170,7 @@ export function AllStarsPage() {
         <div className="flex items-center gap-4">
           <div>
             <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
-              All Stars
+              All stars
             </h1>
             <p className="text-sm text-muted-foreground">
               {DEMO ? <StarsLine repos={allRepos} /> : `${allRepos.length} starred repositories`}
