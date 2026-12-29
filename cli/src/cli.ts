@@ -38,6 +38,7 @@ saved in this browser; Lists and unstars are written to GitHub.
   --port <number>  Serve on another port. Each port keeps its own saved data.
   --no-open        Print the address without opening a browser.
   --help           Show this message.
+  --version        Print the version.
 
 search prints the stars that match any of the words (name, topics, Lists,
 description), with each repo's Lists, its last release, and whether it is
@@ -165,14 +166,32 @@ async function dead(folder: string, options: { json?: boolean }) {
   console.log(options.json ? JSON.stringify({ ...report, oldVersions: versions }, null, 2) : `${formatDead(report, token !== null)}\n\n${formatOldVersions(versions, report.dead)}`);
 }
 
+function parseCliArgs() {
+  try {
+    return parseArgs({
+      allowPositionals: true,
+      options: {
+        port: { type: "string" }, "no-open": { type: "boolean" }, help: { type: "boolean" },
+        version: { type: "boolean" },
+        refresh: { type: "boolean" }, json: { type: "boolean" }, limit: { type: "string" },
+      },
+    });
+  } catch (error) {
+    // parseArgs throws a TypeError with a stack trace for an option it does not know.
+    if (error instanceof TypeError && (error as NodeJS.ErrnoException).code === "ERR_PARSE_ARGS_UNKNOWN_OPTION") {
+      const option = /Unknown option '([^']+)'/.exec(error.message)?.[1];
+      throw new CliError(`${option ? `Unknown option '${option}'.` : "Unknown option."} Run with --help to see the options.\n\n${HELP}`);
+    }
+    throw error;
+  }
+}
+
 async function main() {
-  const { values, positionals } = parseArgs({
-    allowPositionals: true,
-    options: {
-      port: { type: "string" }, "no-open": { type: "boolean" }, help: { type: "boolean" },
-      refresh: { type: "boolean" }, json: { type: "boolean" }, limit: { type: "string" },
-    },
-  });
+  const { values, positionals } = parseCliArgs();
+  if (values.version) {
+    console.log(__APP_VERSION__);
+    return;
+  }
   if (values.help) {
     console.log(HELP);
     return;
