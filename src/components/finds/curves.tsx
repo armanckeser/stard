@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
+import { useWidth } from "@/hooks/use-width";
 import { drawCurves, type Curve, type Find } from "../../../server/finds";
 
 // Every find as one line, lined up on the day of the star. The few that grew most are named;
@@ -11,18 +12,6 @@ const LABEL_WIDTH = 130;
 
 const repoOf = (find: Find) => find.fullName.split("/")[1];
 export const timesOf = ({ then, now }: Find) => (now / then >= 10 ? `${NUMBER.format(Math.round(now / then))}×` : `${(now / then).toFixed(1)}×`);
-
-function useWidth() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(0);
-  useEffect(() => {
-    if (!ref.current) return;
-    const observer = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-  return { ref, width };
-}
 
 /** Labels at the ends of their lines, each moved down until it covers no other. */
 function placed(curves: Curve[]) {

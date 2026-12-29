@@ -2,6 +2,7 @@ import { countScale, DEFAULT_DATE_PRESETS, defineView, type Scale } from "@arman
 import type { Repo, StarList } from "@/lib/collections";
 import { FRESHNESS_BUCKETS, freshnessOf } from "@/lib/freshness";
 import type { TagContext } from "@/lib/tags";
+import { topicsOf } from "@/lib/topics";
 import { HEALTH_BANDS, healthBand } from "@/lib/health-band";
 
 // What the stars table can sort, filter and group by, on @armanckeser/dataview.
@@ -15,10 +16,6 @@ export type ListContext = {
 export const HEALTH = "health_score";
 export const NOUN = { one: "repo", many: "repos" };
 
-export function topicsOf(repo: Repo): string[] {
-  return repo.topics?.split(",").map((topic) => topic.trim()).filter(Boolean) ?? [];
-}
-
 const healthScale = (): Scale => ({
   min: 0, max: 10, steps: 100, bins: 20, precision: 0.1, toValue: (step) => step / 10, toStep: (value) => Math.round(value * 10),
 });
@@ -29,7 +26,7 @@ const ratingScale = (): Scale => ({
 
 const PUSH_PERIODS = FRESHNESS_BUCKETS.map(({ id, period }) => ({ value: id, label: period }));
 
-// Explore's chart and this filter share the buckets, so a bar's count matches the rows its link opens.
+// The Your taste page and this filter share the buckets, so a count there matches the rows its link opens.
 const DATE_PRESETS = [
   ...DEFAULT_DATE_PRESETS.filter((preset) => preset.id !== "year"),
   ...FRESHNESS_BUCKETS.map(({ id, period }) => ({

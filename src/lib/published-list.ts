@@ -3,7 +3,7 @@
 // List are cards: images the demo's Worker draws from what is in their address
 // (server/cards.ts, worker/src/cards.ts). Pure: no storage, no GitHub.
 
-import { isQuiet } from "./star-waves";
+import { isQuiet } from "./freshness";
 import { CLASSES, characterParams, defaultCharacter, type Character } from "../../server/character";
 import { SITE_ORIGIN } from "../../server/site";
 

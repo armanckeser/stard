@@ -405,8 +405,9 @@ The owner played a whole run on 2026-11-12: "it was actually fun".
 | Lists show with the Stars pages only. | built |
 | The Dead stars report is part of the stars: a view of the same table in every build. | open |
 | What Wrapped knows (what you starred before everyone else) belongs in Insights. | built: `/finds`, every find's growth lined up on the day of the star |
-| "I don't see an easy share button on the pages, so that people can share and others come to the site." Every insight gets a link that opens on that person, with a preview picture of their own. | built for `/finds` |
+| "I don't see an easy share button on the pages, so that people can share and others come to the site." Every insight gets a link that opens on that person, with a preview picture of their own. | built for `/finds`; `/explore` has the link and the post, its picture is open |
 | "I like early finds, I just don't like 'how early are you'." No line asks how early someone is; the page is "Early finds", at `/finds`. | built |
-| The Charts page's banner (a coloured left edge, an icon and a fact nobody asked for) "screams AI". | open |
+| The Charts page's banner (a coloured left edge, an icon and a fact nobody asked for) "screams AI". | built: the page is "Your taste", and its headline is a fact worked out from the stars |
+| "Some of the information in the charts is interesting, removing them all is not the best idea; make them better, present them better, tell better stories." | built: every star as one dot (by language, still alive, by List), what each year was about, big repos against how long they have been quiet, and the oldest stars still going. The health scores are a ranked line of bars, in your own copy only |
 | The character creator belongs to Play, and the README uses it. There are two today, and they save apart. | open |
 | Home as a grid of cards looks barren, and so would early finds in cards. | built: Home is the board, with the character, their strongest repos and one fact from each part of Stard |

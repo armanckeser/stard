@@ -1,236 +1,220 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useLiveQuery } from "@tanstack/react-db";
 import { useMemo, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { RefreshCw } from "lucide-react";
-import { repoCollection, listCollection, listItemCollection, tagCollection, repoTagCollection } from "../lib/collections";
-import { DEMO } from "../lib/demo";
-import { DemoUserForm } from "@/components/demo-user-form";
-import { scoreHealth } from "../lib/score-health";
-import { FRESHNESS_BUCKETS, freshnessOf, starsLink } from "../lib/freshness";
-import { CHART_COLORS } from "@/components/explore/chart-colors";
-import { InsightBanner } from "@/components/explore/insight-banner";
-import { StatCards } from "@/components/explore/stat-cards";
-import { FreshnessChart } from "@/components/explore/freshness-chart";
-import { HealthRadar } from "@/components/explore/health-radar";
-import { LanguageBars } from "@/components/explore/language-bars";
-import { StarringTimeline } from "@/components/explore/starring-timeline";
-import { StarsHealthScatter } from "@/components/explore/stars-health-scatter";
-import { RecentActivity } from "@/components/explore/recent-activity";
-import { StarWaves, type WaveGrouping } from "@/components/explore/star-waves";
-import { topicsOf } from "../lib/star-waves";
+import { CopyButton } from "@/components/copy-button";
+import { BigRepos } from "@/components/explore/big-repos";
+import { Health } from "@/components/explore/health";
+import { Headline, monthOf, StarDots, starredWords, ViewSwitch } from "@/components/explore/star-dots";
+import { Years } from "@/components/explore/years";
+import { RepoDetailSheet } from "@/components/repo-detail-sheet";
+import { PostOnX, ShareSheet } from "@/components/share-buttons";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { UsernameForm } from "@/components/username-form";
+import { oldestGoing, repoName } from "@/lib/big-repos";
+import { listCollection, listItemCollection, repoCollection, type ListItem, type Repo, type StarList } from "@/lib/collections";
+import { DEMO } from "@/lib/demo";
+import { MAX_STARS } from "@/lib/demo-load-user";
+import { validLogin } from "@/lib/published-list";
+import { CAN_SCORE_HEALTH } from "@/lib/score-health";
+import { byLanguage, byLife, byList, capital, languageStory, lifeStory, lifeWords, listStory, ME, named, plain, YOU, yearOf, type Grouping, type Reading, type View, type Voice } from "@/lib/taste";
+import { tasteLink } from "@/lib/taste-link";
+import { yearTopics } from "@/lib/topics";
+import { useStarsOf } from "@/lib/use-stars-of";
+import { sameLogin, savedLogin, shownUser, visitorLogin } from "@/lib/visitor";
 
-const DAYS_MS = 86_400_000;
+// Your taste: every star someone gave as one dot, and what the stars say together. On the public demo
+// it opens on anyone (?user=), and before a name is typed on the owner's stars as an example.
 
-export const Route = createFileRoute("/explore")({ component: ExplorePage });
+const VIEWS: View[] = ["language", "alive", "lists"];
 
-function ExplorePage() {
+export const Route = createFileRoute("/explore")({
+  component: TastePage,
+  validateSearch: (search: Record<string, unknown>): { user?: string; by?: View } => ({
+    user: typeof search.user === "string" && validLogin(search.user) ? search.user.trim() : undefined,
+    by: VIEWS.find((view) => view === search.by && view !== "language"),
+  }),
+});
+
+const NUMBER = new Intl.NumberFormat("en-US");
+
+function TastePage() {
+  const { user } = Route.useSearch();
   const navigate = useNavigate();
-  const openStars = (filter: Record<string, string>) => navigate({ to: "/", search: starsLink(filter) });
-  const { data: repos } = useLiveQuery((q) =>
-    q.from({ repoCollection }).select(({ repoCollection }) => repoCollection),
-  );
-  const { data: lists } = useLiveQuery((q) =>
-    q.from({ listCollection }).select(({ listCollection }) => listCollection),
-  );
+  const pick = (login: string) => void navigate({ to: "/explore", search: { user: login } });
+  // Your own copy holds your own stars, whatever the address says.
+  const login = DEMO ? visitorLogin(user) : undefined;
+  return <Stars key={login?.toLowerCase() ?? ""} login={login} onPick={pick} />;
+}
 
-  const { data: listItems } = useLiveQuery((q) =>
-    q.from({ listItemCollection }).select(({ listItemCollection }) => listItemCollection),
-  );
+function Stars({ login, onPick }: { login: string | undefined; onPick: (login: string) => void }) {
+  const stars = useStarsOf(login);
+  const { data: repos, isLoading, isError } = useLiveQuery((q) => q.from({ repoCollection }).select(({ repoCollection }) => repoCollection));
+  const { data: lists } = useLiveQuery((q) => q.from({ listCollection }).select(({ listCollection }) => listCollection));
+  const { data: listItems } = useLiveQuery((q) => q.from({ listItemCollection }).select(({ listItemCollection }) => listItemCollection));
 
-  const { data: tags } = useLiveQuery((q) =>
-    q.from({ tagCollection }).select(({ tagCollection }) => tagCollection),
-  );
-  const { data: repoTags } = useLiveQuery((q) =>
-    q.from({ repoTagCollection }).select(({ repoTagCollection }) => repoTagCollection),
-  );
-
-  const [refreshing, setRefreshing] = useState(false);
-  const [refreshResult, setRefreshResult] = useState("");
-
-  async function handleRefreshHealth() {
-    setRefreshing(true);
-    setRefreshResult("Scoring repos...");
-    try {
-      const result = await scoreHealth("all", ({ scored, total }) => setRefreshResult(`Scoring ${scored}/${total}...`));
-      setRefreshResult(`Scored ${result.scored}/${result.total} repos.`);
-    } catch (error) {
-      setRefreshResult(`Error: ${error instanceof Error ? error.message : "Unknown"}`);
-    } finally {
-      setRefreshing(false);
-    }
+  if (stars.state === "failed") return <Ask title={stars.message} onPick={onPick} />;
+  if (stars.state === "reading" || isLoading) {
+    return (
+      <div role="status" className="space-y-3">
+        <h1 className="font-display text-3xl font-bold tracking-tight sm:text-5xl">Reading {login ? `${login}'s` : "your"} stars</h1>
+        <p className="min-h-6 text-muted-foreground">{stars.state === "reading" ? stars.status : ""}</p>
+        <div className="hub-wait h-96 rounded-xl" />
+      </div>
+    );
   }
+  if (isError) return <Empty title="Your stars couldn't be read" line="Reload the page to try again." />;
+  if (!repos?.length) {
+    return DEMO
+      ? <Ask title="See your taste in GitHub stars" line="Every star you gave, one dot each, and what they say together." onPick={onPick} />
+      : <Empty title="No stars here yet" line={<>Bring them in on <Link to="/organize" className="font-medium text-foreground underline underline-offset-4">All stars</Link>, then come back.</>} />;
+  }
+  return <Taste repos={repos} lists={lists ?? []} listItems={listItems ?? []} example={DEMO && !login} missed={stars.missed} onPick={onPick} />;
+}
 
-  const allRepos = useMemo(() => repos ?? [], [repos]);
-  const now = Date.now();
-
-  const { topLanguage, topLanguagePercent, languages } = useMemo(() => {
-    const langCounts = new Map<string, number>();
-    for (const r of allRepos) {
-      if (r.language) langCounts.set(r.language, (langCounts.get(r.language) ?? 0) + 1);
-    }
-    const sorted = [...langCounts.entries()].sort((a, b) => b[1] - a[1]);
-    const topLang = sorted[0]?.[0] ?? "—";
-    const topPercent = allRepos.length > 0 && sorted[0] ? Math.round((sorted[0][1] / allRepos.length) * 100) : 0;
-    return {
-      topLanguage: topLang,
-      topLanguagePercent: topPercent,
-      languages: sorted.slice(0, 10).map(([language, count]) => ({ language, count })),
-    };
-  }, [allRepos]);
-
-  const { avgHealth } = useMemo(() => {
-    const scored = allRepos.filter((r) => r.health_score != null);
-    const avg = scored.length > 0
-      ? scored.reduce((sum, r) => sum + (r.health_score ?? 0), 0) / scored.length
-      : null;
-    return { avgHealth: avg, scoredCount: scored.length };
-  }, [allRepos]);
-
-  const freshness = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const r of allRepos) {
-      const id = freshnessOf(r.pushed_at, now);
-      counts.set(id, (counts.get(id) ?? 0) + 1);
-    }
-    const colors = [CHART_COLORS.healthy, CHART_COLORS.tealMuted, CHART_COLORS.warning, CHART_COLORS.danger];
-    return FRESHNESS_BUCKETS.map((b, i) => ({ id: b.id, label: b.label, count: counts.get(b.id) ?? 0, color: colors[i] }));
-  }, [allRepos, now]);
-
-  const healthRadar = useMemo(() => {
-    const dimensions = [
-      { key: "commit_recency", label: "Commits" },
-      { key: "issue_resolution", label: "Issues" },
-      { key: "contributors", label: "Contributors" },
-      { key: "star_velocity", label: "Star Growth" },
-      { key: "release_cadence", label: "Releases" },
-    ];
-    const scored = allRepos.filter((r) => r.health_data);
-    if (scored.length === 0) return [];
-
-    return dimensions.map(({ key, label }) => ({
-      dimension: key,
-      label,
-      value: scored.reduce((sum, r) => {
-        const data = r.health_data as Record<string, number | string> | null;
-        return sum + (Number(data?.[key]) || 0);
-      }, 0) / scored.length,
-    }));
-  }, [allRepos]);
-
-  const timeline = useMemo(() => {
-    const months = new Map<string, number>();
-    for (const r of allRepos) {
-      if (r.starred_at) {
-        const month = r.starred_at.slice(0, 7);
-        months.set(month, (months.get(month) ?? 0) + 1);
-      }
-    }
-    return [...months.entries()].sort().map(([month, count]) => ({ month, count }));
-  }, [allRepos]);
-
-  const scatterData = useMemo(() =>
-    allRepos
-      .filter((r) => r.health_score != null && r.stars > 0)
-      .map((r) => ({
-        name: r.full_name,
-        health: r.health_score!,
-        logStars: Math.round(Math.log10(r.stars + 1) * 100) / 100,
-        stars: r.stars,
-        forks: r.forks,
-      })),
-    [allRepos],
+function Ask({ title, line, onPick }: { title: string; line?: string; onPick: (login: string) => void }) {
+  return (
+    <div className="mx-auto flex min-h-[70dvh] max-w-xl flex-col justify-center gap-6">
+      <div className="space-y-2">
+        <h1 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h1>
+        {line && <p className="text-muted-foreground">{line}</p>}
+      </div>
+      <UsernameForm action="Show me" examples other={savedLogin() !== undefined} onPick={onPick} />
+    </div>
   );
+}
 
-  const recentlyActive = useMemo(() =>
-    [...allRepos]
-      .filter((r) => r.pushed_at)
-      .sort((a, b) => new Date(b.pushed_at!).getTime() - new Date(a.pushed_at!).getTime())
-      .slice(0, 8)
-      .map((r) => ({
-        full_name: r.full_name,
-        url: r.url,
-        language: r.language,
-        pushed_at: r.pushed_at!,
-        stars: r.stars,
-      })),
-    [allRepos],
+function Empty({ title, line }: { title: string; line: React.ReactNode }) {
+  return (
+    <div className="flex min-h-[60dvh] flex-col justify-center gap-2">
+      <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">{title}</h1>
+      <p className="text-muted-foreground">{line}</p>
+    </div>
   );
+}
 
-  const recentMonthStars = useMemo(() => {
-    const thirtyDaysAgo = now - 30 * DAYS_MS;
-    return allRepos.filter((r) => r.starred_at && new Date(r.starred_at).getTime() > thirtyDaysAgo).length;
-  }, [allRepos, now]);
+type TasteProps = {
+  repos: Repo[];
+  lists: StarList[];
+  listItems: ListItem[];
+  /** The owner's stars, shown to someone who hasn't typed a name. */
+  example: boolean;
+  missed: string | null;
+  onPick: (login: string) => void;
+};
 
-  const groupings = useMemo<WaveGrouping[]>(() => {
-    const byRepo = (pairs: [string, string | undefined][]) => {
-      const map = new Map<string, string[]>();
-      for (const [repoId, name] of pairs) if (name) map.set(repoId, [...(map.get(repoId) ?? []), name]);
-      return (repo: { id: string }) => map.get(repo.id) ?? [];
-    };
-    const listName = new Map((lists ?? []).map((l) => [l.id, l.name]));
-    const tagName = new Map((tags ?? []).map((t) => [t.id, t.name]));
-    const languageOf = new Map(allRepos.map((r) => [r.id, r.language]));
-    return [
-      { id: "list", label: "List", labelsOf: byRepo((listItems ?? []).map((i) => [i.repo_id, listName.get(i.list_id)])) },
-      { id: "topic", label: "Topic", labelsOf: topicsOf },
-      { id: "language", label: "Language", labelsOf: (r) => { const l = languageOf.get(r.id); return l ? [l] : []; } },
-      { id: "tag", label: "Tag", labelsOf: byRepo((repoTags ?? []).map((t) => [t.repo_id, tagName.get(t.tag_id)])) },
-    ];
-  }, [lists, listItems, tags, repoTags, allRepos]);
+function Taste({ repos, lists, listItems, example, missed, onPick }: TasteProps) {
+  const { by = "language" } = Route.useSearch();
+  const navigate = useNavigate();
+  const [now] = useState(() => Date.now());
+  const [openId, setOpenId] = useState<string | null>(null);
+  const onOpen = (repo: Repo) => setOpenId(repo.id);
 
-  const dormantCount = freshness[3].count;
-  const staleCount = freshness[2].count;
+  const person = DEMO ? shownUser() : null;
+  const mine = person === null || sameLogin(savedLogin(), person);
+  const more = DEMO && (repos.length >= MAX_STARS || missed !== null);
+
+  const groupings = useMemo(() => {
+    const byLists = byList(repos, lists, listItems);
+    return { language: byLanguage(repos), alive: byLife(repos, now), ...(byLists ? { lists: byLists } : {}) } as Record<"language" | "alive", Grouping> & { lists?: Grouping };
+  }, [repos, lists, listItems, now]);
+  const years = useMemo(() => yearTopics(repos), [repos]);
+
+  const grouping = groupings[by] ?? groupings.language;
+  const readingIn = (voice: Voice): Reading => ({ voice, now, more });
+  const voice = mine ? YOU : named(person);
+  const reading = readingIn(voice);
+  const story = (view: Grouping, as: Voice) =>
+    view.view === "alive" ? lifeStory(repos, readingIn(as)) : view.view === "lists" ? listStory(repos, view, readingIn(as)) : languageStory(repos, readingIn(as));
+
+  // A private List keeps its name out of a post.
+  const shared = grouping.view === "lists" ? (byList(repos, lists.filter((list) => !list.is_private), listItems) ?? groupings.language) : grouping;
+  const speaker = mine ? ME : voice;
+  const post = `${plain(story(shared, speaker))}. ${capital(speaker)} GitHub stars, one dot each:`;
+
+  const dated = repos.flatMap((repo) => repo.starred_at ?? []).sort();
+  const since = dated.length > 0 ? monthOf(dated[0]) : null;
+  const oldest = oldestGoing(repos, now);
+  const languageColor = (language: string) => groupings.language.groups.find((group) => group.id === language)?.color;
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl font-display font-bold tracking-tight">Insights</h1>
-        {/* Scoring needs the server and a token; the demo's scores come baked in. */}
-        {DEMO ? <DemoUserForm /> : (
-          <div className="flex items-center gap-3">
-            {refreshResult && <span className="text-xs text-muted-foreground">{refreshResult}</span>}
-            <Button onClick={handleRefreshHealth} disabled={refreshing} variant="outline" size="sm">
-              <RefreshCw className={`mr-2 h-3.5 w-3.5 ${refreshing ? "animate-spin" : ""}`} />
-              {refreshing ? "Scoring..." : "Refresh Health"}
-            </Button>
+    <div className="mx-auto max-w-5xl space-y-14 pb-10">
+      <div className="space-y-6">
+        {!mine && (
+          <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+            <p className="max-w-lg text-pretty">
+              {example ? <>These are <b>{person}</b>'s stars, as an example. <span className="text-(--you)">Now see yours.</span></> : <>You are looking at <b>{person}</b>'s stars.{!savedLogin() && <span className="text-(--you)"> Now see yours.</span>}</>}
+            </p>
+            {savedLogin()
+              ? <Button variant="outline" onClick={() => onPick(savedLogin()!)}>Back to your stars</Button>
+              : <div className="w-full sm:w-96"><UsernameForm action="Show me" onPick={onPick} /></div>}
           </div>
         )}
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <div className="max-w-2xl space-y-2">
+            <Headline phrase={story(grouping, voice)} grouping={grouping} />
+            <p className="text-muted-foreground text-pretty sm:text-lg">
+              {more ? `${capital(voice)} ${NUMBER.format(repos.length)} latest stars${since ? `, back to ${since}` : ""}.` : `Every star ${voice.who} gave${since ? ` since ${since}` : ""}.`} One dot is one repo.
+              {missed && ` The rest couldn't be read: ${missed}`}
+            </p>
+          </div>
+          <Share text={post} login={person ?? savedLogin()} view={shared.view} />
+        </div>
+        <ViewSwitch
+          views={[{ id: "language", label: "Language" }, { id: "alive", label: "Still alive" }, ...(groupings.lists ? [{ id: "lists" as const, label: mine ? "Your Lists" : "Lists" }] : [])]}
+          view={grouping.view}
+          onView={(view) => void navigate({ to: "/explore", search: (before) => ({ ...before, by: view === "language" ? undefined : view }), replace: true })}
+        />
+        <StarDots key={grouping.view} repos={repos} grouping={grouping} now={now} onOpen={onOpen} />
       </div>
 
-      <InsightBanner
-        totalRepos={allRepos.length}
-        dormantCount={dormantCount}
-        staleCount={staleCount}
-        avgHealth={avgHealth}
-        recentMonthStars={recentMonthStars}
-        onShowDormant={() => openStars({ freshness: "+dormant" })}
-        onShowStale={() => openStars({ freshness: "+stale,+dormant" })}
-      />
+      <Years years={years} colorOf={languageColor} cut={more && dated.length > 0 ? yearOf({ starred_at: dated[0] }) : null} />
+      <BigRepos repos={repos} reading={reading} onOpen={onOpen} />
 
-      <StatCards
-        totalStars={allRepos.length}
-        listCount={(lists ?? []).length}
-        avgHealth={avgHealth}
-        topLanguage={topLanguage}
-        topLanguagePercent={topLanguagePercent}
-      />
+      {oldest.length > 0 && (
+        <section>
+          <h2 className="mb-5 font-display text-2xl font-bold sm:text-3xl">{more ? "The oldest of these still going" : `${capital(voice)} oldest stars still going`}</h2>
+          <ol>
+            {oldest.map((repo) => (
+              <li key={repo.id} className="border-t">
+                <button type="button" onClick={() => onOpen(repo)} className="flex w-full flex-wrap items-baseline justify-between gap-x-6 gap-y-0.5 py-3.5 text-left outline-none hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring">
+                  <b className="text-lg wrap-anywhere">{repoName(repo)}</b>
+                  <span className="text-muted-foreground">{starredWords(repo)}, {lifeWords(repo, now)}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <FreshnessChart data={freshness} onSelect={(id) => openStars({ freshness: `+${id}` })} />
-        <HealthRadar data={healthRadar} />
-      </div>
+      {CAN_SCORE_HEALTH && <Health repos={repos} />}
 
-      <LanguageBars data={languages} onSelect={(language) => openStars({ language: `+${language}` })} />
+      {DEMO && mine && (
+        <section className="max-w-xl space-y-3 border-t pt-6">
+          <h2 className="font-display text-2xl font-bold">Look up someone else</h2>
+          <UsernameForm action="Show me" other onPick={onPick} />
+        </section>
+      )}
 
-      <StarWaves repos={allRepos} groupings={groupings} now={now} />
+      <RepoDetailSheet repo={repos.find((repo) => repo.id === openId) ?? null} lists={lists} listItems={listItems} open={openId !== null} onOpenChange={(open) => !open && setOpenId(null)} />
+    </div>
+  );
+}
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <StarringTimeline data={timeline} />
-        <StarsHealthScatter data={scatterData} />
-      </div>
-
-      <RecentActivity repos={recentlyActive} />
+/** A post of the headline. Your own copy doesn't know your username, and the link needs one to open on you, so it asks once. */
+function Share({ text, login: known, view }: { text: string; login: string | undefined; view: View }) {
+  const [login, setLogin] = useState(known);
+  const [asking, setAsking] = useState(false);
+  if (!login) {
+    return asking
+      ? <div className="w-full space-y-2 sm:w-96"><p className="text-sm text-muted-foreground">The link opens your public stars on Stard's site.</p><UsernameForm action="Make the link" onPick={setLogin} /></div>
+      : <Button variant="outline" size="sm" onClick={() => setAsking(true)}>Share</Button>;
+  }
+  const url = tasteLink(login, view);
+  return (
+    <div className="flex flex-wrap items-center gap-2">
+      <ShareSheet text={text} url={url} className={buttonVariants({ size: "sm" })} />
+      <PostOnX text={text} url={url} className={buttonVariants({ variant: "outline", size: "sm" })} />
+      <CopyButton text={url} label="Copy link" />
     </div>
   );
 }
