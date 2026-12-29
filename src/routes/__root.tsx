@@ -13,13 +13,14 @@ const SHOW_DISPLAY_FONT = `document.head.append(Object.assign(document.createEle
 export const Route = createRootRoute({
   // Drawn at build time, so the first paint already has the navigation.
   ssr: true,
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "color-scheme", content: "dark" },
-      ...FRONT_TAGS,
+      // The page for an address with no file of its own is drawn as this layout alone, so it is named here.
+      ...(matches.some(({ routeId }) => String(routeId) === "/list/$listId") ? FRONT_TAGS : []),
     ],
     links: [
       { rel: "stylesheet", href: css },

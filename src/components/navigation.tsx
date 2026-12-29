@@ -29,7 +29,7 @@ const RAIL_ITEM =
 
 function PageLink({ page, active, className, children }: { page: Page; active: boolean; className: string; children: ReactNode }) {
   const shared = { className: `${className} ${active ? "active" : ""}`, "aria-current": active ? ("page" as const) : undefined };
-  if (!page.onSite) return <Link to={page.path} activeProps={{}} {...shared}>{children}</Link>;
+  if (!page.onSite || (DEMO && page.onSite === "drawn")) return <Link to={page.path} activeProps={{}} {...shared}>{children}</Link>;
   return <a href={`${CARD_ORIGIN}${page.path}`} {...(DEMO ? {} : { target: "_blank", rel: "noopener" })} {...shared}>{children}</a>;
 }
 

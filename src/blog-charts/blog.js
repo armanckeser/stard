@@ -3,7 +3,6 @@
 const NS = "http://www.w3.org/2000/svg";
 export const fmt = n => Math.round(n).toLocaleString("en-US");
 export const med = a => { const s = [...a].sort((x, y) => x - y), n = s.length; return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : NaN; };
-export const load = async () => (await fetch("data.json")).json();
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const el = (tag, attrs, parent, text) => {
   const e = document.createElementNS(NS, tag);

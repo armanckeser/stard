@@ -6,7 +6,7 @@ import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import { readdirSync } from "node:fs";
 import path from "path";
 import cliPackage from "./cli/package.json" with { type: "json" };
-import { screensIn } from "./scripts/built-pages";
+import { articlesIn, screensIn } from "./scripts/built-pages";
 import { thirdPartyLicenses } from "./scripts/third-party-licenses";
 
 const LOCAL_BUILD = process.env.VITE_LOCAL === "1";
@@ -21,6 +21,8 @@ const licenses = thirdPartyLicenses({
   ],
 });
 
+const drawnPages = () => [...screensIn(readdirSync("src/routes")), ...["guides", "blog"].flatMap((section) => articlesIn(section, readdirSync(`content/${section}`)))];
+
 export default defineConfig({
   // "/" everywhere except the GitHub Pages demo, which sets VITE_BASE=/<repo>/.
   base: process.env.VITE_BASE ?? "/",
@@ -28,7 +30,7 @@ export default defineConfig({
     // Draws the pages to files at build time (docs/ONE-APP.md): the public site has one per address, and
     // the page any other address gets. Your own copy has only that page, which its server answers with.
     tanstackStart({
-      pages: PUBLIC_SITE ? screensIn(readdirSync("src/routes")).map((path) => ({ path })) : [],
+      pages: PUBLIC_SITE ? drawnPages().map((path) => ({ path })) : [],
       // The page for an address with no file of its own: a List's (/list/<id>), and any wrong one.
       spa: { enabled: true, maskPath: "/list/any", prerender: { outputPath: PUBLIC_SITE ? "/404" : "/index" } },
       prerender: { autoStaticPathsDiscovery: false, autoSubfolderIndex: false, crawlLinks: false },
