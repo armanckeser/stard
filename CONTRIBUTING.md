@@ -55,7 +55,8 @@ GITHUB_TOKEN=fake GITHUB_API_URL=http://127.0.0.1:4999 node cli/dist/cli.js
 The npm package is `cli/`, built by `npm run build:cli`. Bump `version` in `cli/package.json`, merge
 to `main`, then publish a GitHub release tagged `v<that version>`. `.github/workflows/release.yml`
 tests, builds and publishes it to npm from the tag, with provenance, using npm trusted publishing
-(no npm token anywhere). It refuses a tag that doesn't match the version.
+(no npm token anywhere). It refuses a tag that doesn't match the version. The same build goes out
+twice, as `github-stars-organizer` and under the short name `gh-stard`.
 
 npm can only trust a workflow for a package that already exists, so the very first version is
 published by hand, once:

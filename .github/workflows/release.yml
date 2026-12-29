@@ -1,8 +1,9 @@
 name: Release
 
-# Publishing a GitHub release vX.Y.Z publishes github-stars-organizer@X.Y.Z to
-# npm, built from that release's tag. npm trusts this workflow by name (a
-# "trusted publisher"), so no npm token is stored anywhere. See README, Releasing.
+# Publishing a GitHub release vX.Y.Z publishes github-stars-organizer@X.Y.Z and
+# the same build as gh-stard@X.Y.Z to npm, built from that release's tag. npm
+# trusts this workflow by name (a "trusted publisher"), so no npm token is stored
+# anywhere. See README, Releasing.
 
 on:
   release:
@@ -40,5 +41,14 @@ jobs:
       - run: npm ci --prefix worker
       - run: npm test
       - run: npm run build:cli
-      - run: npm publish --access public
+      # gh-stard is the short name: `npx gh-stard`. A rerun skips a name that is already out.
+      - name: Publish under both names
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          for name in github-stars-organizer gh-stard; do
+            if npm view "$name@$version" version 2>/dev/null | grep -q .; then continue; fi
+            npm pkg delete bin
+            npm pkg set "name=$name" "bin.$name=dist/cli.js"
+            npm publish --access public
+          done
         working-directory: cli
