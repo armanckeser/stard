@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import type { Position } from "./wrapped-deck.ts";
-import { starStories, storyCandidates, type StoryInput } from "./wrapped-stories.ts";
+import { starStories, storyAbout, storyCandidates, type StoryInput } from "./wrapped-stories.ts";
 import { wrappedStats, type StarEdge } from "./wrapped.ts";
 
 // Invented accounts and repos.
@@ -79,4 +79,15 @@ describe("star stories", () => {
     const told = starStories(input([...plain, early, late], { positions: [position(early, 120), position(late, 190_001, 190_000)] })).map((s) => s.id);
     expect(told.filter((id) => id === "contrast" || id === "after")).toHaveLength(1);
   });
+});
+
+// Regression guarded: someone's year read by a friend, telling the friend what "you" starred.
+test.each([
+  ["You starred small/early at 120 stars and giant/late after 190,000 other people.", "troy starred small/early at 120 stars and giant/late after 190,000 other people."],
+  ["39,880 people starred small/early after you.", "39,880 people starred small/early after troy."],
+  ["March was your busiest month with 12 stars, and 6 of them mention “agents”.", "March was troy's busiest month with 12 stars, and 6 of them mention “agents”."],
+  ["In the 60 days before you made me/board, you starred 4 repos that mention “board”.", "In the 60 days before troy made me/board, troy starred 4 repos that mention “board”."],
+  ["Your oldest pick of the year, you-dont-need/You-Dont-Need-JavaScript, dates from 2016.", "troy's oldest pick of the year, you-dont-need/You-Dont-Need-JavaScript, dates from 2016."],
+])("a story is told by name to anyone else: %s", (text, told) => {
+  expect(storyAbout(text, "troy")).toBe(told);
 });

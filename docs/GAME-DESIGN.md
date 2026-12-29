@@ -414,3 +414,4 @@ The owner played a whole run on 2026-11-12: "it was actually fun".
 | "I hate Play a run. Whatever autobattlers use for their play CTA." The button says **Play**, as in TFT, Super Auto Pets, Battlegrounds and Underlords. None of them says "run". | built |
 | "The README header seems to be broken (stickiness wise)." The page showed through above it. | built |
 | "Pressing the buttons refreshes the whole page. Unify everything." | open |
+| "The wrapped page goes to a completely different thing instead of staying in Stard. Everything should be unified experience wise." | built: `/wrapped` and `/wrapped/<username>` are pages of the app, under Insights, at the same addresses |
