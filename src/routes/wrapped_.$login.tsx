@@ -48,7 +48,7 @@ function Year({ login, onPick }: { login: string; onPick: (login: string) => voi
   if (result === null) {
     return (
       <div role="status">
-        <Spread mine={sameLogin(savedLogin(), login)} title={`Reading ${login}'s year`} says="The first time takes a few seconds." deck={<DeckWait />} />
+        <Spread mine={sameLogin(savedLogin(), login)} title={`Reading ${login}'s year`} deck={<DeckWait />} />
       </div>
     );
   }
@@ -72,7 +72,7 @@ function Told({ year, onPick }: { year: WrappedYear; onPick: (login: string) => 
       <Spread
         mine={mine}
         title={type ? <>{stats.year} made {mine ? "you" : login} {/^[AEIOU]/.test(type.label) ? "an" : "a"} <span style={{ color: type.color }}>{type.label}</span></> : named}
-        says={type ? `${named}: ${summaryLine(stats)}` : summaryLine(stats)}
+        says={summaryLine(stats)}
         deck={<Deck year={year} mine={mine} post={`${text} ${url}`} />}
       >
         {year.stories.length > 0 && (
@@ -96,20 +96,19 @@ function Told({ year, onPick }: { year: WrappedYear; onPick: (login: string) => 
           </section>
         )}
       </div>
-      <p className="text-sm text-muted-foreground">Public stars only, read from GitHub once a day. Months are counted in UTC.</p>
     </div>
   );
 }
 
 /** What the year says beside the slides that show it; on a phone the slides come right after the headline. */
-function Spread({ mine, title, says, deck, children }: { mine: boolean; title: ReactNode; says: string; deck: ReactNode; children?: ReactNode }) {
+function Spread({ mine, title, says, deck, children }: { mine: boolean; title: ReactNode; says?: string; deck: ReactNode; children?: ReactNode }) {
   return (
     <div className="grid gap-x-12 gap-y-4 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] xl:grid-rows-[auto_1fr] 2xl:grid-cols-[minmax(0,34rem)_minmax(0,1fr)]">
       {/* The headline's lines are kept while the year is read, so the slides below stay where they are; someone else's name takes a line of its own. */}
       <h1 className={`min-h-[2lh] font-display text-3xl font-bold tracking-tight text-balance wrap-anywhere sm:text-5xl xl:pt-6 ${mine ? "" : "max-sm:min-h-[3lh]"}`}>{title}</h1>
       <div className="min-w-0 xl:row-span-2">{deck}</div>
       <div className="space-y-8">
-        <p className="text-muted-foreground text-pretty">{says}</p>
+        {says && <p className="text-lg text-pretty">{says}</p>}
         {children}
       </div>
     </div>
@@ -135,8 +134,7 @@ function SortStars({ year: { login, stats }, whose }: { year: WrappedYear; whose
   return (
     // Only the demo can open on another person's stars; your own copy holds yours.
     <Link to="/organize" search={DEMO ? { user: login } : {}} className="group block self-start rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background">
-      <span className="block font-display text-2xl font-bold text-balance">Sort {all ? `these ${countText(stats)}` : DEMO ? whose : "your"} stars into Lists</span>
-      <span className="mt-1.5 block text-muted-foreground transition-colors group-hover:text-foreground">Open the organizer <span aria-hidden className="inline-block transition-transform group-hover:translate-x-1 motion-reduce:transition-none">→</span></span>
+      <span className="block font-display text-2xl font-bold text-balance">Sort {all ? `these ${countText(stats)}` : DEMO ? whose : "your"} stars into Lists <span aria-hidden className="inline-block font-sans font-normal text-muted-foreground transition group-hover:translate-x-1 group-hover:text-foreground motion-reduce:transition-none">→</span></span>
     </Link>
   );
 }

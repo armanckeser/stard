@@ -6,7 +6,6 @@ import { useWidth } from "@/hooks/use-width";
 import { bigStory, placeLabels, repoName, type BigStory } from "@/lib/big-repos";
 import { compact } from "@/lib/card-colors";
 import type { Repo } from "@/lib/collections";
-import { starsLink } from "@/lib/freshness";
 import { daysQuiet, LIFE_COLOR, lifeOf, lifeWords, type Reading, type StarsSearch } from "@/lib/taste";
 
 // How big each repo is against how long it has been quiet.
@@ -96,28 +95,16 @@ export function BigRepos({ repos, reading, onOpen }: { repos: Repo[]; reading: R
     { label: "quiet for longer", color: LIFE_COLOR.quiet, count: count((repo) => lifeOf(repo, now) === "quiet"), search: { freshness: "+aging,+stale,+dormant" } },
     { label: "dead", color: LIFE_COLOR.dead, hollow: true, count: count((repo) => repo.is_archived), search: { archived: "+true" } },
   ];
-  const overAYear = count((repo) => daysQuiet(repo.pushed_at, now) >= 365);
-  const overTwo = count((repo) => daysQuiet(repo.pushed_at, now) >= 730);
-  const { lead } = story;
 
   return (
     <section>
-      <h2 className="font-display text-2xl font-bold sm:text-3xl">{story.title}</h2>
-      <p className="mt-1.5 mb-6 max-w-3xl text-muted-foreground text-pretty">
-        {lead && <button type="button" onClick={() => onOpen(lead)} className="rounded-sm font-bold outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring" style={{ color: story.kind === "dead" ? LIFE_COLOR.dead : story.kind === "quiet" ? LIFE_COLOR.quiet : "var(--foreground)" }}>{repoName(lead)}</button>}
-        {story.line} Further right is bigger, further down is quieter for longer.
-      </p>
+      <h2 className="mb-6 font-display text-2xl font-bold text-balance sm:text-3xl">{story.title}</h2>
       <div ref={ref} style={{ minHeight: 400 }}>{width > 0 && <Plot repos={pushed} story={story} now={now} width={width} onOpen={onOpen} />}</div>
       <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
         {states.filter((state) => state.count > 0).map(({ label, color, hollow, count: repoCount, search }) => (
           <li key={label} className="flex items-center gap-2"><Swatch color={color} hollow={hollow} /><span><StarsLink search={search}>{NUMBER.format(repoCount)}</StarsLink> {label}</span></li>
         ))}
       </ul>
-      {overAYear > 0 && (
-        <p className="mt-3 text-sm text-muted-foreground">
-          <StarsLink search={starsLink({ freshness: "+stale,+dormant" })}>{NUMBER.format(overAYear)}</StarsLink> had no update in over a year{overTwo > 0 && <>, <StarsLink search={starsLink({ freshness: "+dormant" })}>{NUMBER.format(overTwo)}</StarsLink> of them in over two</>}{repos.some((repo) => repo.is_archived && daysQuiet(repo.pushed_at, now) >= 365) && ", dead ones included"}.
-        </p>
-      )}
     </section>
   );
 }

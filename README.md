@@ -13,7 +13,7 @@
 </p>
 
 - **[Dead repos](#dead-repos).** The archived repos you starred, with live replacements.
-- **[Insights](#what-your-stars-say).** What you starred before most people did, your year, and how your taste changed.
+- **[Insights](#insights).** Early finds, 2026 Wrapped and your taste by language.
 - **[Play](#play-with-them).** Every repo you starred is a card. Build a team and beat other developers.
 - **[README cards](#profile-readme-cards).** Your top four, reviews and Lists on your GitHub profile.
 - **[Organize](#organize-your-stars).** Sort stars into GitHub Lists, with tags, notes and ratings: `npx gh-stard`
@@ -28,7 +28,7 @@
 
 Each archived repo you starred, next to the live ones that do the same job. **[Check your stars](https://stard.armanckeser.com/dead)**.
 
-## What your stars say
+## Insights
 
 <table>
   <tr>
@@ -36,12 +36,12 @@ Each archived repo you starred, next to the live ones that do the same job. **[C
     <td width="50%"><a href="https://stard.armanckeser.com/explore"><img src="img/your-taste.png" alt="In 2026 armanckeser left Python for TypeScript: every star since 2021 as one dot, stacked by month and colored by language" /></a></td>
   </tr>
   <tr>
-    <td><b><a href="https://stard.armanckeser.com/finds">Early finds</a></b><br>The young repos you starred this year, and how each grew after.</td>
-    <td><b><a href="https://stard.armanckeser.com/explore">Your taste</a></b><br>Every star you gave as one dot, by language, by what is still alive, or by List.</td>
+    <td><b><a href="https://stard.armanckeser.com/finds">Early finds</a></b><br>Repos you starred before they took off.</td>
+    <td><b><a href="https://stard.armanckeser.com/explore">Your taste</a></b><br>One dot per star, by language, health or List.</td>
   </tr>
 </table>
 
-**[2026 Wrapped](https://stard.armanckeser.com/wrapped)** is your year in stars, and the game class you star like. Every page here has a link to share.
+**[2026 Wrapped](https://stard.armanckeser.com/wrapped)**: your year in stars.
 
 <p align="center">
   <a href="https://stard.armanckeser.com/wrapped/armanckeser"><img src="https://stard.armanckeser.com/api/card/wrapped/poster.png?user=armanckeser" alt="armanckeser's 2026 in GitHub stars: how many, and the star type they add up to" width="880" /></a>

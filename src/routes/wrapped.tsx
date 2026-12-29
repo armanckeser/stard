@@ -27,10 +27,7 @@ function AskPage() {
   const navigate = useNavigate();
   return (
     <div className="mx-auto flex min-h-[70dvh] max-w-xl flex-col justify-center gap-6">
-      <div className="space-y-2">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">GitHub Wrapped {WRAPPED_YEAR}, for your stars</h1>
-        <p className="text-muted-foreground">Your star type, the picks that took off after you found them, the repo you called early, and your game card.</p>
-      </div>
+      <h1 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">GitHub Wrapped {WRAPPED_YEAR}, for your stars</h1>
       <UsernameForm action="See my year" examples onPick={(login) => void navigate({ to: "/wrapped/$login", params: { login } })} />
       {DEMO && (
         <Link to="/wrapped/$login" params={{ login: EXAMPLE }} className="block overflow-hidden rounded-xl bg-muted outline-none focus-visible:ring-3 focus-visible:ring-ring">

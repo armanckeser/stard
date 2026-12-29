@@ -48,11 +48,11 @@ it("tells someone else's finds as theirs, and offers a post that opens on them",
 it("tells the visitor their own finds after they type their name, and says when more are to come", async () => {
   reply = () => Response.json({ login: "abed", year: 2026, finds: FINDS, unread: 19 });
   await open("/finds");
-  await heading("See your early finds");
+  await heading("Repos you starred before they took off");
   fireEvent.change(screen.getByLabelText("GitHub username"), { target: { value: "@abed" } });
   await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Show me" })); });
   await heading("Your 2 early finds");
-  expect(screen.getByText(/19 more are still being read: look again tomorrow\./)).toBeTruthy();
+  expect(screen.getByText("19 repos still being read")).toBeTruthy();
 }, 60_000);
 
 it("keeps the visitor's own name when they look up someone else", async () => {

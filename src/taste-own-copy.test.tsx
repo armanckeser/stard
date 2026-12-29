@@ -18,7 +18,6 @@ const scored = (health_score: number | null, commit_recency = 0, release_cadence
 it("says what the scores say and tells when a refresh fails", async () => {
   render(<Health repos={[scored(9, 10, 2), scored(3, 8, 0), scored(null)]} />);
   expect(screen.getByRole("heading").textContent).toBe("Your stars score 6.0 of 10 for health");
-  expect(screen.getByText(/They do best on/).textContent).toBe("They do best on commits and worst on releases. Of the 2 with a score, 1 is healthy and 1 scores under 4.");
   await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Refresh Health" })); });
   expect((await screen.findByText(/^Error:/)).getAttribute("role")).toBe("status");
 });

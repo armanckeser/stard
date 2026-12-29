@@ -20,10 +20,7 @@ function PlayPage() {
   const player = useRead<Player>(() => fetchPlayer(shown));
   return (
     <div className="flex min-h-full flex-col gap-4">
-      <div className="space-y-1">
-        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Play</h1>
-        <p className="text-sm text-muted-foreground">Every repo you starred is a card. {login ? "These are your strongest three." : `These are ${EXAMPLE}'s strongest three.`}</p>
-      </div>
+      <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Play your stars</h1>
       <LineupScene login={shown} player={player} className="min-h-72 flex-1 rounded-2xl" />
       <div className="grid gap-3 sm:grid-cols-2">
         <Link to="/run" search={login ? { me: login } : {}} className={`${buttonVariants()} h-14 text-base`}><Play className="size-5 fill-current" /> Play</Link>

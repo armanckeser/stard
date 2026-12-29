@@ -42,7 +42,8 @@ async function open(address: string) {
   const router = createRouter({ routeTree, history: createMemoryHistory({ initialEntries: [address] }) });
   await act(async () => { await router.load(); render(<RouterProvider router={router} />, { container: document }); });
 }
-const link = async (name: RegExp) => (await screen.findByRole("link", { name }, { timeout: 30_000 })).getAttribute("href");
+// In the page itself: the navigation has links of the same names.
+const link = async (name: RegExp) => (await within(await screen.findByRole("main", {}, { timeout: 30_000 })).findByRole("link", { name }, { timeout: 30_000 })).getAttribute("href");
 
 it("tells the visitor one fact from each part of Stard, each leading there", async () => {
   localStorage.setItem("stard.hub.login", "jeff");
@@ -52,15 +53,15 @@ it("tells the visitor one fact from each part of Stard, each leading there", asy
   expect(await link(/^2026 made you an Archivist/)).toBe("/wrapped/jeff");
   // The rail has a Play link too, which leads to the Play page.
   expect(within(screen.getByRole("main")).getByRole("link", { name: "Play" }).getAttribute("href")).toBe("/run?me=jeff");
-  expect(screen.getByText("3 stars, and they have been busy.")).toBeTruthy();
+  expect(screen.getByText("3 stars")).toBeTruthy();
 }, 60_000);
 
 it("still leads everywhere when a read fails", async () => {
   down = ["/starred", "/api/wrapped/finds", "/api/wrapped/stats"];
   await open("/hub?user=britta");
-  expect(await link(/^Which of these stars are dead\?/)).toBe("/dead?user=britta");
-  expect(await link(/^What was starred before everyone else\?/)).toBe("/finds?user=britta");
-  expect(await link(/^A year of stars, on one card\./)).toBe("/wrapped/britta");
+  expect(await link(/^Dead repos/)).toBe("/dead?user=britta");
+  expect(await link(/^Early finds/)).toBe("/finds?user=britta");
+  expect(await link(/^2026 Wrapped/)).toBe("/wrapped/britta");
 }, 60_000);
 
 it("keeps the visitor's name when they look up someone from another person's page", async () => {
@@ -72,4 +73,15 @@ it("keeps the visitor's name when they look up someone from another person's pag
   expect(await screen.findByRole("heading", { level: 1, name: "shirley" })).toBeTruthy();
   expect(await link(/^They starred paintball/)).toBe("/finds?user=shirley");
   expect(localStorage.getItem("stard.hub.login")).toBe("jeff");
+}, 60_000);
+
+it("shows a first visit an example's report without asking GitHub or the Worker for anything", async () => {
+  const asked: string[] = [];
+  vi.stubGlobal("fetch", async (input: string) => { asked.push(String(input)); return Response.json({}); });
+  await open("/hub");
+  expect(await screen.findByRole("heading", { name: "Report for @armanckeser" }, { timeout: 30_000 })).toBeTruthy();
+  expect(await link(/^13 of these stars died\./)).toBe("/dead?user=armanckeser");
+  expect(await link(/^They starred macro at 83 ?\. It has 7,272/)).toBe("/finds?user=armanckeser");
+  expect(await link(/^2026 made them a Collector/)).toBe("/wrapped/armanckeser");
+  expect(asked.filter((address) => /api\.github\.com|\/api\/(run|wrapped)/.test(address))).toEqual([]);
 }, 60_000);

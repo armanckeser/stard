@@ -28,8 +28,8 @@ export function UsernameForm({ action, examples, other = false, onPick }: { acti
         <Button type="submit" className="h-12 px-5" disabled={!validLogin(name)}>{action}</Button>
       </form>
       {examples && (
-        <p className="text-sm text-muted-foreground">
-          No sign-in. Or try{" "}
+        <p className="text-sm">
+          Try{" "}
           {EXAMPLES.map((example, i) => (
             <span key={example}>
               <button type="button" className="font-medium text-foreground underline-offset-4 hover:underline" onClick={() => { setTyped(example); onPick(example); }}>{example}</button>

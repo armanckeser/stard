@@ -57,11 +57,11 @@ const typeName = async (name: string) => {
 it("opens on the owner's stars as an example, then on the visitor's own once they type their name", async () => {
   await open("/explore");
   await heading("site-owner's first 4 stars, all Rust");
-  expect(screen.getByText(/as an example/).textContent).toBe("These are site-owner's stars, as an example. Now see yours.");
+  expect(screen.getByText(/^Report for/).textContent).toBe("Report for @site-owner");
   expect(screen.queryByText(/for health/)).toBeNull();
   await typeName("@abed");
   await heading("Your first 6 stars, mostly Go");
-  expect(screen.queryByText(/as an example/)).toBeNull();
+  expect(screen.queryByText(/^Report for/)).toBeNull();
   expect(document.body.innerHTML).not.toContain("owner/own0");
 }, 60_000);
 
@@ -84,7 +84,7 @@ it("keeps showing that person when a color leads to the stars table", async () =
   await open("/explore?user=abed");
   await heading("abed's first 6 stars, mostly Go");
   await act(async () => { fireEvent.click(screen.getByRole("button", { name: /^Go 5$/ })); });
-  const link = new URL((within(screen.getByText(/See them in the stars table/)).getByRole("link", { name: "Go" }) as HTMLAnchorElement).href);
+  const link = new URL((within(screen.getByText(/In All stars/)).getByRole("link", { name: "Go" }) as HTMLAnchorElement).href);
   expect([link.pathname, link.searchParams.get("language"), link.searchParams.get("user")]).toEqual(["/organize", "+Go", "abed"]);
   await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Back to your stars" })); });
   await heading("Your first 6 stars, mostly Go");
