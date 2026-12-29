@@ -1,8 +1,8 @@
 import { WRAPPED_YEAR } from "../../server/wrapped.ts";
 
 // Every page someone can go to, grouped by what they came to do. The app's navigation
-// (src/components/navigation.tsx), the content pages' (site/src/layouts/BaseLayout.astro) and the
-// Wrapped page's (worker/src/wrapped.ts) are all drawn from this list, so a page added here shows in each.
+// (src/components/navigation.tsx) and the content pages' (site/src/layouts/BaseLayout.astro) are both
+// drawn from this list, so a page added here shows in each.
 
 type Build = "server" | "demo" | "local";
 export type Page = {
@@ -32,7 +32,7 @@ export const JOBS = [
     label: "Insights",
     pages: [
       { label: "Early finds", path: "/finds" },
-      { label: `${WRAPPED_YEAR} Wrapped`, path: "/wrapped", onSite: true },
+      { label: `${WRAPPED_YEAR} Wrapped`, path: "/wrapped" },
       { label: "Charts", path: "/explore" },
     ],
   },

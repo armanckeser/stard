@@ -8,7 +8,7 @@ const labels = (build: "server" | "demo" | "local") => Object.fromEntries(jobsFo
 
 describe("the navigation", () => {
   it("reaches every page of the app", () => {
-    const routes = Object.keys(import.meta.glob("../routes/*.tsx")).map((file) => file.replace("../routes", "").replace(/(\.\$\w+)?\.tsx$/, "")).filter((route) => route !== "/__root" && route !== "/index");
+    const routes = Object.keys(import.meta.glob("../routes/*.tsx")).map((file) => file.replace("../routes", "").replace(/_?(\.\$\w+)?\.tsx$/, "")).filter((route) => route !== "/__root" && route !== "/index");
     expect(routes.length).toBeGreaterThan(10);
     expect(routes.filter((route) => !whereIs(route))).toEqual([]);
   });
@@ -18,6 +18,13 @@ describe("the navigation", () => {
     expect(labels("local").Stars).toEqual(["All stars", "Backups"]);
     expect(labels("server").Stars).toEqual(["All stars"]);
     expect(labels("server").Insights).toEqual(["Early finds", "2026 Wrapped", "Charts"]);
+  });
+
+  it("keeps Wrapped inside the app in every build", () => {
+    // Regression guarded: Wrapped opening a page of another look, with a reload and no way back but the browser's.
+    for (const build of ["server", "demo", "local"] as const) {
+      expect(jobsFor(build).flatMap((job) => job.pages).find((page) => page.path === "/wrapped")?.onSite).toBeUndefined();
+    }
   });
 
   it("never sends a link to the bare address, which opens Home on the demo", () => {

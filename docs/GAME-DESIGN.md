@@ -410,3 +410,4 @@ The owner played a whole run on 2026-11-12: "it was actually fun".
 | The Charts page's banner (a coloured left edge, an icon and a fact nobody asked for) "screams AI". | open |
 | The character creator belongs to Play, and the README uses it. There are two today, and they save apart. | open |
 | Home as a grid of cards looks barren, and so would early finds in cards. | built: Home is the board, with the character, their strongest repos and one fact from each part of Stard |
+| "The wrapped page goes to a completely different thing instead of staying in Stard. Everything should be unified experience wise." | built: `/wrapped` and `/wrapped/<username>` are pages of the app, under Insights, at the same addresses |

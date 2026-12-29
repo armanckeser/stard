@@ -146,17 +146,19 @@ Three ways to make one:
 ## GitHub Wrapped 2026, for your stars
 
 <p align="center">
-  <a href="https://stard.armanckeser.com/wrapped/armanckeser"><img src="https://stard.armanckeser.com/api/card/wrapped/poster.png?user=armanckeser" alt="armanckeser's 2026 in GitHub stars: repos starred, stars by month, top languages, earliest find and how many are still alive" width="880" /></a>
+  <a href="https://stard.armanckeser.com/wrapped/armanckeser"><img src="https://stard.armanckeser.com/api/card/wrapped/poster.png?user=armanckeser" alt="armanckeser's 2026 in GitHub stars: how many, and the star type they add up to" width="880" /></a>
 </p>
 
 Every year-in-review sums up commits. This one sums up what you starred, and names the game class you star like: Scout, Collector, Veteran and the rest. Open `https://stard.armanckeser.com/wrapped/<username>`: no sign-in, public stars only.
 
-- How many repos you starred this year, and the month you starred most.
-- Your top three languages.
-- Your earliest find: the most-starred repo you starred within 30 days of its creation.
-- How many of the year's stars are still alive: pushed to in the last 90 days and not archived.
+It is a deck of up to four slides:
 
-The page has a card for your README, buttons to post it on X or Bluesky, and a link to sort those stars into Lists. Stars are read once a day and counted by UTC month; a year past 1,000 stars shows as "1,000+".
+- **Star type.** The class your stars lean toward, and how many repos you starred.
+- **Taste.** The picks that passed 10,000 stars after you starred them.
+- **Early call.** The repo you starred before most people did.
+- **Game card.** Your year as a card, which opens the game.
+
+Share a slide or save it as a PNG, post your year on X or Bluesky, copy a card for your README, or sort those stars into Lists. Stars are read once a day and counted by UTC month; a year past 1,000 stars shows as "1,000+".
 
 ## Compared with the alternatives
 

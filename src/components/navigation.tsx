@@ -10,7 +10,6 @@ import { DEMO } from "@/lib/demo";
 import { APP_MODE } from "@/lib/mode";
 import { jobsFor, type Job, type Page } from "@/lib/navigation";
 import { CARD_ORIGIN, REPO_URL } from "@/lib/published-list";
-import { savedLogin } from "@/lib/visitor";
 
 // The navigation, laid out as Slack's: a rail of the things people come to do, then a panel
 // of what is inside the current one. On a phone the rail runs along the bottom and the panel
@@ -31,9 +30,7 @@ const RAIL_ITEM =
 function PageLink({ page, active, className, children }: { page: Page; active: boolean; className: string; children: ReactNode }) {
   const shared = { className: `${className} ${active ? "active" : ""}`, "aria-current": active ? ("page" as const) : undefined };
   if (!page.onSite) return <Link to={page.path} activeProps={{}} {...shared}>{children}</Link>;
-  // Wrapped is about one person: the visitor, once they have typed a name.
-  const login = page.path === "/wrapped" ? savedLogin() : undefined;
-  return <a href={`${CARD_ORIGIN}${page.path}${login ? `/${login}` : ""}`} {...(DEMO ? {} : { target: "_blank", rel: "noopener" })} {...shared}>{children}</a>;
+  return <a href={`${CARD_ORIGIN}${page.path}`} {...(DEMO ? {} : { target: "_blank", rel: "noopener" })} {...shared}>{children}</a>;
 }
 
 function JobLink({ job, active, className }: { job: Job; active: boolean; className: string }) {
