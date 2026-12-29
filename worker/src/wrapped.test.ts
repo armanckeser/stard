@@ -95,6 +95,15 @@ describe("a Wrapped page", () => {
     expect(github.usersRead).toEqual([]);
   });
 
+  test("keeps no page when GitHub doesn't answer", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    github = { ...github, fetch: async () => new Response("down", { status: 500 }) };
+    const { status, text, headers } = await callWorker(`/wrapped/${HOST}`);
+    expect(status).toBe(502);
+    expect(headers.get("Cache-Control")).toBe("no-store");
+    expect(mainOf(text)).toContain("<h1>GitHub didn't answer</h1>");
+  });
+
   test("has one address per person: GitHub's spelling", async () => {
     const typed = HOST.toUpperCase();
     const { fetch } = github;
