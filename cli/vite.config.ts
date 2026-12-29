@@ -17,7 +17,7 @@ export default defineConfig({
     ssr: path.resolve(__dirname, "src/cli.ts"),
     outDir: path.resolve(__dirname, "dist"),
     emptyOutDir: false,
-    target: "node20",
+    target: "node22",
     minify: false,
     rolldownOptions: {
       output: { entryFileNames: "cli.js", banner: "#!/usr/bin/env node" },
