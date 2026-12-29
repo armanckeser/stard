@@ -48,7 +48,7 @@ describe("oldVersions", () => {
     expect(text).toContain("multer@1.4.5-lts.2 · in your package.json");
     expect(text).toContain("queue · brings uuid@8.3.2");
     expect(text).not.toContain("glob@");
-    expect(formatOldVersions([versions[1]], [{ name: "glob", repo: null, archived: false, deprecated: "x", replacements: [] }])).toContain("No other installed version");
+    expect(formatOldVersions([versions![1]], [{ name: "glob", repo: null, archived: false, deprecated: "x", replacements: [] }])).toContain("No other installed version");
   });
 
   test("counts a workspace's own packages as the project's own", async () => {
