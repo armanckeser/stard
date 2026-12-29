@@ -1,7 +1,8 @@
 import { execFile, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { parseArgs, promisify } from "node:util";
+import { promisify } from "node:util";
 import { serve } from "@hono/node-server";
+import { Command, InvalidArgumentError } from "commander";
 import { createGitHubClient, GitHubError, type GitHubClient } from "../../server/github.ts";
 import { LOCAL_APP_SIGNATURE, type PingResponse } from "../../src/lib/local-api.ts";
 import { defaultHome, HOME_ENV } from "./backup-store.ts";
@@ -14,6 +15,7 @@ import { buildIndex, formatResults, readIndex, saveIndex, searchStars, isStale }
 // keyed to this origin, which is why the port is fixed rather than random.
 
 const DEFAULT_PORT = 5185;
+const HIGHEST_PORT = 65535;
 const EXIT_FAILURE = 1;
 
 const SOURCE_URL = "https://github.com/armanckeser/stard";
@@ -27,36 +29,29 @@ Not affiliated with or endorsed by GitHub.`;
 // Printed once on quit, after the user has had a session with the organizer.
 const STAR_ASK = `If Stard saved you some sorting, a star on GitHub helps other people find the project: ${SOURCE_URL}`;
 
-const HELP = `Usage: npx gh-stard [--port <number>] [--no-open]
-       npx gh-stard search <words> [--refresh] [--json] [--limit <n>]
-       npx gh-stard dead [folder] [--json]
-
-Opens Stard on http://127.0.0.1:${DEFAULT_PORT} using your GitHub
+const ABOUT = `Opens Stard on http://127.0.0.1:${DEFAULT_PORT} using your GitHub
 login from the gh CLI (or GITHUB_TOKEN, if set). Tags, ratings and notes are
-saved in this browser; Lists and unstars are written to GitHub.
+saved in this browser; Lists and unstars are written to GitHub.`;
 
-  --port <number>  Serve on another port. Each port keeps its own saved data.
-  --no-open        Print the address without opening a browser.
-  --help           Show this message.
-
-search prints the stars that match any of the words (name, topics, Lists,
-description), with each repo's Lists, its last release, and whether it is
-archived or quiet (no push in 6 months). It reads a copy of your stars kept on disk and
-refreshes it from GitHub once a day, or now with --refresh. For coding
-agents: check the user's stars before suggesting a library or tool.
-
-dead checks a project instead of your stars: which npm packages in its
-package.json and .mcp.json come from an archived repo or are deprecated, and
-what to use now. It also lists the versions in package-lock.json that are no
-longer supported, and which of your packages brought them in. It changes
-nothing and works without a GitHub login.
-
+const PRIVACY = `
 Before opening, it backs up your stars and Lists to
 ~/.github-stars-organizer/backups (set ${HOME_ENV} to move it).
 It talks only to api.github.com, with your token; dead also asks
 registry.npmjs.org about each package. Nothing else is sent anywhere.
 
 ${NOTICE}`;
+
+const ABOUT_SEARCH = `Prints the stars that match any of the words (name, topics, Lists,
+description), with each repo's Lists, its last release, and whether it is
+archived or quiet (no push in 6 months). It reads a copy of your stars kept on
+disk and refreshes it from GitHub once a day, or now with --refresh. For coding
+agents: check the user's stars before suggesting a library or tool.`;
+
+const ABOUT_DEAD = `Checks a project instead of your stars: which npm packages in its
+package.json and .mcp.json come from an archived repo or are deprecated, and
+what to use now. It also lists the versions in package-lock.json that are no
+longer supported, and which of your packages brought them in. It changes
+nothing and works without a GitHub login.`;
 
 class CliError extends Error {}
 
@@ -111,24 +106,15 @@ function openBrowser(url: string) {
   child.unref();
 }
 
-function parsePort(value: string | undefined): number {
-  if (value === undefined) return DEFAULT_PORT;
-  const port = Number(value);
-  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new CliError(`--port must be a number from 1 to 65535, got "${value}".`);
-  return port;
+function wholeNumber(value: string, highest = Infinity): number {
+  const number = Number(value);
+  if (Number.isInteger(number) && number >= 1 && number <= highest) return number;
+  throw new InvalidArgumentError(highest === Infinity ? "It must be a whole number above 0." : `It must be a number from 1 to ${highest}.`);
 }
 
-function parseLimit(value: string | undefined): number | undefined {
-  if (value === undefined) return undefined;
-  const limit = Number(value);
-  if (!Number.isInteger(limit) || limit < 1) throw new CliError(`--limit must be a whole number above 0, got "${value}".`);
-  return limit;
-}
-
-async function search(words: string[], options: { refresh?: boolean; json?: boolean; limit?: string }) {
+async function search(words: string[], options: { refresh?: boolean; json?: boolean; limit?: number }) {
   const query = words.join(" ").trim();
   if (!query) throw new CliError("Say what to look for, e.g. `npx gh-stard search pdf parser`.");
-  const limit = parseLimit(options.limit);
   const home = defaultHome();
   const now = new Date();
   let index = await readIndex(home);
@@ -139,7 +125,7 @@ async function search(words: string[], options: { refresh?: boolean; json?: bool
     index = await buildIndex(github, await signedInAs(github), now);
     await saveIndex(home, index);
   }
-  const results = searchStars(index!.stars, query, limit);
+  const results = searchStars(index!.stars, query, options.limit);
   if (options.json) {
     console.log(JSON.stringify({ login: index!.login, refreshedAt: index!.refreshedAt, results }, null, 2));
     return;
@@ -165,25 +151,10 @@ async function dead(folder: string, options: { json?: boolean }) {
   console.log(options.json ? JSON.stringify({ ...report, oldVersions: versions }, null, 2) : `${formatDead(report, token !== null)}\n\n${formatOldVersions(versions, report.dead)}`);
 }
 
-async function main() {
-  const { values, positionals } = parseArgs({
-    allowPositionals: true,
-    options: {
-      port: { type: "string" }, "no-open": { type: "boolean" }, help: { type: "boolean" },
-      refresh: { type: "boolean" }, json: { type: "boolean" }, limit: { type: "string" },
-    },
-  });
-  if (values.help) {
-    console.log(HELP);
-    return;
-  }
-  if (positionals[0] === "search") return search(positionals.slice(1), values);
-  if (positionals[0] === "dead") return dead(positionals[1] ?? ".", values);
-  if (positionals.length) throw new CliError(`Unknown command "${positionals[0]}". Run with --help to see the options.`);
+async function openApp({ port, open }: { port: number; open: boolean }) {
   console.log(`${NOTICE}\n`);
-  const port = parsePort(values.port);
   const url = `http://127.0.0.1:${port}`;
-  const shouldOpen = !values["no-open"] && !process.env.CI;
+  const shouldOpen = open && !process.env.CI;
 
   const portState = await checkPort(port);
   if (portState === "ours") {
@@ -217,7 +188,43 @@ ${STAR_ASK}`);
   });
 }
 
-main().catch((error: unknown) => {
+const program = new Command("npx gh-stard")
+  .description(ABOUT)
+  .version(__APP_VERSION__, "-v, --version", "Print the version.")
+  .helpOption("-h, --help", "Show this message.")
+  .showHelpAfterError("Run with --help to see the options.")
+  // A command takes only its own options, so `dead --port 80` is an error rather than ignored.
+  .enablePositionalOptions()
+  .option("--port <number>", "Serve on another port. Each port keeps its own saved data.", (value) => wholeNumber(value, HIGHEST_PORT), DEFAULT_PORT)
+  .option("--no-open", "Print the address without opening a browser.")
+  .addHelpText("after", PRIVACY)
+  // The words left over are a mistyped command; commander would only say "too many arguments".
+  .allowExcessArguments()
+  .action(async (options: { port: number; open: boolean }, command: Command) => {
+    if (command.args.length) command.error(`error: unknown command '${command.args[0]}'`);
+    await openApp(options);
+  });
+
+program
+  .command("search")
+  .summary("Search your stars.")
+  .description(ABOUT_SEARCH)
+  .argument("<words...>", "What to look for, e.g. pdf parser.")
+  .option("--refresh", "Read your stars from GitHub again first.")
+  .option("--json", "Print JSON.")
+  .option("--limit <n>", "Print at most this many repos.", (value) => wholeNumber(value))
+  .action(search);
+
+program
+  .command("dead")
+  .summary("Find the dead npm packages in a project.")
+  .description(ABOUT_DEAD)
+  .argument("[folder]", "The project's folder.", ".")
+  .allowExcessArguments(false) // Commands inherit the setting above.
+  .option("--json", "Print JSON.")
+  .action(dead);
+
+program.parseAsync().catch((error: unknown) => {
   const expected = error instanceof CliError || error instanceof BackupFailedError || error instanceof GitHubError;
   console.error(expected ? error.message : error);
   process.exit(EXIT_FAILURE);
