@@ -2,7 +2,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { findDead, formatDead, mcpPackage, npmName, projectPackages, repoOf } from "./dead.ts";
+import { findDead, formatDead, formatOldVersions, mcpPackage, npmName, oldVersions, projectPackages, repoOf } from "./dead.ts";
 
 describe("projectPackages", () => {
   let folder: string;
@@ -19,6 +19,48 @@ describe("projectPackages", () => {
     expect(await projectPackages(folder)).toBeNull();
     await writeFile(path.join(folder, "package.json"), "{ nope");
     await expect(projectPackages(folder)).rejects.toThrow("package.json is not valid JSON");
+  });
+});
+
+describe("oldVersions", () => {
+  let folder: string;
+  beforeEach(async () => { folder = await mkdtemp(path.join(tmpdir(), "stard-lock-")); });
+  afterEach(() => rm(folder, { recursive: true, force: true }));
+
+  test("lists deprecated installed versions, your own first, and names who brought the rest", async () => {
+    await writeFile(path.join(folder, "package-lock.json"), JSON.stringify({ lockfileVersion: 3, packages: {
+      "": { dependencies: { multer: "^1.4.5", queue: "^1.0.0" } },
+      "node_modules/multer": { version: "1.4.5-lts.2", deprecated: "Multer 1.x has\nknown vulnerabilities" },
+      "node_modules/queue": { version: "1.0.0", dependencies: { middle: "1", uuid: "8" } },
+      "node_modules/middle": { version: "1.0.0", dependencies: { glob: "10" } },
+      "node_modules/queue/node_modules/uuid": { version: "8.3.2", deprecated: "uuid@10 and below" },
+      "node_modules/uuid": { version: "14.0.0" },
+      "node_modules/glob": { version: "10.5.0", deprecated: "Old versions of glob" },
+    } }));
+    const versions = await oldVersions(folder);
+    expect(versions).toEqual([
+      { name: "multer", version: "1.4.5-lts.2", deprecated: "Multer 1.x has known vulnerabilities", broughtBy: null },
+      { name: "glob", version: "10.5.0", deprecated: "Old versions of glob", broughtBy: "queue" },
+      { name: "uuid", version: "8.3.2", deprecated: "uuid@10 and below", broughtBy: "queue" },
+    ]);
+    const text = formatOldVersions(versions, [{ name: "glob", repo: null, archived: false, deprecated: "x", replacements: [] }]);
+    expect(text).toContain("2 installed versions are no longer supported");
+    expect(text).toContain("multer@1.4.5-lts.2 · in your package.json");
+    expect(text).toContain("queue · brings uuid@8.3.2");
+    expect(text).not.toContain("glob@");
+  });
+
+  test("counts a workspace's own packages as the project's own", async () => {
+    await writeFile(path.join(folder, "package-lock.json"), JSON.stringify({ packages: {
+      "": {}, "apps/web": { devDependencies: { eslint: "9" } }, "node_modules/web": { link: true, resolved: "apps/web" },
+      "node_modules/eslint": { version: "9.0.0", deprecated: "old", dependencies: { glob: "7" } }, "node_modules/glob": { version: "7.0.0", deprecated: "old" },
+    } }));
+    expect((await oldVersions(folder))?.map(({ name, broughtBy }) => [name, broughtBy])).toEqual([["eslint", null], ["glob", "eslint"]]);
+  });
+
+  test("says so when there is no lockfile, instead of calling the versions fine", async () => {
+    expect(await oldVersions(folder)).toBeNull();
+    expect(formatOldVersions(null, [])).toContain("not checked");
   });
 });
 

@@ -17,7 +17,7 @@ Uses your `gh` login (or `GITHUB_TOKEN`) and opens http://127.0.0.1:5185. Ctrl-C
 npx gh-stard dead
 ```
 
-Run this in a folder with a `package.json` or `.mcp.json`. It lists the npm packages whose repo is archived or that are deprecated, with a hand-picked replacement where there is one. It changes nothing and needs no login. Or paste this to Claude Code, Cursor or Codex:
+Run this in a folder with a `package.json` or `.mcp.json`. It lists the npm packages whose repo is archived or that are deprecated, with a hand-picked replacement where there is one. If there is a `package-lock.json`, it also lists the installed versions nobody supports anymore and which of your packages brought them in. It changes nothing and needs no login. Or paste this to Claude Code, Cursor or Codex:
 
 > Run npx gh-stard dead and tell me which packages are dead and what to use instead.
 
