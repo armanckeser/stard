@@ -11,8 +11,7 @@ export function Years({ years, colorOf, cut }: { years: TasteYear[]; colorOf: (l
   const [only, second] = years;
   return (
     <section>
-      <h2 className="font-display text-2xl font-bold sm:text-3xl">{second ? "What each year was about" : `What ${only.year} was about`}</h2>
-      <p className="mt-1.5 mb-5 text-muted-foreground">{second ? "The topics that set each year apart from the others." : "The topics its repos share most."}</p>
+      <h2 className="mb-5 font-display text-2xl font-bold sm:text-3xl">{second ? "Topics by year" : `Topics in ${only.year}`}</h2>
       <ol>
         {years.map(({ year, stars, language, topics }) => (
           <li key={year} className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-1 border-t py-4 sm:grid-cols-[6.5rem_1fr_auto]">

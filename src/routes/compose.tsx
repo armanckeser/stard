@@ -162,12 +162,10 @@ function ComposePage() {
     URL.revokeObjectURL(url);
   }
 
+  // On a wide screen the sections and the README scroll apart, so a section can be changed while its card is in view.
   return (
-    <div className="space-y-5">
-      <div className="space-y-1">
-        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">README cards</h1>
-        <p className="text-sm text-muted-foreground">Your top four, your reviews and your Lists, as cards for your GitHub profile README.</p>
-      </div>
+    <div className="space-y-5 lg:flex lg:h-full lg:flex-col">
+      <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Cards for your profile README</h1>
 
       <Tabs value={pane} onValueChange={(value) => setPane(value as typeof pane)} className="lg:hidden">
         <TabsList>
@@ -176,8 +174,8 @@ function ComposePage() {
         </TabsList>
       </Tabs>
 
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)] lg:items-start">
-        <div className={`min-w-0 space-y-6 ${pane === "edit" ? "" : "max-lg:hidden"}`}>
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,23rem)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)]">
+        <div role="region" aria-label="Sections" className={`min-w-0 space-y-6 lg:-m-1 lg:overflow-y-auto lg:overscroll-contain lg:p-1 lg:pr-3 ${pane === "edit" ? "" : "max-lg:hidden"}`}>
           <div className="space-y-1.5">
             <div className="flex items-center gap-1">
               <Label htmlFor="compose-login">GitHub username</Label>
@@ -199,14 +197,10 @@ function ComposePage() {
                 <Button type="submit" disabled={loadingStars}>{loadingStars ? "Loading..." : "Load"}</Button>
               )}
             </form>
-            {!loginOk && !(DEMO && login === "") && (
-              <p className="text-xs text-muted-foreground">
-                {login === "" ? "Add your username to turn the sections below into cards." : "That isn't a GitHub username."}
-              </p>
-            )}
+            {!loginOk && login !== "" && <p className="text-xs text-destructive">That isn't a GitHub username.</p>}
             {otherUser && (
               <p className="text-xs text-muted-foreground" role="status">
-                {loadStatus || (login === "" ? `An example from @${shown}'s stars. Type your username to make yours.` : `The sections below are @${shown}'s stars. Load @${login}'s to make a README from them.`)}
+                {loadStatus || `README for @${shown}`}
               </p>
             )}
           </div>
@@ -310,8 +304,8 @@ function ComposePage() {
           </div>
         </div>
 
-        <div className={`min-w-0 rounded-lg border bg-card ${pane === "readme" ? "" : "max-lg:hidden"}`}>
-          <div className="sticky -top-4 z-10 md:-top-6 flex flex-wrap items-center gap-2 rounded-t-lg border-b bg-card px-3 py-2">
+        <div className={`min-w-0 rounded-lg border bg-card lg:flex lg:max-h-full lg:flex-col lg:self-start ${pane === "readme" ? "" : "max-lg:hidden"}`}>
+          <div className="sticky -top-4 z-10 md:-top-6 lg:static flex flex-wrap items-center gap-2 rounded-t-lg border-b bg-card px-3 py-2">
             <span className="flex items-center gap-1.5 text-sm font-medium"><FileText className="size-4 text-muted-foreground" /> README.md</span>
             <Help label="Where the README goes">
               Paste all of the Markdown, or one part with the copy button on that part, into any README. The README of the repo named after your username{loginOk ? ` (${login}/${login})` : ""} shows on your GitHub page. Battles read your character and ace from a repo called stard{loginOk ? ` (${login}/stard)` : ""} first, then from that one.
@@ -329,7 +323,7 @@ function ComposePage() {
               </Button>
             </div>
           </div>
-          <div className="p-4 sm:p-6">
+          <div role="region" aria-label="README.md" tabIndex={0} className="rounded-b-lg p-4 outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6 lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain">
             {loadingStars ? (
               <p className="text-sm text-muted-foreground">Reading @{login}'s stars...</p>
             ) : format === "preview" ? (

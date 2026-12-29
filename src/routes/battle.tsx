@@ -115,7 +115,7 @@ function TeamRow({ team, onInspect, delay }: { team: Team; onInspect: (fighter: 
           </p>
           <div className="flex items-center gap-1 text-xs text-muted-foreground">
             <span className="truncate">{team.character.klass === "rookie" ? SOURCE[team.source][0] : `${klass.battlePerk} · ${SOURCE[team.source][0]}`}</span>
-            <Help label="Where these cards come from">{SOURCE[team.source][1]}</Help>
+            <Help label="Card source">{SOURCE[team.source][1]}</Help>
           </div>
           {team.character.motto && <p className="truncate text-xs text-muted-foreground">“{team.character.motto}”</p>}
         </div>

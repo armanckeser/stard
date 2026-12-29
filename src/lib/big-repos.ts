@@ -12,9 +12,6 @@ export const repoName = ({ full_name }: Pick<TasteRepo, "full_name">) => full_na
 export type BigStory<T> = {
   kind: "dead" | "quiet" | "alive" | "small";
   title: string;
-  /** The repo the sentence opens with, when it is about one. */
-  lead: T | null;
-  line: string;
   /** The repos worth a name in the picture, the most surprising first. */
   named: T[];
 };
@@ -26,20 +23,16 @@ export function bigStory<T extends TasteRepo>(repos: T[], { voice, now }: Readin
   const big = biggest.filter((repo) => repo.stars >= over);
   const dead = big.filter((repo) => lifeOf(repo, now) === "dead");
   const quiet = big.filter((repo) => lifeOf(repo, now) === "quiet");
-  const ofBig = `of the ${NUMBER.format(big.length)} ${voice.who} starred with over ${NUMBER.format(over)} stars`;
-  const others = (count: number, is: string, are: string) => (count === 0 ? "" : ` ${count} more ${ofBig} ${count === 1 ? is : are}.`);
+  const is = (repo: T, state: string) => `${repoName(repo)} has ${NUMBER.format(repo.stars)} stars and ${state}`;
+  const several = (count: number, state: string) => `${count} repos with over ${NUMBER.format(over)} stars ${state}`;
 
-  if (big.length === 0) {
-    return { kind: "small", title: `${voice.who === "you" ? "You" : voice.who} starred the small ones`, lead: biggest[0], line: ` is the biggest, with ${NUMBER.format(biggest[0].stars)} ${biggest[0].stars === 1 ? "star" : "stars"}.`, named: biggest.slice(0, 3) };
-  }
-  if (dead.length > 0) {
-    return { kind: "dead", title: "Big doesn't mean safe", lead: dead[0], line: ` has ${NUMBER.format(dead[0].stars)} stars and is dead.${others(dead.length - 1, "is dead too", "are dead too")}`, named: [...dead.slice(0, 3), ...quiet.slice(0, 2)] };
-  }
+  if (big.length === 0) return { kind: "small", title: `${repoName(biggest[0])} is the biggest, with ${NUMBER.format(biggest[0].stars)} ${biggest[0].stars === 1 ? "star" : "stars"}`, named: biggest.slice(0, 3) };
+  if (dead.length > 0) return { kind: "dead", title: dead.length === 1 ? is(dead[0], "is dead") : several(dead.length, "are dead"), named: [...dead.slice(0, 3), ...quiet.slice(0, 2)] };
   if (quiet.length > 0) {
     const days = daysQuiet(quiet[0].pushed_at, now);
-    return { kind: "quiet", title: "Big can still go quiet", lead: quiet[0], line: ` has ${NUMBER.format(quiet[0].stars)} stars and ${days === Infinity ? "was never updated" : `no update in ${lengthOf(days)}`}.${others(quiet.length - 1, "is quiet too", "are quiet too")}`, named: quiet.slice(0, 5) };
+    return { kind: "quiet", title: quiet.length === 1 ? is(quiet[0], days === Infinity ? "was never updated" : `no update in ${lengthOf(days)}`) : several(quiet.length, "went quiet"), named: quiet.slice(0, 5) };
   }
-  return { kind: "alive", title: `Nothing big ${voice.who} starred is dead`, lead: null, line: `${big.length === 1 ? "The one repo" : `All ${NUMBER.format(big.length)} repos`} with over ${NUMBER.format(over)} stars had an update in the last six months.`, named: big.slice(0, 3) };
+  return { kind: "alive", title: `Nothing big ${voice.who} starred is dead`, named: big.slice(0, 3) };
 }
 
 /** The stars given longest ago to repos updated in the last month. */

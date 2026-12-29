@@ -113,6 +113,8 @@ What fired is drawn on the board, and named only as often as it is rare. One loo
 - On screen at rest: names, counts and costs only. Sentences live in the card face, hover text, the boost pick and a fight's creature panel.
 - Motion is short and physical: a lift on pickup, a settle on drop, the lid opening. Respect `prefers-reduced-motion`.
 
+**Every page of Stard, not only Play, follows these rules (2026-12-29).** A page has a headline, its controls and its data. It has no sentence that explains it: when a screen needs one, change the headline, the axis, the legend or the button until it does not. Name a thing for what it is ("Report for @armanckeser"), never for what it did, will do or comes from ("What it told armanckeser", "What each year was about").
+
 **How the words read.** The owner reviewed every visible line before launch (2026-11-15) against these rules:
 
 - **Name the thing.** No "it", "its", "one", "them", "whoever" or "the rest" where the noun is short. "Rate-limits attackers", not "Whoever hits it is rate limited".

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Swatch } from "@/components/explore/swatch";
 import { Button } from "@/components/ui/button";
 import { share, type Find } from "../../../server/finds";
 
@@ -26,11 +27,12 @@ export function Crowd({ finds, who, picked, onPick }: { finds: Find[]; who: stri
   const [all, setAll] = useState(false);
   return (
     <section className="space-y-4">
-      <div className="space-y-1">
-        <h2 className="font-display text-2xl font-bold">Where {who} stood in the crowd</h2>
-        <p className="text-muted-foreground">
-          If 100 people had starred each repo: <b className="text-(--you)">{who}</b>, and everyone who came <b className="text-primary">after</b>.
-        </p>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+        <h2 className="font-display text-2xl font-bold">Ahead of the crowd</h2>
+        <ul className="flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          <li className="flex items-center gap-2"><Swatch color="var(--you)" />{who === "you" ? "You" : who}</li>
+          <li className="flex items-center gap-2"><Swatch color="var(--primary)" />Starred after {who}</li>
+        </ul>
       </div>
       <ol>
         {(all ? finds : finds.slice(0, FIRST_ROWS)).map((find) => (

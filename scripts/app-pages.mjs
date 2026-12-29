@@ -32,7 +32,7 @@ export const PAGE_HEADS = {
     body: `<h1>Find the dead repos in your GitHub stars</h1>
         <p>Type a GitHub username to see which starred repos were archived or have had no push in 2 years, and what to use now. No sign-in.</p>
         <p>Replacements for the best-known archived repos are picked by hand: Atom, neofetch, MinIO, Watchtower, File Browser, Create React App, react-beautiful-dnd and more. For the rest, Stard searches GitHub for a live repo that does the same job.</p>
-        <p><a href="/">What Stard does</a> · <a href="/guides/find-alternative-to-archived-github-repo/">How to replace an archived repo</a> · <a href="/alternatives/">Open-source alternatives</a></p>`,
+        <p><a href="/">Stard</a> · <a href="/guides/find-alternative-to-archived-github-repo/">How to replace an archived repo</a> · <a href="/alternatives/">Open-source alternatives</a></p>`,
     description: "Type a GitHub username to see which starred repos were archived, and live replacements to switch to. Free, open source, no sign-in.",
   },
   "organize.html": {
@@ -41,7 +41,7 @@ export const PAGE_HEADS = {
     body: `<h1>Organize your GitHub stars into Lists</h1>
         <p>The Stard organizer: a table of every repo you starred, with stars, language and last push. Type a GitHub username to load public stars, no sign-in.</p>
         <p>Select repos to move them into GitHub Lists in bulk, and add tags, notes and 1 to 5 ratings. Run Stard yourself with <code>npx github-stars-organizer</code> or Docker to get a health score for every star, find the archived repos and sync every change back to GitHub.</p>
-        <p><a href="/">What Stard does</a> · <a href="/guides/organize-github-stars/">How to organize 500+ stars</a> · <a href="/alternatives/">Open-source alternatives</a></p>`,
+        <p><a href="/">Stard</a> · <a href="/guides/organize-github-stars/">How to organize 500+ stars</a> · <a href="/alternatives/">Open-source alternatives</a></p>`,
     description: "Sort your GitHub stars into Lists with tags, notes and 1 to 5 ratings, and find the dead repos. Free and open source: run with npx or self-host with Docker.",
   },
   "run.html": {

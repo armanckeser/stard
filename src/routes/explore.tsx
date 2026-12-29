@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { BigRepos } from "@/components/explore/big-repos";
 import { Health } from "@/components/explore/health";
-import { Headline, monthOf, StarDots, starredWords, ViewSwitch } from "@/components/explore/star-dots";
+import { Headline, StarDots, starredWords, ViewSwitch } from "@/components/explore/star-dots";
 import { Years } from "@/components/explore/years";
 import { RepoDetailSheet } from "@/components/repo-detail-sheet";
 import { PostOnX, ShareSheet } from "@/components/share-buttons";
@@ -65,19 +65,16 @@ function Stars({ login, onPick }: { login: string | undefined; onPick: (login: s
   if (isError) return <Empty title="Your stars couldn't be read" line="Reload the page to try again." />;
   if (!repos?.length) {
     return DEMO
-      ? <Ask title="See your taste in GitHub stars" line="Every star you gave, one dot each, and what they say together." onPick={onPick} />
+      ? <Ask title="Your taste in GitHub stars" onPick={onPick} />
       : <Empty title="No stars here yet" line={<>Bring them in on <Link to="/organize" className="font-medium text-foreground underline underline-offset-4">All stars</Link>, then come back.</>} />;
   }
-  return <Taste repos={repos} lists={lists ?? []} listItems={listItems ?? []} example={DEMO && !login} missed={stars.missed} onPick={onPick} />;
+  return <Taste repos={repos} lists={lists ?? []} listItems={listItems ?? []} missed={stars.missed} onPick={onPick} />;
 }
 
-function Ask({ title, line, onPick }: { title: string; line?: string; onPick: (login: string) => void }) {
+function Ask({ title, onPick }: { title: string; onPick: (login: string) => void }) {
   return (
     <div className="mx-auto flex min-h-[70dvh] max-w-xl flex-col justify-center gap-6">
-      <div className="space-y-2">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h1>
-        {line && <p className="text-muted-foreground">{line}</p>}
-      </div>
+      <h1 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h1>
       <UsernameForm action="Show me" examples other={savedLogin() !== undefined} onPick={onPick} />
     </div>
   );
@@ -96,13 +93,11 @@ type TasteProps = {
   repos: Repo[];
   lists: StarList[];
   listItems: ListItem[];
-  /** The owner's stars, shown to someone who hasn't typed a name. */
-  example: boolean;
   missed: string | null;
   onPick: (login: string) => void;
 };
 
-function Taste({ repos, lists, listItems, example, missed, onPick }: TasteProps) {
+function Taste({ repos, lists, listItems, missed, onPick }: TasteProps) {
   const { by = "language" } = Route.useSearch();
   const navigate = useNavigate();
   const [now] = useState(() => Date.now());
@@ -132,7 +127,6 @@ function Taste({ repos, lists, listItems, example, missed, onPick }: TasteProps)
   const post = `${plain(story(shared, speaker))}. ${capital(speaker)} GitHub stars, one dot each:`;
 
   const dated = repos.flatMap((repo) => repo.starred_at ?? []).sort();
-  const since = dated.length > 0 ? monthOf(dated[0]) : null;
   const oldest = oldestGoing(repos, now);
   const languageColor = (language: string) => groupings.language.groups.find((group) => group.id === language)?.color;
 
@@ -142,7 +136,7 @@ function Taste({ repos, lists, listItems, example, missed, onPick }: TasteProps)
         {!mine && (
           <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
             <p className="max-w-lg text-pretty">
-              {example ? <>These are <b>{person}</b>'s stars, as an example. <span className="text-(--you)">Now see yours.</span></> : <>You are looking at <b>{person}</b>'s stars.{!savedLogin() && <span className="text-(--you)"> Now see yours.</span>}</>}
+              Report for <b>@{person}</b>
             </p>
             {savedLogin()
               ? <Button variant="outline" onClick={() => onPick(savedLogin()!)}>Back to your stars</Button>
@@ -152,10 +146,7 @@ function Taste({ repos, lists, listItems, example, missed, onPick }: TasteProps)
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <div className="max-w-2xl space-y-2">
             <Headline phrase={story(grouping, voice)} grouping={grouping} />
-            <p className="text-muted-foreground text-pretty sm:text-lg">
-              {more ? `${capital(voice)} ${NUMBER.format(repos.length)} latest stars${since ? `, back to ${since}` : ""}.` : `Every star ${voice.who} gave${since ? ` since ${since}` : ""}.`} One dot is one repo.
-              {missed && ` The rest couldn't be read: ${missed}`}
-            </p>
+            {missed && <p role="alert">Latest {NUMBER.format(repos.length)} stars only: {missed}</p>}
           </div>
           <Share text={post} login={person ?? savedLogin()} view={shared.view} />
         </div>
@@ -206,7 +197,7 @@ function Share({ text, login: known, view }: { text: string; login: string | und
   const [asking, setAsking] = useState(false);
   if (!login) {
     return asking
-      ? <div className="w-full space-y-2 sm:w-96"><p className="text-sm text-muted-foreground">The link opens your public stars on Stard's site.</p><UsernameForm action="Make the link" onPick={setLogin} /></div>
+      ? <div className="w-full space-y-2 sm:w-96"><UsernameForm action="Make the link" onPick={setLogin} /></div>
       : <Button variant="outline" size="sm" onClick={() => setAsking(true)}>Share</Button>;
   }
   const url = tasteLink(login, view);

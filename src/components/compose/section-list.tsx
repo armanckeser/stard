@@ -49,7 +49,7 @@ function ReviewEditor({ repo, onRemove }: { repo: ComposeRepo; onRemove: () => v
       <Textarea
         value={text}
         maxLength={MAX_REVIEW_CHARS}
-        placeholder="What you think of this repo, in a sentence or two."
+        placeholder="Your review"
         aria-label={`Review of ${repo.full_name}`}
         className="min-h-16 text-base md:text-sm"
         onChange={(e) => setDraft(e.target.value)}
@@ -139,14 +139,14 @@ function SectionRow({
           <div className="shrink-0 rounded-md" style={{ background: CLASSES[section.character?.klass ?? "rookie"].color }}>
             <Figure look={(section.character ?? defaultCharacter(login)).look} className="h-14 w-auto" />
           </div>
-          <p className="min-w-0 flex-1 text-xs text-muted-foreground">{CLASSES[section.character?.klass ?? "rookie"].perk}</p>
+          <p className="min-w-0 flex-1 text-sm">{CLASSES[section.character?.klass ?? "rookie"].label}</p>
           <Button variant="outline" size="sm" onClick={onPick}>{section.character ? "Edit" : "Build yours"}</Button>
         </div>
       )}
       {section.kind === "topFour" && (
         <div className="flex items-center gap-2 border-t px-3 py-2">
           <p className="min-w-0 flex-1 truncate text-sm text-muted-foreground">
-            {picked.length ? picked.map((r) => r.full_name.split("/")[1]).join(", ") : "The four repos you would put on a poster."}
+            {picked.length ? picked.map((r) => r.full_name.split("/")[1]).join(", ") : null}
           </p>
           <Button variant="outline" size="sm" onClick={onPick}>{picked.length ? "Change" : "Pick four"}</Button>
         </div>

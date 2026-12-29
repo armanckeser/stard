@@ -44,8 +44,8 @@ describe("pageHtml", () => {
   // A visitor lands on /hub, a crawler without JavaScript reads index.html: both must say the same thing.
   it("shows people the same headings, text and links on the hub as index.html shows crawlers", () => {
     const html = readFileSync(new URL("../index.html", import.meta.url), "utf8").match(/<main[^>]*>([\s\S]*?)<\/main>/)[1];
-    const app = readFileSync(new URL("../src/components/home-about.tsx", import.meta.url), "utf8") + readFileSync(new URL("../src/routes/hub.tsx", import.meta.url), "utf8");
-    // Every piece of text between tags, and every link, has to be in the hub's source too.
+    const app = ["components/home-about.tsx", "routes/hub.tsx", "lib/navigation.ts"].map((file) => readFileSync(new URL(`../src/${file}`, import.meta.url), "utf8")).join("");
+    // Every piece of text between tags, and every link, has to be in the hub's source too, or in the navigation beside it.
     for (const piece of html.replace(/<img[^>]*>/g, "").split(/<[^>]+>/).map((text) => text.trim()).filter(Boolean)) expect(app, piece).toContain(piece);
     for (const [, href] of html.matchAll(/href="([^"]+)"/g)) expect(app).toContain(`"${href}"`);
   });

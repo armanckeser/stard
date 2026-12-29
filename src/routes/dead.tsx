@@ -37,9 +37,8 @@ function DeadPage() {
 
   return (
     <div className={`mx-auto max-w-4xl space-y-6 ${user ? "" : "flex min-h-[70dvh] flex-col justify-center"}`}>
-      <div className="space-y-2 text-center">
+      <div className="text-center">
         <h1 className={`font-display font-bold tracking-tight ${user ? "text-xl" : "text-3xl sm:text-4xl"}`}>Find the dead repos in your GitHub stars</h1>
-        {!user && <p className="mx-auto max-w-md text-muted-foreground">See which starred repos were archived, and what to use now.</p>}
       </div>
       <form
         className="mx-auto flex w-full max-w-xl gap-2"
@@ -54,8 +53,8 @@ function DeadPage() {
         <Button type="submit" className="h-12 px-5" disabled={!validLogin(name)}>Check</Button>
       </form>
       {!user && (
-        <p className="text-center text-sm text-muted-foreground">
-          No sign-in. Or try{" "}
+        <p className="text-center text-sm">
+          Try{" "}
           {EXAMPLES.map((example, i) => (
             <span key={example}>
               <button type="button" className="font-medium text-foreground underline-offset-4 hover:underline" onClick={() => go(example)}>{example}</button>
@@ -132,15 +131,14 @@ function Results({ login }: { login: string }) {
         )}
       </section>
 
-      {archived.length > 0 && <RepoList title="Archived" note="Closed by their owners: no more fixes or releases on GitHub. A few moved to another site." repos={archived} />}
-      {quiet.length > 0 && <RepoList title="No push in 2 years" note="Small finished tools can live here too, so check before you unstar." repos={quiet} />}
+      {archived.length > 0 && <RepoList title="Archived" repos={archived} />}
+      {quiet.length > 0 && <RepoList title="No push in 2 years" repos={quiet} />}
 
       <section className="space-y-3 rounded-xl border bg-card p-5 text-center">
-        <h2 className="font-display text-xl font-bold">Clear them out in bulk</h2>
-        <p className="text-sm text-muted-foreground">Stard runs on your machine: unstar the dead repos, and sort the rest into Lists. Free and open source.</p>
+        <h2 className="font-display text-xl font-bold">Unstar them in bulk</h2>
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <code className="rounded-md bg-muted px-3 py-2 text-sm">npx github-stars-organizer</code>
-          <CopyButton text="npx github-stars-organizer" label="Copy" />
+          <code className="rounded-md bg-muted px-3 py-2 text-sm">npx gh-stard</code>
+          <CopyButton text="npx gh-stard" label="Copy" />
         </div>
         <StarStard />
       </section>
@@ -157,14 +155,11 @@ function Key({ color, label, count }: { color: string; label: string; count: num
   );
 }
 
-function RepoList({ title, note, repos }: { title: string; note: string; repos: StarredRepo[] }) {
+function RepoList({ title, repos }: { title: string; repos: StarredRepo[] }) {
   const [all, setAll] = useState(false);
   return (
     <section className="space-y-3">
-      <div>
-        <h2 className="font-display text-xl font-bold">{title} <span className="text-muted-foreground">{NUMBER.format(repos.length)}</span></h2>
-        <p className="text-sm text-muted-foreground">{note}</p>
-      </div>
+      <h2 className="font-display text-xl font-bold">{title} <span className="text-muted-foreground">{NUMBER.format(repos.length)}</span></h2>
       <ul className="space-y-2">
         {(all ? repos : repos.slice(0, FIRST_ROWS)).map((repo) => <DeadRepoRow key={repo.id} repo={repo} />)}
       </ul>
