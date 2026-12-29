@@ -5,6 +5,7 @@ import { serve } from "@hono/node-server";
 import { createGitHubClient, GitHubError, type GitHubClient } from "../../server/github.ts";
 import { LOCAL_APP_SIGNATURE, type PingResponse } from "../../src/lib/local-api.ts";
 import { defaultHome, HOME_ENV } from "./backup-store.ts";
+import { findDead, formatDead, projectPackages } from "./dead.ts";
 import { BackupFailedError, launch } from "./launch.ts";
 import { buildIndex, formatResults, readIndex, saveIndex, searchStars, isStale } from "./search.ts";
 
@@ -28,6 +29,7 @@ const STAR_ASK = `If Stard saved you some sorting, a star on GitHub helps other 
 
 const HELP = `Usage: npx github-stars-organizer [--port <number>] [--no-open]
        npx github-stars-organizer search <words> [--refresh] [--json] [--limit <n>]
+       npx github-stars-organizer dead [folder] [--json]
 
 Opens Stard on http://127.0.0.1:${DEFAULT_PORT} using your GitHub
 login from the gh CLI (or GITHUB_TOKEN, if set). Tags, ratings and notes are
@@ -43,24 +45,33 @@ archived or quiet (no push in 6 months). It reads a copy of your stars kept on d
 refreshes it from GitHub once a day, or now with --refresh. For coding
 agents: check the user's stars before suggesting a library or tool.
 
+dead checks a project instead of your stars: which npm packages in its
+package.json and .mcp.json come from an archived repo or are deprecated, and
+what to use now. It changes nothing and works without a GitHub login.
+
 Before opening, it backs up your stars and Lists to
 ~/.github-stars-organizer/backups (set ${HOME_ENV} to move it).
-It talks only to api.github.com, with your token; nothing else is sent anywhere.
+It talks only to api.github.com, with your token; dead also asks
+registry.npmjs.org about each package. Nothing else is sent anywhere.
 
 ${NOTICE}`;
 
 class CliError extends Error {}
 
-async function resolveToken(): Promise<string> {
+async function findToken(): Promise<string | null> {
   const fromEnv = process.env.GITHUB_TOKEN?.trim();
   if (fromEnv) return fromEnv;
   try {
     const { stdout } = await promisify(execFile)("gh", ["auth", "token"]);
-    const token = stdout.trim();
-    if (token) return token;
+    return stdout.trim() || null;
   } catch {
-    // Not installed, or not logged in: both end in the same advice below.
+    return null; // Not installed, or not logged in.
   }
+}
+
+async function resolveToken(): Promise<string> {
+  const token = await findToken();
+  if (token) return token;
   throw new CliError("No GitHub login found. Run `gh auth login` (or set GITHUB_TOKEN) and try again.");
 }
 
@@ -138,6 +149,20 @@ async function search(words: string[], options: { refresh?: boolean; json?: bool
   console.log(formatResults(results, now.getTime()));
 }
 
+async function dead(folder: string, options: { json?: boolean }) {
+  const names = await projectPackages(folder).catch((error: unknown) => {
+    throw new CliError(error instanceof Error ? error.message : String(error));
+  });
+  if (!names) throw new CliError("No package.json or .mcp.json here. Run this in your project's folder. To check your GitHub stars: https://stard.armanckeser.com/dead");
+  if (!names.length) {
+    console.log(options.json ? JSON.stringify({ checked: 0, dead: [], unread: [] }) : "This project names no npm packages, so there is nothing to check.");
+    return;
+  }
+  const token = await findToken();
+  const report = await findDead(names, token);
+  console.log(options.json ? JSON.stringify(report, null, 2) : formatDead(report, token !== null));
+}
+
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
@@ -151,6 +176,7 @@ async function main() {
     return;
   }
   if (positionals[0] === "search") return search(positionals.slice(1), values);
+  if (positionals[0] === "dead") return dead(positionals[1] ?? ".", values);
   if (positionals.length) throw new CliError(`Unknown command "${positionals[0]}". Run with --help to see the options.`);
   console.log(`${NOTICE}\n`);
   const port = parsePort(values.port);

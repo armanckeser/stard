@@ -213,4 +213,26 @@ export const REPLACEMENTS: Record<string, string[]> = {
   "AFNetworking/AFNetworking": ["Alamofire/Alamofire"],
   "jessesquires/JSQMessagesViewController": ["MessageKit/MessageKit"],
   "apache/incubator-weex": ["facebook/react-native"],
+
+  // npm packages that are still installed millions of times a week. Where the archived README
+  // names a successor, that is the pick.
+  "StefanTerdell/zod-to-json-schema": ["colinhacks/zod"],
+  "aws/aws-sdk-js": ["aws/aws-sdk-js-v3"],
+  "softonic/axios-retry": ["JustinBeckwith/retry-axios", "sindresorhus/ky"],
+  "request/request": ["sindresorhus/ky", "nodejs/undici"],
+  "isaacs/inflight-DEPRECATED-DO-NOT-USE": ["isaacs/node-lru-cache"],
+  "webpack/css-loader": ["webpack/webpack"],
+  "webpack/style-loader": ["webpack/webpack"],
+  "webpack/mini-css-extract-plugin": ["webpack/webpack"],
+  "webpack/copy-webpack-plugin": ["webpack/webpack"],
+  "webpack-contrib/file-loader": ["webpack/webpack"],
+  "webpack-contrib/url-loader": ["webpack/webpack"],
+  "floating-ui/react-popper": ["floating-ui/floating-ui"],
+
+  // One archived repo that held many packages: the pick depends on the package, so these are
+  // keyed by npm name (read by cli/src/dead.ts).
+  "npm:@modelcontextprotocol/server-github": ["github/github-mcp-server"],
+  "npm:@modelcontextprotocol/server-puppeteer": ["microsoft/playwright-mcp"],
+  "npm:@modelcontextprotocol/server-brave-search": ["brave/brave-search-mcp-server"],
+  "npm:@modelcontextprotocol/server-postgres": ["crystaldba/postgres-mcp", "googleapis/mcp-toolbox"],
 };
