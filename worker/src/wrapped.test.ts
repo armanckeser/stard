@@ -92,6 +92,14 @@ describe("the Wrapped card", () => {
     expect((await callWorker(`/api/wrapped/stats?user=${NOBODY}`)).status).toBe(404);
   });
 
+  test("answers early finds to a page on any address, since the npx and self-hosted builds ask from their own", async () => {
+    const { status, text, headers } = await callWorker(`/api/wrapped/finds?user=${HOST}`);
+    expect(status).toBe(200);
+    expect(JSON.parse(text)).toMatchObject({ login: HOST, year: 2026, finds: [] });
+    expect(headers.get("Access-Control-Allow-Origin")).toBe("*");
+    expect((await callWorker("/api/wrapped/finds?user=not%20a%20name")).status).toBe(400);
+  });
+
   test("says when to come back while GitHub's points are low, and keeps nothing", async () => {
     pointsLeft = 20;
     // Any reply tells the Worker how many points are left.

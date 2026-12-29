@@ -10,7 +10,7 @@ import { askGitHub } from "./github-budget.ts";
 import { OPPONENTS_PATH, OptedOut, blockListOf, checkPoolRead, checkTeamRead, opponentsBody, readOptOuts, withBlockList, type OptOuts } from "./no-play.ts";
 import { cachedPool, poolReply, withReceipt, type PoolDeps } from "./pool.ts";
 import { RUN_PATH, runResponse, type RunDeps } from "./run.ts";
-import { RUN_PICTURE_PATH, RUN_SHARE_PATH, SHARE_PATH, VERSUS_PATH, runPictureResponse, runSharePage, sharePage, versusResponse } from "./share.ts";
+import { EARLY_SHARE_PATH, RUN_PICTURE_PATH, RUN_SHARE_PATH, SHARE_PATH, VERSUS_PATH, earlySharePage, runPictureResponse, runSharePage, sharePage, versusResponse } from "./share.ts";
 import { TEAM_PAGE_PATH, TEAM_PATH, teamPage, teamResponse } from "./team.ts";
 import { TEAM_PICTURE_PATH, teamPictureResponse } from "./team-picture.ts";
 import { d1FactsStore } from "./repo-facts.ts";
@@ -18,7 +18,7 @@ import { repoPages } from "./repo-page.ts";
 import { d1HealthStore } from "./repo-health.ts";
 import { d1TeamLinks } from "./team-links.ts";
 import { d1HistoryStore } from "./wrapped-history.ts";
-import { WRAPPED_CARD_PATH, WRAPPED_SLIDE_PATH, WRAPPED_STATS_PATH, wrappedCardResponse, wrappedPage, wrappedSlideResponse, wrappedStatsResponse, type WrappedDeps } from "./wrapped.ts";
+import { WRAPPED_CARD_PATH, WRAPPED_FINDS_PATH, WRAPPED_SLIDE_PATH, WRAPPED_STATS_PATH, wrappedCardResponse, wrappedFindsResponse, wrappedPage, wrappedSlideResponse, wrappedStatsResponse, type WrappedDeps } from "./wrapped.ts";
 
 // BATTLE_KEY signs the teams in a battle's opening post (worker/src/game.ts), a run's token (worker/src/run.ts)
 // and a finished run's team (worker/src/team.ts):
@@ -131,6 +131,7 @@ export default {
     // The app's own page: anything but a plain read goes straight to the site.
     if (SHARE_PATH.test(url.pathname)) return request.method === "GET" ? sharePage(request, url) : fetch(request);
     if (RUN_SHARE_PATH.test(url.pathname)) return request.method === "GET" ? runSharePage(request, url) : fetch(request);
+    if (EARLY_SHARE_PATH.test(url.pathname)) return request.method === "GET" ? earlySharePage(request, url) : fetch(request);
     if (TEAM_PAGE_PATH.test(url.pathname)) return request.method === "GET" ? teamPage(request, url, env.BATTLE_KEY, optOuts, count, links) : fetch(request);
     if (url.pathname.startsWith("/repo") && request.method === "GET") {
       const facts = env.DB ? d1FactsStore(env.DB) : undefined;
@@ -183,6 +184,7 @@ export default {
     const slide = WRAPPED_SLIDE_PATH.exec(url.pathname);
     if (slide) return wrappedSlideResponse(slide[1], url, wrappedDeps());
     if (WRAPPED_STATS_PATH.test(url.pathname)) return wrappedStatsResponse(url, wrappedDeps());
+    if (WRAPPED_FINDS_PATH.test(url.pathname)) return wrappedFindsResponse(url, wrappedDeps());
 
     if (TEAM_PICTURE_PATH.test(url.pathname)) return teamPictureResponse(url, env.BATTLE_KEY, optOuts, (work) => context.waitUntil(work), links);
 

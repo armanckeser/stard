@@ -6,6 +6,7 @@ import { CLASSES } from "./character.ts";
 import { compact, escapeXml, star, wrap } from "./cards.ts";
 import type { DeckData } from "./wrapped-deck.ts";
 import type { Story } from "./wrapped-stories.ts";
+import { drawCurves, isEarly, type Find } from "./early-finds.ts";
 import { countText, type StarTypeId, type WrappedStats } from "./wrapped.ts";
 
 export const SLIDE_IDS = ["type", "taste", "called", "card"] as const;
@@ -282,6 +283,34 @@ export function slideSvg(id: SlideId, d: Deck): string {
 }
 
 /** The link preview: slide 1 laid out at 1200x630. */
+/**
+ * The link preview for someone's early finds, 1200x630: how many young repos they were early to,
+ * over those repos' curves. Nothing for someone who was early to none, whose link shows the poster.
+ */
+export function earlySvg(login: string, finds: Find[]): string | null {
+  const early = finds.filter(isEarly).length;
+  if (early === 0) return null;
+  const { curves, x, y } = drawCurves(finds, { left: 440, top: 150, right: 1140, bottom: 535 }, 1);
+  const best = curves[0];
+  const drawn = [...curves].reverse().map((curve) => `<polyline points="${curve.after}" fill="none" stroke="${CALLED.ink}" stroke-width="${curve === best ? 9 : 3}" stroke-linejoin="round" opacity="${curve === best ? 1 : 0.38}"/>`).join("");
+  const [head] = lines(60, 420, 38, `young GitHub ${finds.length === 1 ? "repo" : "repos"} before most people starred ${finds.length === 1 ? "it" : "them"}`, 21, 3, 46);
+  const count = `${early} of ${finds.length}`;
+  return svg(
+    1200,
+    630,
+    CALLED,
+    drawn +
+      `<circle cx="${x(0)}" cy="${y(1)}" r="13"/><circle cx="${best.end.x}" cy="${best.end.y}" r="11"/>` +
+      text(best.end.x, best.end.y - 26, 30, `${shortName(best.find.fullName)} ${times(best.find.now / best.find.then)}`, { anchor: "end" }) +
+      text(60, 70, 28, `@${login}`) +
+      brand(1160, 70, 28) +
+      text(60, 200, 38, "Starred") +
+      text(54, 340, fitDisplay(count, 480, 130), count.toUpperCase(), { font: DISPLAY }) +
+      head +
+      text(60, 590, 24, "How early are you? stard.armanckeser.com/early"),
+  );
+}
+
 export function posterSvg(d: Deck): string {
   const c = typeColors(d.stats);
   const name = typeName(d.stats);

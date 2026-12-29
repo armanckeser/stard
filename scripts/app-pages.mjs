@@ -56,6 +56,10 @@ export const PAGE_HEADS = {
     title: "GitHub profile README cards from your stars · Stard",
     description: "Cards for your GitHub profile README: your top four repos, short reviews and your Lists. Copy the Markdown into your profile. Type a username, no sign-in.",
   },
+  "early.html": {
+    title: "GitHub repos you starred before everyone else · Stard",
+    description: "See which young repos you starred before they took off, and how many people came after you. Type any GitHub username, no sign-in.",
+  },
   "explore.html": {
     title: "Charts of your GitHub stars · Stard",
     description: "Your GitHub stars by language, health and last commit, and what you starred over the years.",

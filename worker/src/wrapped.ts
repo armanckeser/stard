@@ -2,9 +2,10 @@ import { WRAPPED_FONTS, escapeXml, wrappedNoteCard } from "../../server/cards.ts
 import { SITE_ORIGIN } from "../../server/site.ts";
 import { WRAPPED_YEAR, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge, type WrappedStats } from "../../server/wrapped.ts";
 import { deckData, historyTargets, inYear, notOwn, positionsOf } from "../../server/wrapped-deck.ts";
+import { earlyFinds, unreadFinds, type Find } from "../../server/early-finds.ts";
 import { starStories, type OwnRepo } from "../../server/wrapped-stories.ts";
 import { jobsFor } from "../../src/lib/navigation.ts";
-import { posterSvg, slideSvg, slidesOf, type Deck, type SlideId } from "../../server/wrapped-slides.ts";
+import { earlySvg, posterSvg, slideSvg, slidesOf, type Deck, type SlideId } from "../../server/wrapped-slides.ts";
 import { gql } from "./battle.ts";
 import { LOGIN, avatarData, svg } from "./cards.ts";
 import { DAY, HOUR, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
@@ -27,7 +28,8 @@ import { readHistories, type HistoryStore } from "./wrapped-history.ts";
 export const WRAPPED_PAGE_PATH = /^\/wrapped(?:\/([^/]*))?\/?$/;
 export const WRAPPED_CARD_PATH = /^\/api\/card\/wrapped\.(svg|png)$/;
 export const WRAPPED_STATS_PATH = /^\/api\/wrapped\/stats$/;
-export const WRAPPED_SLIDE_PATH = /^\/api\/card\/wrapped\/(type|taste|called|card|poster)\.png$/;
+export const WRAPPED_FINDS_PATH = /^\/api\/wrapped\/finds$/;
+export const WRAPPED_SLIDE_PATH = /^\/api\/card\/wrapped\/(type|taste|called|card|poster|early)\.png$/;
 
 /** At most this many pages of 100 stars are read; a year with more is shown as "1,000+". */
 export const MAX_PAGES = 10;
@@ -84,9 +86,12 @@ export async function readYear(token: string, login: string, year = WRAPPED_YEAR
   }
 }
 
+/** A year as it is kept: the deck, and the finds the app draws. */
+type Read = Deck & { finds: Find[]; unread: number };
+
 /** What a Wrapped read came to: the year, no such user, GitHub busy until a time, or GitHub not answering. */
 type Outcome =
-  | ({ kind: "ok" } & Deck)
+  | ({ kind: "ok" } & Read)
   | { kind: "missing" }
   | { kind: "refused" }
   | { kind: "busy"; until: number }
@@ -98,7 +103,7 @@ const noStore = (body: unknown, status: number) => Response.json(body, { status,
 async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Promise<Outcome> {
   // Before the cache, so nothing read before the account asked is served after.
   if (deps.blocked?.has(login.toLowerCase())) return { kind: "refused" };
-  const key = cacheKeyFor(new URL(`/api/wrapped/stats?v=5&user=${login}`, origin), true);
+  const key = cacheKeyFor(new URL(`/api/wrapped/stats?v=6&user=${login}`, origin), true);
   const reply = await readThrough(
     key,
     async () => {
@@ -117,7 +122,7 @@ async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Prom
         const stats = wrappedStats(read.edges, deps.now, read.capped, WRAPPED_YEAR, read.login);
         const positions = positionsOf(notOwn(inYear(read.edges, WRAPPED_YEAR), read.login), histories);
         const stories = starStories({ edges: read.edges, login: read.login, positions, own: read.own, stats, now: deps.now });
-        const body: Deck = { login: read.login, avatar, stats, deck, lists: read.lists, ownerAvatars, stories };
+        const body: Read = { login: read.login, avatar, stats, deck, lists: read.lists, ownerAvatars, stories, finds: earlyFinds(positions, deps.now), unread: unreadFinds(read.edges, read.login, histories) };
         return Response.json(body);
       } catch (error) {
         console.error(error);
@@ -130,7 +135,7 @@ async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Prom
   if (reply.status === 404) return { kind: "missing" };
   if (reply.status === 503) return { kind: "busy", until: ((await reply.json()) as { busyUntil: number }).busyUntil };
   if (!reply.ok) return { kind: "failed" };
-  return { kind: "ok", ...((await reply.json()) as Deck) };
+  return { kind: "ok", ...((await reply.json()) as Read) };
 }
 
 const REFUSED = "This account asked Stard not to read its stars.";
@@ -150,12 +155,23 @@ async function picture(kind: string, drawing: string, status: number): Promise<R
 
 /** Someone's year as data, for the home page's hub: the numbers the card draws, and the star type. */
 export async function wrappedStatsResponse(url: URL, deps: WrappedDeps): Promise<Response> {
+  return yearAsJson(url, deps, (year) => ({ login: year.login, stats: year.stats }));
+}
+
+async function yearAsJson(url: URL, deps: WrappedDeps, pick: (year: Read) => unknown): Promise<Response> {
   const login = url.searchParams.get("user") ?? "";
   if (!LOGIN.test(login)) return Response.json({ error: "Not a GitHub username." }, { status: 400 });
   const year = await wrappedOf(login, url.origin, deps);
-  if (year.kind === "ok") return Response.json({ login: year.login, stats: year.stats }, { headers: { "Cache-Control": "public, max-age=300" } });
+  // The npx and self-hosted builds ask from an address of their own.
+  const open = { "Access-Control-Allow-Origin": "*" };
+  if (year.kind === "ok") return Response.json(pick(year), { headers: { ...open, "Cache-Control": "public, max-age=300" } });
   const status = year.kind === "missing" ? 404 : year.kind === "refused" ? 403 : year.kind === "busy" ? 503 : 502;
-  return Response.json({ error: year.kind }, { status, headers: { "Cache-Control": "no-store" } });
+  return Response.json({ error: year.kind }, { status, headers: { ...open, "Cache-Control": "no-store" } });
+}
+
+/** Someone's early finds, for the Early finds page and Home. */
+export async function wrappedFindsResponse(url: URL, deps: WrappedDeps): Promise<Response> {
+  return yearAsJson(url, deps, (year) => ({ login: year.login, year: year.stats.year, finds: year.finds, unread: year.unread }));
 }
 
 /** The card, as SVG for a README or PNG for a link preview. */
@@ -292,6 +308,7 @@ export async function wrappedSlideResponse(slide: string, url: URL, deps: Wrappe
     async () => {
       const year = await wrappedOf(login, url.origin, deps);
       if (year.kind !== "ok") return new Response("No such slide.", { status: year.kind === "missing" ? 404 : 503, headers: { "Cache-Control": "no-store" } });
+      if (slide === "early") return image(await png(earlySvg(year.login, year.finds) ?? posterSvg(year)), 200, 3600);
       if (slide === "poster") return image(await png(posterSvg(year)), 200, 3600);
       if (!slidesOf(year).includes(slide as SlideId)) return new Response("No such slide.", { status: 404 });
       return image(await png(slideSvg(slide as SlideId, year)), 200, 3600);
