@@ -104,7 +104,7 @@ function Results({ login, onPick }: { login: string; onPick: (login: string) => 
       <Crowd finds={finds} who={who} picked={picked} onPick={setPicked} />
       <section className="max-w-xl space-y-3 border-t pt-6">
         <h2 className="font-display text-2xl font-bold">{mine ? "Look up someone else" : "See your early finds"}</h2>
-        <UsernameForm action="Show me" other={mine} onPick={onPick} />
+        <UsernameForm action="Show me" other={savedLogin() !== undefined} onPick={onPick} />
       </section>
     </div>
   );
