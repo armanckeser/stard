@@ -6,6 +6,7 @@ import { creatureRecipe } from "../../server/creature-recipe.ts";
 import { priceOf, type RunFighter } from "../../server/run/rules.ts";
 import { setsOf } from "../../server/run/sets.ts";
 import { battle, instantSeed } from "../../server/battle.ts";
+import { PAGE_TEXT, battleWords, findsWords, runWords } from "../../server/previews.ts";
 import { NoSuchUser, battleDay, battleSides, evened, teamFor, withRunCards, type Team } from "./battle.ts";
 import { LOGIN, avatarData } from "./cards.ts";
 import font from "./SpaceGrotesk-Bold.ttf";
@@ -104,10 +105,8 @@ export async function sharePage(request: Request, url: URL): Promise<Response> {
   return pageWithPreview(request, {
     // A preview opens the fight itself (play=1), with no team screen first.
     address: `${url.origin}/battle?${query}&play=1`,
-    title: `${a} vs ${b} · Stard battle`,
-    says: d ? `${a}'s GitHub repos against ${b}'s, as cards. See who won, then pick your own matchup.` : `${a}'s GitHub repos against ${b}'s, as cards. Watch the battle or start your own.`,
+    ...battleWords(a, b, d),
     picture: `${url.origin}/api/card/versus.png?${query}`,
-    alt: d ? `${a} and ${b}, each with a team of repo cards, and the winner of the battle marked in gold` : `${a} and ${b}, each with a team of repo cards, facing each other`,
   });
 }
 
@@ -199,7 +198,8 @@ export async function appPageAs(own: OwnPage, shell: URL): Promise<Response> {
   const head = `<link rel="canonical" href="${attribute(own.address)}" /><meta name="description" content="${attribute(own.says)}" />`;
   return rewriter(own, head)
     .on('link[rel="canonical"], meta[name="description"]', { element: (element) => void element.remove() })
-    .on("#root > main", { element: (element) => void element.setInnerContent(own.main, { html: true }) })
+    // #root > main is where the text was until the build drew the pages; the Worker is live minutes before they are.
+    .on(`[${PAGE_TEXT}], #root > main`, { element: (element) => void element.setInnerContent(own.main, { html: true }) })
     .transform(
       new Response(page.body, {
         status: own.status,
@@ -215,10 +215,8 @@ export function runSharePage(request: Request, url: URL): Promise<Response> {
   const query = named ? `?me=${encodeURIComponent(me)}` : "";
   return pageWithPreview(request, {
     address: `${url.origin}/run${query}`,
-    title: named ? `Play Stard with ${me}'s stars` : "Play Stard with your GitHub stars",
-    says: `Build a team from ${named ? `${me}'s` : "your"} GitHub stars and fight other teams. 5 wins finishes a run, 3 losses ends one. No sign-in.`,
+    ...runWords(named ? me : undefined),
     picture: `${url.origin}/api/card/run.png${query}`,
-    alt: named ? `${me}'s trainer beside four of their repos as cards, under the words Play Stard` : "A blank card of each cost, 1 to 5 gold, under the words Play Stard",
   });
 }
 
@@ -230,9 +228,7 @@ export function findsSharePage(request: Request, url: URL): Promise<Response> {
   if (!LOGIN.test(user)) return fetch(request);
   return pageWithPreview(request, {
     address: `${url.origin}/finds?user=${encodeURIComponent(user)}`,
-    title: `${user}'s early finds on GitHub`,
-    says: `The repos ${user} starred before most people did, and how each grew after. See yours: any username, no sign-in.`,
+    ...findsWords(user),
     picture: `${url.origin}/api/card/wrapped/finds.png?user=${encodeURIComponent(user)}`,
-    alt: `The young repos ${user} starred, as lines that climb after the day of the star`,
   });
 }

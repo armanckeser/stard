@@ -1,7 +1,7 @@
 import { CARD_ORIGIN } from "@/lib/published-list";
 
-// What the front page says under the search box. index.html carries the same words for visitors
-// without JavaScript, so people and search engines read one page (scripts/app-pages.test.mjs checks).
+// What the front page says under the search box. src/lib/page-texts.ts carries the same words for
+// visitors without JavaScript, so people and search engines read one page (src/drawn-pages.test.tsx checks).
 const FEATURES = [
   ["Dead repos", "The archived repos you starred, with live replacements."],
   ["GitHub Lists", "Sort stars in bulk, or let an AI agent do the first pass."],

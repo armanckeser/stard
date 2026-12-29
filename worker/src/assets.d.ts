@@ -6,8 +6,3 @@ declare module "*.ttf" {
   const data: ArrayBuffer;
   export default data;
 }
-
-declare module "*.html?raw" {
-  const page: string;
-  export default page;
-}

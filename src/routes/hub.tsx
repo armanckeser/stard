@@ -13,6 +13,7 @@ import { useRead, type Read } from "@/lib/use-read";
 import { sameLogin, savedLogin } from "@/lib/visitor";
 import { readYear, type WrappedYear } from "@/lib/wrapped";
 import { CLASSES } from "../../server/character";
+import { pageHead } from "@/lib/page-heads";
 
 // The front page: type a GitHub username and meet that person's stars. Their character and
 // strongest repos stand on the board, and beside them is one fact from each part of Stard, which
@@ -20,6 +21,7 @@ import { CLASSES } from "../../server/character";
 // others, and every link works before anything has loaded.
 
 export const Route = createFileRoute("/hub")({
+  head: () => pageHead("/"),
   component: HubPage,
   validateSearch: (search: Record<string, unknown>): { user?: string } => ({
     user: typeof search.user === "string" && validLogin(search.user) ? search.user.trim() : undefined,

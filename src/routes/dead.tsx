@@ -10,6 +10,7 @@ import { readDeadStars, type DeadStars, type StarredRepo } from "@/lib/dead-star
 import { countEvent } from "@/lib/events";
 import { CARD_ORIGIN, validLogin } from "@/lib/published-list";
 import { saveLogin, savedLogin, sameLogin } from "@/lib/visitor";
+import { pageHead } from "@/lib/page-heads";
 
 // The dead stars checker: type a username, see which starred repos were archived and what to use now.
 
@@ -18,6 +19,7 @@ const FIRST_ROWS = 10;
 const NUMBER = new Intl.NumberFormat("en-US");
 
 export const Route = createFileRoute("/dead")({
+  head: () => pageHead("/dead"),
   component: DeadPage,
   validateSearch: (search: Record<string, unknown>): { user?: string } => ({
     user: typeof search.user === "string" && validLogin(search.user) ? search.user.trim() : undefined,

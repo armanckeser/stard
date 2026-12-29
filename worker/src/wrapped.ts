@@ -1,4 +1,5 @@
 import { WRAPPED_FONTS, escapeXml, wrappedNoteCard } from "../../server/cards.ts";
+import { wrappedAddress, wrappedTitle } from "../../server/previews.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
 import { WRAPPED_YEAR, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge } from "../../server/wrapped.ts";
 import { deckData, historyTargets, inYear, notOwn, positionsOf } from "../../server/wrapped-deck.ts";
@@ -220,8 +221,8 @@ const mainText = (heading: string, ...paragraphs: string[]) => `<h1>${escapeXml(
 
 /** The page at /wrapped: also what a year that can't be shown is filed under. */
 const landing = (main: string, status = 200): OwnPage => ({
-  address: `${SITE_ORIGIN}/wrapped`,
-  title: `GitHub Wrapped ${WRAPPED_YEAR} for your stars · Stard`,
+  address: wrappedAddress(),
+  title: wrappedTitle(),
   says: intro,
   picture: `${SITE_ORIGIN}/og.jpg`,
   alt: "Stard",
@@ -232,8 +233,8 @@ const landing = (main: string, status = 200): OwnPage => ({
 function yearPage({ login, stats, stories = [] }: Deck): OwnPage {
   const line = summaryLine(stats);
   return {
-    address: `${SITE_ORIGIN}/wrapped/${login}`,
-    title: `${login}'s ${stats.year} in GitHub stars · Stard`,
+    address: wrappedAddress(login),
+    title: wrappedTitle(login),
     says: `${line} ${intro}`,
     picture: `${SITE_ORIGIN}/api/card/wrapped/poster.png?user=${login}`,
     alt: `${login}'s ${stats.year} in GitHub stars: ${countText(stats)} stars and the star type they add up to`,

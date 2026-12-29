@@ -1,31 +1,16 @@
 /// <reference types="vitest/config" />
-import { defineConfig, type Plugin } from "vite";
+import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
-import { TanStackRouterVite } from "@tanstack/router-plugin/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import { readdirSync } from "node:fs";
 import path from "path";
 import cliPackage from "./cli/package.json" with { type: "json" };
+import { screensIn } from "./scripts/built-pages";
 import { thirdPartyLicenses } from "./scripts/third-party-licenses";
 
-// Link previews need absolute URLs, so og:url and og:image come from the
-// deployment's own address, which the Pages workflow passes in as
-// VITE_SITE_URL. Unset (dev, a self-hosted build) this adds nothing.
-function sharePreviewUrls(siteUrl: string | undefined): Plugin {
-  return {
-    name: "share-preview-urls",
-    transformIndexHtml() {
-      if (!siteUrl) return;
-      const site = siteUrl.endsWith("/") ? siteUrl : `${siteUrl}/`;
-      return [
-        { tag: "link", attrs: { rel: "canonical", href: site }, injectTo: "head" },
-        { tag: "meta", attrs: { property: "og:url", content: site }, injectTo: "head" },
-        { tag: "meta", attrs: { property: "og:image", content: `${site}og.jpg` }, injectTo: "head" },
-      ];
-    },
-  };
-}
-
 const LOCAL_BUILD = process.env.VITE_LOCAL === "1";
+const PUBLIC_SITE = process.env.VITE_DEMO === "1";
 
 const licenses = thirdPartyLicenses({
   alsoBundled: [
@@ -40,21 +25,32 @@ export default defineConfig({
   // "/" everywhere except the GitHub Pages demo, which sets VITE_BASE=/<repo>/.
   base: process.env.VITE_BASE ?? "/",
   plugins: [
-    TanStackRouterVite({ autoCodeSplitting: true, target: "react" }),
+    // Draws the pages to files at build time (docs/ONE-APP.md): the public site has one per address, and
+    // the page any other address gets. Your own copy has only that page, which its server answers with.
+    tanstackStart({
+      pages: PUBLIC_SITE ? screensIn(readdirSync("src/routes")).map((path) => ({ path })) : [],
+      // The page for an address with no file of its own: a List's (/list/<id>), and any wrong one.
+      spa: { enabled: true, maskPath: "/list/any", prerender: { outputPath: PUBLIC_SITE ? "/404" : "/index" } },
+      prerender: { autoStaticPathsDiscovery: false, autoSubfolderIndex: false, crawlLinks: false },
+    }),
     react(),
     tailwindcss(),
-    sharePreviewUrls(process.env.VITE_SITE_URL),
     licenses,
   ],
+  environments: {
+    client: { build: { outDir: process.env.OUT_DIR ?? "dist", emptyOutDir: true } },
+    // Only the build runs this, to draw the pages.
+    ssr: { build: { outDir: "dist-ssr", emptyOutDir: true } },
+  },
   // The demo's /api/lists is a Cloudflare Worker in production; in dev it is
   // `npm run dev` in worker/, on wrangler's default port.
-  server: process.env.VITE_DEMO === "1" ? { proxy: { "/api": process.env.DEMO_WORKER ?? "http://localhost:8787" } } : undefined,
+  server: PUBLIC_SITE ? { proxy: { "/api": process.env.DEMO_WORKER ?? "http://localhost:8787" } } : undefined,
   // The version the npx package publishes, shown in the app's footer.
   define: { __APP_VERSION__: JSON.stringify(cliPackage.version) },
   resolve: {
     alias: [
       { find: "@", replacement: path.resolve(__dirname, "./src") },
-      ...(LOCAL_BUILD || process.env.VITE_DEMO === "1" ? [{
+      ...(LOCAL_BUILD || PUBLIC_SITE ? [{
         find: /^@tanstack\/electric-db-collection$/,
         replacement: path.resolve(__dirname, "./src/lib/no-electric.ts"),
       }] : []),

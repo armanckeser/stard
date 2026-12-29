@@ -31,13 +31,16 @@ import { CLASSES, isClass, type ClassId } from "../../server/character";
 import { pickFor } from "@/lib/choices";
 import { cardsOf, emptyBench, type Roster } from "../../server/run/roster";
 import { boardLimit } from "../../server/run/rules";
+import { runWords } from "../../server/previews";
 import { cellOf, type Side } from "../../server/run/types";
+import { pageHead } from "@/lib/page-heads";
 
 // The Play screen: a run, played on one board. The player buys cards from the shop
 // along the bottom, drags them around their half, and presses Fight; every creature
 // then fights at once. Five wins or three losses ends the run.
 
 export const Route = createFileRoute("/run")({
+  head: ({ match }) => pageHead("/run", match.search.me && runWords(match.search.me).title),
   component: RunPage,
   validateSearch: (search: Record<string, unknown>): { me?: string; against?: string; name?: string; class?: ClassId } => ({
     me: typeof search.me === "string" ? search.me : undefined,

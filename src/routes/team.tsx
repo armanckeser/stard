@@ -9,6 +9,7 @@ import { validLogin } from "@/lib/published-list";
 import { rangeOf } from "@/lib/run";
 import { finalUnits, openTeam, recordOf, type SavedTeam } from "@/lib/saved-team";
 import { cellOf } from "../../server/run/types";
+import { pageHead } from "@/lib/page-heads";
 
 // A finished run's team, opened from its share link. The team stands on the far half
 // of the Play board with its trainer, as an opponent does in a run, and the panel under
@@ -16,6 +17,7 @@ import { cellOf } from "../../server/run/types";
 // played against this team as it stood at that round.
 
 export const Route = createFileRoute("/team")({
+  head: () => pageHead("/team"),
   component: TeamPage,
   validateSearch: (search: Record<string, unknown>): { t?: string; to?: string } => ({
     t: typeof search.t === "string" ? search.t : undefined,

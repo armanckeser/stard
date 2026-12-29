@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-// The page the static host answers with: the app's own.
-import SITE_PAGE from "../../index.html?raw";
+import { PAGE_TEXT } from "../../server/previews.ts";
 import { HOST, NOBODY, STARGAZER, fakeGitHubWhere, type FakeGitHub } from "./fake-github.test-helper.ts";
 import { DomRewriter } from "./html-rewriter.test-helper.ts";
 import { callWorker, memoryCaches } from "./worker-host.test-helper.ts";
@@ -11,6 +10,11 @@ import { callWorker, memoryCaches } from "./worker-host.test-helper.ts";
 vi.mock("@resvg/resvg-wasm/index_bg.wasm", () => ({ default: new Uint8Array() }));
 vi.mock("./SpaceGrotesk-Bold.ttf", () => ({ default: new ArrayBuffer(0) }));
 vi.mock("./ArchivoBlack-Regular.ttf", () => ({ default: new ArrayBuffer(0) }));
+
+// The page the static host answers with: the app's own, as the build draws it (src/drawn-pages.test.tsx).
+const SITE_PAGE =
+  `<!DOCTYPE html><html><head><title>Stard</title><meta name="description" content="Front."/><meta property="og:title" content="Stard"/><meta property="og:url" content="https://stard.armanckeser.com/wrapped"/>` +
+  `<link rel="canonical" href="https://stard.armanckeser.com/wrapped"/></head><body><nav aria-label="Stard"></nav><main><div ${PAGE_TEXT}=""><h1>Find the dead repos</h1></div></main></body></html>`;
 
 let github: FakeGitHub;
 // Points GitHub says are left, sent with each GraphQL reply.
@@ -39,7 +43,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 /** What is read without JavaScript, which the app replaces. */
-const mainOf = (html: string) => /<main[^>]*>([\s\S]*)<\/main>/.exec(html)?.[1] ?? "";
+const mainOf = (html: string) => /<div data-page-text[^>]*>([\s\S]*?)<\/div>/.exec(html)?.[1] ?? "";
 
 describe("a Wrapped page", () => {
   test("is the app's page, with the tags a link preview reads and the year as text", async () => {
@@ -48,7 +52,7 @@ describe("a Wrapped page", () => {
     const { status, text, headers } = await callWorker(`/wrapped/${HOST}`);
     expect(status).toBe(200);
     expect(headers.get("Content-Type")).toBe("text/html; charset=utf-8");
-    expect(text).toContain('src="/src/main.tsx"');
+    expect(text).toContain('<nav aria-label="Stard"');
     expect(text).toContain(`<title>${HOST}'s 2026 in GitHub stars · Stard</title>`);
     expect(text).toContain(`<meta property="og:image" content="https://stard.armanckeser.com/api/card/wrapped/poster.png?user=${HOST}" />`);
     expect(text).toContain('<meta name="twitter:card" content="summary_large_image" />');

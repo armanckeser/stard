@@ -47,7 +47,7 @@ afterEach(() => {
 
 it("opens every page with the name typed on the home page", async () => {
   const router = createRouter({ routeTree, history: createMemoryHistory({ initialEntries: ["/hub"] }) });
-  await act(async () => { await router.load(); render(<RouterProvider router={router} />); });
+  await act(async () => { await router.load(); render(<RouterProvider router={router} />, { container: document }); });
   const go = (to: string) => act(async () => { await router.navigate({ to }); });
   const field = async (label: string) => ((await screen.findByLabelText(label)) as HTMLInputElement).value;
 

@@ -21,6 +21,7 @@ import { tasteLink } from "@/lib/taste-link";
 import { yearTopics } from "@/lib/topics";
 import { useStarsOf } from "@/lib/use-stars-of";
 import { sameLogin, savedLogin, shownUser, visitorLogin } from "@/lib/visitor";
+import { pageHead } from "@/lib/page-heads";
 
 // Your taste: every star someone gave as one dot, and what the stars say together. On the public demo
 // it opens on anyone (?user=), and before a name is typed on the owner's stars as an example.
@@ -28,6 +29,7 @@ import { sameLogin, savedLogin, shownUser, visitorLogin } from "@/lib/visitor";
 const VIEWS: View[] = ["language", "alive", "lists"];
 
 export const Route = createFileRoute("/explore")({
+  head: () => pageHead("/explore"),
   component: TastePage,
   validateSearch: (search: Record<string, unknown>): { user?: string; by?: View } => ({
     user: typeof search.user === "string" && validLogin(search.user) ? search.user.trim() : undefined,

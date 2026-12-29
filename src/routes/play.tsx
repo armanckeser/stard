@@ -5,10 +5,11 @@ import { buttonVariants } from "@/components/ui/button";
 import { fetchPlayer, type Player } from "@/lib/run";
 import { useRead } from "@/lib/use-read";
 import { savedLogin } from "@/lib/visitor";
+import { pageHead } from "@/lib/page-heads";
 
 // Where Play in the navigation leads: your character and creatures on the board, and the two games.
 
-export const Route = createFileRoute("/play")({ component: PlayPage });
+export const Route = createFileRoute("/play")({ head: () => pageHead("/play"), component: PlayPage });
 
 // Someone Stard has met, until the visitor types a name.
 const EXAMPLE = "sindresorhus";

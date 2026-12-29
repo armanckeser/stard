@@ -3,12 +3,15 @@ import { UsernameForm } from "@/components/username-form";
 import { DEMO } from "@/lib/demo";
 import { savedLogin } from "@/lib/visitor";
 import { slideUrl } from "@/lib/wrapped";
+import { wrappedTitle } from "../../server/previews";
 import { WRAPPED_YEAR } from "../../server/wrapped";
+import { pageHead } from "@/lib/page-heads";
 
 // Wrapped: someone's year of stars as slides. This page asks whose; each person's year has an
 // address of its own (wrapped_.$login.tsx), where a visitor who has typed their name goes at once.
 
 export const Route = createFileRoute("/wrapped")({
+  head: () => pageHead("/wrapped", wrappedTitle()),
   beforeLoad: () => {
     // Only the demo reads at once: from your own copy, a username leaves for the public site when you ask for it.
     const login = DEMO ? savedLogin() : undefined;

@@ -37,7 +37,7 @@ export default defineConfig({
     { name: "phone-software", testMatch: "options.perf.ts", use: { ...PHONE, channel: "chromium", launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] } } },
   ],
   webServer: {
-    command: `VITE_DEMO=1 VITE_PERF=1 npx vite build --sourcemap --outDir dist-perf --emptyOutDir && npx vite preview --outDir dist-perf --port ${PORT} --strictPort`,
+    command: `VITE_DEMO=1 VITE_PERF=1 OUT_DIR=dist-perf npx vite build --sourcemap && npx vite preview --outDir dist-perf --port ${PORT} --strictPort`,
     url: `http://localhost:${PORT}/run`,
     reuseExistingServer: false,
     timeout: 240_000,

@@ -9,14 +9,19 @@ import { DEMO } from "@/lib/demo";
 import { validLogin } from "@/lib/published-list";
 import { sameLogin, savedLogin } from "@/lib/visitor";
 import { NO_ANSWER, postText, readYear, readmeSnippet, wrappedLink, type WrappedYear } from "@/lib/wrapped";
+import { pageHead } from "@/lib/page-heads";
 import { CLASSES } from "../../server/character";
+import { wrappedTitle } from "../../server/previews";
 import { countText, summaryLine } from "../../server/wrapped";
 import { storyAbout } from "../../server/wrapped-stories";
 
 // Someone's year of stars. The slides are the page: they stand at full height beside what the
 // year says about the person, and everything else waits below.
 
-export const Route = createFileRoute("/wrapped_/$login")({ component: YearPage });
+export const Route = createFileRoute("/wrapped_/$login")({
+  head: ({ params }) => pageHead(`/wrapped/${params.login}`, wrappedTitle(params.login)),
+  component: YearPage,
+});
 
 function YearPage() {
   const login = Route.useParams().login.trim().replace(/^@/, "");

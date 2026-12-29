@@ -40,7 +40,7 @@ afterEach(() => {
 
 async function open(address: string) {
   const router = createRouter({ routeTree, history: createMemoryHistory({ initialEntries: [address] }) });
-  await act(async () => { await router.load(); render(<RouterProvider router={router} />); });
+  await act(async () => { await router.load(); render(<RouterProvider router={router} />, { container: document }); });
 }
 const link = async (name: RegExp) => (await screen.findByRole("link", { name }, { timeout: 30_000 })).getAttribute("href");
 

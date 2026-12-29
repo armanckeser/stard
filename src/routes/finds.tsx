@@ -11,10 +11,13 @@ import { findsLink, readFinds, type Finds } from "@/lib/finds";
 import { validLogin } from "@/lib/published-list";
 import { sameLogin, savedLogin } from "@/lib/visitor";
 import { isAhead } from "../../server/finds";
+import { findsWords } from "../../server/previews";
+import { pageHead } from "@/lib/page-heads";
 
 // Early finds: the young repos someone starred before most people did, lined up on the day of the star.
 
 export const Route = createFileRoute("/finds")({
+  head: ({ match }) => pageHead("/finds", match.search.user && findsWords(match.search.user).title),
   component: FindsPage,
   validateSearch: (search: Record<string, unknown>): { user?: string } => ({
     user: typeof search.user === "string" && validLogin(search.user) ? search.user.trim() : undefined,

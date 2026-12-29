@@ -1,11 +1,67 @@
-import { createRootRoute, Outlet, useRouterState } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Outlet, Scripts, useHydrated, useRouterState } from "@tanstack/react-router";
+import type { ReactNode } from "react";
+import { Toaster } from "sonner";
 import { Panel, PhoneFoot, PhonePanel, PhoneTabs, Rail } from "@/components/navigation";
 import { whereIs } from "../lib/navigation";
+import { FRONT_TAGS } from "../lib/page-heads";
+import css from "../index.css?url";
 
-export const Route = createRootRoute({ component: RootLayout });
+const DISPLAY_FONT = "https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap";
+// Titles wait for no font: the stylesheet is read as a print one, which holds nothing back, then switched on.
+const SHOW_DISPLAY_FONT = `document.head.append(Object.assign(document.createElement("link"),{rel:"stylesheet",media:"print",href:${JSON.stringify(DISPLAY_FONT)},onload(){this.media="all"}}))`;
+
+export const Route = createRootRoute({
+  // Drawn at build time, so the first paint already has the navigation.
+  ssr: true,
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" },
+      { name: "theme-color", content: "#0a0a0a" },
+      { name: "color-scheme", content: "dark" },
+      ...FRONT_TAGS,
+    ],
+    links: [
+      { rel: "stylesheet", href: css },
+      { rel: "icon", type: "image/svg+xml", href: `${import.meta.env.BASE_URL}favicon.svg` },
+      { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
+    ],
+    scripts: [{ children: SHOW_DISPLAY_FONT }],
+  }),
+  shellComponent: Document,
+  component: RootLayout,
+});
+
+const DRAWN = import.meta.env.SSR;
+
+/**
+ * The address to draw the navigation for. One page can be served at several addresses (404.html for every
+ * List), so the first render repeats what the page was drawn at, and the real address follows at once.
+ */
+function useAddress(): string {
+  const address = useRouterState({ select: (state) => state.location.pathname });
+  const hydrated = useHydrated();
+  return DRAWN || hydrated ? address : (document.documentElement.dataset.drawnAt ?? address);
+}
+
+function Document({ children }: { children: ReactNode }) {
+  const address = useRouterState({ select: (state) => state.location.pathname });
+  return (
+    <html lang="en" className="dark" data-drawn-at={DRAWN ? address : undefined} suppressHydrationWarning>
+      <head><HeadContent /></head>
+      <body>
+        {children}
+        {/* The app is dark only (class="dark" on <html>); Sonner defaults to light. Top,
+            so it doesn't cover the bulk-action bar at the bottom on phones. */}
+        <Toaster theme="dark" position="top-center" richColors closeButton />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
 
 function RootLayout() {
-  const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const pathname = useAddress();
   const at = whereIs(pathname);
 
   // A game fills everything beside the rail, and on a phone the whole screen (docs/GAME-UI.md §1), where it has its own way out.

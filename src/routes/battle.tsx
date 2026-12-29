@@ -19,7 +19,9 @@ import { APP_MODE } from "@/lib/mode";
 import { PLAY_ORIGIN } from "@/lib/run";
 import { visitorLogin } from "@/lib/visitor";
 import type { BattleResult, Fighter, Side } from "../../server/battle";
+import { battleWords } from "../../server/previews";
 import { CLASSES, defaultCharacter, readLook, type Character } from "../../server/character";
+import { pageHead } from "@/lib/page-heads";
 
 // The Battle screen. Two usernames give an instant battle (issue #46): a fight the
 // demo's Worker decides (worker/src/battle.ts), staged in the arena one hit at a
@@ -32,6 +34,7 @@ type Team = { login: string; avatarUrl: string | null; supporter?: true; source:
 type Battle = { a: Team; b: Team; seed: string; day?: string; result: BattleResult };
 
 export const Route = createFileRoute("/battle")({
+  head: ({ match: { search } }) => pageHead("/battle", search.a && search.b && battleWords(search.a, search.b).title),
   component: BattlePage,
   // `play=1` skips the team screen: a shared link opens straight into the fight. `d` is the
   // day a shared battle was drawn for, so the link shows the fight that was shared.
