@@ -27,9 +27,9 @@ Not affiliated with or endorsed by GitHub.`;
 // Printed once on quit, after the user has had a session with the organizer.
 const STAR_ASK = `If Stard saved you some sorting, a star on GitHub helps other people find the project: ${SOURCE_URL}`;
 
-const HELP = `Usage: npx github-stars-organizer [--port <number>] [--no-open]
-       npx github-stars-organizer search <words> [--refresh] [--json] [--limit <n>]
-       npx github-stars-organizer dead [folder] [--json]
+const HELP = `Usage: npx gh-stard [--port <number>] [--no-open]
+       npx gh-stard search <words> [--refresh] [--json] [--limit <n>]
+       npx gh-stard dead [folder] [--json]
 
 Opens Stard on http://127.0.0.1:${DEFAULT_PORT} using your GitHub
 login from the gh CLI (or GITHUB_TOKEN, if set). Tags, ratings and notes are
@@ -125,7 +125,7 @@ function parseLimit(value: string | undefined): number | undefined {
 
 async function search(words: string[], options: { refresh?: boolean; json?: boolean; limit?: string }) {
   const query = words.join(" ").trim();
-  if (!query) throw new CliError("Say what to look for, e.g. `npx github-stars-organizer search pdf parser`.");
+  if (!query) throw new CliError("Say what to look for, e.g. `npx gh-stard search pdf parser`.");
   const limit = parseLimit(options.limit);
   const home = defaultHome();
   const now = new Date();

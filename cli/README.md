@@ -1,9 +1,9 @@
-# github-stars-organizer
+# Stard
 
 Find the dead repos in your GitHub stars, then tag, rate and sort the rest into Lists that sync back to GitHub.
 
 ```bash
-npx github-stars-organizer
+npx gh-stard
 ```
 
 Uses your `gh` login (or `GITHUB_TOKEN`) and opens http://127.0.0.1:5185. Ctrl-C to quit.
@@ -14,12 +14,12 @@ Uses your `gh` login (or `GITHUB_TOKEN`) and opens http://127.0.0.1:5185. Ctrl-C
 ## Check a project for dead packages
 
 ```bash
-npx github-stars-organizer dead
+npx gh-stard dead
 ```
 
 Run this in a folder with a `package.json` or `.mcp.json`. It lists the npm packages whose repo is archived or that are deprecated, with a hand-picked replacement where there is one. It changes nothing and needs no login. Or paste this to Claude Code, Cursor or Codex:
 
-> Run npx github-stars-organizer dead and tell me which packages are dead and what to use instead.
+> Run npx gh-stard dead and tell me which packages are dead and what to use instead.
 
 Source and demo: https://github.com/armanckeser/stard
 

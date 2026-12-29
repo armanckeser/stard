@@ -35,7 +35,7 @@ show a plan and wait for the user's OK before any write.
 ## Find the dead packages in a project
 
 ```bash
-npx github-stars-organizer dead [folder] [--json]
+npx gh-stard dead [folder] [--json]
 ```
 
 Lists the npm packages in the project's `package.json` and `.mcp.json` whose repo is
