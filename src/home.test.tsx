@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { RouterProvider, createMemoryHistory, createRouter } from "@tanstack/react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { routeTree } from "./routeTree.gen";
@@ -49,8 +49,9 @@ it("tells the visitor one fact from each part of Stard, each leading there", asy
   await open("/hub");
   expect(await link(/^2 of them died\./)).toBe("/dead?user=jeff");
   expect(await link(/^You starred paintball at 83 ?\. It has 7,272/)).toBe("/finds?user=jeff");
-  expect(await link(/^2026 made you an Archivist/)).toBe("https://stard.armanckeser.com/wrapped/jeff");
-  expect(await link(/^Play a run/)).toBe("/run?me=jeff");
+  expect(await link(/^2026 made you an Archivist/)).toBe("/wrapped/jeff");
+  // The rail has a Play link too, which leads to the Play page.
+  expect(within(screen.getByRole("main")).getByRole("link", { name: "Play" }).getAttribute("href")).toBe("/run?me=jeff");
   expect(screen.getByText("3 stars, and they have been busy.")).toBeTruthy();
 }, 60_000);
 
@@ -59,7 +60,7 @@ it("still leads everywhere when a read fails", async () => {
   await open("/hub?user=britta");
   expect(await link(/^Which of these stars are dead\?/)).toBe("/dead?user=britta");
   expect(await link(/^What was starred before everyone else\?/)).toBe("/finds?user=britta");
-  expect(await link(/^A year of stars, on one card\./)).toBe("https://stard.armanckeser.com/wrapped/britta");
+  expect(await link(/^A year of stars, on one card\./)).toBe("/wrapped/britta");
 }, 60_000);
 
 it("keeps the visitor's name when they look up someone from another person's page", async () => {

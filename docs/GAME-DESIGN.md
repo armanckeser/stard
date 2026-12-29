@@ -411,3 +411,8 @@ The owner played a whole run on 2026-11-12: "it was actually fun".
 | "Some of the information in the charts is interesting, removing them all is not the best idea; make them better, present them better, tell better stories." | built: every star as one dot (by language, still alive, by List), what each year was about, big repos against how long they have been quiet, and the oldest stars still going. The health scores are a ranked line of bars, in your own copy only |
 | The character creator belongs to Play, and the README uses it. There are two today, and they save apart. | open |
 | Home as a grid of cards looks barren, and so would early finds in cards. | built: Home is the board, with the character, their strongest repos and one fact from each part of Stard |
+| "Play a run button changes the layout." The rail stays while you play. | built |
+| "I hate Play a run. Whatever autobattlers use for their play CTA." The button says **Play**, as in TFT, Super Auto Pets, Battlegrounds and Underlords. None of them says "run". | built |
+| "The README header seems to be broken (stickiness wise)." The page showed through above it. | built |
+| "Pressing the buttons refreshes the whole page. Unify everything." | open |
+| "The wrapped page goes to a completely different thing instead of staying in Stard. Everything should be unified experience wise." | built: `/wrapped` and `/wrapped/<username>` are pages of the app, under Insights, at the same addresses |

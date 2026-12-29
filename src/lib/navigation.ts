@@ -1,8 +1,8 @@
 import { WRAPPED_YEAR } from "../../server/wrapped.ts";
 
 // Every page someone can go to, grouped by what they came to do. The app's navigation
-// (src/components/navigation.tsx), the content pages' (site/src/layouts/BaseLayout.astro) and the
-// Wrapped page's (worker/src/wrapped.ts) are all drawn from this list, so a page added here shows in each.
+// (src/components/navigation.tsx) and the content pages' (site/src/layouts/BaseLayout.astro) are both
+// drawn from this list, so a page added here shows in each.
 
 type Build = "server" | "demo" | "local";
 export type Page = {
@@ -32,17 +32,16 @@ export const JOBS = [
     label: "Insights",
     pages: [
       { label: "Early finds", path: "/finds" },
-      { label: `${WRAPPED_YEAR} Wrapped`, path: "/wrapped", onSite: true },
+      { label: `${WRAPPED_YEAR} Wrapped`, path: "/wrapped" },
       { label: "Your taste", path: "/explore" },
     ],
   },
   {
     id: "play",
     label: "Play",
-    // Play opens on a page of its own: a run takes the whole screen, navigation included.
     pages: [
-      { label: "Your team", path: "/play" },
-      { label: "Play a run", path: "/run", also: ["/team"] },
+      { label: "Play", path: "/play" },
+      { label: "Match", path: "/run", also: ["/team"] },
       { label: "Battle a friend", path: "/battle", also: ["/game"] },
     ],
   },

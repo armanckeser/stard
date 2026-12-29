@@ -41,6 +41,9 @@ const CARD: Colors = { bg: "#8fd0ff", ink: "#06131f" };
 /** `stories` is absent on a year read before stories were told. */
 export type Deck = { login: string; avatar: string | null; stats: WrappedStats; deck: DeckData; lists: number; ownerAvatars: (string | null)[]; stories?: Story[] };
 
+/** What GET /api/wrapped/stats answers: the numbers, the slides there are to show, and the stories, told to the person ("you"). */
+export type WrappedYear = { login: string; stats: WrappedStats; slides: SlideId[]; stories: string[] };
+
 const typeOf = (stats: WrappedStats): TypeId => stats.starType?.klass ?? "rookie";
 const typeName = (stats: WrappedStats) => CLASSES[typeOf(stats)].label.toUpperCase();
 

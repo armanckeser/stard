@@ -6,13 +6,13 @@ import { buttonVariants } from "@/components/ui/button";
 import { UsernameForm } from "@/components/username-form";
 import { readDeadStars, type DeadStars } from "@/lib/dead-stars";
 import { readFinds, type Finds } from "@/lib/finds";
-import { CARD_ORIGIN, validLogin } from "@/lib/published-list";
+import { validLogin } from "@/lib/published-list";
 import { fetchPlayer, type Player } from "@/lib/run";
 import { useIsDesktop } from "@/hooks/use-media-query";
 import { useRead, type Read } from "@/lib/use-read";
 import { sameLogin, savedLogin } from "@/lib/visitor";
+import { readYear, type WrappedYear } from "@/lib/wrapped";
 import { CLASSES } from "../../server/character";
-import type { WrappedStats } from "../../server/wrapped";
 
 // The front page: type a GitHub username and meet that person's stars. Their character and
 // strongest repos stand on the board, and beside them is one fact from each part of Stard, which
@@ -47,17 +47,11 @@ function HubPage() {
   );
 }
 
-async function readYear(login: string): Promise<WrappedStats> {
-  const response = await fetch(`${CARD_ORIGIN}/api/wrapped/stats?user=${encodeURIComponent(login)}`);
-  if (!response.ok) throw new Error(String(response.status));
-  return ((await response.json()) as { stats: WrappedStats }).stats;
-}
-
 function Hub({ login, onPick }: { login: string; onPick: (login: string) => void }) {
   const player = useRead<Player>(() => fetchPlayer(login));
   const dead = useRead<DeadStars>(() => readDeadStars(login));
   const early = useRead<Finds>(() => readFinds(login));
-  const year = useRead<WrappedStats>(() => readYear(login));
+  const year = useRead<WrappedYear>(() => readYear(login));
   const wide = useIsDesktop();
   const mine = sameLogin(savedLogin(), login);
 
@@ -76,11 +70,11 @@ function Hub({ login, onPick }: { login: string; onPick: (login: string) => void
         <Fact wait={early.state === "reading"} link={(className, words) => <Link to="/finds" search={{ user: login }} className={className}>{words}</Link>} leads={`What else ${mine ? "you" : "they"} found early`}>
           <EarlyFact early={early} who={mine ? "You" : "They"} />
         </Fact>
-        <Fact wait={year.state === "reading"} link={(className, words) => <a href={`${CARD_ORIGIN}/wrapped/${login}`} className={className}>{words}</a>} leads={`${mine ? "Your" : "Their"} year in stars`}>
+        <Fact wait={year.state === "reading"} link={(className, words) => <Link to="/wrapped/$login" params={{ login }} className={className}>{words}</Link>} leads={`${mine ? "Your" : "Their"} year in stars`}>
           <YearFact year={year} who={mine ? "you" : "them"} />
         </Fact>
         <div className="flex flex-wrap gap-3 pt-2">
-          <Link to="/run" search={{ me: login }} className={`${buttonVariants()} h-13 px-7 text-base`}>Play a run</Link>
+          <Link to="/run" search={{ me: login }} className={`${buttonVariants()} h-13 px-9 text-base`}>Play</Link>
           <Link to="/compose" search={{ user: login }} className={`${buttonVariants({ variant: "outline" })} h-13 bg-[#080b0f]/80! px-6 text-base`}>Make README cards</Link>
         </div>
         <div className="max-w-sm pt-2"><UsernameForm action="Look up" other={savedLogin() !== undefined} onPick={onPick} /></div>
@@ -118,9 +112,9 @@ function EarlyFact({ early, who }: { early: Read<Finds>; who: string }) {
   return <>{who} starred {best.fullName.split("/")[1]} at <span className="text-(--you)">{NUMBER.format(best.then)}</span>. It has <span className="text-primary">{NUMBER.format(best.now)}</span>.</>;
 }
 
-function YearFact({ year, who }: { year: Read<WrappedStats>; who: string }) {
-  const type = year.state === "ok" ? year.value.starType : null;
+function YearFact({ year, who }: { year: Read<WrappedYear>; who: string }) {
+  const type = year.state === "ok" ? year.value.stats.starType : null;
   if (year.state !== "ok" || !type) return <>A year of stars, on one card.</>;
   const { label, color } = CLASSES[type.klass];
-  return <>{year.value.year} made {who} {/^[AEIOU]/.test(label) ? "an" : "a"} <span style={{ color }}>{label}</span>.</>;
+  return <>{year.value.stats.year} made {who} {/^[AEIOU]/.test(label) ? "an" : "a"} <span style={{ color }}>{label}</span>.</>;
 }

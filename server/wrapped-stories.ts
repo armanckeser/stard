@@ -161,3 +161,11 @@ export function starStories(input: StoryInput): Story[] {
   }
   return out;
 }
+
+/**
+ * A story told about someone, by name, to a reader who isn't them: "106 people starred a/b after troy."
+ * Every story is in the past tense, so no verb changes. "you" counts only as a whole word between
+ * spaces, since a repo can be called you-dont-need/You-Dont-Need-JavaScript.
+ */
+export const storyAbout = (text: string, login: string): string =>
+  text.replace(/(^|\s)you(r?)(?=[\s.,]|$)/gi, (_, before: string, own: string) => `${before}${login}${own && "'s"}`);

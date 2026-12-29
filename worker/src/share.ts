@@ -153,13 +153,8 @@ export async function runPictureResponse(params: URLSearchParams, token: string)
 
 type Preview = { address: string; title: string; says: string; picture: string; alt: string };
 
-/** The app's own page with the link-preview tags of `preview` in place of its own. */
-async function pageWithPreview(request: Request, preview: Preview): Promise<Response> {
-  const page = await fetch(request);
-  if (!(page.headers.get("Content-Type") ?? "").includes("text/html")) return page;
-  const headers = new Headers(page.headers);
-  const { address, title, says, picture, alt } = preview;
-  const tags = [
+const previewTags = ({ address, title, says, picture, alt }: Preview): string =>
+  [
     ["property", "og:type", "website"],
     ["property", "og:url", address],
     ["property", "og:title", title],
@@ -174,13 +169,43 @@ async function pageWithPreview(request: Request, preview: Preview): Promise<Resp
     ["name", "twitter:image", picture],
   ].map(([kind, key, value]) => `<meta ${kind}="${key}" content="${attribute(value)}" />`).join("");
 
+const isHtml = (page: Response) => (page.headers.get("Content-Type") ?? "").includes("text/html");
+
+/** `page` with the tags of `preview` in place of its own, and `head` added after them. */
+const rewriter = (preview: Preview, head = "") =>
+  new HTMLRewriter()
+    .on('meta[property^="og:"], meta[name^="twitter:"]', { element: (element) => void element.remove() })
+    .on("title", { element: (element) => void element.setInnerContent(preview.title) })
+    .on("head", { element: (element) => void element.append(previewTags(preview) + head, { html: true }) });
+
+/** The app's own page with the link-preview tags of `preview` in place of its own. */
+async function pageWithPreview(request: Request, preview: Preview): Promise<Response> {
+  const page = await fetch(request);
+  if (!isHtml(page)) return page;
+  const headers = new Headers(page.headers);
   // The static host answers a deep link with its fallback page and a 404; the page is the app, so it is a 200.
   headers.set("Cache-Control", "public, max-age=300");
-  return new HTMLRewriter()
-    .on('meta[property^="og:"], meta[name^="twitter:"]', { element: (element) => void element.remove() })
-    .on("title", { element: (element) => void element.setInnerContent(title) })
-    .on("head", { element: (element) => void element.append(tags, { html: true }) })
-    .transform(new Response(page.body, { status: 200, headers }));
+  return rewriter(preview).transform(new Response(page.body, { status: 200, headers }));
+}
+
+/** `address` is the page's canonical link too. `main` is the HTML read without JavaScript, which the app replaces. */
+export type OwnPage = Preview & { main: string; status: number };
+
+/** The app's page as a page of its own for search engines: `own`'s address, description and text, not only its preview. */
+export async function appPageAs(own: OwnPage, shell: URL): Promise<Response> {
+  // A fresh read, without the visitor's If-None-Match: a 304 from the static host would say nothing about this text.
+  const page = await fetch(shell);
+  if (!isHtml(page)) return page;
+  const head = `<link rel="canonical" href="${attribute(own.address)}" /><meta name="description" content="${attribute(own.says)}" />`;
+  return rewriter(own, head)
+    .on('link[rel="canonical"], meta[name="description"]', { element: (element) => void element.remove() })
+    .on("#root > main", { element: (element) => void element.setInnerContent(own.main, { html: true }) })
+    .transform(
+      new Response(page.body, {
+        status: own.status,
+        headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": own.status >= 500 ? "no-store" : "public, max-age=300", "X-Content-Type-Options": "nosniff" },
+      }),
+    );
 }
 
 /** The app's page for /run, with the tags of a run with the player in its address. */

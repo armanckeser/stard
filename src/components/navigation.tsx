@@ -10,7 +10,6 @@ import { DEMO } from "@/lib/demo";
 import { APP_MODE } from "@/lib/mode";
 import { jobsFor, type Job, type Page } from "@/lib/navigation";
 import { CARD_ORIGIN, REPO_URL } from "@/lib/published-list";
-import { savedLogin } from "@/lib/visitor";
 
 // The navigation, laid out as Slack's: a rail of the things people come to do, then a panel
 // of what is inside the current one. On a phone the rail runs along the bottom and the panel
@@ -31,9 +30,7 @@ const RAIL_ITEM =
 function PageLink({ page, active, className, children }: { page: Page; active: boolean; className: string; children: ReactNode }) {
   const shared = { className: `${className} ${active ? "active" : ""}`, "aria-current": active ? ("page" as const) : undefined };
   if (!page.onSite) return <Link to={page.path} activeProps={{}} {...shared}>{children}</Link>;
-  // Wrapped is about one person: the visitor, once they have typed a name.
-  const login = page.path === "/wrapped" ? savedLogin() : undefined;
-  return <a href={`${CARD_ORIGIN}${page.path}${login ? `/${login}` : ""}`} {...(DEMO ? {} : { target: "_blank", rel: "noopener" })} {...shared}>{children}</a>;
+  return <a href={`${CARD_ORIGIN}${page.path}`} {...(DEMO ? {} : { target: "_blank", rel: "noopener" })} {...shared}>{children}</a>;
 }
 
 function JobLink({ job, active, className }: { job: Job; active: boolean; className: string }) {
@@ -50,10 +47,10 @@ function StarStard({ className }: { className: string }) {
 
 export type Place = { job: Job; page: Page } | undefined;
 
-export function Rail({ at }: { at: Place }) {
+export function Rail({ at, className = "" }: { at: Place; className?: string }) {
   const [last, ...rest] = [...JOBS].reverse();
   return (
-    <nav aria-label="Stard" className="hidden w-19 shrink-0 flex-col items-center gap-1 overflow-y-auto bg-sidebar px-1.5 py-3 md:flex">
+    <nav aria-label="Stard" className={`hidden w-19 shrink-0 flex-col items-center gap-1 overflow-y-auto bg-sidebar px-1.5 py-3 md:flex ${className}`}>
       {rest.reverse().map((job) => <JobLink key={job.id} job={job} active={at?.job.id === job.id} className={RAIL_ITEM} />)}
       <div className="flex-1" />
       <JobLink job={last} active={at?.job.id === last.id} className={RAIL_ITEM} />
@@ -67,7 +64,8 @@ export function Rail({ at }: { at: Place }) {
 }
 
 const pagesOf = (at: Place) => (at && JOBS.find((job) => job.id === at.job.id)?.pages) || [];
-const hasPanel = (at: Place) => at?.job.id === "stars" || pagesOf(at).length > 1;
+// Play has none: its games start from one screen, and a second column would come and go around them.
+const hasPanel = (at: Place) => at?.job.id === "stars" || (at?.job.id !== "play" && pagesOf(at).length > 1);
 // "/list/…" belongs to All stars, but there the List's own row is the one you are on.
 const isOn = (page: Page, at: Place, pathname: string) => page.path === at?.page.path && !pathname.startsWith("/list/");
 

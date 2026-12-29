@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WrappedRouteImport } from './routes/wrapped'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as RunRouteImport } from './routes/run'
 import { Route as PlayRouteImport } from './routes/play'
@@ -22,8 +23,14 @@ import { Route as ComposeRouteImport } from './routes/compose'
 import { Route as BattleRouteImport } from './routes/battle'
 import { Route as BackupsRouteImport } from './routes/backups'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WrappedLoginRouteImport } from './routes/wrapped_.$login'
 import { Route as ListListIdRouteImport } from './routes/list.$listId'
 
+const WrappedRoute = WrappedRouteImport.update({
+  id: '/wrapped',
+  path: '/wrapped',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TeamRoute = TeamRouteImport.update({
   id: '/team',
   path: '/team',
@@ -89,6 +96,11 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WrappedLoginRoute = WrappedLoginRouteImport.update({
+  id: '/wrapped_/$login',
+  path: '/wrapped/$login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ListListIdRoute = ListListIdRouteImport.update({
   id: '/list/$listId',
   path: '/list/$listId',
@@ -109,7 +121,9 @@ export interface FileRoutesByFullPath {
   '/play': typeof PlayRoute
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
+  '/wrapped': typeof WrappedRoute
   '/list/$listId': typeof ListListIdRoute
+  '/wrapped/$login': typeof WrappedLoginRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -125,7 +139,9 @@ export interface FileRoutesByTo {
   '/play': typeof PlayRoute
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
+  '/wrapped': typeof WrappedRoute
   '/list/$listId': typeof ListListIdRoute
+  '/wrapped/$login': typeof WrappedLoginRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -142,7 +158,9 @@ export interface FileRoutesById {
   '/play': typeof PlayRoute
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
+  '/wrapped': typeof WrappedRoute
   '/list/$listId': typeof ListListIdRoute
+  '/wrapped_/$login': typeof WrappedLoginRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,7 +178,9 @@ export interface FileRouteTypes {
     | '/play'
     | '/run'
     | '/team'
+    | '/wrapped'
     | '/list/$listId'
+    | '/wrapped/$login'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -176,7 +196,9 @@ export interface FileRouteTypes {
     | '/play'
     | '/run'
     | '/team'
+    | '/wrapped'
     | '/list/$listId'
+    | '/wrapped/$login'
   id:
     | '__root__'
     | '/'
@@ -192,7 +214,9 @@ export interface FileRouteTypes {
     | '/play'
     | '/run'
     | '/team'
+    | '/wrapped'
     | '/list/$listId'
+    | '/wrapped_/$login'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -209,11 +233,20 @@ export interface RootRouteChildren {
   PlayRoute: typeof PlayRoute
   RunRoute: typeof RunRoute
   TeamRoute: typeof TeamRoute
+  WrappedRoute: typeof WrappedRoute
   ListListIdRoute: typeof ListListIdRoute
+  WrappedLoginRoute: typeof WrappedLoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/wrapped': {
+      id: '/wrapped'
+      path: '/wrapped'
+      fullPath: '/wrapped'
+      preLoaderRoute: typeof WrappedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/team': {
       id: '/team'
       path: '/team'
@@ -305,6 +338,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wrapped_/$login': {
+      id: '/wrapped_/$login'
+      path: '/wrapped/$login'
+      fullPath: '/wrapped/$login'
+      preLoaderRoute: typeof WrappedLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/list/$listId': {
       id: '/list/$listId'
       path: '/list/$listId'
@@ -329,7 +369,9 @@ const rootRouteChildren: RootRouteChildren = {
   PlayRoute: PlayRoute,
   RunRoute: RunRoute,
   TeamRoute: TeamRoute,
+  WrappedRoute: WrappedRoute,
   ListListIdRoute: ListListIdRoute,
+  WrappedLoginRoute: WrappedLoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
