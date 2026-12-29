@@ -54,6 +54,16 @@ it("tells the visitor their own finds after they type their name, and says when 
   expect(screen.getByText(/19 more are still being read: look again tomorrow\./)).toBeTruthy();
 }, 60_000);
 
+it("keeps the visitor's own name when they look up someone else", async () => {
+  localStorage.setItem("stard.hub.login", "abed");
+  await open("/early");
+  await heading("You were early to 2 of 3 repos");
+  fireEvent.change(screen.getByLabelText("GitHub username"), { target: { value: "troy" } });
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Show me" })); });
+  await heading("No GitHub user called troy.");
+  expect(localStorage.getItem("stard.hub.login")).toBe("abed");
+}, 60_000);
+
 it.each([
   [404, "No GitHub user called abed."],
   [403, "This account asked Stard not to read its stars."],

@@ -7,11 +7,11 @@ import { saveLogin } from "@/lib/visitor";
 const EXAMPLES = ["sindresorhus", "antfu", "gaearon"];
 
 /**
- * Asks for the username a page is about. Only a name typed here is remembered as the visitor's
- * own: a shared link or an example is someone else's.
+ * Asks for the username a page is about. A name typed as "Your GitHub username" is remembered as the
+ * visitor's own; an example, or a name looked up with `other`, is someone else's.
  */
-export function UsernameForm({ value = "", action, examples, onPick }: { value?: string; action: ReactNode; examples?: boolean; onPick: (login: string) => void }) {
-  const [typed, setTyped] = useState(value);
+export function UsernameForm({ action, examples, other = false, onPick }: { action: ReactNode; examples?: boolean; other?: boolean; onPick: (login: string) => void }) {
+  const [typed, setTyped] = useState("");
   const name = typed.trim().replace(/^@/, "");
   return (
     <div className="space-y-4">
@@ -20,11 +20,11 @@ export function UsernameForm({ value = "", action, examples, onPick }: { value?:
         onSubmit={(event) => {
           event.preventDefault();
           if (!validLogin(name)) return;
-          saveLogin(name);
+          if (!other) saveLogin(name);
           onPick(name);
         }}
       >
-        <Input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Your GitHub username" aria-label="GitHub username" autoCapitalize="off" autoComplete="off" spellCheck={false} className="h-12 text-base" />
+        <Input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder={other ? "Any GitHub username" : "Your GitHub username"} aria-label="GitHub username" autoCapitalize="off" autoComplete="off" spellCheck={false} className="h-12 text-base" />
         <Button type="submit" className="h-12 px-5" disabled={!validLogin(name)}>{action}</Button>
       </form>
       {examples && (
