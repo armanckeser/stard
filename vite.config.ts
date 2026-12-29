@@ -30,7 +30,7 @@ export default defineConfig({
     tanstackStart({
       pages: PUBLIC_SITE ? screensIn(readdirSync("src/routes")).map((path) => ({ path })) : [],
       // The page for an address with no file of its own: a List's (/list/<id>), and any wrong one.
-      spa: { enabled: true, maskPath: "/list/any", prerender: { outputPath: PUBLIC_SITE ? "/404" : "/index" } },
+      spa: { enabled: true, maskPath: "/no-such-page", prerender: { outputPath: PUBLIC_SITE ? "/404" : "/index" } },
       prerender: { autoStaticPathsDiscovery: false, autoSubfolderIndex: false, crawlLinks: false },
     }),
     react(),
