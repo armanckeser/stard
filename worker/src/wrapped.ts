@@ -2,10 +2,10 @@ import { WRAPPED_FONTS, escapeXml, wrappedNoteCard } from "../../server/cards.ts
 import { SITE_ORIGIN } from "../../server/site.ts";
 import { WRAPPED_YEAR, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge, type WrappedStats } from "../../server/wrapped.ts";
 import { deckData, historyTargets, inYear, notOwn, positionsOf } from "../../server/wrapped-deck.ts";
-import { earlyFinds, unreadFinds, type Find } from "../../server/early-finds.ts";
+import { findsIn, unreadFinds, type Find } from "../../server/finds.ts";
 import { starStories, type OwnRepo } from "../../server/wrapped-stories.ts";
 import { jobsFor } from "../../src/lib/navigation.ts";
-import { earlySvg, posterSvg, slideSvg, slidesOf, type Deck, type SlideId } from "../../server/wrapped-slides.ts";
+import { findsSvg, posterSvg, slideSvg, slidesOf, type Deck, type SlideId } from "../../server/wrapped-slides.ts";
 import { gql } from "./battle.ts";
 import { LOGIN, avatarData, svg } from "./cards.ts";
 import { DAY, HOUR, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
@@ -29,7 +29,7 @@ export const WRAPPED_PAGE_PATH = /^\/wrapped(?:\/([^/]*))?\/?$/;
 export const WRAPPED_CARD_PATH = /^\/api\/card\/wrapped\.(svg|png)$/;
 export const WRAPPED_STATS_PATH = /^\/api\/wrapped\/stats$/;
 export const WRAPPED_FINDS_PATH = /^\/api\/wrapped\/finds$/;
-export const WRAPPED_SLIDE_PATH = /^\/api\/card\/wrapped\/(type|taste|called|card|poster|early)\.png$/;
+export const WRAPPED_SLIDE_PATH = /^\/api\/card\/wrapped\/(type|taste|called|card|poster|finds)\.png$/;
 
 /** At most this many pages of 100 stars are read; a year with more is shown as "1,000+". */
 export const MAX_PAGES = 10;
@@ -122,7 +122,7 @@ async function wrappedOf(login: string, origin: string, deps: WrappedDeps): Prom
         const stats = wrappedStats(read.edges, deps.now, read.capped, WRAPPED_YEAR, read.login);
         const positions = positionsOf(notOwn(inYear(read.edges, WRAPPED_YEAR), read.login), histories);
         const stories = starStories({ edges: read.edges, login: read.login, positions, own: read.own, stats, now: deps.now });
-        const body: Read = { login: read.login, avatar, stats, deck, lists: read.lists, ownerAvatars, stories, finds: earlyFinds(positions, deps.now), unread: unreadFinds(read.edges, read.login, histories) };
+        const body: Read = { login: read.login, avatar, stats, deck, lists: read.lists, ownerAvatars, stories, finds: findsIn(positions, deps.now), unread: unreadFinds(read.edges, read.login, histories) };
         return Response.json(body);
       } catch (error) {
         console.error(error);
@@ -169,7 +169,7 @@ async function yearAsJson(url: URL, deps: WrappedDeps, pick: (year: Read) => unk
   return Response.json({ error: year.kind }, { status, headers: { ...open, "Cache-Control": "no-store" } });
 }
 
-/** Someone's early finds, for the Early finds page and Home. */
+/** Someone's finds, for their page (src/routes/finds.tsx) and Home. */
 export async function wrappedFindsResponse(url: URL, deps: WrappedDeps): Promise<Response> {
   return yearAsJson(url, deps, (year) => ({ login: year.login, year: year.stats.year, finds: year.finds, unread: year.unread }));
 }
@@ -308,7 +308,7 @@ export async function wrappedSlideResponse(slide: string, url: URL, deps: Wrappe
     async () => {
       const year = await wrappedOf(login, url.origin, deps);
       if (year.kind !== "ok") return new Response("No such slide.", { status: year.kind === "missing" ? 404 : 503, headers: { "Cache-Control": "no-store" } });
-      if (slide === "early") return image(await png(earlySvg(year.login, year.finds) ?? posterSvg(year)), 200, 3600);
+      if (slide === "finds") return image(await png(findsSvg(year.login, year.finds) ?? posterSvg(year)), 200, 3600);
       if (slide === "poster") return image(await png(posterSvg(year)), 200, 3600);
       if (!slidesOf(year).includes(slide as SlideId)) return new Response("No such slide.", { status: 404 });
       return image(await png(slideSvg(slide as SlideId, year)), 200, 3600);

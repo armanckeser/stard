@@ -10,7 +10,7 @@ import { askGitHub } from "./github-budget.ts";
 import { OPPONENTS_PATH, OptedOut, blockListOf, checkPoolRead, checkTeamRead, opponentsBody, readOptOuts, withBlockList, type OptOuts } from "./no-play.ts";
 import { cachedPool, poolReply, withReceipt, type PoolDeps } from "./pool.ts";
 import { RUN_PATH, runResponse, type RunDeps } from "./run.ts";
-import { EARLY_SHARE_PATH, RUN_PICTURE_PATH, RUN_SHARE_PATH, SHARE_PATH, VERSUS_PATH, earlySharePage, runPictureResponse, runSharePage, sharePage, versusResponse } from "./share.ts";
+import { FINDS_SHARE_PATH, RUN_PICTURE_PATH, RUN_SHARE_PATH, SHARE_PATH, VERSUS_PATH, findsSharePage, runPictureResponse, runSharePage, sharePage, versusResponse } from "./share.ts";
 import { TEAM_PAGE_PATH, TEAM_PATH, teamPage, teamResponse } from "./team.ts";
 import { TEAM_PICTURE_PATH, teamPictureResponse } from "./team-picture.ts";
 import { d1FactsStore } from "./repo-facts.ts";
@@ -131,7 +131,7 @@ export default {
     // The app's own page: anything but a plain read goes straight to the site.
     if (SHARE_PATH.test(url.pathname)) return request.method === "GET" ? sharePage(request, url) : fetch(request);
     if (RUN_SHARE_PATH.test(url.pathname)) return request.method === "GET" ? runSharePage(request, url) : fetch(request);
-    if (EARLY_SHARE_PATH.test(url.pathname)) return request.method === "GET" ? earlySharePage(request, url) : fetch(request);
+    if (FINDS_SHARE_PATH.test(url.pathname)) return request.method === "GET" ? findsSharePage(request, url) : fetch(request);
     if (TEAM_PAGE_PATH.test(url.pathname)) return request.method === "GET" ? teamPage(request, url, env.BATTLE_KEY, optOuts, count, links) : fetch(request);
     if (url.pathname.startsWith("/repo") && request.method === "GET") {
       const facts = env.DB ? d1FactsStore(env.DB) : undefined;

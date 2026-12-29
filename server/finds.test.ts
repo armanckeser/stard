@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { drawCurves, earlyFinds, isEarly, share, unreadFinds } from "./early-finds.ts";
+import { drawCurves, findsIn, isAhead, share, unreadFinds } from "./finds.ts";
 import type { Position } from "./wrapped-deck.ts";
 
 const DAY = 86_400_000;
@@ -12,7 +12,7 @@ function position(change: Partial<Position> & { name?: string; ageInDays?: numbe
   const node = { nameWithOwner: name, stargazerCount: 0, createdAt: new Date(STARRED - ageInDays * DAY).toISOString(), pushedAt: null, isArchived: false, primaryLanguage: null };
   return { edge: { starredAt: new Date(STARRED).toISOString(), node }, at: STARRED, then: 1100, before: 1000, now: 4100, launch: false, base: 0, days: Array.from({ length }, (_, i): [number, number] => [STAR_DAY + (from + i) * DAY, perDay]), ...rest };
 }
-const names = (positions: Position[]) => earlyFinds(positions, STAR_DAY + 400 * DAY).map((find) => find.fullName);
+const names = (positions: Position[]) => findsIn(positions, STAR_DAY + 400 * DAY).map((find) => find.fullName);
 
 describe("early finds", () => {
   it("puts the repo someone was earliest to first", () => {
@@ -32,19 +32,19 @@ describe("early finds", () => {
   });
 
   it("counts the curve's days from the star, on top of the stars it had before", () => {
-    const [find] = earlyFinds([position({ base: 500, from: -1, length: 3, perDay: 10 })], STAR_DAY + 400 * DAY);
+    const [find] = findsIn([position({ base: 500, from: -1, length: 3, perDay: 10 })], STAR_DAY + 400 * DAY);
     expect(find.points).toEqual([[-1, 510], [0, 520], [1, 530]]);
   });
 
   it("drops the days before the last 60, days still to come, and days with no stars", () => {
-    const [find] = earlyFinds([position({ from: -90, length: 200, perDay: 1 })], STAR_DAY + 5 * DAY);
+    const [find] = findsIn([position({ from: -90, length: 200, perDay: 1 })], STAR_DAY + 5 * DAY);
     expect(find.points[0]).toEqual([-60, 31]);
     expect(find.points.at(-1)).toEqual([5, 96]);
-    expect(earlyFinds([position({ perDay: 0 })], STAR_DAY)[0].points).toEqual([]);
+    expect(findsIn([position({ perDay: 0 })], STAR_DAY)[0].points).toEqual([]);
   });
 
   it("thins a long curve but keeps its ends and the day of the star", () => {
-    const [find] = earlyFinds([position({ from: -60, length: 300 })], STAR_DAY + 400 * DAY);
+    const [find] = findsIn([position({ from: -60, length: 300 })], STAR_DAY + 400 * DAY);
     expect(find.points.length).toBeLessThanOrEqual(49);
     expect([find.points[0][0], find.points.at(-1)?.[0]]).toEqual([-60, 239]);
     expect(find.points).toContainEqual([0, 6100]);
@@ -54,8 +54,8 @@ describe("early finds", () => {
 it("is early only ahead of more than half the crowd", () => {
   const find = { fullName: "a/b", at: 0, points: [] as [number, number][] };
   expect(share({ then: 83, now: 8300 })).toBe(0.99);
-  expect(isEarly({ ...find, then: 499, now: 1000 })).toBe(true);
-  expect(isEarly({ ...find, then: 500, now: 1000 })).toBe(false);
+  expect(isAhead({ ...find, then: 499, now: 1000 })).toBe(true);
+  expect(isAhead({ ...find, then: 500, now: 1000 })).toBe(false);
 });
 
 it("counts the young repos whose history wasn't read, and no others", () => {

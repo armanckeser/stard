@@ -31,7 +31,7 @@ export const JOBS = [
     id: "insights",
     label: "Insights",
     pages: [
-      { label: "Early finds", path: "/early" },
+      { label: "Early finds", path: "/finds" },
       { label: `${WRAPPED_YEAR} Wrapped`, path: "/wrapped", onSite: true },
       { label: "Charts", path: "/explore" },
     ],

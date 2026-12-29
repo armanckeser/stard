@@ -35,29 +35,30 @@ async function open(address: string) {
 const heading = (name: string | RegExp) => screen.findByRole("heading", { level: 1, name }, { timeout: 30_000 });
 
 it("tells someone else's finds as theirs, and offers a post that opens on them", async () => {
-  await open("/early?user=abed");
-  await heading("abed was early to 2 of 3 repos");
+  await open("/finds?user=abed");
+  await heading("abed's 2 early finds");
   const post = new URL((screen.getByRole("link", { name: "Post on X" }) as HTMLAnchorElement).href).searchParams;
-  expect(post.get("text")).toBe("abed was early to 2 of 3 young GitHub repos. paintball had 83 stars that day and has 8,300 now. How early are you?");
-  expect(post.get("url")).toBe("https://stard.armanckeser.com/early?user=abed&ref=early");
+  expect(post.get("text")).toBe("paintball had 83 stars when abed starred it. It has 8,300 now. abed's early finds:");
+  expect(post.get("url")).toBe("https://stard.armanckeser.com/finds?user=abed&ref=finds");
   expect(within(screen.getByRole("link", { name: /paintball/ })).getByText("99.0%")).toBeTruthy();
   expect(screen.queryByText(/still being read/)).toBeNull();
+  expect(screen.queryByText("You starred it")).toBeNull();
 }, 60_000);
 
 it("tells the visitor their own finds after they type their name, and says when more are to come", async () => {
   reply = () => Response.json({ login: "abed", year: 2026, finds: FINDS, unread: 19 });
-  await open("/early");
-  await heading("What did you star before everyone else?");
+  await open("/finds");
+  await heading("See your early finds");
   fireEvent.change(screen.getByLabelText("GitHub username"), { target: { value: "@abed" } });
   await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Show me" })); });
-  await heading("You were early to 2 of 3 repos");
+  await heading("Your 2 early finds");
   expect(screen.getByText(/19 more are still being read: look again tomorrow\./)).toBeTruthy();
 }, 60_000);
 
 it("keeps the visitor's own name when they look up someone else", async () => {
   localStorage.setItem("stard.hub.login", "abed");
-  await open("/early");
-  await heading("You were early to 2 of 3 repos");
+  await open("/finds");
+  await heading("Your 2 early finds");
   fireEvent.change(screen.getByLabelText("GitHub username"), { target: { value: "troy" } });
   await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Show me" })); });
   await heading("No GitHub user called troy.");
@@ -70,13 +71,13 @@ it.each([
   [502, "GitHub didn't answer. Try again in a minute."],
 ])("says what went wrong on a %i and asks for another name", async (status, message) => {
   reply = () => Response.json({ error: "x" }, { status });
-  await open("/early?user=abed");
+  await open("/finds?user=abed");
   await heading(message);
   expect(screen.getByLabelText("GitHub username")).toBeTruthy();
 }, 60_000);
 
 it("says so when no young repo took off", async () => {
   reply = () => Response.json({ login: "abed", year: 2026, finds: [], unread: 0 });
-  await open("/early?user=abed");
+  await open("/finds?user=abed");
   await heading("abed starred no young repo that took off in 2026.");
 }, 60_000);

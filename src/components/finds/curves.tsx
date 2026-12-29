@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { drawCurves, type Curve, type Find } from "../../../server/early-finds";
+import { drawCurves, type Curve, type Find } from "../../../server/finds";
 
 // Every find as one line, lined up on the day of the star. The few that grew most are named;
 // pointing at a line, or at its row below, names that one instead.
@@ -34,7 +34,7 @@ function placed(curves: Curve[]) {
   return labels;
 }
 
-export function Curves({ finds, picked, onPick }: { finds: Find[]; picked: string | null; onPick: (fullName: string | null) => void }) {
+export function Curves({ finds, mine, picked, onPick }: { finds: Find[]; mine: boolean; picked: string | null; onPick: (fullName: string | null) => void }) {
   const { ref, width } = useWidth();
   const wide = width >= 640;
   const height = wide ? 540 : 400;
@@ -62,7 +62,7 @@ export function Curves({ finds, picked, onPick }: { finds: Find[]; picked: strin
   return (
     <div ref={ref} style={{ height }}>
       {width > 0 && (
-        <svg width={width} height={height} role="img" aria-label={`${finds.length} repos, each a line that starts at 1 on the day of the star and climbs as the repo gained stars. The numbers are in the list below.`} className="early-curves block" onPointerMove={nearest} onPointerLeave={() => onPick(null)}>
+        <svg width={width} height={height} role="img" aria-label={`${finds.length} repos, each a line that starts at 1 on the day of the star and climbs as the repo gained stars. The numbers are in the list below.`} className="finds-curves block" onPointerMove={nearest} onPointerLeave={() => onPick(null)}>
           {ticks.map((tick) => (
             <g key={tick}>
               <line x1={box.left} x2={box.right} y1={y(tick)} y2={y(tick)} className="stroke-border" />
@@ -75,20 +75,20 @@ export function Curves({ finds, picked, onPick }: { finds: Find[]; picked: strin
           {curves.map(({ find, before, after }) => (
             <g key={find.fullName} fill="none" strokeLinejoin="round">
               <polyline points={before} className="stroke-muted-foreground" strokeWidth={1} opacity={0.35} />
-              <polyline points={after} pathLength={1} className="early-line stroke-primary" strokeWidth={1.25} opacity={picked ? 0.2 : 0.45} />
+              <polyline points={after} pathLength={1} className="finds-line stroke-primary" strokeWidth={1.25} opacity={picked ? 0.2 : 0.45} />
             </g>
           ))}
           {shown.map(({ find, before, after }) => (
             <g key={find.fullName} fill="none" strokeLinejoin="round">
               <polyline points={before} className="stroke-foreground/60" strokeWidth={2} />
-              <polyline points={after} pathLength={1} className={`${picked ? "" : "early-line"} stroke-primary`} strokeWidth={3.5} />
+              <polyline points={after} pathLength={1} className={`${picked ? "" : "finds-line"} stroke-primary`} strokeWidth={3.5} />
             </g>
           ))}
-          <line x1={x(0)} x2={x(0)} y1={26} y2={box.bottom} stroke="var(--early-you)" strokeWidth={2} />
-          <rect x={x(0) - 58} y={2} width={116} height={26} rx={6} fill="var(--early-you)" />
-          <text x={x(0)} y={20} textAnchor="middle" className="fill-[#171307] text-[13px] font-bold">You starred it</text>
+          <line x1={x(0)} x2={x(0)} y1={26} y2={box.bottom} stroke="var(--you)" strokeWidth={2} />
+          <rect x={x(0) - 58} y={2} width={116} height={26} rx={6} fill="var(--you)" />
+          <text x={x(0)} y={20} textAnchor="middle" className="fill-[#171307] text-[13px] font-bold">{mine ? "You starred it" : "Starred"}</text>
           {placed(shown).map(({ curve: { find, end }, y: labelY }) => (
-            <g key={find.fullName} className={picked ? undefined : "early-label"}>
+            <g key={find.fullName} className={picked ? undefined : "finds-label"}>
               <circle cx={end.x} cy={end.y} r={4.5} className="fill-primary" />
               <text x={end.x + 10} y={labelY} className="fill-foreground stroke-background text-sm font-bold [paint-order:stroke] [stroke-width:4px]">{wide ? repoOf(find) : repoOf(find).slice(0, 11)} {timesOf(find)}</text>
               <text x={end.x + 10} y={labelY + 16} className="fill-muted-foreground stroke-background text-xs [paint-order:stroke] [stroke-width:4px]">{NUMBER.format(find.then)} → {NUMBER.format(find.now)}</text>

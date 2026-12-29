@@ -1,6 +1,6 @@
-// Early finds: the young repos someone starred in the year, and how their stars grew after.
+// Finds: the young repos someone starred in the year, and how their stars grew after.
 // Pure: the positions read from GitHub's star history (server/wrapped-deck.ts) in, what the
-// Early finds page (src/routes/early.tsx) and Home draw out.
+// finds page (src/routes/finds.tsx) and Home draw out.
 
 import { CALL_MIN, inYear, notOwn, type History, type Position } from "./wrapped-deck.ts";
 import { WRAPPED_YEAR, type StarEdge } from "./wrapped.ts";
@@ -24,8 +24,8 @@ export const unreadFinds = (edges: StarEdge[], login: string, histories: Map<str
 
 /** The share of a repo's stargazers who came after someone. */
 export const share = ({ then, now }: Pick<Find, "then" | "now">) => 1 - then / now;
-/** Early is ahead of more than half of a repo's stargazers. */
-export const isEarly = (find: Find) => share(find) > 0.5;
+/** An early find: ahead of more than half of a repo's stargazers. */
+export const isAhead = (find: Find) => share(find) > 0.5;
 
 /** The curve thinned to MAX_POINTS, keeping its first and last days and the day of the star. */
 function thin(points: [number, number][]): [number, number][] {
@@ -36,11 +36,11 @@ function thin(points: [number, number][]): [number, number][] {
 }
 
 /**
- * The finds among someone's positions, the one they were earliest to first. A launch-day star is
+ * The finds among someone's positions, the one they were furthest ahead on first. A launch-day star is
  * left out, as the early call leaves it out: a repo that was private until launch has none before
  * that day, so being early there is luck.
  */
-export function earlyFinds(positions: Position[], now: number): Find[] {
+export function findsIn(positions: Position[], now: number): Find[] {
   return positions
     .filter((p) => p.now >= CALL_MIN && !p.launch && ageThen(p.edge) < YOUNG_DAYS)
     .map((p) => {

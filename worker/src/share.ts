@@ -197,17 +197,17 @@ export function runSharePage(request: Request, url: URL): Promise<Response> {
   });
 }
 
-export const EARLY_SHARE_PATH = /^\/early\/?$/;
+export const FINDS_SHARE_PATH = /^\/finds\/?$/;
 
-/** The app's page for /early, with the tags of the early finds of the user in its address. An address with no user is a plain page. */
-export function earlySharePage(request: Request, url: URL): Promise<Response> {
+/** The app's page for /finds, with the tags of the early finds of the user in its address. An address with no user is a plain page. */
+export function findsSharePage(request: Request, url: URL): Promise<Response> {
   const user = url.searchParams.get("user") ?? "";
   if (!LOGIN.test(user)) return fetch(request);
   return pageWithPreview(request, {
-    address: `${url.origin}/early?user=${encodeURIComponent(user)}`,
-    title: `The GitHub repos ${user} starred before everyone else`,
-    says: "How early were you? Type any GitHub username, no sign-in.",
-    picture: `${url.origin}/api/card/wrapped/early.png?user=${encodeURIComponent(user)}`,
+    address: `${url.origin}/finds?user=${encodeURIComponent(user)}`,
+    title: `${user}'s early finds on GitHub`,
+    says: `The repos ${user} starred before most people did, and how each grew after. See yours: any username, no sign-in.`,
+    picture: `${url.origin}/api/card/wrapped/finds.png?user=${encodeURIComponent(user)}`,
     alt: `The young repos ${user} starred, as lines that climb after the day of the star`,
   });
 }

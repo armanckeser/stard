@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { share, type Find } from "../../../server/early-finds";
+import { share, type Find } from "../../../server/finds";
 
-// One row a find: a hundred people in the order they starred the repo, and where you stood.
+// One row a find: a hundred people in the order they starred the repo, and where someone stood.
 
 const NUMBER = new Intl.NumberFormat("en-US");
 const PEOPLE = 100;
@@ -17,19 +17,19 @@ function Queue({ find }: { find: Find }) {
       {Array.from({ length: PEOPLE }, (_, i) => i + 1).filter((person) => person !== you).map((person) => (
         <circle key={person} cx={at(person)} cy={9} r={2.2} className={person < you ? "fill-muted-foreground/60" : "fill-primary"} />
       ))}
-      <circle cx={at(you)} cy={9} r={7} fill="var(--early-you)" />
+      <circle cx={at(you)} cy={9} r={7} fill="var(--you)" />
     </svg>
   );
 }
 
-export function Crowd({ finds, picked, onPick }: { finds: Find[]; picked: string | null; onPick: (fullName: string | null) => void }) {
+export function Crowd({ finds, who, picked, onPick }: { finds: Find[]; who: string; picked: string | null; onPick: (fullName: string | null) => void }) {
   const [all, setAll] = useState(false);
   return (
     <section className="space-y-4">
       <div className="space-y-1">
-        <h2 className="font-display text-2xl font-bold">Where you stood in the crowd</h2>
+        <h2 className="font-display text-2xl font-bold">Where {who} stood in the crowd</h2>
         <p className="text-muted-foreground">
-          If 100 people had starred each repo: <b className="text-(--early-you)">you</b>, and everyone who came <b className="text-primary">after you</b>.
+          If 100 people had starred each repo: <b className="text-(--you)">{who}</b>, and everyone who came <b className="text-primary">after</b>.
         </p>
       </div>
       <ol>
@@ -44,7 +44,7 @@ export function Crowd({ finds, picked, onPick }: { finds: Find[]; picked: string
                 <span className="block font-display text-xl font-bold tabular-nums">{(100 * share(find)).toFixed(1)}%</span>
                 <span className="text-xs text-muted-foreground tabular-nums">{NUMBER.format(find.then)} → {NUMBER.format(find.now)}</span>
               </span>
-              <span className="sr-only">of its stargazers came after you</span>
+              <span className="sr-only">of its stars came after</span>
             </a>
           </li>
         ))}

@@ -15,8 +15,8 @@ import { Route as PlayRouteImport } from './routes/play'
 import { Route as OrganizeRouteImport } from './routes/organize'
 import { Route as HubRouteImport } from './routes/hub'
 import { Route as GameRouteImport } from './routes/game'
+import { Route as FindsRouteImport } from './routes/finds'
 import { Route as ExploreRouteImport } from './routes/explore'
-import { Route as EarlyRouteImport } from './routes/early'
 import { Route as DeadRouteImport } from './routes/dead'
 import { Route as ComposeRouteImport } from './routes/compose'
 import { Route as BattleRouteImport } from './routes/battle'
@@ -54,14 +54,14 @@ const GameRoute = GameRouteImport.update({
   path: '/game',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FindsRoute = FindsRouteImport.update({
+  id: '/finds',
+  path: '/finds',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExploreRoute = ExploreRouteImport.update({
   id: '/explore',
   path: '/explore',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EarlyRoute = EarlyRouteImport.update({
-  id: '/early',
-  path: '/early',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DeadRoute = DeadRouteImport.update({
@@ -101,8 +101,8 @@ export interface FileRoutesByFullPath {
   '/battle': typeof BattleRoute
   '/compose': typeof ComposeRoute
   '/dead': typeof DeadRoute
-  '/early': typeof EarlyRoute
   '/explore': typeof ExploreRoute
+  '/finds': typeof FindsRoute
   '/game': typeof GameRoute
   '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
@@ -117,8 +117,8 @@ export interface FileRoutesByTo {
   '/battle': typeof BattleRoute
   '/compose': typeof ComposeRoute
   '/dead': typeof DeadRoute
-  '/early': typeof EarlyRoute
   '/explore': typeof ExploreRoute
+  '/finds': typeof FindsRoute
   '/game': typeof GameRoute
   '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
@@ -134,8 +134,8 @@ export interface FileRoutesById {
   '/battle': typeof BattleRoute
   '/compose': typeof ComposeRoute
   '/dead': typeof DeadRoute
-  '/early': typeof EarlyRoute
   '/explore': typeof ExploreRoute
+  '/finds': typeof FindsRoute
   '/game': typeof GameRoute
   '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
@@ -152,8 +152,8 @@ export interface FileRouteTypes {
     | '/battle'
     | '/compose'
     | '/dead'
-    | '/early'
     | '/explore'
+    | '/finds'
     | '/game'
     | '/hub'
     | '/organize'
@@ -168,8 +168,8 @@ export interface FileRouteTypes {
     | '/battle'
     | '/compose'
     | '/dead'
-    | '/early'
     | '/explore'
+    | '/finds'
     | '/game'
     | '/hub'
     | '/organize'
@@ -184,8 +184,8 @@ export interface FileRouteTypes {
     | '/battle'
     | '/compose'
     | '/dead'
-    | '/early'
     | '/explore'
+    | '/finds'
     | '/game'
     | '/hub'
     | '/organize'
@@ -201,8 +201,8 @@ export interface RootRouteChildren {
   BattleRoute: typeof BattleRoute
   ComposeRoute: typeof ComposeRoute
   DeadRoute: typeof DeadRoute
-  EarlyRoute: typeof EarlyRoute
   ExploreRoute: typeof ExploreRoute
+  FindsRoute: typeof FindsRoute
   GameRoute: typeof GameRoute
   HubRoute: typeof HubRoute
   OrganizeRoute: typeof OrganizeRoute
@@ -256,18 +256,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GameRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/finds': {
+      id: '/finds'
+      path: '/finds'
+      fullPath: '/finds'
+      preLoaderRoute: typeof FindsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/explore': {
       id: '/explore'
       path: '/explore'
       fullPath: '/explore'
       preLoaderRoute: typeof ExploreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/early': {
-      id: '/early'
-      path: '/early'
-      fullPath: '/early'
-      preLoaderRoute: typeof EarlyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dead': {
@@ -321,8 +321,8 @@ const rootRouteChildren: RootRouteChildren = {
   BattleRoute: BattleRoute,
   ComposeRoute: ComposeRoute,
   DeadRoute: DeadRoute,
-  EarlyRoute: EarlyRoute,
   ExploreRoute: ExploreRoute,
+  FindsRoute: FindsRoute,
   GameRoute: GameRoute,
   HubRoute: HubRoute,
   OrganizeRoute: OrganizeRoute,
