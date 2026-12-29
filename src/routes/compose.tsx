@@ -165,7 +165,7 @@ function ComposePage() {
   return (
     <div className="space-y-5">
       <div className="space-y-1">
-        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Profile README</h1>
+        <h1 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">README cards</h1>
         <p className="text-sm text-muted-foreground">Your top four, your reviews and your Lists, as cards for your GitHub profile README.</p>
       </div>
 

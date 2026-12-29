@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as RunRouteImport } from './routes/run'
+import { Route as PlayRouteImport } from './routes/play'
 import { Route as OrganizeRouteImport } from './routes/organize'
 import { Route as HubRouteImport } from './routes/hub'
 import { Route as GameRouteImport } from './routes/game'
@@ -30,6 +31,11 @@ const TeamRoute = TeamRouteImport.update({
 const RunRoute = RunRouteImport.update({
   id: '/run',
   path: '/run',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayRoute = PlayRouteImport.update({
+  id: '/play',
+  path: '/play',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OrganizeRoute = OrganizeRouteImport.update({
@@ -93,6 +99,7 @@ export interface FileRoutesByFullPath {
   '/game': typeof GameRoute
   '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
+  '/play': typeof PlayRoute
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
   '/list/$listId': typeof ListListIdRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByTo {
   '/game': typeof GameRoute
   '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
+  '/play': typeof PlayRoute
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
   '/list/$listId': typeof ListListIdRoute
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   '/game': typeof GameRoute
   '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
+  '/play': typeof PlayRoute
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
   '/list/$listId': typeof ListListIdRoute
@@ -138,6 +147,7 @@ export interface FileRouteTypes {
     | '/game'
     | '/hub'
     | '/organize'
+    | '/play'
     | '/run'
     | '/team'
     | '/list/$listId'
@@ -152,6 +162,7 @@ export interface FileRouteTypes {
     | '/game'
     | '/hub'
     | '/organize'
+    | '/play'
     | '/run'
     | '/team'
     | '/list/$listId'
@@ -166,6 +177,7 @@ export interface FileRouteTypes {
     | '/game'
     | '/hub'
     | '/organize'
+    | '/play'
     | '/run'
     | '/team'
     | '/list/$listId'
@@ -181,6 +193,7 @@ export interface RootRouteChildren {
   GameRoute: typeof GameRoute
   HubRoute: typeof HubRoute
   OrganizeRoute: typeof OrganizeRoute
+  PlayRoute: typeof PlayRoute
   RunRoute: typeof RunRoute
   TeamRoute: typeof TeamRoute
   ListListIdRoute: typeof ListListIdRoute
@@ -200,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/run'
       fullPath: '/run'
       preLoaderRoute: typeof RunRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/play': {
+      id: '/play'
+      path: '/play'
+      fullPath: '/play'
+      preLoaderRoute: typeof PlayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/organize': {
@@ -285,6 +305,7 @@ const rootRouteChildren: RootRouteChildren = {
   GameRoute: GameRoute,
   HubRoute: HubRoute,
   OrganizeRoute: OrganizeRoute,
+  PlayRoute: PlayRoute,
   RunRoute: RunRoute,
   TeamRoute: TeamRoute,
   ListListIdRoute: ListListIdRoute,

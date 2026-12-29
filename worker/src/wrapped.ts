@@ -3,6 +3,7 @@ import { SITE_ORIGIN } from "../../server/site.ts";
 import { WRAPPED_YEAR, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge, type WrappedStats } from "../../server/wrapped.ts";
 import { deckData, historyTargets, inYear, notOwn, positionsOf } from "../../server/wrapped-deck.ts";
 import { starStories, type OwnRepo } from "../../server/wrapped-stories.ts";
+import { jobsFor } from "../../src/lib/navigation.ts";
 import { posterSvg, slideSvg, slidesOf, type Deck, type SlideId } from "../../server/wrapped-slides.ts";
 import { gql } from "./battle.ts";
 import { LOGIN, avatarData, svg } from "./cards.ts";
@@ -186,6 +187,10 @@ a{color:#f5c84b}
 main{max-width:880px;margin:0 auto;padding:24px 16px 48px}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
 header a{color:#f2f0eb;text-decoration:none;font-weight:700}
+header nav{display:flex;gap:4px;margin-right:auto;overflow-x:auto;scrollbar-width:none}
+header nav a{padding:10px;border-radius:8px;color:#8b949e;font-size:15px}
+header nav a:hover,header nav a[aria-current]{color:#f2f0eb}
+@media(max-width:719px){header{flex-wrap:wrap}header nav{order:1;flex-basis:100%;margin:0 -10px}}
 h1{font-size:clamp(26px,5vw,40px);line-height:1.15;letter-spacing:-0.8px;margin:0 0 8px;overflow-wrap:anywhere}
 h2{font-size:18px;margin:32px 0 8px}
 .lead{font-size:19px;margin:0 0 20px;color:#c5cad0}
@@ -228,6 +233,9 @@ const COPY_SCRIPT = `document.querySelectorAll("[data-copy]").forEach(function(b
 
 type Meta = { title: string; description: string; path: string; image: string; alt: string };
 
+// Wrapped is a page of Insights; the other jobs open on their first page.
+const JOB_LINKS = jobsFor("demo").map((job) => `<a href="${job.pages[0].path}"${job.id === "insights" ? ' aria-current="true"' : ""}>${job.label}</a>`).join("");
+
 function page(meta: Meta, body: string, script = ""): string {
   const tags = [
     ["property", "og:type", "website"],
@@ -246,7 +254,7 @@ function page(meta: Meta, body: string, script = ""): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escapeXml(meta.title)}</title><meta name="description" content="${escapeXml(meta.description)}"><link rel="canonical" href="${SITE_ORIGIN}${escapeXml(meta.path)}">${tags}
 <link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap">
-<style>${STYLE}</style></head><body><main><header><a href="/wrapped">★ stard</a><a class="button star" href="${REPO_URL}">★ Star stard on GitHub</a></header>${body}
+<style>${STYLE}</style></head><body><main><header><a href="/hub">★ stard</a><nav aria-label="Stard">${JOB_LINKS}</nav><a class="button star" href="${REPO_URL}">★ Star stard on GitHub</a></header>${body}
 <footer>Public stars only, read from GitHub once a day. Months are counted in UTC. Stard is free and open source: <a href="${REPO_URL}">${REPO_URL.replace("https://", "")}</a></footer>
 </main><script>${COPY_SCRIPT}${script}</script></body></html>`;
 }

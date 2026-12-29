@@ -289,7 +289,7 @@ function RunPage() {
         />
       </Suspense>
 
-      <Link to="/" aria-label="Leave Play" className="hud-chip play-exit absolute left-2 top-2 z-30 grid size-9 place-items-center outline-none focus-visible:ring-2 focus-visible:ring-ring sm:left-3 sm:top-3">
+      <Link to="/play" aria-label="Leave Play" className="hud-chip play-exit absolute left-2 top-2 z-30 grid size-9 place-items-center outline-none focus-visible:ring-2 focus-visible:ring-ring sm:left-3 sm:top-3">
         <ArrowLeft className="size-4" />
       </Link>
       {player && round && (
