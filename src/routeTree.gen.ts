@@ -15,6 +15,7 @@ import { Route as PlayRouteImport } from './routes/play'
 import { Route as OrganizeRouteImport } from './routes/organize'
 import { Route as HubRouteImport } from './routes/hub'
 import { Route as GameRouteImport } from './routes/game'
+import { Route as FindsRouteImport } from './routes/finds'
 import { Route as ExploreRouteImport } from './routes/explore'
 import { Route as DeadRouteImport } from './routes/dead'
 import { Route as ComposeRouteImport } from './routes/compose'
@@ -51,6 +52,11 @@ const HubRoute = HubRouteImport.update({
 const GameRoute = GameRouteImport.update({
   id: '/game',
   path: '/game',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FindsRoute = FindsRouteImport.update({
+  id: '/finds',
+  path: '/finds',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExploreRoute = ExploreRouteImport.update({
@@ -96,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/compose': typeof ComposeRoute
   '/dead': typeof DeadRoute
   '/explore': typeof ExploreRoute
+  '/finds': typeof FindsRoute
   '/game': typeof GameRoute
   '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
@@ -111,6 +118,7 @@ export interface FileRoutesByTo {
   '/compose': typeof ComposeRoute
   '/dead': typeof DeadRoute
   '/explore': typeof ExploreRoute
+  '/finds': typeof FindsRoute
   '/game': typeof GameRoute
   '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
@@ -127,6 +135,7 @@ export interface FileRoutesById {
   '/compose': typeof ComposeRoute
   '/dead': typeof DeadRoute
   '/explore': typeof ExploreRoute
+  '/finds': typeof FindsRoute
   '/game': typeof GameRoute
   '/hub': typeof HubRoute
   '/organize': typeof OrganizeRoute
@@ -144,6 +153,7 @@ export interface FileRouteTypes {
     | '/compose'
     | '/dead'
     | '/explore'
+    | '/finds'
     | '/game'
     | '/hub'
     | '/organize'
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/compose'
     | '/dead'
     | '/explore'
+    | '/finds'
     | '/game'
     | '/hub'
     | '/organize'
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/compose'
     | '/dead'
     | '/explore'
+    | '/finds'
     | '/game'
     | '/hub'
     | '/organize'
@@ -190,6 +202,7 @@ export interface RootRouteChildren {
   ComposeRoute: typeof ComposeRoute
   DeadRoute: typeof DeadRoute
   ExploreRoute: typeof ExploreRoute
+  FindsRoute: typeof FindsRoute
   GameRoute: typeof GameRoute
   HubRoute: typeof HubRoute
   OrganizeRoute: typeof OrganizeRoute
@@ -241,6 +254,13 @@ declare module '@tanstack/react-router' {
       path: '/game'
       fullPath: '/game'
       preLoaderRoute: typeof GameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finds': {
+      id: '/finds'
+      path: '/finds'
+      fullPath: '/finds'
+      preLoaderRoute: typeof FindsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/explore': {
@@ -302,6 +322,7 @@ const rootRouteChildren: RootRouteChildren = {
   ComposeRoute: ComposeRoute,
   DeadRoute: DeadRoute,
   ExploreRoute: ExploreRoute,
+  FindsRoute: FindsRoute,
   GameRoute: GameRoute,
   HubRoute: HubRoute,
   OrganizeRoute: OrganizeRoute,

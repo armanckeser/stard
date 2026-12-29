@@ -1441,3 +1441,11 @@ button.hud-chip:hover {
   @keyframes hub-fade { from { opacity: 0; } }
   .hub-wait { animation: none; }
 }
+
+/* Finds (routes/finds.tsx): gold marks the visitor, and the lines draw themselves from the day of the star. */
+:root { --you: #ffd84d; }
+.finds-line { stroke-dasharray: 1; animation: finds-draw 1100ms cubic-bezier(0.3, 0.7, 0.2, 1) both; }
+.finds-label { animation: finds-fade 300ms 800ms both; }
+@keyframes finds-fade { from { opacity: 0; } }
+@keyframes finds-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .finds-line, .finds-label { animation: none; } }

@@ -17,7 +17,7 @@ describe("the navigation", () => {
     expect(labels("demo").Stars).toEqual(["All stars", "Dead repos"]);
     expect(labels("local").Stars).toEqual(["All stars", "Backups"]);
     expect(labels("server").Stars).toEqual(["All stars"]);
-    expect(labels("server").Insights).toEqual(["Charts", "2026 Wrapped"]);
+    expect(labels("server").Insights).toEqual(["Early finds", "2026 Wrapped", "Charts"]);
   });
 
   it("never sends a link to the bare address, which opens Home on the demo", () => {

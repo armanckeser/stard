@@ -89,44 +89,26 @@ const attribute = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&
 
 /** The app's own page for /battle, with the link-preview tags of the battle in its address. */
 export async function sharePage(request: Request, url: URL): Promise<Response> {
-  const page = await fetch(request);
-  if (!(page.headers.get("Content-Type") ?? "").includes("text/html")) return page;
   const a = url.searchParams.get("a") ?? "";
   const b = url.searchParams.get("b") ?? "";
-  // The static host answers a deep link with its fallback page and a 404; the page is the app, so it is a 200.
-  const headers = new Headers(page.headers);
-  if (!LOGIN.test(a) || !LOGIN.test(b)) return new Response(page.body, { status: 200, headers });
+  if (!LOGIN.test(a) || !LOGIN.test(b)) {
+    const page = await fetch(request);
+    // The static host answers a deep link with its fallback page and a 404; the page is the app, so it is a 200.
+    return (page.headers.get("Content-Type") ?? "").includes("text/html") ? new Response(page.body, { status: 200, headers: page.headers }) : page;
+  }
 
   // A day the picture would refuse is left out, so the preview still shows the two teams.
   const given = url.searchParams.get("d");
   const d = given && battleDay(given, Date.now()) === given ? given : null;
   const query = `a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}${d ? `&d=${encodeURIComponent(d)}` : ""}`;
-  const title = `${a} vs ${b} · Stard battle`;
-  const says = d ? `${a}'s GitHub repos against ${b}'s, as cards. See who won, then pick your own matchup.` : `${a}'s GitHub repos against ${b}'s, as cards. Watch the battle or start your own.`;
-  const picture = `${url.origin}/api/card/versus.png?${query}`;
-  const tags = [
-    ["property", "og:type", "website"],
+  return pageWithPreview(request, {
     // A preview opens the fight itself (play=1), with no team screen first.
-    ["property", "og:url", `${url.origin}/battle?${query}&play=1`],
-    ["property", "og:title", title],
-    ["property", "og:description", says],
-    ["property", "og:image", picture],
-    ["property", "og:image:width", "1200"],
-    ["property", "og:image:height", "630"],
-    ["property", "og:image:alt", d ? `${a} and ${b}, each with a team of repo cards, and the winner of the battle marked in gold` : `${a} and ${b}, each with a team of repo cards, facing each other`],
-    ["name", "twitter:card", "summary_large_image"],
-    ["name", "twitter:title", title],
-    ["name", "twitter:description", says],
-    ["name", "twitter:image", picture],
-  ].map(([kind, key, value]) => `<meta ${kind}="${key}" content="${attribute(value)}" />`).join("");
-
-  headers.set("Cache-Control", "public, max-age=300");
-  const rewritten = new HTMLRewriter()
-    .on('meta[property^="og:"], meta[name^="twitter:"]', { element: (element) => void element.remove() })
-    .on("title", { element: (element) => void element.setInnerContent(title) })
-    .on("head", { element: (element) => void element.append(tags, { html: true }) })
-    .transform(new Response(page.body, { status: 200, headers }));
-  return rewritten;
+    address: `${url.origin}/battle?${query}&play=1`,
+    title: `${a} vs ${b} · Stard battle`,
+    says: d ? `${a}'s GitHub repos against ${b}'s, as cards. See who won, then pick your own matchup.` : `${a}'s GitHub repos against ${b}'s, as cards. Watch the battle or start your own.`,
+    picture: `${url.origin}/api/card/versus.png?${query}`,
+    alt: d ? `${a} and ${b}, each with a team of repo cards, and the winner of the battle marked in gold` : `${a} and ${b}, each with a team of repo cards, facing each other`,
+  });
 }
 
 // A run link is shared the same way: the Worker stands in front of /run too.
@@ -169,29 +151,23 @@ export async function runPictureResponse(params: URLSearchParams, token: string)
   }
 }
 
-/** The app's own page for /run, with the link-preview tags of a run with the player in its address. */
-export async function runSharePage(request: Request, url: URL): Promise<Response> {
+type Preview = { address: string; title: string; says: string; picture: string; alt: string };
+
+/** The app's own page with the link-preview tags of `preview` in place of its own. */
+async function pageWithPreview(request: Request, preview: Preview): Promise<Response> {
   const page = await fetch(request);
   if (!(page.headers.get("Content-Type") ?? "").includes("text/html")) return page;
   const headers = new Headers(page.headers);
-  const me = url.searchParams.get("me") ?? "";
-  const named = LOGIN.test(me);
-
-  const query = named ? `?me=${encodeURIComponent(me)}` : "";
-  const title = named ? `Play Stard with ${me}'s stars` : "Play Stard with your GitHub stars";
-  const says = named
-    ? `Build a team from ${me}'s GitHub stars and fight other teams. 5 wins finishes a run, 3 losses ends one. No sign-in.`
-    : "Build a team from your GitHub stars and fight other teams. 5 wins finishes a run, 3 losses ends one. No sign-in.";
-  const picture = `${url.origin}/api/card/run.png${query}`;
+  const { address, title, says, picture, alt } = preview;
   const tags = [
     ["property", "og:type", "website"],
-    ["property", "og:url", `${url.origin}/run${query}`],
+    ["property", "og:url", address],
     ["property", "og:title", title],
     ["property", "og:description", says],
     ["property", "og:image", picture],
     ["property", "og:image:width", "1200"],
     ["property", "og:image:height", "630"],
-    ["property", "og:image:alt", named ? `${me}'s trainer beside four of their repos as cards, under the words Play Stard` : "A blank card of each cost, 1 to 5 gold, under the words Play Stard"],
+    ["property", "og:image:alt", alt],
     ["name", "twitter:card", "summary_large_image"],
     ["name", "twitter:title", title],
     ["name", "twitter:description", says],
@@ -205,4 +181,33 @@ export async function runSharePage(request: Request, url: URL): Promise<Response
     .on("title", { element: (element) => void element.setInnerContent(title) })
     .on("head", { element: (element) => void element.append(tags, { html: true }) })
     .transform(new Response(page.body, { status: 200, headers }));
+}
+
+/** The app's page for /run, with the tags of a run with the player in its address. */
+export function runSharePage(request: Request, url: URL): Promise<Response> {
+  const me = url.searchParams.get("me") ?? "";
+  const named = LOGIN.test(me);
+  const query = named ? `?me=${encodeURIComponent(me)}` : "";
+  return pageWithPreview(request, {
+    address: `${url.origin}/run${query}`,
+    title: named ? `Play Stard with ${me}'s stars` : "Play Stard with your GitHub stars",
+    says: `Build a team from ${named ? `${me}'s` : "your"} GitHub stars and fight other teams. 5 wins finishes a run, 3 losses ends one. No sign-in.`,
+    picture: `${url.origin}/api/card/run.png${query}`,
+    alt: named ? `${me}'s trainer beside four of their repos as cards, under the words Play Stard` : "A blank card of each cost, 1 to 5 gold, under the words Play Stard",
+  });
+}
+
+export const FINDS_SHARE_PATH = /^\/finds\/?$/;
+
+/** The app's page for /finds, with the tags of the early finds of the user in its address. An address with no user is a plain page. */
+export function findsSharePage(request: Request, url: URL): Promise<Response> {
+  const user = url.searchParams.get("user") ?? "";
+  if (!LOGIN.test(user)) return fetch(request);
+  return pageWithPreview(request, {
+    address: `${url.origin}/finds?user=${encodeURIComponent(user)}`,
+    title: `${user}'s early finds on GitHub`,
+    says: `The repos ${user} starred before most people did, and how each grew after. See yours: any username, no sign-in.`,
+    picture: `${url.origin}/api/card/wrapped/finds.png?user=${encodeURIComponent(user)}`,
+    alt: `The young repos ${user} starred, as lines that climb after the day of the star`,
+  });
 }

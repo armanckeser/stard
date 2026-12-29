@@ -6,6 +6,7 @@ import { CLASSES } from "./character.ts";
 import { compact, escapeXml, star, wrap } from "./cards.ts";
 import type { DeckData } from "./wrapped-deck.ts";
 import type { Story } from "./wrapped-stories.ts";
+import { drawCurves, isAhead, type Find } from "./finds.ts";
 import { countText, type StarTypeId, type WrappedStats } from "./wrapped.ts";
 
 export const SLIDE_IDS = ["type", "taste", "called", "card"] as const;
@@ -282,6 +283,32 @@ export function slideSvg(id: SlideId, d: Deck): string {
 }
 
 /** The link preview: slide 1 laid out at 1200x630. */
+/**
+ * The link preview for someone's early finds, 1200x630: how many repos they starred before most people did,
+ * over those repos' curves. Nothing for someone with none, whose link shows the poster.
+ */
+export function findsSvg(login: string, finds: Find[]): string | null {
+  const ahead = finds.filter(isAhead).length;
+  if (ahead === 0) return null;
+  const { curves, x, y } = drawCurves(finds, { left: 440, top: 150, right: 1140, bottom: 535 }, 1);
+  const best = curves[0];
+  const drawn = [...curves].reverse().map((curve) => `<polyline points="${curve.after}" fill="none" stroke="${CALLED.ink}" stroke-width="${curve === best ? 9 : 3}" stroke-linejoin="round" opacity="${curve === best ? 1 : 0.38}"/>`).join("");
+  return svg(
+    1200,
+    630,
+    CALLED,
+    drawn +
+      `<circle cx="${x(0)}" cy="${y(1)}" r="13"/><circle cx="${best.end.x}" cy="${best.end.y}" r="11"/>` +
+      text(best.end.x, best.end.y - 26, 30, `${shortName(best.find.fullName)} ${times(best.find.now / best.find.then)}`, { anchor: "end" }) +
+      text(60, 70, 28, `@${login}`) +
+      brand(1160, 70, 28) +
+      text(52, 290, 180, String(ahead), { font: DISPLAY }) +
+      text(56, 360, 56, ahead === 1 ? "EARLY FIND" : "EARLY FINDS", { font: DISPLAY }) +
+      text(60, 415, 30, "starred before most people did") +
+      text(60, 590, 24, "See yours: stard.armanckeser.com/finds"),
+  );
+}
+
 export function posterSvg(d: Deck): string {
   const c = typeColors(d.stats);
   const name = typeName(d.stats);
