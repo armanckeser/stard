@@ -39,10 +39,9 @@ export const JOBS = [
   {
     id: "play",
     label: "Play",
-    // Play opens on a page of its own: a run takes the whole screen, navigation included.
     pages: [
-      { label: "Your team", path: "/play" },
-      { label: "Play a run", path: "/run", also: ["/team"] },
+      { label: "Play", path: "/play" },
+      { label: "Match", path: "/run", also: ["/team"] },
       { label: "Battle a friend", path: "/battle", also: ["/game"] },
     ],
   },

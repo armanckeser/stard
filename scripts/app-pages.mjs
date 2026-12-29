@@ -50,7 +50,7 @@ export const PAGE_HEADS = {
   },
   "play.html": {
     title: "Card games made from your GitHub stars · Stard",
-    description: "Every repo you starred is a card. Play a run against other developers' teams, or battle a friend. Type any GitHub username, no sign-in.",
+    description: "Every repo you starred is a card. Build a team and fight other developers', or battle a friend. Type any GitHub username, no sign-in.",
   },
   "compose.html": {
     title: "GitHub profile README cards from your stars · Stard",

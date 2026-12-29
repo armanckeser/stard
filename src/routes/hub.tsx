@@ -74,7 +74,7 @@ function Hub({ login, onPick }: { login: string; onPick: (login: string) => void
           <YearFact year={year} who={mine ? "you" : "them"} />
         </Fact>
         <div className="flex flex-wrap gap-3 pt-2">
-          <Link to="/run" search={{ me: login }} className={`${buttonVariants()} h-13 px-7 text-base`}>Play a run</Link>
+          <Link to="/run" search={{ me: login }} className={`${buttonVariants()} h-13 px-9 text-base`}>Play</Link>
           <Link to="/compose" search={{ user: login }} className={`${buttonVariants({ variant: "outline" })} h-13 bg-[#080b0f]/80! px-6 text-base`}>Make README cards</Link>
         </div>
         <div className="max-w-sm pt-2"><UsernameForm action="Look up" other={savedLogin() !== undefined} onPick={onPick} /></div>
