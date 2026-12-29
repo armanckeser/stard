@@ -36,11 +36,13 @@ export class LineupWorld {
   private observer: ResizeObserver;
   private host: HTMLElement;
   private reduced: boolean;
+  private aside: number;
 
   /** Throws when the browser can't give a WebGL context. */
-  constructor(host: HTMLElement, options: { reduced: boolean }) {
+  constructor(host: HTMLElement, options: { reduced: boolean; aside?: number }) {
     this.host = host;
     this.reduced = options.reduced;
+    this.aside = options.aside ?? 0;
     const phone = window.matchMedia("(pointer: coarse)").matches;
     this.renderer = new THREE.WebGLRenderer({ antialias: !(phone && window.devicePixelRatio >= 2) });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, phone ? 1.5 : 2));
@@ -179,6 +181,8 @@ export class LineupWorld {
     if (!width || !height) return;
     this.renderer.setSize(width, height, false);
     this.camera.aspect = width / height;
+    // Words sit over the left of a wide room, so the group stands to the right of its middle.
+    if (this.aside) this.camera.setViewOffset(width, height, -this.aside * width, 0, width, height);
     // A narrow room needs the camera further back to keep all three creatures in.
     this.distance = this.camera.aspect < 1.3 ? 8.6 : 7.6;
     this.camera.updateProjectionMatrix();

@@ -5,14 +5,14 @@ import { defaultLook } from "../../../server/character";
 
 const Lineup3D = lazy(() => import("@/components/battle/lineup3d"));
 
-export const strongestOf = (player: Read<Player>) => (player.state === "ok" ? [...player.value.team].sort((a, b) => b.level - a.level).slice(0, 3) : []);
+const strongestOf = (player: Read<Player>) => (player.state === "ok" ? [...player.value.team].sort((a, b) => b.level - a.level).slice(0, 3) : []);
 
-/** Someone's character on the board with their three strongest creatures. The character is drawn from the username at once, then dressed in the look from their profile README. */
-export function LineupScene({ login, player, className }: { login: string; player: Read<Player>; className: string }) {
+/** Someone's character on the board with their three strongest creatures. The character is drawn from the username at once, then dressed in the look from their profile README. `aside` moves the group right by that share of the width, for words over the left. */
+export function LineupScene({ login, player, aside, className }: { login: string; player: Read<Player>; aside?: number; className: string }) {
   return (
     <div className={`relative overflow-hidden bg-[#080b0f] ${className}`}>
       <Suspense fallback={null}>
-        <Lineup3D look={player.state === "ok" ? player.value.character.look : defaultLook(login)} cards={strongestOf(player)} />
+        <Lineup3D look={player.state === "ok" ? player.value.character.look : defaultLook(login)} cards={strongestOf(player)} aside={aside} />
       </Suspense>
       {player.state === "reading" && <p className="absolute inset-x-0 bottom-2 text-center text-xs text-white/70">Dealing your cards…</p>}
       {player.state === "failed" && <p className="absolute inset-x-0 bottom-2 text-center text-xs text-white/70">Your cards couldn't be read. Play still works.</p>}

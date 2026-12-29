@@ -409,4 +409,4 @@ The owner played a whole run on 2026-11-12: "it was actually fun".
 | "I like early finds, I just don't like 'how early are you'." No line asks how early someone is; the page is "Early finds", at `/finds`. | built |
 | The Charts page's banner (a coloured left edge, an icon and a fact nobody asked for) "screams AI". | open |
 | The character creator belongs to Play, and the README uses it. There are two today, and they save apart. | open |
-| Home as a grid of cards looks barren, and so would early finds in cards. | open |
+| Home as a grid of cards looks barren, and so would early finds in cards. | built: Home is the board, with the character, their strongest repos and one fact from each part of Stard |
