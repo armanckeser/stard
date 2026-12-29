@@ -22,13 +22,15 @@ CPU is JavaScript time in workerd on an M-series Mac, from V8's profiler. "First
 | `/repo/<owner>/<name>` from the edge cache (today's code) | 4.8 ms | 0.6 ms |
 | PNG cards, uncached (today's code, unchanged) | 110 to 133 ms | 0.4 to 0.5 ms cached |
 
-The PNG cards are already far over 10 ms. Not measured: drawing a `/repo` page that is in no cache.
+**Over the limit today:** the PNG cards, and drawing a `/repo` page that is in no cache (16 to 29 ms on four repos, first request).
+
+The profiler leaves out time outside JavaScript. The whole workerd process, sockets included, used a median of 7.9 ms for `/finds?user=`, 9.3 ms for `/battle` and 15.0 ms for `/wrapped/<login>` on a first request, 3 runs each. An empty 404 used 7.0 ms.
 
 | Question | Answer |
 |---|---|
 | Does the route tree boot under Start? | Yes, in workerd and in Node, with the screens at `ssr: false`. `src/routes/index.tsx` and `src/lib/session.ts` read `window` on import; both are fixed. |
-| First paint of `/dead`, slow phone profile | 1,024 ms before, 596 ms after |
-| First paint of `/finds`, same profile | 1,012 ms before, 612 ms after |
+| First paint, slow phone profile | About 1,020 ms before, 600 ms after. After, it is the menu alone: the page area is blank until the screen loads. |
+| Username box on screen, same profile | `/dead` 2,538 ms before, 2,835 ms after. `/finds` 2,427 ms before, 2,528 ms after. **Slower.** To fix: draw the screens themselves at build time, not only the menu. |
 | First paint of a guide, same profile | Astro 440 ms, Start 628 ms, Start with its CSS inline 528 ms. To fix before the guides move. |
 | Build | about 4 s for the public site's app |
 | Files | about 1,300 expected with guides, alternatives and 1,000 repo pages; the limit is 20,000 |
