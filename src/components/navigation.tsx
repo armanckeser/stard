@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { ClientOnly, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useState, type ComponentType, type ReactNode } from "react";
 import { MarkGithubIcon } from "@primer/octicons-react";
 import { ChartNoAxesColumn, Compass, Ellipsis, FileText, Gamepad2, House, Star } from "lucide-react";
@@ -15,7 +15,8 @@ import { CARD_ORIGIN, REPO_URL } from "@/lib/published-list";
 // of what is inside the current one. On a phone the rail runs along the bottom and the panel
 // becomes a row at the top of the page. What goes where is in src/lib/navigation.ts.
 
-// Both read the stars tables, which Home and Play do without.
+// Both read the stars tables, which Home and Play do without, and which only a browser has: the pages
+// are drawn at build time without them.
 const SidebarLists = lazy(() => import("@/components/sidebar-lists"));
 const StarThisRepo = lazy(() => import("@/components/star-this-repo"));
 
@@ -42,7 +43,7 @@ function JobLink({ job, active, className }: { job: Job; active: boolean; classN
 function StarStard({ className }: { className: string }) {
   const label = <><MarkGithubIcon size={20} /> Star Stard</>;
   if (DEMO) return <a href={REPO_URL} target="_blank" rel="noopener" className={className}>{label}</a>;
-  return <Suspense fallback={null}><StarThisRepo className={className}>{label}</StarThisRepo></Suspense>;
+  return <ClientOnly><Suspense fallback={null}><StarThisRepo className={className}>{label}</StarThisRepo></Suspense></ClientOnly>;
 }
 
 export type Place = { job: Job; page: Page } | undefined;
@@ -77,7 +78,7 @@ export function Panel({ at, pathname }: { at: Place; pathname: string }) {
         <h2 className="mb-2 px-3 font-display text-lg font-bold tracking-tight">{at.job.label}</h2>
         {pagesOf(at).map((page) => <PageLink key={page.path} page={page} active={isOn(page, at, pathname)} className={PANEL_LINK}>{page.label}</PageLink>)}
       </div>
-      {at.job.id === "stars" && <Suspense fallback={null}><SidebarLists /></Suspense>}
+      {at.job.id === "stars" && <ClientOnly><Suspense fallback={null}><SidebarLists /></Suspense></ClientOnly>}
     </nav>
   );
 }

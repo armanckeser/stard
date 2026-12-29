@@ -31,7 +31,7 @@ it.each([
   expect(only(html, /<link rel="canonical" href="([^"]*)"/g)).toBe(canonical);
   expect(only(html, /<meta property="og:url" content="([^"]*)"/g)).toBe(canonical);
   expect(only(html, /<meta property="og:title" content="([^"]*)"/g)).toBeTruthy();
-  expect(only(html, /<div data-page-text=""><h1>([^<]*)<\/h1>/g)).toBe(heading);
+  expect(only(html, /<div class="page-text" data-page-text=""><h1>([^<]*)<\/h1>/g)).toBe(heading);
   expect(html).toContain('<nav aria-label="Stard"');
 });
 
@@ -43,7 +43,7 @@ it("gives an address with no page of its own the front page's title and no canon
 
 // A visitor without a saved name lands on /hub; a crawler reads the words in the page. Both must say the same thing.
 it("shows people the same words and links on Home as the page has for crawlers", async () => {
-  const words = /<div data-page-text="">([\s\S]*?)<\/div>/.exec(await drawnPage("/hub"))![1];
+  const words = /<div class="page-text" data-page-text="">([\s\S]*?)<\/div>/.exec(await drawnPage("/hub"))![1];
   const screen = homeAbout + hub + navigation;
   for (const piece of words.replace(/<img[^>]*>/g, "").split(/<[^>]+>/).map((text) => text.trim()).filter(Boolean)) expect(screen, piece).toContain(piece);
   for (const [, href] of words.matchAll(/href="([^"]+)"/g)) expect(screen).toContain(`"${href}"`);

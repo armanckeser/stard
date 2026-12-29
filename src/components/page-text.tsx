@@ -11,5 +11,5 @@ export function PageText() {
   const firstPage = useRouterState({ select: (state) => state.resolvedLocation === undefined });
   // Moving between pages keeps the page you are on until the next one is ready.
   if (!import.meta.env.SSR && !firstPage) return null;
-  return <div {...{ [PAGE_TEXT]: "" }} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: import.meta.env.SSR ? textOf(pathname) : FIRST_PAGE.html }} />;
+  return <div className="page-text" {...{ [PAGE_TEXT]: "" }} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: import.meta.env.SSR ? textOf(pathname) : FIRST_PAGE.html }} />;
 }
