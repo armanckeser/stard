@@ -53,7 +53,7 @@ const link = (name: string | RegExp) => screen.getByRole("link", { name }).getAt
 it("tells someone else's year by name, inside the app, and leads the reader to their own", async () => {
   await open("/wrapped/abed");
   await heading("2026 made abed an Archivist");
-  expect(screen.getByText("abed's 2026 in GitHub stars so far: 160 repos, mostly TypeScript, peak in April.")).toBeTruthy();
+  expect(screen.getByText("160 repos, mostly TypeScript, peak in April.")).toBeTruthy();
   expect(screen.getByText("8,300 people starred greendale/paintball after abed.")).toBeTruthy();
   expect(screen.getAllByRole("navigation", { name: "Insights" }).length).toBeGreaterThan(0);
   expect(screen.getByRole("heading", { name: "Make yours" })).toBeTruthy();

@@ -39,12 +39,11 @@ export default function Lists() {
   return (
     <section aria-label="Lists">
       <div className="mb-1 flex items-center justify-between pl-3">
-        <h3 className="text-xs font-semibold text-muted-foreground">Lists</h3>
+        <h3 className="min-w-0 text-xs font-semibold wrap-anywhere text-muted-foreground">{example ? `@${shown}'s Lists` : "Lists"}</h3>
         <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="New list" title="New list" onClick={() => setCreating(true)}>
           <Plus className="w-4 h-4" />
         </Button>
       </div>
-      {example && <p className="mb-2 px-2 text-xs text-muted-foreground">An example: @{shown}'s Lists.</p>}
       {creating && (
         <form onSubmit={(e) => { e.preventDefault(); handleCreate(); }} className="mb-2">
           <Input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="List name" autoFocus

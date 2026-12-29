@@ -417,3 +417,7 @@ The owner played a whole run on 2026-11-12: "it was actually fun".
 | "Pressing the buttons refreshes the whole page. Unify everything." | open: the app and the guide pages become one app, on TanStack Start |
 | "We will want to update the readme and stuff too, after these." | built: half the words, the button first, and pictures of the new pages |
 | "The wrapped page goes to a completely different thing instead of staying in Stard. Everything should be unified experience wise." | built: `/wrapped` and `/wrapped/<username>` are pages of the app, under Insights, at the same addresses |
+| "We still have this page?" (Home before a username is typed: a centred form, a table and four cards.) | built: the same board as Home, with an example's character and facts beside the username box |
+| "On the README page the README.md content should be separately scrolled than the sidebar with sections." | built: on a wide screen each scrolls on its own; a phone keeps its two tabs |
+| "Why do you add so much gray text to the app? I never understand. Everything should be self-evident." | built: no page explains itself in a sentence; the headline, legend or axis says it (`docs/GAME-UI.md` §10) |
+| "I don't like things like 'What it told'. 'Report for @armanckeser' would be much better, never this roundabout 'what it did', 'what it will do', 'it comes from'." | built: labels name the thing |

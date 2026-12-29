@@ -30,7 +30,7 @@ export function Headline({ phrase, grouping }: { phrase: Phrase; grouping: Group
 
 export function ViewSwitch({ views, view, onView }: { views: { id: View; label: string }[]; view: View; onView: (view: View) => void }) {
   return (
-    <div role="group" aria-label="What the colors mean" className="inline-flex max-w-full gap-1 overflow-x-auto rounded-xl bg-card p-1">
+    <div role="group" aria-label="Colors" className="inline-flex max-w-full gap-1 overflow-x-auto rounded-xl bg-card p-1">
       {views.map(({ id, label }) => (
         <button
           key={id}
@@ -65,15 +65,15 @@ function Legend({ grouping, lit, onLit }: { grouping: Grouping; lit: string | nu
           </li>
         ))}
       </ul>
-      <p className="min-h-6 text-sm text-muted-foreground">
-        {picked ? (
+      <p className="min-h-6 text-sm">
+        {picked && (
           <>
-            See them in the stars table:{" "}
+            In All stars:{" "}
             {picked.links.map((link, i) => (
               <span key={link.label}>{i > 0 && ", "}<StarsLink search={link.search}>{link.label}</StarsLink> {NUMBER.format(link.count)}</span>
             ))}
           </>
-        ) : "Press a color to light only those repos."}
+        )}
       </p>
     </div>
   );
@@ -88,7 +88,7 @@ function StarsTable({ repos, now, onOpen }: { repos: Repo[]; now: number; onOpen
   const newest = useMemo(() => (open ? [...repos].sort((a, b) => (b.starred_at ?? "").localeCompare(a.starred_at ?? "")) : []), [open, repos]);
   return (
     <details onToggle={(event) => setOpen(event.currentTarget.open)} className="text-sm">
-      <summary className="w-fit cursor-pointer rounded-sm py-2 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Read it as a table</summary>
+      <summary className="w-fit cursor-pointer rounded-sm py-2 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">Table</summary>
       {open && (
         <>
           <table className="mt-2 w-full text-left">

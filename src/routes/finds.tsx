@@ -33,10 +33,7 @@ function FindsPage() {
   if (login) return <Results key={login.toLowerCase()} login={login} onPick={pick} />;
   return (
     <div className="mx-auto flex min-h-[70dvh] max-w-xl flex-col justify-center gap-6">
-      <div className="space-y-2">
-        <h1 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">See your early finds</h1>
-        <p className="text-muted-foreground">The repos you starred this year before most people did, and how each one grew after.</p>
-      </div>
+      <h1 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">Repos you starred before they took off</h1>
       <UsernameForm action="Show me" examples onPick={pick} />
     </div>
   );
@@ -60,7 +57,6 @@ function Results({ login, onPick }: { login: string; onPick: (login: string) => 
     return (
       <div role="status" className="space-y-3">
         <h1 className="font-display text-3xl font-bold tracking-tight sm:text-5xl">Reading {login}'s stars</h1>
-        <p className="text-muted-foreground">And how each repo grew since. The first time takes a few seconds.</p>
         <div className="hub-wait h-96 rounded-xl" />
       </div>
     );
@@ -88,10 +84,7 @@ function Results({ login, onPick }: { login: string; onPick: (login: string) => 
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <div className="max-w-2xl space-y-2">
             <h1 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-5xl">{headline(mine ? "Your" : `${login}'s`, ahead, year)}</h1>
-            <p className="text-muted-foreground text-pretty">
-              {ahead} of the {finds.length} repos {who} starred in {year}, while they were under six months old, got most of their stars later.
-              {unread > 0 && ` ${unread} more ${unread === 1 ? "is" : "are"} still being read: look again tomorrow.`}
-            </p>
+            {unread > 0 && <p>{unread} {unread === 1 ? "repo" : "repos"} still being read</p>}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <ShareSheet text={text} url={url} className={buttonVariants({ size: "sm" })} />
