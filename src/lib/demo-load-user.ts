@@ -8,6 +8,8 @@ import { readPage, type RestStar } from "./public-stars";
 // GraphQL, which needs a token: Lists come from the demo's Worker (worker/),
 // which holds one, and the health score is left out.
 const MAX_PAGES = 5;
+/** The most stars the demo shows of anyone: their latest. */
+export const MAX_STARS = MAX_PAGES * 100;
 
 export type LoadedUser = {
   stars: number;

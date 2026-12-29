@@ -168,7 +168,7 @@ Share a slide or save it as a PNG, post your year on X or Bluesky, copy a card f
 | **Shows up on GitHub** | Yes | No, tags live in Astral | Yes, Lists sync both ways | Yes, Lists sync both ways |
 | **Flags dead repos** | No | No | No | Health score per repo, plus active alternatives for dead ones |
 | **Tags, notes, ratings** | No | Tags and notes | Tags | Tags, notes and 1–5 ratings |
-| **Extras** | | Rule-based filters | Semantic search, release tracking, repo Q&A | Explore charts of what you starred over time, backups before every launch |
+| **Extras** | | Rule-based filters | Semantic search, release tracking, repo Q&A | A picture of every star you gave and what each year was about, backups before every launch |
 | **How you run it** | Built in | Hosted, or self-host (PHP) | Desktop app or Docker | `npx`, or Docker |
 
 <sub>Based on each project's README and website as of November 2026. Coming from Astral? Stard imports Astral's export: tags become Lists and notes carry over.</sub>
@@ -181,7 +181,7 @@ Share a slide or save it as a PNG, post your year on X or Bluesky, copy a card f
 | **Health score** | 0 to 10 from last commit, closed vs open issues, contributors, star growth and last release. Archived repos score 0. |
 | **Similar repos** | For any star, and active alternatives for the ones nobody maintains anymore. |
 | **Tags, ratings, notes** | On top of your stars, with as many tags as you like. Search finds tags and notes, and the table filters by tag or rating. |
-| **Insights** | Early finds: the young repos you starred before most people did, and how each grew after. Charts of your stars by language, health and last commit, and what kinds of repos you starred over time. |
+| **Insights** | Early finds: the young repos you starred before most people did, and how each grew after. Your taste: every star you gave as one dot, colored by language, by whether the repo is still alive or by List, with what each year was about and which big repos died. |
 | **README** | Your top four, your reviews and your Lists as cards for a GitHub README, with archived and quiet repos left out. Copy or download the Markdown. |
 | **Play** | A run in the browser: buy cards drawn from your stars, place them on a board, build sets and pick boosts, and fight other teams, until 5 wins or 3 losses. [Play one](https://stard.armanckeser.com/run). |
 | **Battle** | Two GitHub usernames, and each one's team of four (an ace they pick and three drawn from their stars each day) fights as trading cards in an arena: level from stars, HP from contributors, attack from commits, type from the language. A repo you own is shiny. Build a character on the README screen (a figure, a class with a perk, a motto), paste its card into your README, and the game reads your character from there. From your own copy you can challenge someone to a real match: turn by turn, over hours or days, with a GitHub Discussion on your profile repo as the whole record. Every move is a comment, the dice are public, and nothing is stored anywhere else. [Try one](https://stard.armanckeser.com/battle). The plan for the full game, played in GitHub Discussions, is in [#45](https://github.com/armanckeser/stard/issues/45). |

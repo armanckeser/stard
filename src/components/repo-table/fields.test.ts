@@ -55,7 +55,7 @@ describe("the stars table's fields", () => {
     expect(open(repos, { archived: "+true" })).toEqual(["old"]);
   });
 
-  it("opens Explore's dormant link on every repo its chart counted, archived and never pushed too", () => {
+  it("opens a Your taste link on every repo it counted, archived and never pushed too", () => {
     const repos = [repo("fresh", { pushed_at: daysAgo(3) }), repo("stale", { pushed_at: daysAgo(400) }), repo("dormant", { pushed_at: daysAgo(900), is_archived: true }), repo("never")];
     const params = starsLink({ freshness: "+stale,+dormant" });
     expect(open(repos, params)).toEqual(["stale", "dormant", "never"]);

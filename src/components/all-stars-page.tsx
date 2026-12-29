@@ -3,6 +3,7 @@ import { useLiveQuery } from "@tanstack/react-db";
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { ChevronDown, Download } from "lucide-react";
 import { DEMO } from "@/lib/demo";
+import { MAX_STARS } from "@/lib/demo-load-user";
 import { sameLogin, savedLogin, useShownUser } from "@/lib/visitor";
 import { APP_MODE } from "@/lib/mode";
 import { importFromGitHub } from "@/lib/local-sync";
@@ -58,9 +59,6 @@ async function importLocal(setProgress: (text: string) => void) {
   const { stars, lists } = await importFromGitHub();
   setProgress(`Read ${stars} stars and ${lists} lists.`);
 }
-
-// The most stars the demo loads for a visitor (demo-load-user.ts reads five pages of 100).
-const MAX_STARS = 500;
 
 /** The demo's first line about the stars on screen: how many are archived, when any are. */
 function StarsLine({ repos }: { repos: Repo[] }) {

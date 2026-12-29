@@ -76,7 +76,7 @@ published by hand, once:
 ```
 github-stars-organizer/
 ├── src/
-│   ├── routes/            # index (main table), explore (dashboard), list.$listId, compose (awesome-list README)
+│   ├── routes/            # index (main table), explore (Your taste), list.$listId, compose (awesome-list README)
 │   ├── components/        # table, views (dashboard/kanban/list), detail sheet, ui
 │   ├── db/                # PGlite + Electric provider
 │   └── lib/

@@ -61,8 +61,8 @@ export const PAGE_HEADS = {
     description: "See which young repos you starred before they took off, and how many people came after you. Type any GitHub username, no sign-in.",
   },
   "explore.html": {
-    title: "Charts of your GitHub stars · Stard",
-    description: "Your GitHub stars by language, health and last commit, and what you starred over the years.",
+    title: "Your taste in GitHub stars, one dot each · Stard",
+    description: "Every star you gave, one dot each: which language you left, what each year was about, and which big repos died. Type any GitHub username, no sign-in.",
   },
 };
 

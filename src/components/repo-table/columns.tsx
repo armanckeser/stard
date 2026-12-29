@@ -6,7 +6,7 @@ import type { Repo } from "@/lib/collections";
 import { healthBand } from "@/lib/health-band";
 import { useScoringHealth } from "@/lib/score-health";
 import { cn } from "@/lib/utils";
-import { topicsOf } from "./fields";
+import { topicsOf } from "@/lib/topics";
 
 const HEALTHY = "healthy";
 

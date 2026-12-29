@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import path from "node:path";
 import { starredPages, topicsOf, type GitHubClient } from "../../server/github.ts";
 import { fetchViewerLists } from "../../server/github-lists.ts";
-import { isQuiet } from "../../src/lib/star-waves.ts";
+import { isQuiet } from "../../src/lib/freshness.ts";
 
 // `npx github-stars-organizer search <words>`: lets a coding agent check the
 // user's own stars before it suggests a library or tool. Reads a copy of the

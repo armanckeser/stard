@@ -33,7 +33,7 @@ export const JOBS = [
     pages: [
       { label: "Early finds", path: "/finds" },
       { label: `${WRAPPED_YEAR} Wrapped`, path: "/wrapped" },
-      { label: "Charts", path: "/explore" },
+      { label: "Your taste", path: "/explore" },
     ],
   },
   {

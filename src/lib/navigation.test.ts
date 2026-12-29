@@ -17,7 +17,7 @@ describe("the navigation", () => {
     expect(labels("demo").Stars).toEqual(["All stars", "Dead repos"]);
     expect(labels("local").Stars).toEqual(["All stars", "Backups"]);
     expect(labels("server").Stars).toEqual(["All stars"]);
-    expect(labels("server").Insights).toEqual(["Early finds", "2026 Wrapped", "Charts"]);
+    expect(labels("server").Insights).toEqual(["Early finds", "2026 Wrapped", "Your taste"]);
   });
 
   it("keeps Wrapped inside the app in every build", () => {
@@ -35,7 +35,7 @@ describe("the navigation", () => {
 it.each([
   ["/", "Stars", "All stars"],
   ["/list/abc", "Stars", "All stars"],
-  ["/explore", "Insights", "Charts"],
+  ["/explore", "Insights", "Your taste"],
   ["/wrapped/octocat", "Insights", "2026 Wrapped"],
   ["/game", "Play", "Battle a friend"],
   ["/team", "Play", "Match"],
