@@ -50,10 +50,10 @@ function StarStard({ className }: { className: string }) {
 
 export type Place = { job: Job; page: Page } | undefined;
 
-export function Rail({ at }: { at: Place }) {
+export function Rail({ at, className = "" }: { at: Place; className?: string }) {
   const [last, ...rest] = [...JOBS].reverse();
   return (
-    <nav aria-label="Stard" className="hidden w-19 shrink-0 flex-col items-center gap-1 overflow-y-auto bg-sidebar px-1.5 py-3 md:flex">
+    <nav aria-label="Stard" className={`hidden w-19 shrink-0 flex-col items-center gap-1 overflow-y-auto bg-sidebar px-1.5 py-3 md:flex ${className}`}>
       {rest.reverse().map((job) => <JobLink key={job.id} job={job} active={at?.job.id === job.id} className={RAIL_ITEM} />)}
       <div className="flex-1" />
       <JobLink job={last} active={at?.job.id === last.id} className={RAIL_ITEM} />
@@ -67,7 +67,8 @@ export function Rail({ at }: { at: Place }) {
 }
 
 const pagesOf = (at: Place) => (at && JOBS.find((job) => job.id === at.job.id)?.pages) || [];
-const hasPanel = (at: Place) => at?.job.id === "stars" || pagesOf(at).length > 1;
+// Play has none: its games start from one screen, and a second column would come and go around them.
+const hasPanel = (at: Place) => at?.job.id === "stars" || (at?.job.id !== "play" && pagesOf(at).length > 1);
 // "/list/…" belongs to All stars, but there the List's own row is the one you are on.
 const isOn = (page: Page, at: Place, pathname: string) => page.path === at?.page.path && !pathname.startsWith("/list/");
 

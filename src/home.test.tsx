@@ -50,7 +50,7 @@ it("tells the visitor one fact from each part of Stard, each leading there", asy
   expect(await link(/^2 of them died\./)).toBe("/dead?user=jeff");
   expect(await link(/^You starred paintball at 83 ?\. It has 7,272/)).toBe("/finds?user=jeff");
   expect(await link(/^2026 made you an Archivist/)).toBe("https://stard.armanckeser.com/wrapped/jeff");
-  expect(await link(/^Play a run/)).toBe("/run?me=jeff");
+  expect(await link(/^Play$/)).toBe("/run?me=jeff");
   expect(screen.getByText("3 stars, and they have been busy.")).toBeTruthy();
 }, 60_000);
 
