@@ -57,7 +57,7 @@ I starred hundreds of repos over the years and could never find anything again. 
 
 ### Option A: npx (recommended)
 
-Needs Node.js 20+ and the [GitHub CLI](https://cli.github.com/) logged in. Nothing to host:
+Needs Node.js 22+ and the [GitHub CLI](https://cli.github.com/) logged in. Nothing to host:
 
 ```bash
 npx github-stars-organizer

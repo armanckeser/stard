@@ -3,7 +3,7 @@
 ## Prerequisites
 
 - Docker (Postgres + ElectricSQL)
-- Node.js 20+
+- Node.js 22+
 - A GitHub personal access token with the `repo` scope
 
 ## Quick Start

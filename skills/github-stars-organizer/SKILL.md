@@ -69,7 +69,7 @@ Then build the Markdown, show the whole block, and wait for a yes. Offer two way
 
 1. Check whether it is already running: `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:5185/`.
 2. If not, start it in the background with `npx github-stars-organizer --no-open`. It needs
-   Node 20+ and a GitHub CLI login (`gh auth login`) or `GITHUB_TOKEN`. Each launch backs
+   Node 22+ and a GitHub CLI login (`gh auth login`) or `GITHUB_TOKEN`. Each launch backs
    up the user's stars and Lists first.
 
 The full API is in
