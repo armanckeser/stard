@@ -157,7 +157,7 @@ async function dead(folder: string, options: { json?: boolean }) {
   });
   if (!names) throw new CliError("No package.json or .mcp.json here. Run this in your project's folder. To check your GitHub stars: https://stard.armanckeser.com/dead");
   if (!names.length) {
-    console.log(options.json ? JSON.stringify({ checked: 0, dead: [], unread: [], oldVersions: versions }) : "This project names no npm packages, so there is nothing to check.");
+    console.log(options.json ? JSON.stringify({ checked: 0, dead: [], unread: [], oldVersions: versions }) : `This package.json names no npm packages.\n\n${formatOldVersions(versions, [])}`);
     return;
   }
   const token = await findToken();

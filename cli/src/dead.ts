@@ -82,7 +82,7 @@ export async function projectPackages(folder: string): Promise<string[] | null> 
   return [...new Set(names.filter((name): name is string => Boolean(name)))].sort();
 }
 
-/** Deprecated versions in package-lock.json, or null when there is no lockfile to read. */
+/** Deprecated versions in package-lock.json, or null when there is no lockfile from npm 7 or newer. */
 export async function oldVersions(folder: string): Promise<OldVersion[] | null> {
   const packages = (await readJson<{ packages?: Record<string, LockEntry> }>(path.join(folder, "package-lock.json")))?.packages;
   if (!packages) return null;
@@ -104,7 +104,7 @@ export async function oldVersions(folder: string): Promise<OldVersion[] | null> 
   // The project itself is "", and each workspace is its folder.
   for (const [key, own] of Object.entries(packages)) {
     if (key.includes("node_modules/")) continue;
-    for (const name of Object.keys({ ...own.dependencies, ...own.devDependencies, ...own.optionalDependencies })) visit(locate(key, name), null);
+    for (const name of Object.keys({ ...own.dependencies, ...own.devDependencies, ...own.optionalDependencies, ...own.peerDependencies })) visit(locate(key, name), null);
   }
   for (let key = queue.shift(); key; key = queue.shift()) {
     const { dependencies, optionalDependencies, peerDependencies } = packages[key];
@@ -203,9 +203,10 @@ export async function findDead(names: string[], token: string | null): Promise<D
 
 /** The installed versions to leave behind, without the packages the report already calls dead. */
 export function formatOldVersions(versions: OldVersion[] | null, dead: DeadPackage[]): string {
-  if (!versions) return "Installed versions not checked: there is no package-lock.json here.";
+  if (!versions) return "Installed versions not checked: there is no package-lock.json from npm 7 or newer here.";
   const known = new Set(dead.map(({ name }) => name));
   const rest = versions.filter(({ name }) => !known.has(name));
+  if (!rest.length && versions.length) return "No other installed version is marked deprecated in package-lock.json.";
   if (!rest.length) return "No installed version is marked deprecated in package-lock.json.";
   const lines = [`${rest.length} installed ${rest.length === 1 ? "version is" : "versions are"} no longer supported (package-lock.json)`];
   for (const { name, version, deprecated, broughtBy } of rest) if (!broughtBy) lines.push("", `${name}@${version} · in your package.json`, `  The maintainers say: "${deprecated}"`);
