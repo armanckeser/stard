@@ -4,7 +4,8 @@ import REPLACEMENTS from "../../src/data/replacements.json";
 
 // `npx github-stars-organizer dead`: which of a project's npm packages come from an archived
 // repo or are marked deprecated, and what to use now. Reads package.json, and .mcp.json, where
-// AI tools list the npm packages they start.
+// AI tools list the npm packages they start. A package can be fine while the version a project
+// installed is not, so package-lock.json, where npm keeps each version's deprecation, is read too.
 
 const NPM_URL = "https://registry.npmjs.org";
 const GITHUB_URL = "https://api.github.com";
@@ -26,9 +27,13 @@ export type DeadPackage = {
   replacements: string[];
 };
 
+/** An installed version npm marks deprecated, and the project's own package that needs it. */
+export type OldVersion = { name: string; version: string; deprecated: string; broughtBy: string | null };
+
 export type DeadReport = { checked: number; dead: DeadPackage[]; unread: { name: string; why: string }[] };
 
 type Manifest = { dependencies?: Record<string, string>; devDependencies?: Record<string, string>; optionalDependencies?: Record<string, string> };
+type LockEntry = Manifest & { version?: string; deprecated?: string; peerDependencies?: Record<string, string> };
 type McpConfig = { mcpServers?: Record<string, { command?: string; args?: string[] }> };
 
 const PACKAGE_NAME = /^(@[a-z0-9~-][\w.~-]*\/)?[a-z0-9~-][\w.~-]*$/i;
@@ -77,6 +82,49 @@ export async function projectPackages(folder: string): Promise<string[] | null> 
   return [...new Set(names.filter((name): name is string => Boolean(name)))].sort();
 }
 
+/** Deprecated versions in package-lock.json, or null when there is no lockfile from npm 7 or newer. */
+export async function oldVersions(folder: string): Promise<OldVersion[] | null> {
+  const packages = (await readJson<{ packages?: Record<string, LockEntry> }>(path.join(folder, "package-lock.json")))?.packages;
+  if (!packages) return null;
+  // Node's own lookup: the nearest node_modules on the way up.
+  const locate = (from: string, name: string): string | null => {
+    for (let at = from; ; at = at.slice(0, Math.max(0, at.lastIndexOf("/node_modules/")))) {
+      const key = `${at ? `${at}/` : ""}node_modules/${name}`;
+      if (packages[key]) return key;
+      if (!at) return null;
+    }
+  };
+  const broughtBy = new Map<string, string | null>();
+  const queue: string[] = [];
+  const visit = (key: string | null, by: string | null) => {
+    if (!key || broughtBy.has(key)) return;
+    broughtBy.set(key, by);
+    queue.push(key);
+  };
+  // The project itself is "", and each workspace is its folder.
+  for (const [key, own] of Object.entries(packages)) {
+    if (key.includes("node_modules/")) continue;
+    for (const name of Object.keys({ ...own.dependencies, ...own.devDependencies, ...own.optionalDependencies, ...own.peerDependencies })) visit(locate(key, name), null);
+  }
+  for (let key = queue.shift(); key; key = queue.shift()) {
+    const { dependencies, optionalDependencies, peerDependencies } = packages[key];
+    for (const name of Object.keys({ ...dependencies, ...optionalDependencies, ...peerDependencies })) visit(locate(key, name), broughtBy.get(key) ?? nameAt(key));
+  }
+  return Object.entries(packages)
+    .filter(([key, { deprecated }]) => key && deprecated)
+    .map(([key, { version, deprecated }]) => ({ name: nameAt(key), version: version ?? "", deprecated: oneLine(deprecated!), broughtBy: broughtBy.get(key) ?? null }))
+    .sort((a, b) => Number(a.broughtBy !== null) - Number(b.broughtBy !== null) || a.name.localeCompare(b.name));
+}
+
+function nameAt(key: string): string {
+  return key.slice(key.lastIndexOf("node_modules/") + "node_modules/".length);
+}
+
+/** Text from strangers, printed in a terminal: one line, no control characters. */
+function oneLine(text: string): string {
+  return String(text).replace(/[\s\p{Cc}]+/gu, " ").trim().slice(0, NOTE_CHARS);
+}
+
 /** "owner/name" from the forms npm allows in `repository`, or null when the code is not on GitHub. */
 export function repoOf(repository: string | { url?: string } | undefined): string | null {
   const url = (typeof repository === "string" ? repository : repository?.url) ?? "";
@@ -107,8 +155,7 @@ async function check(name: string, token: string | null): Promise<DeadPackage | 
   const npmPath = `${NPM_URL}/${name.replace("/", "%2f")}`;
   const latest = await getJson<{ repository?: string | { url?: string }; deprecated?: string }>(`${npmPath}/latest`);
   const repo = repoOf(latest.repository);
-  // Text from strangers, printed in a terminal: one line, no control characters.
-  const deprecated = latest.deprecated ? String(latest.deprecated).replace(/[\s\p{Cc}]+/gu, " ").trim().slice(0, NOTE_CHARS) : null;
+  const deprecated = latest.deprecated ? oneLine(latest.deprecated) : null;
   let archived = false;
   let currentName = repo;
   if (repo) {
@@ -152,6 +199,23 @@ export async function findDead(names: string[], token: string | null): Promise<D
   );
   const byName = (a: DeadPackage, b: DeadPackage) => Number(b.archived) - Number(a.archived) || a.name.localeCompare(b.name);
   return { checked: names.length, dead: dead.sort(byName), unread: unread.sort((a, b) => a.name.localeCompare(b.name)) };
+}
+
+/** The installed versions to leave behind, without the packages the report already calls dead. */
+export function formatOldVersions(versions: OldVersion[] | null, dead: DeadPackage[]): string {
+  if (!versions) return "Installed versions not checked: there is no package-lock.json from npm 7 or newer here.";
+  const known = new Set(dead.map(({ name }) => name));
+  const rest = versions.filter(({ name }) => !known.has(name));
+  if (!rest.length && versions.length) return "No other installed version is marked deprecated in package-lock.json.";
+  if (!rest.length) return "No installed version is marked deprecated in package-lock.json.";
+  const lines = [`${rest.length} installed ${rest.length === 1 ? "version is" : "versions are"} no longer supported (package-lock.json)`];
+  for (const { name, version, deprecated, broughtBy } of rest) if (!broughtBy) lines.push("", `${name}@${version} · in your package.json`, `  The maintainers say: "${deprecated}"`);
+  // One line per package to update: a single old one can bring in twenty.
+  const guests = new Map<string, Set<string>>();
+  for (const { name, version, broughtBy } of rest) if (broughtBy) guests.set(broughtBy, (guests.get(broughtBy) ?? new Set()).add(`${name}@${version}`));
+  if (guests.size) lines.push("", "Brought in by your other packages. Update these:");
+  for (const [host, brought] of guests) lines.push(`  ${host} · brings ${[...brought].join(", ")}`);
+  return lines.join("\n");
 }
 
 /** For a person or an agent to read: each dead package, why, and what to use now. */

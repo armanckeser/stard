@@ -5,7 +5,7 @@ import { serve } from "@hono/node-server";
 import { createGitHubClient, GitHubError, type GitHubClient } from "../../server/github.ts";
 import { LOCAL_APP_SIGNATURE, type PingResponse } from "../../src/lib/local-api.ts";
 import { defaultHome, HOME_ENV } from "./backup-store.ts";
-import { findDead, formatDead, projectPackages } from "./dead.ts";
+import { findDead, formatDead, formatOldVersions, oldVersions, projectPackages } from "./dead.ts";
 import { BackupFailedError, launch } from "./launch.ts";
 import { buildIndex, formatResults, readIndex, saveIndex, searchStars, isStale } from "./search.ts";
 
@@ -47,7 +47,9 @@ agents: check the user's stars before suggesting a library or tool.
 
 dead checks a project instead of your stars: which npm packages in its
 package.json and .mcp.json come from an archived repo or are deprecated, and
-what to use now. It changes nothing and works without a GitHub login.
+what to use now. It also lists the versions in package-lock.json that are no
+longer supported, and which of your packages brought them in. It changes
+nothing and works without a GitHub login.
 
 Before opening, it backs up your stars and Lists to
 ~/.github-stars-organizer/backups (set ${HOME_ENV} to move it).
@@ -150,17 +152,17 @@ async function search(words: string[], options: { refresh?: boolean; json?: bool
 }
 
 async function dead(folder: string, options: { json?: boolean }) {
-  const names = await projectPackages(folder).catch((error: unknown) => {
+  const [names, versions] = await Promise.all([projectPackages(folder), oldVersions(folder)]).catch((error: unknown) => {
     throw new CliError(error instanceof Error ? error.message : String(error));
   });
   if (!names) throw new CliError("No package.json or .mcp.json here. Run this in your project's folder. To check your GitHub stars: https://stard.armanckeser.com/dead");
   if (!names.length) {
-    console.log(options.json ? JSON.stringify({ checked: 0, dead: [], unread: [] }) : "This project names no npm packages, so there is nothing to check.");
+    console.log(options.json ? JSON.stringify({ checked: 0, dead: [], unread: [], oldVersions: versions }) : `This package.json names no npm packages.\n\n${formatOldVersions(versions, [])}`);
     return;
   }
   const token = await findToken();
   const report = await findDead(names, token);
-  console.log(options.json ? JSON.stringify(report, null, 2) : formatDead(report, token !== null));
+  console.log(options.json ? JSON.stringify({ ...report, oldVersions: versions }, null, 2) : `${formatDead(report, token !== null)}\n\n${formatOldVersions(versions, report.dead)}`);
 }
 
 async function main() {
