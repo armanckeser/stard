@@ -311,7 +311,7 @@ function ComposePage() {
         </div>
 
         <div className={`min-w-0 rounded-lg border bg-card ${pane === "readme" ? "" : "max-lg:hidden"}`}>
-          <div className="sticky top-0 z-10 flex flex-wrap items-center gap-2 rounded-t-lg border-b bg-card px-3 py-2">
+          <div className="sticky -top-4 z-10 md:-top-6 flex flex-wrap items-center gap-2 rounded-t-lg border-b bg-card px-3 py-2">
             <span className="flex items-center gap-1.5 text-sm font-medium"><FileText className="size-4 text-muted-foreground" /> README.md</span>
             <Help label="Where the README goes">
               Paste all of the Markdown, or one part with the copy button on that part, into any README. The README of the repo named after your username{loginOk ? ` (${login}/${login})` : ""} shows on your GitHub page. Battles read your character and ace from a repo called stard{loginOk ? ` (${login}/stard)` : ""} first, then from that one.

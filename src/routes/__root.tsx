@@ -8,11 +8,12 @@ function RootLayout() {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
   const at = whereIs(pathname);
 
-  // Play and a saved team take the whole screen, as a game does (docs/GAME-UI.md §1); each has its own way out.
+  // A game fills everything beside the rail, and on a phone the whole screen (docs/GAME-UI.md §1), where it has its own way out.
   if (pathname === "/run" || pathname === "/team") {
     return (
-      <div className="h-dvh overflow-hidden bg-[#080b0f] text-foreground">
-        <Outlet />
+      <div className="flex h-dvh overflow-hidden bg-[#080b0f] text-foreground">
+        <Rail at={at} className="game-rail" />
+        <div className="min-w-0 flex-1"><Outlet /></div>
       </div>
     );
   }

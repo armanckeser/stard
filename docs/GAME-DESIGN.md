@@ -410,3 +410,7 @@ The owner played a whole run on 2026-11-12: "it was actually fun".
 | The Charts page's banner (a coloured left edge, an icon and a fact nobody asked for) "screams AI". | open |
 | The character creator belongs to Play, and the README uses it. There are two today, and they save apart. | open |
 | Home as a grid of cards looks barren, and so would early finds in cards. | built: Home is the board, with the character, their strongest repos and one fact from each part of Stard |
+| "Play a run button changes the layout." The rail stays while you play. | built |
+| "I hate Play a run. Whatever autobattlers use for their play CTA." The button says **Play**, as in TFT, Super Auto Pets, Battlegrounds and Underlords. None of them says "run". | built |
+| "The README header seems to be broken (stickiness wise)." The page showed through above it. | built |
+| "Pressing the buttons refreshes the whole page. Unify everything." | open |

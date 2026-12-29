@@ -8,7 +8,7 @@ A player picks cards for a synergy or a need by looking at the creature, and ope
 
 ## 1. The game owns the screen
 
-- Play is full screen. The app sidebar and header are hidden, and a small exit button sits in the top-left corner.
+- Play fills everything beside the rail, so starting a match changes nothing around it. On a phone it takes the whole screen, and a small exit button sits in the top-left corner.
 - The 3D board is the backdrop for everything. Panels sit on it, so they are never cards floating on a black page.
 
 ## 2. One material

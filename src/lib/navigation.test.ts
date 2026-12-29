@@ -31,7 +31,7 @@ it.each([
   ["/explore", "Insights", "Charts"],
   ["/wrapped/octocat", "Insights", "2026 Wrapped"],
   ["/game", "Play", "Battle a friend"],
-  ["/team", "Play", "Play a run"],
+  ["/team", "Play", "Match"],
   ["/repo/vuejs/core", "Discover", "Most-starred repos"],
   ["/guides/", "Discover", "Guides"],
   ["/guides", "Discover", "Guides"],

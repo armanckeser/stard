@@ -1445,3 +1445,10 @@ button.hud-chip:hover {
 @keyframes finds-fade { from { opacity: 0; } }
 @keyframes finds-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .finds-line, .finds-label { animation: none; } }
+
+/* A game keeps the rail where there is room for it. Without it the game's own way out shows, in the corner the bar then leaves free. */
+@media (max-width: 767px), (max-height: 540px) { .game-rail { display: none; } }
+@media (min-width: 768px) and (min-height: 541px) {
+  .play-exit { display: none; }
+  .hud-top { padding-left: 0.75rem; }
+}
