@@ -24,5 +24,5 @@ export function RepoPage({ address }: { address: string }) {
     });
     return () => void (left = true);
   }, [address]);
-  return <div ref={root} className="contents"><ContentPage key={address} address={address} className="repo" /></div>;
+  return <div ref={root} className="contents"><ContentPage address={address} className="repo" /></div>;
 }
