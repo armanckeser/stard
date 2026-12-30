@@ -82,10 +82,10 @@ Cloudflare picks the Worker by path, never by query, so `/finds` runs it with or
 
 ## Steps
 
-1. The app is built with Start, one file per address. **Done.**
+1. The app is built with Start, one file per address, each with its real screen. **Done.**
 2. Guides and blog move from `site/` into the app. First fix their first paint.
 3. Alternatives.
 4. `/repo`: 1,000 built, the rest filled in by the Worker.
 5. Remaining preview words, and a plain message for 429.
-6. Moving between pages: crossfade, focus, scroll, preload.
+6. Moving between pages: crossfade, focus, scroll, preload. A loading shape in the HTML for returning visitors and links about a person, who see the menu and a blank page until the app starts.
 7. One deploy for files and Worker, then the domain. The domain needs the owner's yes.
