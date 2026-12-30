@@ -1,5 +1,5 @@
 // The public site as it is live: its pages built to files and served as GitHub Pages does (/dead is
-// dead.html, an address with no file gets 404.html), with the Worker answering /repo in front of them.
+// dead.html, an address with no file gets 404.html), with the Worker answering /repo and /list in front of them.
 // Its repos are Greendale's: some built ahead of time, and one the Worker fills in.
 //
 //   node e2e/public-site.ts <folder> <port>
@@ -8,6 +8,7 @@ import { readFileSync, statSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join, normalize } from "node:path";
+import { LIST_PAGE_PATH, listPage } from "../worker/src/list-page.ts";
 import { repoPages } from "../worker/src/repo-page.ts";
 import { NOW, REPOS, UNBUILT } from "./greendale-repos.ts";
 
@@ -38,12 +39,15 @@ const named = (names: string[]) => known.filter(({ node }) => names.some((name) 
 
 createServer(async (request, response) => {
   const url = new URL(request.url ?? "/", `http://localhost:${port}`);
+  const list = LIST_PAGE_PATH.exec(url.pathname);
   const reply =
     (await repoPages(url, {
       cache, now: NOW, waitUntil: () => {}, token: "", site: async (path) => fileAt(path),
       facts: { read: async (names) => named(names).map(({ node }) => ({ node, readAt: NOW })), keep: async () => {} },
       health: { read: async (names) => named(names).map(({ node, health }) => ({ name: node.nameWithOwner.toLowerCase(), health, readAt: NOW })), keep: async () => {} },
-    })) ?? fileAt(url.pathname);
+    })) ??
+    (list && (await listPage(list[1], async (path) => fileAt(path)))) ??
+    fileAt(url.pathname);
   response.writeHead(reply.status, Object.fromEntries(reply.headers));
   response.end(Buffer.from(await reply.arrayBuffer()));
 }).listen(Number(port));

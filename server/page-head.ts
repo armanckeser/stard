@@ -10,6 +10,8 @@ export const FRAME_BODY = "<!--stard:body-->";
 /** The names the frame is drawn for. The Worker puts the repo's own in their place, so the app finds the page of the address it is at. */
 export const FRAME_OWNER = "stard-owner";
 export const FRAME_NAME = "stard-name";
+/** The List the frame of a shared List's page (/list/_frame/) is drawn for, in place of its own. */
+export const FRAME_LIST = "stard-list";
 /** Marks a repo's numbers in a page whose charts the browser draws. */
 export const REPO_DATA = "data-repo-numbers";
 

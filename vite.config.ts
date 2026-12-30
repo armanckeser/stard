@@ -9,7 +9,7 @@ import cliPackage from "./cli/package.json" with { type: "json" };
 import { alternativesPages } from "./scripts/alternatives/pages";
 import { articlesIn, screensIn, sitemapOf } from "./scripts/built-pages";
 import { thirdPartyLicenses } from "./scripts/third-party-licenses";
-import { FRAME_NAME, FRAME_OWNER } from "./server/page-head";
+import { FRAME_LIST, FRAME_NAME, FRAME_OWNER } from "./server/page-head";
 import type { RepoPagesData } from "./server/repo-view";
 
 const LOCAL_BUILD = process.env.VITE_LOCAL === "1";
@@ -36,8 +36,12 @@ const repoPages: Plugin = {
   resolveId: (id) => (id === "virtual:repo-pages" ? "\0repo-pages" : undefined),
   load: (id) => (id === "\0repo-pages" ? { code: `export default JSON.parse(${JSON.stringify(JSON.stringify(built))})`, moduleType: "js" } : undefined),
 };
-// Its file has a name no repo can have; the page is drawn for the names the Worker replaces.
-const repoFrame = { path: `/repo/${FRAME_OWNER}/${FRAME_NAME}`, prerender: { outputPath: "/repo/_frame/" } };
+// Pages drawn once for every repo and every List. Their files have names neither can have, and the Worker
+// puts the real names in place of the ones they are drawn for.
+const frames = [
+  { path: `/repo/${FRAME_OWNER}/${FRAME_NAME}`, prerender: { outputPath: "/repo/_frame/" } },
+  { path: `/list/${FRAME_LIST}`, prerender: { outputPath: "/list/_frame/" } },
+];
 
 const drawnPages = () => [...screensIn(readdirSync("src/routes")), ...["guides", "blog"].flatMap((section) => articlesIn(section, readdirSync(`content/${section}`))), ...listed.pages.map((page) => page.path), "/repo", ...repoAddresses];
 
@@ -66,7 +70,7 @@ export default defineConfig({
     // Draws the pages to files at build time (docs/ONE-APP.md): the public site has one per address, and
     // the page any other address gets. Your own copy has only that page, which its server answers with.
     tanstackStart({
-      pages: PUBLIC_SITE ? [...drawnPages().map((path) => ({ path })), repoFrame] : [],
+      pages: PUBLIC_SITE ? [...drawnPages().map((path) => ({ path })), ...frames] : [],
       // The page for an address with no file of its own: a List's (/list/<id>), and any wrong one.
       spa: { enabled: true, maskPath: "/no-such-page", prerender: { outputPath: PUBLIC_SITE ? "/404" : "/index" } },
       // Which pages carry their styles is in src/server.ts.

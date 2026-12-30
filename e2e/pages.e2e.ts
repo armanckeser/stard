@@ -25,7 +25,7 @@ async function expectPage(page: Page, title: RegExp) {
 
 for (const visitor of ["new", "returning"]) {
   for (const width of [390, 1280]) {
-    // The last has no file of its own and gets 404.html.
+    // The last has no file of its own; the Worker gives it the one drawn for every List.
     for (const start of ["/hub", "/dead", "/organize", "/list/study-group"]) {
       test(`the whole menu opens from ${start} for a ${visitor} visitor at ${width} @smoke`, async ({ page }) => {
         await page.setViewportSize({ width, height: 844 });
@@ -236,5 +236,30 @@ for (const motion of ["no-preference", "reduce"] as const) {
     await press("Home");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(await page.evaluate(() => (window as unknown as { fades: string[] }).fades)).toEqual(motion === "reduce" ? [] : ["/blog/"]);
+  });
+}
+
+// Regression guarded: the menu beside an empty page until the app starts, where the file holds no page or a stranger's.
+for (const { who, path } of [
+  { who: "a returning visitor", path: "/hub" },
+  { who: "a returning visitor", path: "/organize" },
+  { who: "someone a link is about", path: "/finds?user=abed" },
+  { who: "anyone", path: "/explore" },
+  { who: "anyone", path: "/list/study-group" },
+]) {
+  test(`${path} holds a page's place for ${who} until the app starts @smoke`, async ({ page }) => {
+    if (who === "a returning visitor") await page.addInitScript(() => localStorage.setItem("stard.hub.login", "abed"));
+    let start = () => {};
+    const started = new Promise<void>((resolve) => (start = resolve));
+    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+    await page.route(/\/assets\/.*\.js/, async (route) => { await started; await route.continue(); });
+    await page.goto(path, { waitUntil: "commit" });
+    const shape = page.locator("[data-page-shape]:visible");
+    await expect(shape).toHaveCount(1);
+    await expect(page.getByRole("navigation", { name: "Stard" }).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.locator("main h1:visible")).toHaveCount(0);
+    start();
+    await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+    await expect(page.locator("[data-page-shape]")).toHaveCount(0);
   });
 }
