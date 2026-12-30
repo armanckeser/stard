@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import { CopyButton } from "@/components/copy-button";
-import { PostOnBluesky, PostOnX, hasShareSheet } from "@/components/share-buttons";
+import { ShareButton, hasShareSheet } from "@/components/share-buttons";
 import { buttonVariants } from "@/components/ui/button";
 import { UsernameForm } from "@/components/username-form";
 import { Deck, DeckWait } from "@/components/wrapped/deck";
@@ -77,8 +77,8 @@ function Told({ year, onPick }: { year: WrappedYear; onPick: (login: string) => 
         )}
         {!mine && <MakeYours visitor={visitor} onPick={onPick} />}
         <div className="flex flex-wrap items-center gap-2">
-          <PostOnX text={text} url={url} className={buttonVariants({ variant: leads, size: "lg" })} />
-          <PostOnBluesky text={text} url={url} className={buttonVariants({ variant: "outline", size: "icon-lg" })} />
+          <ShareButton text={text} url={url} label="Share link" className={buttonVariants({ variant: leads, size: "lg" })} />
+          <CopyButton text={url} label="Copy link" size="lg" />
           <CopyButton text={readmeSnippet(year)} label="Copy for README" size="lg" />
         </div>
       </Spread>

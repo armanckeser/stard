@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { Crowd } from "@/components/finds/crowd";
 import { Curves } from "@/components/finds/curves";
-import { PostOnX, ShareSheet } from "@/components/share-buttons";
+import { ShareButton } from "@/components/share-buttons";
 import { buttonVariants } from "@/components/ui/button";
 import { UsernameForm } from "@/components/username-form";
 import { DEMO } from "@/lib/demo";
@@ -87,8 +87,7 @@ function Results({ login, onPick }: { login: string; onPick: (login: string) => 
             {unread > 0 && <p>{unread} {unread === 1 ? "repo" : "repos"} still being read</p>}
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <ShareSheet text={text} url={url} className={buttonVariants({ size: "sm" })} />
-            <PostOnX text={text} url={url} className={buttonVariants({ variant: "outline", size: "sm" })} />
+            <ShareButton text={text} url={url} className={buttonVariants({ size: "sm" })} />
             <CopyButton text={url} label="Copy link" />
           </div>
         </div>

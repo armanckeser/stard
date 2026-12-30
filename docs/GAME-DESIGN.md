@@ -421,3 +421,4 @@ The owner played a whole run on 2026-11-12: "it was actually fun".
 | "On the README page the README.md content should be separately scrolled than the sidebar with sections." | built: on a wide screen each scrolls on its own; a phone keeps its two tabs |
 | "Why do you add so much gray text to the app? I never understand. Everything should be self-evident." | built: no page explains itself in a sentence; the headline, legend or axis says it (`docs/GAME-UI.md` §10) |
 | "I don't like things like 'What it told'. 'Report for @armanckeser' would be much better, never this roundabout 'what it did', 'what it will do', 'it comes from'." | built: labels name the thing |
+| "Why is the only share option 'Post on X'?" | built: one Share button on every page and in Play, with X, Bluesky, Threads, LinkedIn, WhatsApp and Telegram; a phone opens its own share sheet. Links and logos come from `react-share` |

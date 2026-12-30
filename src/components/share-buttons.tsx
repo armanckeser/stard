@@ -1,42 +1,28 @@
 import { Share2 } from "lucide-react";
+import { lazy, Suspense } from "react";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
-// One tap from a result to a post: X's post box filled in, and on a phone the share sheet.
+// The networks' logos load when the pointer or the keyboard reaches the button; a phone, which has its own share sheet, never loads them.
+const loadNetworks = () => import("./share-networks");
+const ShareNetworks = lazy(loadNetworks);
 
-/** The address that opens X's post box with `text` and `url` filled in. */
-export const xPostLink = (text: string, url: string): string => `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-
-// A desktop browser may have navigator.share too, but there the copy button beside it does the job.
+// A desktop browser may have navigator.share too, but its sheet lists few of these networks.
 export const hasShareSheet = (): boolean => typeof navigator.share === "function" && window.matchMedia("(pointer: coarse)").matches;
 
-export function PostOnX({ text, url, className }: { text: string; url: string; className: string }) {
+/** Shares `text` and `url`: the phone's own share sheet, or a menu of networks where there is none. */
+export function ShareButton({ text, url, className, label = "Share" }: { text: string; url: string; className: string; label?: string }) {
+  const face = <><Share2 className="size-3.5" /> {label}</>;
+  if (hasShareSheet()) {
+    // Closing the sheet without sharing rejects; nothing needs saying then.
+    return <button type="button" className={className} onClick={() => void navigator.share({ text, url }).catch(() => {})}>{face}</button>;
+  }
   return (
-    <a href={xPostLink(text, url)} target="_blank" rel="noopener noreferrer" className={className}>
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-3.5 fill-current">
-        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-      </svg>
-      Post on X
-    </a>
-  );
-}
-
-/** The phone's share sheet with `text` and `url`; nothing on a device without one. */
-export function ShareSheet({ text, url, className }: { text: string; url: string; className: string }) {
-  if (!hasShareSheet()) return null;
-  // Closing the sheet without sharing rejects; nothing needs saying then.
-  return (
-    <button type="button" className={className} onClick={() => void navigator.share({ text, url }).catch(() => {})}>
-      <Share2 className="size-3.5" /> Share
-    </button>
-  );
-}
-
-export function PostOnBluesky({ text, url, className }: { text: string; url: string; className: string }) {
-  return (
-    <a href={`https://bsky.app/intent/compose?text=${encodeURIComponent(`${text} ${url}`)}`} target="_blank" rel="noopener noreferrer" aria-label="Post on Bluesky" title="Post on Bluesky" className={className}>
-      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-current">
-        <path d="M12 10.8C10.9 8.7 8 4.7 5.2 2.8 2.6.9 1.6 1.3.9 1.6.1 1.9 0 3.1 0 3.8c0 .7.4 5.6.6 6.5.8 2.7 3.7 3.7 6.4 3.4-3.9.6-7.4 2-2.8 7.1 5 5.2 6.9-1.1 7.8-4.3.9 3.2 2 9.3 7.7 4.3 4.3-4.3 1.2-6.5-2.7-7.1 2.7.3 5.6-.6 6.4-3.4.2-.8.6-5.8.6-6.5 0-.7-.1-1.9-.9-2.2-.7-.3-1.7-.6-4.3.2C16 4.7 13.1 8.7 12 10.8z" />
-      </svg>
-    </a>
+    <DropdownMenu>
+      <DropdownMenuTrigger className={className} onPointerEnter={() => void loadNetworks()} onFocus={() => void loadNetworks()}>{face}</DropdownMenuTrigger>
+      <DropdownMenuContent className="w-44">
+        <Suspense fallback={<div className="h-48" />}><ShareNetworks text={text} url={url} /></Suspense>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
