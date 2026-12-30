@@ -3,6 +3,10 @@ import { defineConfig, devices } from "@playwright/test";
 // Browser tests for the Play screen (e2e/). The 3D board needs WebGL, which headless
 // Chromium draws in software with SwiftShader, so no GPU is needed.
 const PORT = 5198;
+const BUILT_PORT = 5197;
+
+/** The public site as it is built and served, for the tests of its drawn pages (e2e/pages.e2e.ts). */
+export const BUILT_SITE = `http://localhost:${BUILT_PORT}`;
 
 export default defineConfig({
   testDir: "e2e",
@@ -24,5 +28,8 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 860 }, launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] } },
     },
   ],
-  webServer: { command: `npx vite --port ${PORT} --strictPort`, url: `http://localhost:${PORT}/run`, reuseExistingServer: !process.env.CI },
+  webServer: [
+    { command: `npx vite --port ${PORT} --strictPort`, url: `http://localhost:${PORT}/run`, reuseExistingServer: !process.env.CI },
+    { command: `VITE_DEMO=1 VITE_API_URL= OUT_DIR=dist-e2e npx vite build --logLevel error && node scripts/serve-pages.mjs dist-e2e ${BUILT_PORT}`, url: `${BUILT_SITE}/hub`, reuseExistingServer: !process.env.CI },
+  ],
 });

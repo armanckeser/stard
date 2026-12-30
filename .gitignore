@@ -43,5 +43,6 @@ cli/*.tgz
 test-results/
 playwright-report/
 dist-perf
+dist-e2e
 perf-results
 site/src/data/
