@@ -39,7 +39,7 @@ function HubPage(): ReactNode {
   const saved = useSavedLogin();
   const navigate = useNavigate();
   const login = search.user ?? saved;
-  const go = (name: string) => void navigate({ to: "/hub", search: { user: name }, viewTransition: true });
+  const go = (name: string) => void navigate({ to: "/hub", search: { user: name } });
 
   return login ? <Hub key={login.toLowerCase()} login={login} onPick={go} /> : <FirstVisit onPick={go} />;
 }

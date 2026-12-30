@@ -1,6 +1,6 @@
 import { createRouter } from "@tanstack/react-router";
 import { NoSuchPage } from "./components/no-such-page";
-import { focusNewPages, pageFade } from "./lib/moving";
+import { focusNewPages } from "./lib/moving";
 import { routeTree } from "./routeTree.gen";
 
 /** Called by TanStack Start: once in the browser, and once per page while the build draws them. */
@@ -22,7 +22,6 @@ export function getRouter() {
       return moved;
     },
     scrollToTopSelectors: ["main"],
-    defaultViewTransition: pageFade,
     // Pointing at a link reads its page, so pressing it finds the page there.
     defaultPreload: "intent",
   });
