@@ -1,5 +1,5 @@
 import { createIsomorphicFn } from "@tanstack/react-start";
-import type { AnyRouteMatch } from "@tanstack/react-router";
+import { notFound, type AnyRouteMatch } from "@tanstack/react-router";
 import { SITE_ORIGIN } from "../../server/site";
 import type { PageHead } from "../../server/page-head";
 import { CONTENT } from "../../server/previews";
@@ -33,9 +33,6 @@ export function tagsOf({ title, description, path, og = {}, twitterCard, jsonLd 
   };
 }
 
-/** The page someone asked for doesn't exist. */
-export class NoSuchPage extends Error {}
-
 async function readPage(address: string): Promise<ContentPage> {
   if (!DEMO) {
     // Your own copy has none of these pages; the public site does.
@@ -45,7 +42,9 @@ async function readPage(address: string): Promise<ContentPage> {
   const reply = await fetch(address);
   const page = new DOMParser().parseFromString(await reply.text(), "text/html");
   const text = page.querySelector(`[${CONTENT}]`);
-  if (!text || (!reply.ok && reply.status !== 404)) throw new Error("The page didn't load. Try again in a minute.");
+  // An address with no page gets the site's 404.html, which has no words of its own to show.
+  if (!text && reply.status === 404) throw notFound();
+  if (!text || !reply.ok) throw new Error(`${address} answered ${reply.status}.`);
   words.set(address, text.innerHTML);
   const content = (selector: string) => page.querySelector(selector)?.getAttribute("content") ?? "";
   const canonical = page.querySelector('link[rel="canonical"]')?.getAttribute("href");
@@ -56,7 +55,7 @@ async function readPage(address: string): Promise<ContentPage> {
 export const contentAt = createIsomorphicFn()
   .server(async (address: string): Promise<ContentPage> => {
     const drawn = await drawnContent(address);
-    if (!drawn) throw new NoSuchPage(address);
+    if (!drawn) throw notFound();
     words.set(address, drawn.html);
     return { address, tags: tagsOf(drawn.head) };
   })

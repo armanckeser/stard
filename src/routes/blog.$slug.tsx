@@ -1,11 +1,13 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect } from "react";
 import { ContentPage } from "@/components/content-page";
+import { PageFailed } from "@/components/page-failed";
 import { contentAt } from "@/content/page";
 
 export const Route = createFileRoute("/blog/$slug")({
   ssr: true,
   loader: ({ params }) => contentAt(`/blog/${params.slug}/`),
+  errorComponent: PageFailed,
   head: ({ loaderData }) => loaderData?.tags ?? {},
   component: Story,
 });

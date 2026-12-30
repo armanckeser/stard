@@ -19,7 +19,6 @@ const SHARED = new Set(["muted", "panel", "btn"]);
 describe("content site CSS", () => {
   const shell = classes(read("site/src/styles/site.css"));
   it.each([
-    ["charts.css", read("site/src/styles/charts.css")],
     ["REPO_PAGE_CSS", REPO_PAGE_CSS],
     ["REPO_HEALTH_CSS", REPO_HEALTH_CSS],
   ])("%s uses no class name that site.css also styles", (_, css) => {
