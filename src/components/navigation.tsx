@@ -1,11 +1,9 @@
-import { Link } from "@tanstack/react-router";
+import { ClientOnly, Link } from "@tanstack/react-router";
 import { lazy, Suspense, useState, type ComponentType, type ReactNode } from "react";
 import { MarkGithubIcon } from "@primer/octicons-react";
 import { ChartNoAxesColumn, Compass, Ellipsis, FileText, Gamepad2, House, Star } from "lucide-react";
 import { AboutStard } from "@/components/about-stard";
 import { PANEL_LINK } from "@/components/panel-link";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
 import { DEMO } from "@/lib/demo";
 import { APP_MODE } from "@/lib/mode";
 import { jobsFor, type Job, type Page } from "@/lib/navigation";
@@ -15,8 +13,10 @@ import { CARD_ORIGIN, REPO_URL } from "@/lib/published-list";
 // of what is inside the current one. On a phone the rail runs along the bottom and the panel
 // becomes a row at the top of the page. What goes where is in src/lib/navigation.ts.
 
-// Both read the stars tables, which Home and Play do without.
+// These read the stars tables, which Home and Play do without, and which only a browser has: the pages
+// are drawn at build time without them.
 const SidebarLists = lazy(() => import("@/components/sidebar-lists"));
+const ListsSheet = lazy(() => import("@/components/lists-sheet"));
 const StarThisRepo = lazy(() => import("@/components/star-this-repo"));
 
 const JOBS = jobsFor(APP_MODE);
@@ -24,6 +24,7 @@ const ICONS: Record<Job["id"], ComponentType<{ className?: string }>> = {
   home: House, stars: Star, insights: ChartNoAxesColumn, play: Gamepad2, readme: FileText, discover: Compass,
 };
 
+const ABOUT = "about-stard";
 const RAIL_ITEM =
   "flex w-full flex-col items-center gap-1 rounded-lg py-2 text-center text-[11px] leading-tight font-semibold text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring [&.active]:bg-accent [&.active]:text-primary";
 
@@ -42,7 +43,7 @@ function JobLink({ job, active, className }: { job: Job; active: boolean; classN
 function StarStard({ className }: { className: string }) {
   const label = <><MarkGithubIcon size={20} /> Star Stard</>;
   if (DEMO) return <a href={REPO_URL} target="_blank" rel="noopener" className={className}>{label}</a>;
-  return <Suspense fallback={null}><StarThisRepo className={className}>{label}</StarThisRepo></Suspense>;
+  return <ClientOnly><Suspense fallback={null}><StarThisRepo className={className}>{label}</StarThisRepo></Suspense></ClientOnly>;
 }
 
 export type Place = { job: Job; page: Page } | undefined;
@@ -55,10 +56,8 @@ export function Rail({ at, className = "" }: { at: Place; className?: string }) 
       <div className="flex-1" />
       <JobLink job={last} active={at?.job.id === last.id} className={RAIL_ITEM} />
       <StarStard className={RAIL_ITEM} />
-      <Popover>
-        <PopoverTrigger className={RAIL_ITEM}><Ellipsis className="size-5" />About</PopoverTrigger>
-        <PopoverContent side="right" align="end"><AboutStard /></PopoverContent>
-      </Popover>
+      <button type="button" popoverTarget={ABOUT} className={RAIL_ITEM}><Ellipsis className="size-5" />About</button>
+      <div id={ABOUT} popover="auto" className="top-auto bottom-3 left-20 m-0 w-72 rounded-lg border bg-popover p-4 text-popover-foreground shadow-md"><AboutStard /></div>
     </nav>
   );
 }
@@ -77,7 +76,7 @@ export function Panel({ at, pathname }: { at: Place; pathname: string }) {
         <h2 className="mb-2 px-3 font-display text-lg font-bold tracking-tight">{at.job.label}</h2>
         {pagesOf(at).map((page) => <PageLink key={page.path} page={page} active={isOn(page, at, pathname)} className={PANEL_LINK}>{page.label}</PageLink>)}
       </div>
-      {at.job.id === "stars" && <Suspense fallback={null}><SidebarLists /></Suspense>}
+      {at.job.id === "stars" && <ClientOnly><Suspense fallback={null}><SidebarLists /></Suspense></ClientOnly>}
     </nav>
   );
 }
@@ -96,12 +95,7 @@ export function PhonePanel({ at, pathname }: { at: Place; pathname: string }) {
         <>
           <button type="button" className={`${CHIP} ${pathname.startsWith("/list/") ? "active" : ""}`} onClick={() => setListsOpenOn(pathname)}>Lists</button>
           {/* Open only on the page it was opened from, so choosing a List puts that List in front of you. */}
-          <Sheet open={listsOpenOn === pathname} onOpenChange={(open) => setListsOpenOn(open ? pathname : null)}>
-            <SheetContent side="bottom" className="max-h-[80dvh] overflow-y-auto overscroll-contain rounded-t-2xl p-4 pb-[calc(env(safe-area-inset-bottom,0px)+1rem)]">
-              <SheetTitle className="sr-only">Your Lists</SheetTitle>
-              <Suspense fallback={null}><SidebarLists /></Suspense>
-            </SheetContent>
-          </Sheet>
+          {listsOpenOn !== null && <Suspense fallback={null}><ListsSheet open={listsOpenOn === pathname} onOpenChange={(open) => setListsOpenOn(open ? pathname : null)} /></Suspense>}
         </>
       )}
     </nav>

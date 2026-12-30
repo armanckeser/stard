@@ -2,19 +2,18 @@ import { createFileRoute, redirect } from "@tanstack/react-router";
 import { AllStarsPage } from "@/components/all-stars-page";
 import { starsSearch } from "@/components/repo-table/search";
 import { DEMO } from "@/lib/demo";
+import { drawnScreen } from "@/lib/drawn";
+import { pageHead } from "@/lib/page-heads";
 
-// The demo's bare address opens on the hub (/hub), which leads to every tool. Only when a
-// visit starts there: the stars table stays one tap away, and a card's ?user= link,
-// /organize or any other page a visit starts on leads to the stars.
-const startedOnHome = DEMO && window.location.pathname === import.meta.env.BASE_URL && window.location.search === "";
-let landed = false;
-
+// The public site's bare address is Home: the build draws it as /hub, and a visit that starts there is
+// moved to /hub before the app starts (src/client.tsx). With anything after the "?", as on a card's
+// ?user= link, it is the stars table, as it is for a link inside the app.
 export const Route = createFileRoute("/")({
-  component: AllStarsPage,
+  ssr: true,
+  head: () => pageHead("/"),
+  component: drawnScreen(AllStarsPage),
   validateSearch: starsSearch,
   beforeLoad: () => {
-    const first = !landed;
-    landed = true;
-    if (startedOnHome && first) throw redirect({ to: "/hub" });
+    if (DEMO && import.meta.env.SSR) throw redirect({ to: "/hub" });
   },
 });

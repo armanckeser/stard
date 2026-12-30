@@ -11,6 +11,7 @@ import { CAN_PLAY, fetchMatch, playingAs, postComment, type Match } from "@/lib/
 import type { Fighter, Side } from "../../server/battle";
 import { CLASSES } from "../../server/character";
 import { ENERGY_FOR_SPECIAL, applyAction, legalActions, moveComment, replyComment, type Action, type GameEvent, type GameState } from "../../server/game";
+import { pageHead } from "@/lib/page-heads";
 
 // A match played over a GitHub thread (issue #47). The Worker works the match out
 // from the thread's comments; this screen shows where the match stands and, for the
@@ -18,6 +19,7 @@ import { ENERGY_FOR_SPECIAL, applyAction, legalActions, moveComment, replyCommen
 // numbers on the buttons are exactly what will happen. A move is posted as a comment.
 
 export const Route = createFileRoute("/game")({
+  head: () => pageHead("/game"),
   component: GamePage,
   validateSearch: (search: Record<string, unknown>): { repo?: string; n?: number } => ({
     repo: typeof search.repo === "string" ? search.repo : undefined,

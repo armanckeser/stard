@@ -49,21 +49,13 @@ jobs:
       # same build works at either address.
       - id: pages
         uses: actions/configure-pages@v5
+      # One HTML file per address, and 404.html for the rest (vite.config.ts).
       - name: Build the demo
         run: npx vite build
         env:
           VITE_DEMO: '1'
           VITE_API_URL: ''
           VITE_BASE: ${{ steps.pages.outputs.base_path }}/
-          # Set here rather than from configure-pages, whose base_url is http://. Matches
-          # SITE_ORIGIN in server/site.ts.
-          VITE_SITE_URL: https://stard.armanckeser.com/
-      # Pages has no SPA fallback; serving index.html as the 404 page gives deep
-      # links like /explore a route to land on.
-      - run: cp dist/index.html dist/404.html
-      # That fallback answers with a 404, which link checkers read as a dead link; a
-      # page per fixed route (compose.html, ...) answers /compose with a 200.
-      - run: node scripts/app-pages.mjs dist
       # The content pages (guides, blog, alternatives, the most-starred repos) are an Astro build in
       # site/, laid over the app. The repo pages come from the Worker's D1; without it the site builds
       # none, and the Worker draws every /repo page itself.

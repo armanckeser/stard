@@ -1,4 +1,5 @@
 import { WRAPPED_FONTS, escapeXml, wrappedNoteCard } from "../../server/cards.ts";
+import { wrappedAddress, wrappedTitle } from "../../server/previews.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
 import { WRAPPED_YEAR, countText, reachedBefore, summaryLine, wrappedStats, type StarEdge } from "../../server/wrapped.ts";
 import { deckData, historyTargets, inYear, notOwn, positionsOf } from "../../server/wrapped-deck.ts";
@@ -220,8 +221,8 @@ const mainText = (heading: string, ...paragraphs: string[]) => `<h1>${escapeXml(
 
 /** The page at /wrapped: also what a year that can't be shown is filed under. */
 const landing = (main: string, status = 200): OwnPage => ({
-  address: `${SITE_ORIGIN}/wrapped`,
-  title: `GitHub Wrapped ${WRAPPED_YEAR} for your stars · Stard`,
+  address: wrappedAddress(),
+  title: wrappedTitle(),
   says: intro,
   picture: `${SITE_ORIGIN}/og.jpg`,
   alt: "Stard",
@@ -232,8 +233,8 @@ const landing = (main: string, status = 200): OwnPage => ({
 function yearPage({ login, stats, stories = [] }: Deck): OwnPage {
   const line = summaryLine(stats);
   return {
-    address: `${SITE_ORIGIN}/wrapped/${login}`,
-    title: `${login}'s ${stats.year} in GitHub stars · Stard`,
+    address: wrappedAddress(login),
+    title: wrappedTitle(login),
     says: `${line} ${intro}`,
     picture: `${SITE_ORIGIN}/api/card/wrapped/poster.png?user=${login}`,
     alt: `${login}'s ${stats.year} in GitHub stars: ${countText(stats)} stars and the star type they add up to`,
@@ -246,14 +247,16 @@ function yearPage({ login, stats, stories = [] }: Deck): OwnPage {
 export async function wrappedPage(url: URL, deps: WrappedDeps): Promise<Response | null> {
   const match = WRAPPED_PAGE_PATH.exec(url.pathname);
   if (!match) return null;
-  const shown = (page: OwnPage) => appPageAs(page, new URL("/wrapped", url.origin));
+  // The site's page for an address with no file of its own: /wrapped's would show its own screen first.
+  const shown = (page: OwnPage, file = "/404.html") => appPageAs(page, new URL(file, url.origin));
   const note = (heading: string, text: string, status: number) => shown(landing(mainText(heading, text), status));
   const typed = (match[1] ?? "").trim();
   if (!typed) {
     // Links made while the page had a form of its own send ?user=; a typed "@name" works too.
     const asked = (url.searchParams.get("user") ?? "").trim().replace(/^@/, "");
     if (LOGIN.test(asked)) return Response.redirect(`${url.origin}/wrapped/${asked}`, 302);
-    return shown(landing(mainText(`GitHub Wrapped ${WRAPPED_YEAR}, for your stars`, "Your year in stars, on one card. Any username, no sign-in.", intro)));
+    // Its screen is drawn in the file, heading and all, so only what the screen doesn't say is added.
+    return shown(landing(`<p>${escapeXml(intro)}</p>`), "/wrapped");
   }
   const login = typed.replace(/^@/, "");
   if (!LOGIN.test(login)) return note("That isn't a GitHub username", "GitHub usernames are letters, digits and single hyphens.", 404);

@@ -7,7 +7,8 @@ import { APP_MODE } from "./mode";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:4000";
 
-if (APP_MODE === "server") {
+// The build draws the pages too, where there is no window to watch.
+if (APP_MODE === "server" && !import.meta.env.SSR) {
   const send = window.fetch.bind(window);
   window.fetch = async (input, init) => {
     const response = await send(input, init);

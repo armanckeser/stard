@@ -44,7 +44,7 @@ export function useShownUser(): string | null {
   return useSyncExternalStore((listener) => {
     listeners.add(listener);
     return () => listeners.delete(listener);
-  }, shownUser);
+  }, shownUser, shownUser);
 }
 
 /**

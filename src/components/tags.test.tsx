@@ -11,7 +11,7 @@ import { RepoTags } from "./tag-input";
 
 // Tags as people use them, over the demo's in-memory tables. The other builds run the same code and store elsewhere.
 vi.mock("@/lib/mode", () => ({ APP_MODE: "demo" }));
-vi.mock("@/lib/demo-seed", () => ({ demoSeed: () => ({}) }));
+vi.mock("@/lib/demo-seed", () => ({ DRAWN_AT: 0, demoSeed: () => ({}) }));
 
 const repo = (name: string, githubId: number) => ({
   id: name, github_id: githubId, full_name: `greendale/${name}`, description: null, url: `https://github.com/greendale/${name}`, language: null, stars: githubId, forks: 0,

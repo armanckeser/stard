@@ -8,8 +8,9 @@ import { changeCount, type BackupReason, type BackupSummary, type RestorePlan } 
 import { localApi, type BackupsResponse } from "@/lib/local-api";
 import { backUpNow, downloadBackup, restoreBackup, uploadBackupFile, type FullRestoreResult, type LocalFillCounts } from "@/lib/local-backups";
 import { APP_MODE } from "@/lib/mode";
+import { pageHead } from "@/lib/page-heads";
 
-export const Route = createFileRoute("/backups")({ component: BackupsPage });
+export const Route = createFileRoute("/backups")({ head: () => pageHead("/backups"), component: BackupsPage });
 
 const REASON_LABELS: Record<BackupReason, string> = {
   launch: "On launch",

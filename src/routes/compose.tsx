@@ -31,8 +31,10 @@ import {
   type Options,
   type Section,
 } from "@/lib/published-list";
+import { pageHead } from "@/lib/page-heads";
 
 export const Route = createFileRoute("/compose")({
+  head: () => pageHead("/compose"),
   component: ComposePage,
   // The hub's "Compose my README" names whose stars to start from.
   validateSearch: (search: Record<string, unknown>): { user?: string } => ({

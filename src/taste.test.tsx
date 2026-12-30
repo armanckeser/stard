@@ -12,6 +12,7 @@ import { routeTree } from "./routeTree.gen";
 vi.mock("@/lib/mode", () => ({ APP_MODE: "demo" }));
 vi.mock("@/lib/demo", () => ({ DEMO: true, demoSnapshotUser: "site-owner" }));
 vi.mock("@/lib/demo-seed", () => ({
+  DRAWN_AT: 0,
   demoSeed: () => ({
     repos: Array.from({ length: 4 }, (_, i) => ({ id: `s${i}`, github_id: i, name: `own${i}`, full_name: `owner/own${i}`, url: "", language: "Rust", stars: 5, forks: 0, topics: null, starred_at: "2026-02-01T00:00:00Z", is_archived: false, pushed_at: new Date().toISOString(), health_score: 8, health_data: { commit_recency: 9 } })),
     lists: [], list_items: [],
@@ -44,7 +45,7 @@ afterEach(() => {
 
 async function open(address: string) {
   const router = createRouter({ routeTree, history: createMemoryHistory({ initialEntries: [address] }) });
-  await act(async () => { await router.load(); render(<RouterProvider router={router} />); });
+  await act(async () => { await router.load(); render(<RouterProvider router={router} />, { container: document }); });
   return router;
 }
 const heading = (name: string | RegExp) => screen.findByRole("heading", { level: 1, name }, { timeout: 30_000 });

@@ -2,8 +2,8 @@ import { Link } from "@tanstack/react-router";
 import { buttonVariants } from "@/components/ui/button";
 import { CARD_ORIGIN } from "@/lib/published-list";
 
-// What the first visit's front page says under the board. index.html carries the same words for visitors
-// without JavaScript, so people and search engines read one page (scripts/app-pages.test.mjs checks).
+// What the first visit's front page says under the board. src/lib/page-texts.ts carries the same
+// words for visitors without JavaScript, so people and search engines read one page (src/drawn-pages.test.tsx checks).
 
 export function HomeAbout() {
   return (

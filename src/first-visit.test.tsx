@@ -19,6 +19,7 @@ vi.mock("@/lib/demo", () => ({
   demoSnapshotUser: "site-owner",
 }));
 vi.mock("@/lib/demo-seed", () => ({
+  DRAWN_AT: 0,
   demoSeed: () => ({
     repos: [{ id: "1", github_id: 1, name: "stard", full_name: "armanckeser/stard", owner: "armanckeser", url: "https://github.com/armanckeser/stard", stars: 9, forks: 0, is_archived: false, pushed_at: new Date().toISOString() }],
     lists: [{ id: "L1", name: "Owner's List", is_private: false }],
@@ -47,7 +48,7 @@ afterEach(() => {
 
 it("opens every page with the name typed on the home page", async () => {
   const router = createRouter({ routeTree, history: createMemoryHistory({ initialEntries: ["/hub"] }) });
-  await act(async () => { await router.load(); render(<RouterProvider router={router} />); });
+  await act(async () => { await router.load(); render(<RouterProvider router={router} />, { container: document }); });
   const go = (to: string) => act(async () => { await router.navigate({ to }); });
   const field = async (label: string) => ((await screen.findByLabelText(label)) as HTMLInputElement).value;
 

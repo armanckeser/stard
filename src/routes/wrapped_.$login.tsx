@@ -9,14 +9,19 @@ import { DEMO } from "@/lib/demo";
 import { validLogin } from "@/lib/published-list";
 import { sameLogin, savedLogin } from "@/lib/visitor";
 import { NO_ANSWER, postText, readYear, readmeSnippet, wrappedLink, type WrappedYear } from "@/lib/wrapped";
+import { pageHead } from "@/lib/page-heads";
 import { CLASSES } from "../../server/character";
+import { wrappedTitle } from "../../server/previews";
 import { countText, summaryLine } from "../../server/wrapped";
 import { storyAbout } from "../../server/wrapped-stories";
 
 // Someone's year of stars. The slides are the page: they stand at full height beside what the
 // year says about the person, and everything else waits below.
 
-export const Route = createFileRoute("/wrapped_/$login")({ component: YearPage });
+export const Route = createFileRoute("/wrapped_/$login")({
+  head: ({ params }) => pageHead(`/wrapped/${params.login}`, wrappedTitle(params.login)),
+  component: YearPage,
+});
 
 function YearPage() {
   const login = Route.useParams().login.trim().replace(/^@/, "");
@@ -87,7 +92,7 @@ function Told({ year, onPick }: { year: WrappedYear; onPick: (login: string) => 
         {(mine || visitor) && (
           <section className="max-w-xl space-y-3">
             <h2 className="font-display text-2xl font-bold">Look up someone else</h2>
-            <UsernameForm action="See their year" other onPick={onPick} />
+            <UsernameForm page="/wrapped" action="See their year" other onPick={onPick} />
           </section>
         )}
       </div>
@@ -116,7 +121,7 @@ function MakeYours({ visitor, onPick }: { visitor: string | undefined; onPick: (
   return (
     <section className="max-w-md space-y-3">
       <h2 className="font-display text-2xl font-bold">Make yours</h2>
-      <UsernameForm action="See my year" onPick={onPick} />
+      <UsernameForm page="/wrapped" action="See my year" onPick={onPick} />
     </section>
   );
 }
@@ -139,7 +144,7 @@ function Instead({ says, onPick }: { says: string; onPick: (login: string) => vo
   return (
     <div className="mx-auto flex min-h-[70dvh] max-w-xl flex-col justify-center gap-6">
       <h1 className="font-display text-3xl font-bold tracking-tight text-balance">{says}</h1>
-      <UsernameForm action="See my year" examples other={savedLogin() !== undefined} onPick={onPick} />
+      <UsernameForm page="/wrapped" action="See my year" examples other={savedLogin() !== undefined} onPick={onPick} />
     </div>
   );
 }

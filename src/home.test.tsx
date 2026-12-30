@@ -40,7 +40,7 @@ afterEach(() => {
 
 async function open(address: string) {
   const router = createRouter({ routeTree, history: createMemoryHistory({ initialEntries: [address] }) });
-  await act(async () => { await router.load(); render(<RouterProvider router={router} />); });
+  await act(async () => { await router.load(); render(<RouterProvider router={router} />, { container: document }); });
 }
 // In the page itself: the navigation has links of the same names.
 const link = async (name: RegExp) => (await within(await screen.findByRole("main", {}, { timeout: 30_000 })).findByRole("link", { name }, { timeout: 30_000 })).getAttribute("href");

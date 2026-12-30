@@ -32,7 +32,7 @@ Then open http://localhost:5173 and import your stars.
 ```bash
 npm run lint          # eslint
 npm test              # vitest
-npm run build         # tsc -b && vite build
+npm run build         # tsc -b && vite build; each page is drawn to an HTML file (docs/ONE-APP.md)
 npm run build:cli     # the npx package: the app built with VITE_LOCAL=1 + the CLI, into cli/dist
 npm run build --prefix site   # the content pages (guides, blog, alternatives, repo pages) into site/dist; see site/README.md
 npx playwright test --grep @smoke   # one round of Play in a real browser, as every PR runs it
@@ -108,7 +108,7 @@ github-stars-organizer/
 | Layer      | Technology                                             |
 |------------|--------------------------------------------------------|
 | UI         | React 19, TypeScript, Vite, Tailwind v4, shadcn        |
-| State      | TanStack DB, TanStack Router, TanStack Table           |
+| State      | TanStack Start (Router), TanStack DB, TanStack Table           |
 | Sync       | ElectricSQL (@electric-sql/client, pglite)             |
 | API        | Hono                                                    |
 | Data       | Postgres 16, drizzle-orm                                |
