@@ -42,6 +42,8 @@ export default defineConfig({
     // Only the build runs this, to draw the pages.
     ssr: { build: { outDir: "dist-ssr", emptyOutDir: true } },
   },
+  // The build draws the pages through a preview server. By name, a container can listen on ::1 and call 127.0.0.1.
+  preview: { host: "127.0.0.1" },
   // The demo's /api/lists is a Cloudflare Worker in production; in dev it is
   // `npm run dev` in worker/, on wrangler's default port.
   server: PUBLIC_SITE ? { proxy: { "/api": process.env.DEMO_WORKER ?? "http://localhost:8787" } } : undefined,

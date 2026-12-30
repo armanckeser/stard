@@ -12,6 +12,10 @@ const DISPLAY_FONT = "https://api.fontshare.com/v2/css?f[]=clash-display@500,600
 // Titles wait for no font: the stylesheet is read as a print one, which holds nothing back, then switched on.
 const SHOW_DISPLAY_FONT = `document.head.append(Object.assign(document.createElement("link"),{rel:"stylesheet",media:"print",href:${JSON.stringify(DISPLAY_FONT)},onload(){this.media="all"}}))`;
 
+// The router puts the head's scripts in again when the page changes. By then the address is another one,
+// and MARK_VISIT would hide the page someone just opened.
+const ONCE = `if(!window.stardHead){window.stardHead=1;${MARK_VISIT}${SHOW_DISPLAY_FONT}}`;
+
 export const Route = createRootRoute({
   // Drawn at build time, so the first paint already has the navigation.
   ssr: true,
@@ -28,7 +32,7 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/svg+xml", href: `${import.meta.env.BASE_URL}favicon.svg` },
       { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
     ],
-    scripts: [{ children: MARK_VISIT + SHOW_DISPLAY_FONT }],
+    scripts: [{ children: ONCE }],
   }),
   shellComponent: Document,
   component: RootLayout,
@@ -50,8 +54,11 @@ function useAddress(): string {
 
 /** The page inside the layout. Until the router has the address's own page, a file drawn for another one still shows that one's. */
 function Screen() {
-  const arriving = useRouterState({ select: (state) => state.resolvedLocation === undefined });
-  return <div className="contents" data-arriving={DRAWN || arriving ? "" : undefined}><Outlet /></div>;
+  const unresolved = useRouterState({ select: (state) => state.resolvedLocation === undefined });
+  // The first render repeats the file's mark: React takes over a page without checking its attributes, so
+  // one that was already gone here would stay on the page for good.
+  const arriving = useDrawn() || unresolved;
+  return <div className="contents" data-arriving={arriving ? "" : undefined}><Outlet /></div>;
 }
 
 function Document({ children }: { children: ReactNode }) {
