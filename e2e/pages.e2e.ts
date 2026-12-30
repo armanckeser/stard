@@ -280,3 +280,26 @@ test("a page keeps its focus when Forward opens it again @smoke", async ({ page 
   await page.waitForTimeout(300);
   await expect(page.getByRole("heading", { level: 1, name: "GitHub caps star Lists at 32" })).toBeFocused();
 });
+
+// Regression guarded: the address, the tab and the menu moving on to another page of the same kind while the old
+// one's words stayed.
+for (const { kind, from, to } of [
+  { kind: "guide", from: "/guides/github-star-lists-limit/", to: "/guides/" },
+  { kind: "post", from: "/blog/famous-and-quiet/", to: "/blog/" },
+  { kind: "alternatives page", from: "/alternatives/notion/", to: "/alternatives/" },
+]) {
+  test(`a ${kind} opened from another one shows its own words @smoke`, async ({ page }) => {
+    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+    await page.goto(from);
+    await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+    const before = await page.locator("main h1").textContent();
+    const link = page.locator(`main [data-content] a[href^="${to}"]:not([href="${to}"]):not([href="${from}"]):visible`).first();
+    const address = (await link.getAttribute("href"))!;
+    await link.click();
+    await expect(page).toHaveURL(address);
+    const file = await (await page.request.get(address)).text();
+    const heading = /<h1[^>]*>(.*?)<\/h1>/s.exec(file)![1].replace(/<[^>]+>/g, "").replaceAll("&amp;", "&").replace(/&#(39|x27);/g, "'");
+    await expect(page.locator("main h1")).toHaveText(heading);
+    expect(heading).not.toBe(before);
+  });
+}

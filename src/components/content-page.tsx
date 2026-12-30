@@ -5,8 +5,12 @@ import "@/content/content.css";
 import { hasPage, readAhead } from "@/lib/open-address";
 import { CONTENT } from "../../server/previews";
 
+type ContentPageProps = { address: string; className?: string };
+
 /** A page people read, as the HTML it was drawn as. Its links to other pages of Stard open inside the app. */
-export function ContentPage({ address, className = "" }: { address: string; className?: string }) {
+export const ContentPage = (props: ContentPageProps) => <Words key={props.address} {...props} />;
+
+function Words({ address, className = "" }: ContentPageProps) {
   const router = useRouter();
   // One object for as long as the page is open. React writes the words anew for another one, even with the same
   // words in it, and with them go the focus, a table's order and the charts drawn into the page.
