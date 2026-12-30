@@ -84,7 +84,7 @@ Cloudflare picks the Worker by path, never by query, so `/finds` runs it with or
 
 - Files keep being served: guides, repo pages, Home, Stars.
 - Opening `/finds`, `/run`, `/battle` or `/team` directly shows Cloudflare's own "temporarily rate limited" page (status 429). Moving to them inside the app still works, because no page is requested.
-- `/api/*` answers 429 with HTML. The app has to turn that into a plain message; that is not done yet.
+- `/api/*` answers 429 with HTML. Every screen that asks says "Stard is over today's limit. Works again at 7:00 PM.", in the visitor's own time (`src/lib/worker-reply.ts`). The npx and self-hosted copies can't tell it from a lost connection: Cloudflare's page doesn't let another site read it.
 
 ## Steps
 
@@ -92,6 +92,6 @@ Cloudflare picks the Worker by path, never by query, so `/finds` runs it with or
 2. Guides and blog are pages of the app (`content/`, `src/content/`). **Done.**
 3. Alternatives are pages of the app (`scripts/alternatives/` writes them, `src/content/alternatives.ts` draws them), and Discover opens them. **Done.**
 4. `/repo`: 1,000 built (`src/content/repos.ts`), the rest filled in by the Worker (`worker/src/repo-page.ts`). `site/` is gone. **Done.**
-5. Remaining preview words, and a plain message for 429.
+5. A plain message for 429. **Done.**
 6. Moving between pages: crossfade, focus, scroll, preload. A loading shape in the HTML for returning visitors and links about a person, who see the menu and a blank page until the app starts.
 7. One deploy for files and Worker, then the domain. The domain needs the owner's yes.

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDrawn } from "./drawn";
 
-export type Read<T> = { state: "reading" } | { state: "ok"; value: T } | { state: "failed" };
+export type Read<T> = { state: "reading" } | { state: "ok"; value: T } | { state: "failed"; cause: unknown };
 
 /** One read, started when the component opens. Key the component by what it reads. A drawn screen reads nothing: the visitor may be someone else. */
 export function useRead<T>(read: () => Promise<T>): Read<T> {
@@ -12,7 +12,7 @@ export function useRead<T>(read: () => Promise<T>): Read<T> {
     let live = true;
     read().then(
       (value) => live && setResult({ state: "ok", value }),
-      () => live && setResult({ state: "failed" }),
+      (cause: unknown) => live && setResult({ state: "failed", cause }),
     );
     return () => {
       live = false;

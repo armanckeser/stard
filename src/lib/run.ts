@@ -3,6 +3,7 @@ import { RESPONSE_SHAPE } from "../../server/response-shape";
 import { opponentLogin, type RunFighter } from "../../server/run/rules";
 import { APP_MODE } from "./mode";
 import { CARD_ORIGIN } from "./published-list";
+import { answerOf } from "./worker-reply";
 
 // The Play screen's side of a run. The rules live in server/run/rules.ts, which the
 // Worker that referees a run (worker/src/run.ts) shares.
@@ -48,9 +49,7 @@ async function readPlayer(login: string, forRun: string | undefined, choice: Poo
   if (choice.deck) url.searchParams.set("deck", choice.deck);
   if (choice.ace) url.searchParams.set("ace", choice.ace);
   url.searchParams.set("_shape", RESPONSE_SHAPE);
-  const response = await fetch(url);
-  const body = (await response.json()) as Player & { error?: string };
-  if (!response.ok) throw new Error(body.error ?? "The cards couldn't be read.");
+  const body = await answerOf<Player>(await fetch(url), "The cards couldn't be read.");
   // A copy of the Worker from before the parts were separate sends the old six-number look.
   return { ...body, character: { ...body.character, look: readLook(body.character.look) } };
 }
@@ -60,11 +59,7 @@ let optedOut: Promise<string[]> | null = null;
 // Read once per page: the Worker caches the answer for an hour anyway.
 function opponentsOptedOut(): Promise<string[]> {
   optedOut ??= fetch(`${PLAY_ORIGIN}/api/run/opponents`)
-    .then(async (response) => {
-      const body = (await response.json()) as { optedOut?: string[]; error?: string };
-      if (!response.ok || !body.optedOut) throw new Error(body.error ?? "The opponents couldn't be read.");
-      return body.optedOut;
-    })
+    .then(async (reply) => (await answerOf<{ optedOut: string[] }>(reply, "The opponents couldn't be read.")).optedOut)
     .catch((cause: unknown) => {
       optedOut = null;
       throw cause;

@@ -18,6 +18,7 @@ import { APP_URL, CARD_ORIGIN, validLogin } from "@/lib/published-list";
 import { APP_MODE } from "@/lib/mode";
 import { PLAY_ORIGIN } from "@/lib/run";
 import { visitorLogin } from "@/lib/visitor";
+import { answerOf } from "@/lib/worker-reply";
 import type { BattleResult, Fighter, Side } from "../../server/battle";
 import { battleWords } from "../../server/previews";
 import { CLASSES, defaultCharacter, readLook, type Character } from "../../server/character";
@@ -217,9 +218,8 @@ function BattlePage() {
     setBattle(null);
     fetch(`${PLAY_ORIGIN}/api/battle?a=${encodeURIComponent(search.a)}&b=${encodeURIComponent(search.b)}${search.d ? `&d=${encodeURIComponent(search.d)}` : ""}`)
       .then(async (response) => {
-        const body = (await response.json()) as Battle & { error?: string };
+        const body = await answerOf<Battle>(response, "The battle couldn't start.");
         if (stale) return;
-        if (!response.ok) throw new Error(body.error ?? "The battle couldn't start.");
         // A copy of the Worker from before characters existed sends none.
         for (const team of [body.a, body.b]) team.character ??= { ...defaultCharacter(team.login), level: 1, custom: false };
         // A copy of the Worker from before the parts were separate sends the old six-number look.

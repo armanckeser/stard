@@ -183,3 +183,14 @@ for (const press of ['a[href^="/repo/"]', '#slow svg [role="button"], #slow svg 
     expect(await page.evaluate(() => "sameDocument" in window)).toBe(true);
   });
 }
+
+// Regression guarded: a page asked for past the day's limit saying only that it didn't load, with a button that can't help until tomorrow.
+test("a repo asked for past the day's limit says when Stard works again @smoke", async ({ page }) => {
+  await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+  await page.goto("/repo");
+  await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+  await page.route(/\/repo\/greendale\//, (route) => route.fulfill({ status: 429, contentType: "text/html", body: "<!DOCTYPE html><h1>temporarily rate limited</h1>" }));
+  await page.getByRole("link", { name: "greendale/paintball", exact: true }).first().click();
+  await expect(page.getByRole("heading", { level: 1, name: "Stard is over today's limit" })).toBeVisible();
+  await expect(page.getByText(/^Works again at \d/)).toBeVisible();
+});

@@ -4,6 +4,7 @@ import { SITE_ORIGIN } from "../../server/site";
 import type { PageHead } from "../../server/page-head";
 import { DEMO } from "@/lib/demo";
 import { FIRST_PAGE, wordsIn, type PageWords, type Tags } from "@/lib/page-words";
+import { throwOverLimit } from "@/lib/worker-reply";
 import { drawnContent } from "./drawn";
 
 // The pages people read: guides, blog posts, alternatives and repos. Each is one HTML file, drawn at
@@ -50,6 +51,7 @@ async function readPage(address: string): Promise<ContentPage> {
   // Your own copy has none of these pages; the public site does.
   if (!DEMO) return leaveFor(SITE_ORIGIN + address);
   const reply = await fetch(address);
+  throwOverLimit(reply);
   // GitHub gave the repo another name, and the page with it.
   const answered = new URL(reply.url || address, window.location.href).pathname;
   if (reply.redirected && keyOf(answered) !== keyOf(address)) throw redirect({ href: answered, replace: true });
