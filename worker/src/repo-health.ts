@@ -17,25 +17,6 @@ export type HealthStore = {
 
 export const HEALTH_KEPT_FOR = 24 * 3600 * 1000;
 
-export function d1HealthStore(db: D1Database): HealthStore {
-  return {
-    read: async (names) => {
-      if (names.length === 0) return [];
-      const { results } = await db
-        .prepare(`SELECT name, health, read_at FROM repo_health WHERE name IN (${names.map(() => "?").join(", ")})`)
-        .bind(...names.map((name) => name.toLowerCase()))
-        .all<{ name: string; health: string; read_at: number }>();
-      return results.map((row) => ({ name: row.name, health: JSON.parse(row.health) as RepoHealth, readAt: row.read_at }));
-    },
-    keep: async (name, health, readAt) => {
-      await db
-        .prepare("INSERT INTO repo_health (name, health, read_at) VALUES (?, ?, ?) ON CONFLICT (name) DO UPDATE SET health = excluded.health, read_at = excluded.read_at")
-        .bind(name.toLowerCase(), JSON.stringify(health), readAt)
-        .run();
-    },
-  };
-}
-
 const HEADERS = (token: string) => ({ Authorization: `bearer ${token}`, "User-Agent": "stars-demo-lists", Accept: "application/vnd.github+json" });
 
 type Week = { week: number; total: number };

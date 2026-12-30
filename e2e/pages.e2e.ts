@@ -102,19 +102,84 @@ for (const [visitor, width] of [["new", 390], ["new", 1280], ["returning", 390],
   });
 }
 
-// Regression guarded: an alternative's or a post's link, or a bar of a post's chart, to a page the app doesn't have, or an alternative's screenshot, opening "No page at this address".
-for (const { from, press, to } of [
-  { from: "/alternatives/spotify/", press: 'a[href^="/repo/"]', to: "/repo/" },
-  { from: "/alternatives/datadog/", press: 'a[href$=".webp"]', to: "/alternatives/datadog/" },
-  { from: "/blog/star-half-life/", press: 'a[href^="/repo/"]', to: "/repo/" },
-  { from: "/blog/star-half-life/", press: '#slow svg [role="button"], #slow svg [tabindex="0"]', to: "/repo/" },
-]) {
-  test(`${press} on ${from} leaves for the site that has ${to} @smoke`, async ({ page }) => {
+// Regression guarded: the most-starred repos, a repo, or a link to one from another page loading a whole new document,
+// and a repo with no page of its own showing its name and nothing else.
+for (const [visitor, width] of [["new", 390], ["new", 1280], ["returning", 390], ["returning", 1280]] as const) {
+  test(`the most-starred repos and a repo open without a page load for a ${visitor} visitor at ${width} @smoke`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
     await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
-    await page.goto(from);
+    if (visitor === "returning") await page.addInitScript(() => localStorage.setItem("stard.hub.login", "abed"));
+    await page.goto("/alternatives/");
     await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
-    const loaded = page.waitForRequest((request) => request.isNavigationRequest() && new URL(request.url()).pathname.startsWith(to));
+    const documents: string[] = [];
+    page.on("request", (request) => request.isNavigationRequest() && documents.push(request.url()));
+    const press = (name: string) => page.getByRole("link", { name, exact: true }).filter({ visible: true }).first().click();
+    const shows = (name: string) => expect(page.getByRole("main").getByRole("heading", { level: 1, name })).toBeVisible();
+    const starHistory = page.getByRole("img", { name: "new stars by week" });
+
+    await press("Most-starred repos");
+    await shows("The most-starred repos on GitHub");
+    await press("greendale/paintball");
+    await shows("greendale/paintball");
+    await expect(page).toHaveTitle("paintball star history, health score and similar repos");
+    await expect(starHistory).toBeVisible();
+    // Regression guarded: the blog's chart styles reaching this one, which made it twice as tall.
+    expect((await starHistory.boundingBox())!.height).toBe(120);
+    // Names that end like a file's are pages all the same.
+    for (const name of ["greendale/study-room.js", "greendale/enrollment.json"]) {
+      await press(name);
+      await shows(name);
+      await page.goBack();
+    }
+    await shows("greendale/paintball");
+    await press("Alternatives");
+    await shows("Open-source alternatives, ranked by health");
+    expect(documents).toEqual([]);
+  });
+}
+
+for (const width of [390, 1280]) {
+  test(`a repo the Worker fills in shows its charts and card, and the menu opens from it, at ${width} @smoke`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.setViewportSize({ width, height: 844 });
+    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+    await page.goto("/repo/greendale/air-conditioning-annex");
+    await expect(page.getByRole("heading", { level: 1, name: "greendale/air-conditioning-annex" })).toBeVisible();
+    await expect(page.getByRole("img", { name: "new stars by week" })).toBeVisible();
+    await expect(page.getByRole("img", { name: "air-conditioning-annex as a Stard card" })).toBeVisible();
+    await expect(page).toHaveTitle("air-conditioning-annex star history and health score · Stard");
+    await page.evaluate(() => Object.assign(window, { sameDocument: true }));
+    await page.getByRole("link", { name: "Most-starred repos", exact: true }).filter({ visible: true }).first().click();
+    await expect(page.getByRole("main").getByRole("heading", { level: 1, name: "The most-starred repos on GitHub" })).toBeVisible();
+    await expect(page).toHaveTitle("The most-starred GitHub repos · Stard");
+    expect(await page.evaluate(() => "sameDocument" in window)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+}
+
+// Regression guarded: an alternative's screenshot opening "No page at this address".
+test("a screenshot of an alternative opens as the picture it is @smoke", async ({ page }) => {
+  await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+  await page.goto("/alternatives/datadog/");
+  await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+  const loaded = page.waitForRequest((request) => request.isNavigationRequest() && request.url().endsWith(".webp"));
+  await page.getByRole("main").locator('a[href$=".webp"]').first().click();
+  await loaded;
+});
+
+// Regression guarded: a post's link to a repo, or a bar of its chart, loading a whole new document or opening "No page at this address".
+for (const press of ['a[href^="/repo/"]', '#slow svg [role="button"], #slow svg [tabindex="0"]']) {
+  test(`${press} in a post opens the repo's page in place @smoke`, async ({ page }) => {
+    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+    // The post names real repos, which this site has no numbers of.
+    await page.route(/\/repo\//, async (route) => route.fulfill({ response: await route.fetch({ url: `${BUILT_SITE}/repo/greendale/paintball` }) }));
+    await page.goto("/blog/star-half-life/");
+    await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+    await page.evaluate(() => Object.assign(window, { sameDocument: true }));
     await page.getByRole("main").locator(press).first().click();
-    await loaded;
+    await expect(page.getByRole("main").getByRole("heading", { level: 1, name: "greendale/paintball" })).toBeVisible();
+    expect(new URL(page.url()).pathname).toMatch(/^\/repo\/[^/]+\/[^/]+$/);
+    expect(await page.evaluate(() => "sameDocument" in window)).toBe(true);
   });
 }

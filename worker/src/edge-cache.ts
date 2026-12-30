@@ -12,7 +12,8 @@
 import { RESPONSE_SHAPE } from "../../server/response-shape.ts";
 
 export const SECOND = 1000;
-export const HOUR = 3600 * SECOND;
+export const MINUTE = 60 * SECOND;
+export const HOUR = 60 * MINUTE;
 export const DAY = 24 * HOUR;
 
 // The cache entry for a read: sorted, so one card asked for with its parameters in

@@ -1,15 +1,14 @@
 import { WRAPPED_YEAR } from "../../server/wrapped.ts";
 
-// Every page someone can go to, grouped by what they came to do. The app's navigation
-// (src/components/navigation.tsx) and the content pages' (site/src/layouts/BaseLayout.astro) are both
-// drawn from this list, so a page added here shows in each.
+// Every page someone can go to, grouped by what they came to do. The navigation
+// (src/components/navigation.tsx) is drawn from this list.
 
 type Build = "server" | "demo" | "local";
 export type Page = {
   label: string;
   path: string;
-  /** Only the public site has it: your own copy opens it there. "drawn" is a page of this app; the rest are still another site's (site/). */
-  onSite?: true | "drawn";
+  /** Only the public site has it: your own copy opens it there. */
+  onSite?: true;
   /** The builds that have the page, when not all do. */
   only?: Build;
   /** Other addresses that belong to the page. */
@@ -50,10 +49,10 @@ export const JOBS = [
     id: "discover",
     label: "Discover",
     pages: [
-      { label: "Alternatives", path: "/alternatives/", onSite: "drawn" },
+      { label: "Alternatives", path: "/alternatives/", onSite: true },
       { label: "Most-starred repos", path: "/repo", onSite: true },
-      { label: "Guides", path: "/guides/", onSite: "drawn" },
-      { label: "Blog", path: "/blog/", onSite: "drawn" },
+      { label: "Guides", path: "/guides/", onSite: true },
+      { label: "Blog", path: "/blog/", onSite: true },
     ],
   },
 ] as const satisfies { id: string; label: string; pages: Page[] }[];

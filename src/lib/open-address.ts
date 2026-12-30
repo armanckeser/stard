@@ -1,17 +1,18 @@
 import type { AnyRouter } from "@tanstack/react-router";
 
 const NO_SUCH_PAGE = "/$";
+const REPO = "/repo/$owner/$name";
 /** A picture or a data file, which can sit under a page's own address (/alternatives/datadog/signoz.webp). */
 const FILE = /\.(webp|png|jpg|svg|json|xml)$/;
 
 /**
- * Whether the app itself has the page at an address. Repo pages are still another site's
- * (site/): only the catch-all matches those, and the browser has to load them, as it does a file.
+ * Whether the app has a page at an address. The browser has to load a file's. A repo's name can end like
+ * one (vercel/next.js, vega/schema.json), and no file has an address of that shape, so that is a page.
  */
 export function hasPage(router: AnyRouter, pathname: string): boolean {
-  if (FILE.test(pathname)) return false;
   const route = router.getMatchedRoutes(pathname)[2];
-  return route !== undefined && route.id !== NO_SUCH_PAGE;
+  if (route === undefined || route.id === NO_SUCH_PAGE) return false;
+  return route.id === REPO || !FILE.test(pathname);
 }
 
 /** Opens an address of this site: in place when the app has the page, as an ordinary page load when not. */

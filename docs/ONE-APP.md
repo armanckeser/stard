@@ -1,11 +1,13 @@
 # One app
 
-Stard is being moved from three systems (this Vite app on GitHub Pages, an Astro site in `site/`, a Cloudflare Worker that rewrites pages) to one app on TanStack Start. This file holds the measurements behind the plan and what is left.
+Stard had three systems: a Vite app on GitHub Pages, an Astro site, and a Cloudflare Worker that rewrites pages. The first two are now one app on TanStack Start; the Worker is next. This file holds the measurements behind the plan and what is left.
 
 ## Decision
 
 - **Pages are drawn at build time.** TanStack Start draws each address to an HTML file. Files are served as static assets, which cost no Worker request.
 - **The Worker never renders React.** It takes too long for the Free plan (below). For addresses whose preview depends on the link, it fills tags and words into a file that is already drawn.
+- **The Worker keeps numbers, not pages.** Each build names its own scripts, so a page kept for a week would ask for ones that are gone. A repo's numbers are kept; the page around them is the newest build's.
+- **The browser draws a repo's charts** when the build has no page for it. The Worker sends the words, the health score and the numbers.
 - **A page is drawn for a stranger.** Someone with a saved name, or a link about a person, gets the menu at once and their own page when it is ready (`src/lib/drawn.tsx`).
 - **The browser starts the router, not Start's client,** which also carries code for server functions this app has none of (about 14 KB).
 - **`@cloudflare/vite-plugin` is not needed.** Nothing from Start runs in the Worker, so `wrangler` deploys the existing Worker with a folder of files.
@@ -21,10 +23,13 @@ CPU is JavaScript time in workerd on an M-series Mac, from V8's profiler. "First
 | Tags filled into `/finds?user=` | 5.3 ms | 1.4 ms |
 | Tags filled into `/battle?a=&b=` | 3.7 ms | 0.8 ms |
 | Tags and words filled into `/wrapped/<login>`, stats cached | 5.4 ms | 1.6 ms |
-| `/repo/<owner>/<name>` from the edge cache (today's code) | 4.8 ms | 0.6 ms |
+| `/repo/<owner>/<name>` in no cache, read from GitHub | 7 to 8 ms (was 12.7 ms) | 1.0 ms |
+| `/repo/<owner>/<name>` or `/repo` as built | 1.6 to 2.2 ms | |
 | PNG cards, uncached (today's code, unchanged) | 110 to 133 ms | 0.4 to 0.5 ms cached |
 
-**Over the limit today:** the PNG cards, and drawing a `/repo` page that is in no cache (16 to 29 ms on four repos, first request).
+**Over the limit today:** the PNG cards.
+
+The `/repo` rows leave out time spent waiting for the network, which the earlier rows partly count: the old page measured 16 to 29 ms the first way and 12.7 ms this way.
 
 Options for the PNG cards, none chosen:
 
@@ -43,8 +48,9 @@ The profiler leaves out time outside JavaScript. The whole workerd process, sock
 | Does the route tree boot under Start? | Yes, in workerd and in Node, with the screens at `ssr: false`. `src/routes/index.tsx` and `src/lib/session.ts` read `window` on import; both are fixed. |
 | When a first visit sees and can use a page | The table below. |
 | First paint of a guide, post or alternative, slow phone, HTTP/2, 5 runs | Guide: Astro 0.49 s, app 0.38 s. Post: Astro 0.47 s, app 0.37 s. Alternative: Astro 0.49 s, app 0.39 s. They carry their styles in the page; the app's screens link to theirs, because carrying them made `/organize` work 0.25 s later. |
-| Build | about 4 s for the public site's app |
-| Files | about 1,300 expected with guides, alternatives and 1,000 repo pages; the limit is 20,000 |
+| First paint of a repo's page, same phone | Built: before 0.44 s, now 0.34 s. Filled in by the Worker: before 0.45 s, now 0.39 s with the health score; its charts follow at 2.1 s on that phone, 0.07 s on a fast one. |
+| Build | about 7 s for the public site with 1,000 repo pages, 244 MB (each page carries its styles; 46 KB sent) |
+| Files | about 1,300 with guides, alternatives and 1,000 repo pages; the limit is 20,000 |
 | Does the drawn page match what the browser draws? | Yes on 13 addresses. `/?user=` is redrawn once (React error 418): its file is Home and the page is the stars table. The script in the head hides the file until then, so nothing shows. |
 | npx and self-host builds | one `index.html` each, from Start's SPA mode |
 
@@ -85,7 +91,7 @@ Cloudflare picks the Worker by path, never by query, so `/finds` runs it with or
 1. The app is built with Start, one file per address. Home, `/dead`, `/finds`, `/organize`, `/wrapped` and `/play` hold their real screen; the rest hold the menu. **Done.**
 2. Guides and blog are pages of the app (`content/`, `src/content/`). **Done.**
 3. Alternatives are pages of the app (`scripts/alternatives/` writes them, `src/content/alternatives.ts` draws them), and Discover opens them. **Done.**
-4. `/repo`: 1,000 built, the rest filled in by the Worker.
+4. `/repo`: 1,000 built (`src/content/repos.ts`), the rest filled in by the Worker (`worker/src/repo-page.ts`). `site/` is gone. **Done.**
 5. Remaining preview words, and a plain message for 429.
 6. Moving between pages: crossfade, focus, scroll, preload. A loading shape in the HTML for returning visitors and links about a person, who see the menu and a blank page until the app starts.
 7. One deploy for files and Worker, then the domain. The domain needs the owner's yes.

@@ -10,7 +10,6 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-site/.astro
 *.local
 
 # Editor directories and files
@@ -45,4 +44,4 @@ playwright-report/
 dist-perf
 dist-e2e
 perf-results
-site/src/data/
+content/repos.json

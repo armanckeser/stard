@@ -3,7 +3,8 @@ dist
 server/node_modules
 cli/dist
 cli/node_modules
-worker
+worker/*
+!worker/src
 .env
 .env.*
 !.env.example

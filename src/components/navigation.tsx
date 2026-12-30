@@ -30,15 +30,13 @@ const RAIL_ITEM =
 
 function PageLink({ page, active, className, children }: { page: Page; active: boolean; className: string; children: ReactNode }) {
   const shared = { className: `${className} ${active ? "active" : ""}`, "aria-current": active ? ("page" as const) : undefined };
-  if (!page.onSite || (DEMO && page.onSite === "drawn")) return <Link to={page.path} activeProps={{}} {...shared}>{children}</Link>;
-  return <a href={`${CARD_ORIGIN}${page.path}`} {...(DEMO ? {} : { target: "_blank", rel: "noopener" })} {...shared}>{children}</a>;
+  if (!page.onSite || DEMO) return <Link to={page.path} activeProps={{}} {...shared}>{children}</Link>;
+  return <a href={`${CARD_ORIGIN}${page.path}`} target="_blank" rel="noopener" {...shared}>{children}</a>;
 }
 
 function JobLink({ job, active, className }: { job: Job; active: boolean; className: string }) {
   const Icon = ICONS[job.id];
-  // A page of this app before one of the other site's, which would load a whole new document.
-  const first = job.pages.find((page) => page.onSite !== true) ?? job.pages[0];
-  return <PageLink page={first} active={active} className={className}><Icon className="size-5" />{job.label}</PageLink>;
+  return <PageLink page={job.pages[0]} active={active} className={className}><Icon className="size-5" />{job.label}</PageLink>;
 }
 
 /** The demo has no token and shows other people's stars, so there the star is a link that always stays. */

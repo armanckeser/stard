@@ -1,10 +1,10 @@
-import { battle, drawFromStars, fieldTeam, instantSeed, type Fighter, type RepoFacts } from "../../server/battle.ts";
+import { battle, drawFromStars, fieldTeam, instantSeed, type Fighter } from "../../server/battle.ts";
 import { battleCard, messageCard, trainerCard, type CardRepo, type TrainerFacts } from "../../server/cards.ts";
 import { characterFrom, characterLevel, chosenCharacter, defaultCharacter, listedCharacterPath, type Character } from "../../server/character.ts";
 import { SELF_REPO } from "../../server/self-repo.ts";
 import { NO_PLAY_FILE } from "./no-play.ts";
 import type { FrozenRepo, SideFacts, TeamSource } from "../../server/game.ts";
-import type { FactsNode } from "../../server/repo-health.ts";
+import { toFacts, type FactsNode } from "../../server/repo-health.ts";
 import type { RunFighter } from "../../server/run/rules.ts";
 import { cardFor } from "../../server/run/stats.ts";
 import { avatarData, svg, LOGIN, REPO } from "./cards.ts";
@@ -90,26 +90,6 @@ export async function gql<T>(token: string, query: string): Promise<T> {
   const json = (await response.json().catch(() => ({}))) as { data?: T };
   if (!json.data) throw new Error(`GitHub returned ${response.status}`);
   return json.data;
-}
-
-export function toFacts(node: FactsNode): RepoFacts {
-  return {
-    fullName: node.nameWithOwner,
-    description: node.description,
-    stars: node.stargazerCount,
-    forks: node.forkCount,
-    createdAt: node.createdAt,
-    contributors: node.mentionableUsers.totalCount,
-    commits: node.defaultBranchRef?.target?.history?.totalCount ?? 0,
-    language: node.primaryLanguage?.name ?? null,
-    color: node.primaryLanguage?.color ?? null,
-    avatarUrl: node.owner.avatarUrl,
-    isArchived: node.isArchived,
-    pushedAt: node.pushedAt,
-    openIssues: node.openIssues.totalCount,
-    closedIssues: node.closedIssues.totalCount,
-    releases: node.releases.totalCount,
-  };
 }
 
 /** The repos named by the top-four card in a profile README, if the README has one. */

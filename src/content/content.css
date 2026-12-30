@@ -1,4 +1,4 @@
-/* The pages people read (guides, blog, alternatives): article type and the blog's charts. Everything is inside .content,
+/* The pages people read (guides, blog, alternatives, repos): article type and the blog's charts. Everything is inside .content,
    so none of it reaches the app's screens. Drawn by src/components/content-page.tsx. */
 .content {
   --bg: var(--background);
@@ -112,42 +112,42 @@
   .fig .cap{font-size:13px;line-height:1.5;color:var(--soft);margin:0 0 14px}
   .fig .title{order:-1}
   figure.fig{display:flex;flex-direction:column}
-  .plot{position:relative}
-  .plot svg{display:block;width:100%;height:auto;overflow:visible;font-family:"Space Grotesk",system-ui,sans-serif}
-  .plot svg text{fill:var(--soft);font-size:11px;font-variant-numeric:tabular-nums}
-  .plot svg text.lab{fill:var(--ink)}
-  .plot svg text.hl{fill:var(--gold);font-weight:600}
-  .plot .grid{stroke:var(--line)}
-  .plot .axis{stroke:color-mix(in oklch,var(--ink) 25%,transparent)}
-  .plot .bar{fill:var(--gray);cursor:pointer;transition:fill .15s}
-  .plot .bar.a{fill:var(--gold)}
-  .plot .bar:hover,.plot .bar:focus-visible{fill:var(--gray-hi);outline:none}
-  .plot .bar.a:hover,.plot .bar.a:focus-visible{fill:var(--gold-hi)}
-  .plot .bar.on{stroke:var(--ink);stroke-width:1.5}
-  .plot .dot{fill:var(--gray-hi)}
-  .plot .dot.a{fill:var(--gold)}
-  .plot .hit{fill:transparent;cursor:pointer}
-  .plot .stem{stroke:var(--gray);stroke-width:2}
-  .plot .stem.a{stroke:color-mix(in oklch,var(--gold) 55%,transparent)}
-  .plot .ln{fill:none;stroke:var(--gold);stroke-width:2}
-  .plot .area{fill:var(--gold);opacity:.1}
-  .plot .ln.g{stroke:var(--gray-hi)}
-  .plot .area.g{fill:var(--gray-hi);opacity:.12}
-  .plot .cell{fill:var(--gold);cursor:pointer}
-  .plot .cell:hover,.plot .cell:focus-visible{stroke:var(--ink);stroke-width:1;outline:none}
-  .plot .cross{stroke:var(--soft);stroke-dasharray:2 3}
+  .fig .plot{position:relative}
+  .fig .plot svg{display:block;width:100%;height:auto;overflow:visible}
+  .fig .plot svg text{fill:var(--soft);font-size:11px;font-variant-numeric:tabular-nums}
+  .fig .plot svg text.lab{fill:var(--ink)}
+  .fig .plot svg text.hl{fill:var(--gold);font-weight:600}
+  .fig .plot .grid{stroke:var(--line)}
+  .fig .plot .axis{stroke:color-mix(in oklch,var(--ink) 25%,transparent)}
+  .fig .plot .bar{fill:var(--gray);cursor:pointer;transition:fill .15s}
+  .fig .plot .bar.a{fill:var(--gold)}
+  .fig .plot .bar:hover,.fig .plot .bar:focus-visible{fill:var(--gray-hi);outline:none}
+  .fig .plot .bar.a:hover,.fig .plot .bar.a:focus-visible{fill:var(--gold-hi)}
+  .fig .plot .bar.on{stroke:var(--ink);stroke-width:1.5}
+  .fig .plot .dot{fill:var(--gray-hi)}
+  .fig .plot .dot.a{fill:var(--gold)}
+  .fig .plot .hit{fill:transparent;cursor:pointer}
+  .fig .plot .stem{stroke:var(--gray);stroke-width:2}
+  .fig .plot .stem.a{stroke:color-mix(in oklch,var(--gold) 55%,transparent)}
+  .fig .plot .ln{fill:none;stroke:var(--gold);stroke-width:2}
+  .fig .plot .area{fill:var(--gold);opacity:.1}
+  .fig .plot .ln.g{stroke:var(--gray-hi)}
+  .fig .plot .area.g{fill:var(--gray-hi);opacity:.12}
+  .fig .plot .cell{fill:var(--gold);cursor:pointer}
+  .fig .plot .cell:hover,.fig .plot .cell:focus-visible{stroke:var(--ink);stroke-width:1;outline:none}
+  .fig .plot .cross{stroke:var(--soft);stroke-dasharray:2 3}
   .tip{position:absolute;pointer-events:none;background:var(--raise);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:12px;line-height:1.45;color:var(--ink);white-space:nowrap;transform:translate(-50%,-100%);margin-top:-10px;opacity:0;transition:opacity .1s;z-index:2;box-shadow:0 6px 20px rgba(0,0,0,.4)}
   .tip.on{opacity:1}
   .tip b{color:var(--gold);font-weight:700}
 
   .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-  .tabs button{font:600 13px "Space Grotesk",system-ui,sans-serif;color:var(--soft);background:var(--raise);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;min-height:32px}
+  .tabs button{font:600 13px var(--font-sans);color:var(--soft);background:var(--raise);border:1px solid var(--line);border-radius:99px;padding:5px 12px;cursor:pointer;min-height:32px}
   .tabs button:hover{color:var(--ink)}
   .tabs button[aria-pressed="true"]{color:#1a1405;background:var(--gold);border-color:transparent}
 
   /* Repos under a chart: rows like the app's All Stars table */
   .repos{list-style:none;margin:14px -16px 0;padding:0;border-top:1px solid var(--line);background:var(--bg)}
-  .repos h4{font:600 13px/1.3 "Space Grotesk",sans-serif;color:var(--soft);margin:0;padding:12px 16px 4px}
+  .repos h4{font:600 13px/1.3 var(--font-sans);color:var(--soft);margin:0;padding:12px 16px 4px}
   .repos li{display:flex;align-items:center;gap:4px 12px;padding:10px 16px;border-top:1px solid var(--line)}
   .repos h4+li{border-top:0}
   .repos li:hover{background:color-mix(in oklch,var(--panel) 70%,transparent)}
