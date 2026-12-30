@@ -1453,15 +1453,6 @@ button.hud-chip:hover {
   .hud-top { padding-left: 0.75rem; }
 }
 
-/* Moving between pages (lib/moving.ts): only the page fades. The menu stays as it is, and can be pressed meanwhile. */
-:root:active-view-transition-type(page) {
-  main { view-transition-name: page; }
-  &::view-transition { pointer-events: none; }
-  &::view-transition-old(root) { display: none; }
-  &::view-transition-new(root) { animation: none; }
-  &::view-transition-group(page) { animation: none; }
-  &::view-transition-old(page), &::view-transition-new(page) { animation-duration: 120ms; }
-}
 /* A heading takes focus when its page opens, to be read out and to go on from. It is no control, so it shows no ring. */
 main h1:focus { outline: none; }
 
