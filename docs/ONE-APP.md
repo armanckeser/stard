@@ -82,7 +82,7 @@ Cloudflare picks the Worker by path, never by query, so `/finds` runs it with or
 
 ## Steps
 
-1. The app is built with Start, one file per address, each with its real screen. **Done.**
+1. The app is built with Start, one file per address. Home, `/dead`, `/finds`, `/organize`, `/wrapped` and `/play` hold their real screen; the rest hold the menu. **Done.**
 2. Guides and blog move from `site/` into the app. First fix their first paint.
 3. Alternatives.
 4. `/repo`: 1,000 built, the rest filled in by the Worker.
