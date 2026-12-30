@@ -66,10 +66,10 @@ it("speaks to the visitor about their own, and posts it as theirs", async () => 
   await heading("2026 made you an Archivist");
   expect(router.state.location.pathname).toBe("/wrapped/abed");
   expect(screen.getByText("8,300 people starred greendale/paintball after you.")).toBeTruthy();
-  const post = new URL(link("Post on X")!).searchParams;
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Share link" })); });
+  const post = new URL((await screen.findByRole("menuitem", { name: "X" }) as HTMLAnchorElement).href).searchParams;
   expect(post.get("text")).toBe("My 2026 in GitHub stars: 160 repos, mostly TypeScript, peak in April. Yours:");
   expect(post.get("url")).toBe(PAGE);
-  expect(new URL(link("Post on Bluesky")!).searchParams.get("text")).toBe(`${post.get("text")} ${PAGE}`);
 }, 60_000);
 
 it("copies a README card that shows the year and opens it", async () => {

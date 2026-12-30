@@ -377,6 +377,13 @@ test("the end screen names who the run beat, and copies a challenge with the fri
   await page.getByRole("button", { name: "Challenge a friend" }).click();
   await expect(page.getByRole("button", { name: "Copied" }).first()).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`I beat ${first}, ${second}, ${third} and 2 more with my GitHub stars on Stard. annie, beat my team: ${APP_URL}team?t=${TOKEN}&to=annie`);
+
+  // Regression guarded: in full screen the networks opened behind the arena, so Share did nothing.
+  await page.getByRole("button", { name: "Full screen" }).press("Enter");
+  await expect(page.getByRole("button", { name: "Leave full screen" })).toBeAttached();
+  await page.getByRole("button", { name: "Share", exact: true }).click();
+  // A trial click checks that the pointer would land on the link, without opening Bluesky.
+  await page.getByRole("menuitem", { name: "Bluesky" }).click({ trial: true, timeout: 10_000 });
 });
 
 /** abed's saved team, as GET /api/run/team answers for a link. */

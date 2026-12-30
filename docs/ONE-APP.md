@@ -6,6 +6,8 @@ Stard is being moved from three systems (this Vite app on GitHub Pages, an Astro
 
 - **Pages are drawn at build time.** TanStack Start draws each address to an HTML file. Files are served as static assets, which cost no Worker request.
 - **The Worker never renders React.** It takes too long for the Free plan (below). For addresses whose preview depends on the link, it fills tags and words into a file that is already drawn.
+- **A page is drawn for a stranger.** Someone with a saved name, or a link about a person, gets the menu at once and their own page when it is ready (`src/lib/drawn.tsx`).
+- **The browser starts the router, not Start's client,** which also carries code for server functions this app has none of (about 14 KB).
 - **`@cloudflare/vite-plugin` is not needed.** Nothing from Start runs in the Worker, so `wrangler` deploys the existing Worker with a folder of files.
 
 ## Measurements (2026-12-29)
@@ -16,26 +18,46 @@ CPU is JavaScript time in workerd on an M-series Mac, from V8's profiler. "First
 |---|---|---|
 | Start renders `/finds` (layout only) | 24 ms | 2.7 ms |
 | Start renders `/organize` (layout only) | 39 ms | 5.9 ms |
-| Tags filled into `/finds?user=` | 3.5 ms | 0.7 ms |
+| Tags filled into `/finds?user=` | 5.3 ms | 1.4 ms |
 | Tags filled into `/battle?a=&b=` | 3.7 ms | 0.8 ms |
-| Tags and words filled into `/wrapped/<login>`, stats cached | 5.5 ms | 1.2 ms |
+| Tags and words filled into `/wrapped/<login>`, stats cached | 5.4 ms | 1.6 ms |
 | `/repo/<owner>/<name>` from the edge cache (today's code) | 4.8 ms | 0.6 ms |
 | PNG cards, uncached (today's code, unchanged) | 110 to 133 ms | 0.4 to 0.5 ms cached |
 
 **Over the limit today:** the PNG cards, and drawing a `/repo` page that is in no cache (16 to 29 ms on four repos, first request).
+
+Options for the PNG cards, none chosen:
+
+| Option | What it costs |
+|---|---|
+| Leave them | Nothing now. Each new card is over the limit; they do work in production today. |
+| Draw them in the visitor's browser and upload | A store for the pictures, and a check that a picture is what it claims. Link previews still need one before anyone opens the page. |
+| Build ahead for known names | Works for examples only; anyone can ask for a card. |
+| One fixed picture per page kind | No drawing at all. Previews stop showing the person. |
+| Workers Paid | $5 a month. No code changes. |
 
 The profiler leaves out time outside JavaScript. The whole workerd process, sockets included, used a median of 7.9 ms for `/finds?user=`, 9.3 ms for `/battle` and 15.0 ms for `/wrapped/<login>` on a first request, 3 runs each. An empty 404 used 7.0 ms.
 
 | Question | Answer |
 |---|---|
 | Does the route tree boot under Start? | Yes, in workerd and in Node, with the screens at `ssr: false`. `src/routes/index.tsx` and `src/lib/session.ts` read `window` on import; both are fixed. |
-| First paint, slow phone profile | About 1,020 ms before, 600 ms after. After, it is the menu alone: the page area is blank until the screen loads. |
-| Username box on screen, same profile | `/dead` 2,538 ms before, 2,835 ms after. `/finds` 2,427 ms before, 2,528 ms after. **Slower.** To fix: draw the screens themselves at build time, not only the menu. |
+| When a first visit sees and can use a page | The table below. |
 | First paint of a guide, same profile | Astro 440 ms, Start 628 ms, Start with its CSS inline 528 ms. To fix before the guides move. |
 | Build | about 4 s for the public site's app |
 | Files | about 1,300 expected with guides, alternatives and 1,000 repo pages; the limit is 20,000 |
-| Does the drawn page match what the browser draws? | Yes on 10 addresses, cold and from cache. A wrong address is redrawn once on a cold load (React error 418), with no visible effect. |
+| Does the drawn page match what the browser draws? | Yes on 13 addresses. `/?user=` is redrawn once (React error 418): its file is Home and the page is the stars table. The script in the head hides the file until then, so nothing shows. |
 | npx and self-host builds | one `index.html` each, from Start's SPA mode |
+
+Slow phone profile (1.6 Mbps, 150 ms, 4x CPU, HTTP/2), median of 5 runs. "Seen" is the username box, Home's heading or the first repo row. "Works" is when React has attached.
+
+| Page | Seen, before | Seen, after | Works, before | Works, after |
+|---|---|---|---|---|
+| `/dead` | 2.08 s | 0.61 s | 2.08 s | 1.95 s |
+| `/finds` | 2.01 s | 0.61 s | 2.01 s | 1.98 s |
+| `/hub` | 1.24 s (bare text) | 0.63 s | 2.10 s | 1.83 s |
+| `/organize` | 3.79 s | 0.62 s | 3.79 s | 3.78 s |
+
+A box can be typed in and sent before React attaches: the form is a plain one, and what was typed is kept.
 
 ## Worker requests per page load
 

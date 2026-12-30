@@ -4,7 +4,7 @@ import { StarStard } from "@/components/star-stard";
 import { Customize } from "@/components/run/customize";
 import { TeamTiles } from "@/components/run/team-tiles";
 import { Input } from "@/components/ui/input";
-import { PostOnX, ShareSheet } from "@/components/share-buttons";
+import { ShareButton } from "@/components/share-buttons";
 import { beatLine, beatenIn, challengeLink, challengeMessage, challengeText, type RoundResult } from "@/lib/challenge";
 import { countEvent } from "@/lib/events";
 import { rememberWin } from "@/lib/level";
@@ -145,8 +145,7 @@ function Challenge({ beaten, link }: { beaten: string[]; link: string | null }) 
       </button>
       {link && nameOk && (
         <div className="flex flex-wrap justify-center gap-2">
-          <PostOnX text={challengeText(beaten, named)} url={challengeLink(link, named)} className="hud-button run-panel-link" />
-          <ShareSheet text={challengeText(beaten, named)} url={challengeLink(link, named)} className="hud-button run-panel-link" />
+          <ShareButton text={challengeText(beaten, named)} url={challengeLink(link, named)} className="hud-button run-panel-link" />
         </div>
       )}
       {copying.state === "failed" && (

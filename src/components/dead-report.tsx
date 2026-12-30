@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { CopyButton } from "@/components/copy-button";
 import { DeadRepoRow } from "@/components/dead-repo-row";
-import { PostOnX, ShareSheet } from "@/components/share-buttons";
+import { ShareButton } from "@/components/share-buttons";
 import { StarStard } from "@/components/star-stard";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { readDeadStars, type DeadStars, type StarredRepo } from "@/lib/dead-stars";
@@ -69,8 +69,7 @@ export default function DeadReport({ login }: { login: string }) {
         </ul>
         {archived.length > 0 && (
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <ShareSheet text={text} url={url} className={buttonVariants({ variant: "outline", size: "sm" })} />
-            <PostOnX text={text} url={url} className={buttonVariants({ variant: "outline", size: "sm" })} />
+            <ShareButton text={text} url={url} className={buttonVariants({ size: "sm" })} />
             <CopyButton text={url} label="Copy link" />
           </div>
         )}

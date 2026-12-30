@@ -7,7 +7,7 @@ import { Health } from "@/components/explore/health";
 import { Headline, StarDots, starredWords, ViewSwitch } from "@/components/explore/star-dots";
 import { Years } from "@/components/explore/years";
 import { RepoSheet } from "@/components/repo-sheet";
-import { PostOnX, ShareSheet } from "@/components/share-buttons";
+import { ShareButton } from "@/components/share-buttons";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { UsernameForm } from "@/components/username-form";
 import { oldestGoing, repoName } from "@/lib/big-repos";
@@ -205,8 +205,7 @@ function Share({ text, login: known, view }: { text: string; login: string | und
   const url = tasteLink(login, view);
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <ShareSheet text={text} url={url} className={buttonVariants({ size: "sm" })} />
-      <PostOnX text={text} url={url} className={buttonVariants({ variant: "outline", size: "sm" })} />
+      <ShareButton text={text} url={url} className={buttonVariants({ size: "sm" })} />
       <CopyButton text={url} label="Copy link" />
     </div>
   );
