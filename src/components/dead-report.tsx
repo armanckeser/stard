@@ -1,0 +1,113 @@
+import { useEffect, useState } from "react";
+import { CopyButton } from "@/components/copy-button";
+import { DeadRepoRow } from "@/components/dead-repo-row";
+import { ShareButton } from "@/components/share-buttons";
+import { StarStard } from "@/components/star-stard";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { readDeadStars, type DeadStars, type StarredRepo } from "@/lib/dead-stars";
+import { countEvent } from "@/lib/events";
+import { CARD_ORIGIN } from "@/lib/published-list";
+import { sameLogin, savedLogin } from "@/lib/visitor";
+
+const FIRST_ROWS = 10;
+const NUMBER = new Intl.NumberFormat("en-US");
+
+/** What one person's stars came to, and what to use instead of the dead ones. */
+export default function DeadReport({ login }: { login: string }) {
+  const [result, setResult] = useState<DeadStars | string | null>(null);
+  useEffect(() => {
+    let live = true;
+    readDeadStars(login).then(
+      (found) => {
+        if (!live) return;
+        setResult(found);
+        countEvent("dead_checked");
+      },
+      (error: unknown) => live && setResult(error instanceof Error ? error.message : "GitHub didn't answer. Try again in a minute."),
+    );
+    return () => {
+      live = false;
+    };
+  }, [login]);
+
+  if (result === null) {
+    return (
+      <div role="status">
+        <div className="hub-wait h-40 rounded-xl" />
+        <p className="mt-2 text-center text-sm text-muted-foreground">Checking {login}'s stars…</p>
+      </div>
+    );
+  }
+  if (typeof result === "string") return <p role="alert" className="text-center text-destructive">{result}</p>;
+
+  const { read, more, archived, quiet } = result;
+  const alive = read - archived.length - quiet.length;
+  const percent = Math.round((archived.length / read) * 100);
+  const url = `${CARD_ORIGIN}/dead?user=${encodeURIComponent(login)}`;
+  const whose = sameLogin(savedLogin(), login) ? "my" : `${login}'s`;
+  const text = `${NUMBER.format(archived.length)} of ${whose} GitHub stars are dead repos. Check yours:`;
+  const which = more ? `${login}'s oldest ${NUMBER.format(read)} stars` : `${login}'s ${NUMBER.format(read)} stars`;
+
+  return (
+    <>
+      <section className="hub-in space-y-4 rounded-xl border bg-card p-5 text-center">
+        <p>
+          <span className="block font-display text-6xl font-bold">{NUMBER.format(archived.length)}</span>
+          <span className="text-muted-foreground">
+            {archived.length === 0 ? `dead repos in ${which}. All clear.` : `dead ${archived.length === 1 ? "repo" : "repos"} in ${which} (${percent < 1 ? "under 1" : percent}%)`}
+          </span>
+        </p>
+        <div className="flex h-3 gap-0.5 overflow-hidden rounded-full" aria-hidden>
+          <div className="bg-destructive" style={{ flexGrow: archived.length }} />
+          <div className="bg-(--chart-amber)" style={{ flexGrow: quiet.length }} />
+          <div className="bg-primary" style={{ flexGrow: alive }} />
+        </div>
+        <ul className="flex flex-wrap justify-center gap-x-5 gap-y-1 text-sm">
+          <Key color="bg-destructive" label="archived" count={archived.length} />
+          <Key color="bg-(--chart-amber)" label="no push in 2 years" count={quiet.length} />
+          <Key color="bg-primary" label="alive" count={alive} />
+        </ul>
+        {archived.length > 0 && (
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <ShareButton text={text} url={url} className={buttonVariants({ size: "sm" })} />
+            <CopyButton text={url} label="Copy link" />
+          </div>
+        )}
+      </section>
+
+      {archived.length > 0 && <RepoList title="Archived" repos={archived} />}
+      {quiet.length > 0 && <RepoList title="No push in 2 years" repos={quiet} />}
+
+      <section className="space-y-3 rounded-xl border bg-card p-5 text-center">
+        <h2 className="font-display text-xl font-bold">Unstar them in bulk</h2>
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <code className="rounded-md bg-muted px-3 py-2 text-sm">npx gh-stard</code>
+          <CopyButton text="npx gh-stard" label="Copy" />
+        </div>
+        <StarStard />
+      </section>
+    </>
+  );
+}
+
+function Key({ color, label, count }: { color: string; label: string; count: number }) {
+  return (
+    <li className="flex items-center gap-1.5">
+      <span className={`size-2.5 rounded-full ${color}`} aria-hidden />
+      <b>{NUMBER.format(count)}</b> <span className="text-muted-foreground">{label}</span>
+    </li>
+  );
+}
+
+function RepoList({ title, repos }: { title: string; repos: StarredRepo[] }) {
+  const [all, setAll] = useState(false);
+  return (
+    <section className="space-y-3">
+      <h2 className="font-display text-xl font-bold">{title} <span className="text-muted-foreground">{NUMBER.format(repos.length)}</span></h2>
+      <ul className="space-y-2">
+        {(all ? repos : repos.slice(0, FIRST_ROWS)).map((repo) => <DeadRepoRow key={repo.id} repo={repo} />)}
+      </ul>
+      {!all && repos.length > FIRST_ROWS && <Button variant="outline" className="w-full" onClick={() => setAll(true)}>Show all {NUMBER.format(repos.length)}</Button>}
+    </section>
+  );
+}

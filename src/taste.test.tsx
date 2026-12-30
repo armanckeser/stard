@@ -12,6 +12,7 @@ import { routeTree } from "./routeTree.gen";
 vi.mock("@/lib/mode", () => ({ APP_MODE: "demo" }));
 vi.mock("@/lib/demo", () => ({ DEMO: true, demoSnapshotUser: "site-owner" }));
 vi.mock("@/lib/demo-seed", () => ({
+  DRAWN_AT: 0,
   demoSeed: () => ({
     repos: Array.from({ length: 4 }, (_, i) => ({ id: `s${i}`, github_id: i, name: `own${i}`, full_name: `owner/own${i}`, url: "", language: "Rust", stars: 5, forks: 0, topics: null, starred_at: "2026-02-01T00:00:00Z", is_archived: false, pushed_at: new Date().toISOString(), health_score: 8, health_data: { commit_recency: 9 } })),
     lists: [], list_items: [],
@@ -48,7 +49,13 @@ async function open(address: string) {
   return router;
 }
 const heading = (name: string | RegExp) => screen.findByRole("heading", { level: 1, name }, { timeout: 30_000 });
-const post = () => new URL((screen.getByRole("link", { name: "Post on X" }) as HTMLAnchorElement).href).searchParams;
+const post = async () => {
+  const toggle = () => act(async () => { fireEvent.click(screen.getByRole("button", { name: "Share", hidden: true })); });
+  await toggle();
+  const fields = new URL((await screen.findByRole("menuitem", { name: "X" }) as HTMLAnchorElement).href).searchParams;
+  await toggle();
+  return fields;
+};
 const typeName = async (name: string) => {
   fireEvent.change(screen.getByLabelText("GitHub username"), { target: { value: name } });
   await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Show me" })); });
@@ -68,12 +75,12 @@ it("opens on the owner's stars as an example, then on the visitor's own once the
 it("speaks of someone else by name and shares the picture that is on screen", async () => {
   await open("/explore?user=abed&ref=taste");
   await heading("abed's first 6 stars, mostly Go");
-  expect(post().get("text")).toBe("abed's first 6 stars, mostly Go. abed's GitHub stars, one dot each:");
-  expect(post().get("url")).toBe("https://stard.armanckeser.com/explore?user=abed&ref=taste");
+  expect((await post()).get("text")).toBe("abed's first 6 stars, mostly Go. abed's GitHub stars, one dot each:");
+  expect((await post()).get("url")).toBe("https://stard.armanckeser.com/explore?user=abed&ref=taste");
 
   await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Still alive" })); });
   await heading("5 of abed's 6 stars shipped this week");
-  expect(post().get("url")).toBe("https://stard.armanckeser.com/explore?user=abed&by=alive&ref=taste");
+  expect((await post()).get("url")).toBe("https://stard.armanckeser.com/explore?user=abed&by=alive&ref=taste");
   cleanup();
   await open("/explore?user=abed&by=alive&ref=taste");
   await heading("5 of abed's 6 stars shipped this week");

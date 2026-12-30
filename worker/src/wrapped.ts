@@ -247,14 +247,16 @@ function yearPage({ login, stats, stories = [] }: Deck): OwnPage {
 export async function wrappedPage(url: URL, deps: WrappedDeps): Promise<Response | null> {
   const match = WRAPPED_PAGE_PATH.exec(url.pathname);
   if (!match) return null;
-  const shown = (page: OwnPage) => appPageAs(page, new URL("/wrapped", url.origin));
+  // The site's page for an address with no file of its own: /wrapped's would show its own screen first.
+  const shown = (page: OwnPage, file = "/404.html") => appPageAs(page, new URL(file, url.origin));
   const note = (heading: string, text: string, status: number) => shown(landing(mainText(heading, text), status));
   const typed = (match[1] ?? "").trim();
   if (!typed) {
     // Links made while the page had a form of its own send ?user=; a typed "@name" works too.
     const asked = (url.searchParams.get("user") ?? "").trim().replace(/^@/, "");
     if (LOGIN.test(asked)) return Response.redirect(`${url.origin}/wrapped/${asked}`, 302);
-    return shown(landing(mainText(`GitHub Wrapped ${WRAPPED_YEAR}, for your stars`, "Your year in stars, on one card. Any username, no sign-in.", intro)));
+    // Its screen is drawn in the file, heading and all, so only what the screen doesn't say is added.
+    return shown(landing(`<p>${escapeXml(intro)}</p>`), "/wrapped");
   }
   const login = typed.replace(/^@/, "");
   if (!LOGIN.test(login)) return note("That isn't a GitHub username", "GitHub usernames are letters, digits and single hyphens.", 404);

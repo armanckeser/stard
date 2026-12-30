@@ -2,7 +2,7 @@ import { useRouter } from "@tanstack/react-router";
 import type { MouseEvent } from "react";
 import { wordsAt } from "@/content/page";
 import "@/content/content.css";
-import { PAGE_TEXT } from "../../server/previews";
+import { CONTENT } from "../../server/previews";
 
 /** A page people read, as the HTML it was drawn as. Its links to other pages of Stard open inside the app. */
 export function ContentPage({ address, className = "" }: { address: string; className?: string }) {
@@ -17,5 +17,5 @@ export function ContentPage({ address, className = "" }: { address: string; clas
     event.preventDefault();
     void router.navigate({ href: to.pathname + to.search + to.hash });
   };
-  return <div className={`content ${className}`} onClick={open} suppressHydrationWarning {...{ [PAGE_TEXT]: "" }} dangerouslySetInnerHTML={{ __html: wordsAt(address) }} />;
+  return <div className={`content ${className}`} onClick={open} suppressHydrationWarning {...{ [CONTENT]: "" }} dangerouslySetInnerHTML={{ __html: wordsAt(address) }} />;
 }

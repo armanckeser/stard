@@ -8,6 +8,9 @@ import { WRAPPED_YEAR } from "./wrapped.ts";
 /** Marks the words in a page that crawlers read, so the Worker can put a person's own there (/wrapped/<login>). */
 export const PAGE_TEXT = "data-page-text";
 
+/** Marks a whole page that is only words: a guide, a post. The app reads it from the page's own file. */
+export const CONTENT = "data-content";
+
 export type PreviewWords = { title: string; says: string; alt: string };
 
 export const battleWords = (a: string, b: string, day?: string | null): PreviewWords => ({

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Gamepad2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { DEMO } from "@/lib/demo";
+import { useOnceLive } from "@/lib/drawn";
 
 // Set once a visitor has gone to Play from the front page, so later visits open on the stars.
 const PLAYED_KEY = "stard:played";
@@ -25,8 +26,9 @@ function remember() {
 
 /** The demo's front page, on a first visit: a Play button beside the page title. */
 export function PlayFirst() {
-  const [shown] = useState(() => DEMO && !playedBefore());
-  if (!shown) return null;
+  const [played] = useState(playedBefore);
+  const hidden = useOnceLive(played, false);
+  if (!DEMO || hidden) return null;
   return (
     <Link to="/run" onClick={remember} className={buttonVariants()}>
       <Gamepad2 /> Play

@@ -14,7 +14,7 @@ vi.mock("./ArchivoBlack-Regular.ttf", () => ({ default: new ArrayBuffer(0) }));
 // The page the static host answers with: the app's own, as the build draws it (src/drawn-pages.test.tsx).
 const SITE_PAGE =
   `<!DOCTYPE html><html><head><title>Stard</title><meta name="description" content="Front."/><meta property="og:title" content="Stard"/><meta property="og:url" content="https://stard.armanckeser.com/wrapped"/>` +
-  `<link rel="canonical" href="https://stard.armanckeser.com/wrapped"/></head><body><nav aria-label="Stard"></nav><main><div ${PAGE_TEXT}=""><h1>Find the dead repos</h1></div></main></body></html>`;
+  `<link rel="canonical" href="https://stard.armanckeser.com/wrapped"/></head><body><nav aria-label="Stard"></nav><main><noscript ${PAGE_TEXT}=""></noscript></main></body></html>`;
 
 let github: FakeGitHub;
 // Points GitHub says are left, sent with each GraphQL reply.
@@ -35,7 +35,7 @@ beforeEach(() => {
       return new Response(reply.body, { status: reply.status, headers });
     }
     // The static host answers a page it has no file for with its fallback page and a 404.
-    if (/\/(list|wrapped)(\/|$)/.test(address)) return new Response(SITE_PAGE, { status: 404, headers: { "Content-Type": "text/html" } });
+    if (/\/(404\.html|wrapped|list\/[^/]+)$/.test(address)) return new Response(SITE_PAGE, { status: 404, headers: { "Content-Type": "text/html" } });
     return new Response(null, { status: 404 });
   });
 });
@@ -43,7 +43,7 @@ beforeEach(() => {
 afterEach(() => vi.unstubAllGlobals());
 
 /** What is read without JavaScript, which the app replaces. */
-const mainOf = (html: string) => /<div data-page-text[^>]*>([\s\S]*?)<\/div>/.exec(html)?.[1] ?? "";
+const mainOf = (html: string) => /<noscript data-page-text[^>]*>([\s\S]*?)<\/noscript>/.exec(html)?.[1] ?? "";
 
 describe("a Wrapped page", () => {
   test("is the app's page, with the tags a link preview reads and the year as text", async () => {
@@ -71,7 +71,9 @@ describe("a Wrapped page", () => {
     expect(status).toBe(200);
     expect(text).toContain("<title>GitHub Wrapped 2026 for your stars · Stard</title>");
     expect(text).toContain('<link rel="canonical" href="https://stard.armanckeser.com/wrapped" />');
-    expect(mainOf(text)).toContain("<h1>GitHub Wrapped 2026, for your stars</h1>");
+    // The heading is in the screen the file was drawn with; a second one here would be a page with two.
+    expect(mainOf(text)).toContain("Every Wrapped sums up commits");
+    expect(mainOf(text)).not.toContain("<h1>");
     expect(github.usersRead).toEqual([]);
   });
 

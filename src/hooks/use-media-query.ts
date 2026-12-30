@@ -10,6 +10,8 @@ export function useMediaQuery(query: string): boolean {
       return () => media.removeEventListener("change", onChange);
     },
     () => window.matchMedia(query).matches,
+    // Drawn at build time, for no screen in particular.
+    () => false,
   );
 }
 

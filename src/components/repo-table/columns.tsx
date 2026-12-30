@@ -3,6 +3,8 @@ import { type Field, momentOf, valuesOf } from "@armanckeser/dataview";
 import { Star } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { Repo } from "@/lib/collections";
+import { DRAWN_AT } from "@/lib/demo-seed";
+import { useOnceLive } from "@/lib/drawn";
 import { healthBand } from "@/lib/health-band";
 import { useScoringHealth } from "@/lib/score-health";
 import { cn } from "@/lib/utils";
@@ -27,9 +29,10 @@ export function HealthScore({ score }: { score: number | null }) {
   );
 }
 
-function relativeDate(moment: number | null): string {
-  if (moment === null) return "";
-  const days = Math.floor((Date.now() - moment) / 86400000);
+function RelativeDate({ moment }: { moment: number | null }) {
+  const now = useOnceLive(Date.now(), DRAWN_AT);
+  if (moment === null) return null;
+  const days = Math.floor((now - moment) / 86400000);
   if (days < 1) return "today";
   if (days < 30) return `${days}d ago`;
   const months = Math.floor(days / 30);
@@ -80,12 +83,12 @@ export function RepoCell({ field, repo, onOpen }: { field: Field<Repo>; repo: Re
         ? <span className="inline-flex items-center gap-1">{repo.usefulness_rating}<Star className="size-3 fill-primary text-primary" /></span>
         : null;
   }
-  if (field.kind === "date") return quiet(relativeDate(momentOf(field.get(repo))));
+  if (field.kind === "date") return quiet(<RelativeDate moment={momentOf(field.get(repo))} />);
   if (field.kind === "option") {
     const names = valuesOf(field, repo).map((value) => field.nameOf?.(value) ?? value);
     // Someone's own short words: as many as fit say more than the first and a count.
     return field.id === "tags" ? names.join(", ") : <Several names={names} />;
   }
-  if (field.kind === "number") return field.get(repo)?.toLocaleString();
+  if (field.kind === "number") return field.get(repo)?.toLocaleString("en-US");
   return field.get(repo);
 }

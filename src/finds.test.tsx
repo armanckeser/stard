@@ -37,7 +37,9 @@ const heading = (name: string | RegExp) => screen.findByRole("heading", { level:
 it("tells someone else's finds as theirs, and offers a post that opens on them", async () => {
   await open("/finds?user=abed");
   await heading("abed's 2 early finds");
-  const post = new URL((screen.getByRole("link", { name: "Post on X" }) as HTMLAnchorElement).href).searchParams;
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Share" })); });
+  const post = new URL((await screen.findByRole("menuitem", { name: "X" }) as HTMLAnchorElement).href).searchParams;
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Share", hidden: true })); });
   expect(post.get("text")).toBe("paintball had 83 stars when abed starred it. It has 8,300 now. abed's early finds:");
   expect(post.get("url")).toBe("https://stard.armanckeser.com/finds?user=abed&ref=finds");
   expect(within(screen.getByRole("link", { name: /paintball/ })).getByText("99.0%")).toBeTruthy();

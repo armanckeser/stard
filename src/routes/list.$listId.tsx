@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { RepoActions } from "@/components/repo-actions";
-import { RepoDetailSheet } from "@/components/repo-detail-sheet";
+import { RepoSheet } from "@/components/repo-sheet";
 import {
   listCollection,
   listItemCollection,
@@ -186,7 +186,7 @@ function ListDetailPage() {
         )}
       />
 
-      <RepoDetailSheet
+      <RepoSheet
         repo={detailRepo}
         lists={lists ?? []}
         listItems={allListItems}

@@ -1,7 +1,9 @@
-import { createRootRoute, HeadContent, Outlet, Scripts, useHydrated, useRouterState } from "@tanstack/react-router";
+import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { Toaster } from "sonner";
 import { Panel, PhoneFoot, PhonePanel, PhoneTabs, Rail } from "@/components/navigation";
+import { PageText } from "@/components/page-text";
+import { MARK_VISIT, useDrawn } from "../lib/drawn";
 import { whereIs } from "../lib/navigation";
 import { FRONT_TAGS } from "../lib/page-heads";
 import css from "../index.css?url";
@@ -27,13 +29,14 @@ export const Route = createRootRoute({
       { rel: "icon", type: "image/svg+xml", href: `${import.meta.env.BASE_URL}favicon.svg` },
       { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
     ],
-    scripts: [{ children: SHOW_DISPLAY_FONT }],
+    scripts: [{ children: MARK_VISIT + SHOW_DISPLAY_FONT }],
   }),
   shellComponent: Document,
   component: RootLayout,
 });
 
 const DRAWN = import.meta.env.SSR;
+const withoutSlash = (address: string) => address.replace(/(.)\/$/, "$1");
 
 /**
  * The address to draw the navigation for. One page can be served at several addresses (404.html for every
@@ -41,14 +44,21 @@ const DRAWN = import.meta.env.SSR;
  */
 function useAddress(): string {
   const address = useRouterState({ select: (state) => state.location.pathname });
-  const hydrated = useHydrated();
-  return DRAWN || hydrated ? address : (document.documentElement.dataset.drawnAt ?? address);
+  const drawn = useDrawn();
+  // The build asks for each page with a slash at its end, which browsers leave out.
+  return drawn && !DRAWN ? (document.documentElement.dataset.drawnAt ?? address) : withoutSlash(address);
+}
+
+/** The page inside the layout. Until the router has the address's own page, a file drawn for another one still shows that one's. */
+function Screen() {
+  const arriving = useRouterState({ select: (state) => state.resolvedLocation === undefined });
+  return <div className="contents" data-arriving={DRAWN || arriving ? "" : undefined}><Outlet /></div>;
 }
 
 function Document({ children }: { children: ReactNode }) {
   const address = useRouterState({ select: (state) => state.location.pathname });
   return (
-    <html lang="en" className="dark" data-drawn-at={DRAWN ? address : undefined} suppressHydrationWarning>
+    <html lang="en" className="dark" data-drawn-at={DRAWN ? withoutSlash(address) : undefined} suppressHydrationWarning>
       <head><HeadContent /></head>
       <body>
         {children}
@@ -64,24 +74,26 @@ function Document({ children }: { children: ReactNode }) {
 function RootLayout() {
   const pathname = useAddress();
   const at = whereIs(pathname);
+  const layout = useDrawn() ? "drawn" : undefined;
 
   // A game fills everything beside the rail, and on a phone the whole screen (docs/GAME-UI.md §1), where it has its own way out.
   if (pathname === "/run" || pathname === "/team") {
     return (
-      <div className="flex h-dvh overflow-hidden bg-[#080b0f] text-foreground">
+      <div data-layout={layout} className="flex h-dvh overflow-hidden bg-[#080b0f] text-foreground">
         <Rail at={at} className="game-rail" />
-        <div className="min-w-0 flex-1"><Outlet /></div>
+        <div className="min-w-0 flex-1"><PageText /><Screen /></div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-dvh flex-col overflow-hidden bg-background text-foreground md:flex-row">
+    <div data-layout={layout} className="flex h-dvh flex-col overflow-hidden bg-background text-foreground md:flex-row">
       <Rail at={at} />
       <Panel at={at} pathname={pathname} />
       <main className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)] md:p-6">
         <PhonePanel at={at} pathname={pathname} />
-        <Outlet />
+        <PageText />
+        <Screen />
         {at?.job.id === "home" && <PhoneFoot />}
       </main>
       <PhoneTabs at={at} />

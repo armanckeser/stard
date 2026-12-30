@@ -2,7 +2,7 @@ import { createIsomorphicFn } from "@tanstack/react-start";
 import type { AnyRouteMatch } from "@tanstack/react-router";
 import { SITE_ORIGIN } from "../../server/site";
 import type { PageHead } from "../../server/page-head";
-import { PAGE_TEXT } from "../../server/previews";
+import { CONTENT } from "../../server/previews";
 import { DEMO } from "@/lib/demo";
 import { FIRST_PAGE } from "@/lib/page-words";
 import { drawnContent } from "./drawn";
@@ -44,7 +44,7 @@ async function readPage(address: string): Promise<ContentPage> {
   }
   const reply = await fetch(address);
   const page = new DOMParser().parseFromString(await reply.text(), "text/html");
-  const text = page.querySelector(`[${PAGE_TEXT}]`);
+  const text = page.querySelector(`[${CONTENT}]`);
   if (!text || (!reply.ok && reply.status !== 404)) throw new Error("The page didn't load. Try again in a minute.");
   words.set(address, text.innerHTML);
   const content = (selector: string) => page.querySelector(selector)?.getAttribute("content") ?? "";

@@ -4,18 +4,22 @@ import { LineupScene } from "@/components/battle/lineup-scene";
 import { buttonVariants } from "@/components/ui/button";
 import { fetchPlayer, type Player } from "@/lib/run";
 import { useRead } from "@/lib/use-read";
-import { savedLogin } from "@/lib/visitor";
+import { drawnScreen, useSavedLogin } from "@/lib/drawn";
 import { pageHead } from "@/lib/page-heads";
 
 // Where Play in the navigation leads: your character and creatures on the board, and the two games.
 
-export const Route = createFileRoute("/play")({ head: () => pageHead("/play"), component: PlayPage });
+export const Route = createFileRoute("/play")({ ssr: true, head: () => pageHead("/play"), component: drawnScreen(PlayPage) });
 
 // Someone Stard has met, until the visitor types a name.
 const EXAMPLE = "sindresorhus";
 
 function PlayPage() {
-  const login = savedLogin();
+  const login = useSavedLogin();
+  return <PlayAs key={login} login={login} />;
+}
+
+function PlayAs({ login }: { login: string | undefined }) {
   const shown = login ?? EXAMPLE;
   const player = useRead<Player>(() => fetchPlayer(shown));
   return (

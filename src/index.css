@@ -1452,9 +1452,3 @@ button.hud-chip:hover {
   .play-exit { display: none; }
   .hud-top { padding-left: 0.75rem; }
 }
-
-/* A page's words for crawlers and visitors without JavaScript (src/components/page-text.tsx). Anyone
-   else gets the screen itself a moment later, so there they would only flash. */
-@media (scripting: enabled) {
-  .page-text { display: none; }
-}
