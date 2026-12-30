@@ -89,3 +89,19 @@ for (const [visitor, width] of [["new", 390], ["new", 1280], ["returning", 390],
     expect(documents).toEqual([]);
   });
 }
+
+// Regression guarded: a guide's link, or a bar of a post's chart, to a page the app doesn't have opening "No page at this address".
+for (const { from, press, to } of [
+  { from: "/guides/find-alternative-to-archived-github-repo/", press: 'a[href^="/alternatives/"]', to: "/alternatives/" },
+  { from: "/blog/star-half-life/", press: 'a[href^="/repo/"]', to: "/repo/" },
+  { from: "/blog/star-half-life/", press: '#slow svg [role="button"], #slow svg [tabindex="0"]', to: "/repo/" },
+]) {
+  test(`${press} on ${from} leaves for the site that has ${to} @smoke`, async ({ page }) => {
+    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+    await page.goto(from);
+    await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+    const loaded = page.waitForRequest((request) => request.isNavigationRequest() && new URL(request.url()).pathname.startsWith(to));
+    await page.getByRole("main").locator(press).first().click();
+    await loaded;
+  });
+}
