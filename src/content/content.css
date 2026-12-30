@@ -91,22 +91,17 @@
   .more { margin: 40px 0 0; font-size: 15px; color: var(--soft); }
   .byline { margin: 0 0 28px; font-size: 14px; }
 
-  /* Guide index */
-  .guides { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-  .guides li { position: relative; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); padding: 14px 16px; transition: border-color .15s; }
-  .guides li:hover { border-color: color-mix(in oklch, var(--accent) 50%, transparent); }
-  .guides a { display: block; font: 600 18px/1.25 var(--display); color: var(--ink); text-decoration: none; }
-  .guides a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
-  .guides p { margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: var(--soft); }
-  .guides li:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* The lists of guides and posts: rows, the whole row a link. */
+  .guides, .posts { display: block; list-style: none; margin: 24px 0 0; padding: 0; max-width: 760px; }
+  .guides li, .posts li { position: relative; margin: 0; padding: 16px 0; border-top: 1px solid var(--line); }
+  .guides a, .posts b { display: block; font: 600 20px/1.25 var(--display); color: var(--ink); text-decoration: none; }
+  .guides a::after { content: ""; position: absolute; inset: 0; }
+  .guides p, .posts small { display: block; margin: 4px 0 0; font-size: 15px; font-weight: 400; line-height: 1.5; color: var(--soft); }
+  .posts a { display: block; height: auto; border: 0; border-radius: 0; padding: 0; background: none; }
+  .posts time { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 400; color: var(--soft); }
+  .guides li:hover a, .posts a:hover b { color: var(--gold); }
+  .guides a:focus-visible, .posts a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-  /* Blog index */
-  .posts { grid-template-columns: 1fr; gap: 12px; margin-top: 24px; max-width: 760px; }
-  .posts a { padding: 16px 18px; }
-  .posts time { display: block; font-size: 13px; font-weight: 400; color: var(--soft); margin-bottom: 4px; }
-  .posts b { display: block; font: 600 20px/1.25 var(--display); }
-  .posts a:hover b { color: var(--gold); }
-  .posts small { margin-top: 6px; font-size: 15px; }
   .prose > p.byline, .prose > p.methods { font-size: 14px; }
   .prose > p.sub { font-size: 19px; }
 
