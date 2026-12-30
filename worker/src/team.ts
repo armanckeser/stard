@@ -1,3 +1,4 @@
+import type { Site } from "./site.ts";
 import { decodeLook, isClass, type ClassId } from "../../server/character.ts";
 import { BOOST_ROUNDS, boostById } from "../../server/run/boosts.ts";
 import { LOSSES_TO_END, OPPONENTS, ROUND_GOLD, SLOT_COST, START_GOLD, WINS_TO_FINISH, WIN_GOLD, boardLimit, inHalf, winnerOf, type RunFighter } from "../../server/run/rules.ts";
@@ -206,8 +207,8 @@ export function teamPreview(saved: SavedTeam, to: string | null = null): { title
  * The app's own page for /team, with the link-preview tags of the team in its address
  * (as /battle's in worker/src/share.ts). A team whose owner opted out gets the plain page.
  */
-export async function teamPage(request: Request, url: URL, key: string | undefined, optOuts: OptOuts, count: CountEvent, links?: TeamLinks): Promise<Response> {
-  const page = await fetch(request);
+export async function teamPage(request: Request, url: URL, site: Site, key: string | undefined, optOuts: OptOuts, count: CountEvent, links?: TeamLinks): Promise<Response> {
+  const page = await site(request);
   if (!(page.headers.get("Content-Type") ?? "").includes("text/html")) return page;
   // The static host answers a deep link with its fallback page and a 404; the page is the app, so it is a 200.
   const headers = new Headers(page.headers);

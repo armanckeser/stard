@@ -29,6 +29,8 @@ function fileAt(pathname: string): Response {
   return new Response(readFileSync(answer), { status: found ? 200 : 404, headers: { "Content-Type": TYPES[extname(answer)] ?? "application/octet-stream" } });
 }
 
+const site = async (address: Request | URL) => fileAt(new URL(address instanceof Request ? address.url : address).pathname);
+
 const kept = new Map<string, Response>();
 const cache = {
   match: async (request: RequestInfo | URL) => kept.get(new Request(request).url)?.clone(),
@@ -42,11 +44,11 @@ createServer(async (request, response) => {
   const list = LIST_PAGE_PATH.exec(url.pathname);
   const reply =
     (await repoPages(url, {
-      cache, now: NOW, waitUntil: () => {}, token: "", site: async (path) => fileAt(path),
+      cache, now: NOW, waitUntil: () => {}, token: "", site,
       facts: { read: async (names) => named(names).map(({ node }) => ({ node, readAt: NOW })), keep: async () => {} },
       health: { read: async (names) => named(names).map(({ node, health }) => ({ name: node.nameWithOwner.toLowerCase(), health, readAt: NOW })), keep: async () => {} },
     })) ??
-    (list && (await listPage(list[1], async (path) => fileAt(path)))) ??
+    (list && (await listPage(list[1], url.origin, site))) ??
     fileAt(url.pathname);
   response.writeHead(reply.status, Object.fromEntries(reply.headers));
   response.end(Buffer.from(await reply.arrayBuffer()));

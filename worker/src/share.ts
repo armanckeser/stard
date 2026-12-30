@@ -11,6 +11,7 @@ import { NoSuchUser, battleDay, battleSides, evened, teamFor, withRunCards, type
 import { LOGIN, avatarData } from "./cards.ts";
 import font from "./SpaceGrotesk-Bold.ttf";
 import display from "./ArchivoBlack-Regular.ttf";
+import type { Site } from "./site.ts";
 
 // What a battle link looks like when it is shared (Slack, X, Discord, iMessage).
 // Those read a page's tags without running it, and the app is one static page, so
@@ -89,11 +90,11 @@ export async function versusResponse(params: URLSearchParams, token: string): Pr
 const attribute = (text: string) => text.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 /** The app's own page for /battle, with the link-preview tags of the battle in its address. */
-export async function sharePage(request: Request, url: URL): Promise<Response> {
+export async function sharePage(request: Request, url: URL, site: Site): Promise<Response> {
   const a = url.searchParams.get("a") ?? "";
   const b = url.searchParams.get("b") ?? "";
   if (!LOGIN.test(a) || !LOGIN.test(b)) {
-    const page = await fetch(request);
+    const page = await site(request);
     // The static host answers a deep link with its fallback page and a 404; the page is the app, so it is a 200.
     return (page.headers.get("Content-Type") ?? "").includes("text/html") ? new Response(page.body, { status: 200, headers: page.headers }) : page;
   }
@@ -102,7 +103,7 @@ export async function sharePage(request: Request, url: URL): Promise<Response> {
   const given = url.searchParams.get("d");
   const d = given && battleDay(given, Date.now()) === given ? given : null;
   const query = `a=${encodeURIComponent(a)}&b=${encodeURIComponent(b)}${d ? `&d=${encodeURIComponent(d)}` : ""}`;
-  return pageWithPreview(request, {
+  return pageWithPreview(request, site, {
     // A preview opens the fight itself (play=1), with no team screen first.
     address: `${url.origin}/battle?${query}&play=1`,
     ...battleWords(a, b, d),
@@ -178,8 +179,8 @@ const rewriter = (preview: Preview, head = "") =>
     .on("head", { element: (element) => void element.append(previewTags(preview) + head, { html: true }) });
 
 /** The app's own page with the link-preview tags of `preview` in place of its own. */
-async function pageWithPreview(request: Request, preview: Preview): Promise<Response> {
-  const page = await fetch(request);
+async function pageWithPreview(request: Request, site: Site, preview: Preview): Promise<Response> {
+  const page = await site(request);
   if (!isHtml(page)) return page;
   const headers = new Headers(page.headers);
   // The static host answers a deep link with its fallback page and a 404; the page is the app, so it is a 200.
@@ -191,9 +192,9 @@ async function pageWithPreview(request: Request, preview: Preview): Promise<Resp
 export type OwnPage = Preview & { main: string; status: number };
 
 /** The app's page as a page of its own for search engines: `own`'s address, description and text, not only its preview. */
-export async function appPageAs(own: OwnPage, shell: URL): Promise<Response> {
+export async function appPageAs(own: OwnPage, shell: URL, site: Site): Promise<Response> {
   // A fresh read, without the visitor's If-None-Match: a 304 from the static host would say nothing about this text.
-  const page = await fetch(shell);
+  const page = await site(shell);
   if (!isHtml(page)) return page;
   const head = `<link rel="canonical" href="${attribute(own.address)}" /><meta name="description" content="${attribute(own.says)}" />`;
   return rewriter(own, head)
@@ -209,11 +210,11 @@ export async function appPageAs(own: OwnPage, shell: URL): Promise<Response> {
 }
 
 /** The app's page for /run, with the tags of a run with the player in its address. */
-export function runSharePage(request: Request, url: URL): Promise<Response> {
+export function runSharePage(request: Request, url: URL, site: Site): Promise<Response> {
   const me = url.searchParams.get("me") ?? "";
   const named = LOGIN.test(me);
   const query = named ? `?me=${encodeURIComponent(me)}` : "";
-  return pageWithPreview(request, {
+  return pageWithPreview(request, site, {
     address: `${url.origin}/run${query}`,
     ...runWords(named ? me : undefined),
     picture: `${url.origin}/api/card/run.png${query}`,
@@ -223,10 +224,10 @@ export function runSharePage(request: Request, url: URL): Promise<Response> {
 export const FINDS_SHARE_PATH = /^\/finds\/?$/;
 
 /** The app's page for /finds, with the tags of the early finds of the user in its address. An address with no user is a plain page. */
-export function findsSharePage(request: Request, url: URL): Promise<Response> {
+export function findsSharePage(request: Request, url: URL, site: Site): Promise<Response> {
   const user = url.searchParams.get("user") ?? "";
-  if (!LOGIN.test(user)) return fetch(request);
-  return pageWithPreview(request, {
+  if (!LOGIN.test(user)) return site(request);
+  return pageWithPreview(request, site, {
     address: `${url.origin}/finds?user=${encodeURIComponent(user)}`,
     ...findsWords(user),
     picture: `${url.origin}/api/card/wrapped/finds.png?user=${encodeURIComponent(user)}`,

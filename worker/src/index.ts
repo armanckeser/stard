@@ -11,6 +11,7 @@ import { OPPONENTS_PATH, OptedOut, blockListOf, checkPoolRead, checkTeamRead, op
 import { cachedPool, poolReply, withReceipt, type PoolDeps } from "./pool.ts";
 import { RUN_PATH, runResponse, type RunDeps } from "./run.ts";
 import { FINDS_SHARE_PATH, RUN_PICTURE_PATH, RUN_SHARE_PATH, SHARE_PATH, VERSUS_PATH, findsSharePage, runPictureResponse, runSharePage, sharePage, versusResponse } from "./share.ts";
+import { heldSite, siteOf, type Site } from "./site.ts";
 import { TEAM_PAGE_PATH, TEAM_PATH, teamPage, teamResponse } from "./team.ts";
 import { TEAM_PICTURE_PATH, teamPictureResponse } from "./team-picture.ts";
 import { LIST_PAGE_PATH, listPage } from "./list-page.ts";
@@ -27,7 +28,8 @@ import { WRAPPED_CARD_PATH, WRAPPED_FINDS_PATH, WRAPPED_SLIDE_PATH, WRAPPED_STAT
 // EVENTS is the Analytics Engine dataset the counters go to (worker/src/events.ts), bound in wrangler.toml.
 // DB is the D1 database that keeps short team links (worker/src/team-links.ts) and repo facts
 // (worker/src/repo-facts.ts), bound in wrangler.toml.
-type Env = { GITHUB_TOKEN: string; BATTLE_KEY?: string; NO_PLAY?: string; EVENTS?: AnalyticsEngineDataset; DB?: D1Database };
+// ASSETS is the site's files (worker/src/site.ts), bound where the Worker carries them.
+type Env = { GITHUB_TOKEN: string; BATTLE_KEY?: string; NO_PLAY?: string; EVENTS?: AnalyticsEngineDataset; DB?: D1Database; ASSETS?: Fetcher };
 
 // GitHub's own rule for logins: alphanumerics and single inner hyphens, at most 39.
 // Anything else is rejected before it reaches GitHub, so this stays a fixed query
@@ -42,8 +44,8 @@ const MOVED_PERMANENTLY = 301;
 
 // An address of the app the static host has no file for: it answers with its fallback page and a 404.
 // The page is the app, so the Worker makes it a 200.
-async function appShell(request: Request): Promise<Response> {
-  const page = await fetch(request);
+async function appShell(request: Request, site: Site): Promise<Response> {
+  const page = await site(request);
   if (!(page.headers.get("Content-Type") ?? "").includes("text/html")) return page;
   return new Response(page.body, { status: 200, headers: new Headers(page.headers) });
 }
@@ -126,28 +128,29 @@ export default {
     const optOuts = withBlockList(cachedOptOuts(url.origin, env, context), blocked);
     const count = counterFor(env.EVENTS, url.host);
     const links = env.DB ? d1TeamLinks(env.DB) : undefined;
+    const site = siteOf(env.ASSETS);
     // The app's own page: anything but a plain read goes straight to the site.
-    if (SHARE_PATH.test(url.pathname)) return request.method === "GET" ? sharePage(request, url) : fetch(request);
-    if (RUN_SHARE_PATH.test(url.pathname)) return request.method === "GET" ? runSharePage(request, url) : fetch(request);
-    if (FINDS_SHARE_PATH.test(url.pathname)) return request.method === "GET" ? findsSharePage(request, url) : fetch(request);
-    if (TEAM_PAGE_PATH.test(url.pathname)) return request.method === "GET" ? teamPage(request, url, env.BATTLE_KEY, optOuts, count, links) : fetch(request);
+    if (SHARE_PATH.test(url.pathname)) return request.method === "GET" ? sharePage(request, url, site) : site(request);
+    if (RUN_SHARE_PATH.test(url.pathname)) return request.method === "GET" ? runSharePage(request, url, site) : site(request);
+    if (FINDS_SHARE_PATH.test(url.pathname)) return request.method === "GET" ? findsSharePage(request, url, site) : site(request);
+    if (TEAM_PAGE_PATH.test(url.pathname)) return request.method === "GET" ? teamPage(request, url, site, env.BATTLE_KEY, optOuts, count, links) : site(request);
     if (url.pathname.startsWith("/repo") && request.method === "GET") {
       const facts = env.DB ? d1FactsStore(env.DB) : undefined;
-      // `site` reads the static site behind the Worker: on the live host a fetch from here to the zone skips the
-      // Worker. Elsewhere (wrangler dev) it would call this Worker again, so pages are drawn here.
-      const site = url.origin === SITE_ORIGIN ? (path: string) => fetch(new URL(path, url.origin)) : undefined;
-      const repoPage = await repoPages(url, { cache: caches.default, now: Date.now(), waitUntil: (work) => context.waitUntil(work), token: env.GITHUB_TOKEN, facts, health: env.DB ? d1HealthStore(env.DB) : undefined, site });
+      const deps = { cache: caches.default, now: Date.now(), waitUntil: (work: Promise<unknown>) => context.waitUntil(work) };
+      // Off the live host (wrangler dev without files) a fetch to the zone would call this Worker again, so pages are drawn whole.
+      const files = env.ASSETS ? site : url.origin === SITE_ORIGIN ? heldSite(site, deps) : undefined;
+      const repoPage = await repoPages(url, { ...deps, token: env.GITHUB_TOKEN, facts, health: env.DB ? d1HealthStore(env.DB) : undefined, site: files });
       if (repoPage) return repoPage;
     }
     const list = LIST_PAGE_PATH.exec(url.pathname);
-    if (list) return request.method === "GET" ? ((await listPage(list[1], (path) => fetch(new URL(path, url.origin)))) ?? appShell(request)) : fetch(request);
-    const wrappedDeps = (): WrappedDeps => ({ cache: caches.default, now: Date.now(), waitUntil: (work) => context.waitUntil(work), token: env.GITHUB_TOKEN, blocked, histories: env.DB ? d1HistoryStore(env.DB) : undefined });
+    if (list) return request.method === "GET" ? ((await listPage(list[1], url.origin, site)) ?? appShell(request, site)) : site(request);
+    const wrappedDeps = (): WrappedDeps => ({ cache: caches.default, now: Date.now(), waitUntil: (work) => context.waitUntil(work), token: env.GITHUB_TOKEN, blocked, histories: env.DB ? d1HistoryStore(env.DB) : undefined, site });
     if (url.pathname.startsWith("/wrapped") && request.method === "GET") {
       const page = await wrappedPage(url, wrappedDeps());
       if (page) return page;
     }
     // The /run*, /team*, /repo* and /wrapped* routes also catch pages such as /runs; those belong to the site.
-    if (!url.pathname.startsWith("/api/")) return fetch(request);
+    if (!url.pathname.startsWith("/api/")) return site(request);
     if (EVENT_ROUTE.test(url.pathname)) return eventResponse(request, count);
     const now = Date.now();
     const pools: PoolDeps = { cache: caches.default, now, waitUntil: (work) => context.waitUntil(work), origin: url.origin, token: env.GITHUB_TOKEN, facts: env.DB ? d1FactsStore(env.DB) : undefined };

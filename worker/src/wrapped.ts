@@ -12,6 +12,7 @@ import { DAY, HOUR, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cach
 import { busyUntil } from "./github-budget.ts";
 import { appPageAs, image, png, type OwnPage } from "./share.ts";
 import { readHistories, type HistoryStore } from "./wrapped-history.ts";
+import type { Site } from "./site.ts";
 
 // "Your 2026 in stars": someone's year of public GitHub stars as slides, a card and the
 // data the app's Wrapped page shows. Public stars only, read with the Worker's token; no sign-in.
@@ -43,7 +44,7 @@ const CARD_LIFETIME = { fresh: HOUR, keep: DAY };
 const PNG_FONT = "Space Grotesk";
 
 /** `blocked` is the block list of accounts that asked not to have their stars read (worker/src/no-play.ts); `histories` keeps star histories (worker/src/wrapped-history.ts). */
-export type WrappedDeps = CacheDeps & { token: string; blocked?: ReadonlySet<string>; histories?: HistoryStore };
+export type WrappedDeps = CacheDeps & { token: string; blocked?: ReadonlySet<string>; histories?: HistoryStore; site: Site };
 
 type StarsPage = {
   user: {
@@ -248,7 +249,7 @@ export async function wrappedPage(url: URL, deps: WrappedDeps): Promise<Response
   const match = WRAPPED_PAGE_PATH.exec(url.pathname);
   if (!match) return null;
   // The site's page for an address with no file of its own: /wrapped's would show its own screen first.
-  const shown = (page: OwnPage, file = "/404.html") => appPageAs(page, new URL(file, url.origin));
+  const shown = (page: OwnPage, file = "/404.html") => appPageAs(page, new URL(file, url.origin), deps.site);
   const note = (heading: string, text: string, status: number) => shown(landing(mainText(heading, text), status));
   const typed = (match[1] ?? "").trim();
   if (!typed) {
