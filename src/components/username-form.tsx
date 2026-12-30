@@ -30,6 +30,7 @@ export function UsernameForm({ action, page, examples, other = false, onPick }: 
     <div className="space-y-4">
       <form
         action={page}
+        data-own-name={other ? undefined : ""}
         className="flex w-full gap-2"
         onSubmit={(event) => {
           event.preventDefault();

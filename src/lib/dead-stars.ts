@@ -2,8 +2,8 @@ import REPLACEMENTS from "@/data/replacements.json";
 import { freshnessOf } from "./freshness";
 import { readPage, type RestStar } from "./public-stars";
 
-// Which of someone's stars are dead, and what to use now. Reads the oldest stars first,
-// because dead repos gather there: the newest 500 of an old account hide most of them.
+// Which of someone's stars are dead, and what to use now. Of an account with too many stars to
+// read, the oldest are read, because dead repos gather there.
 
 const MAX_PAGES = 10;
 
@@ -40,12 +40,15 @@ export function sortOut(repos: StarredRepo[], more: boolean, now = Date.now()): 
 }
 
 async function read(login: string): Promise<DeadStars> {
-  const first = await readPage(login, 1, "oldest");
-  if (first.stars.length === 0) throw new Error(`${login} hasn't starred anything public.`);
-  const last = Math.min(first.lastPage, MAX_PAGES);
-  const rest = await Promise.all(Array.from({ length: last - 1 }, (_, i) => readPage(login, i + 2, "oldest")));
-  const repos = new Map([first, ...rest].flatMap((page) => page.stars).map(({ repo }) => [repo.id, repo]));
-  return sortOut([...repos.values()], first.lastPage > MAX_PAGES);
+  // Newest first, as the stars table reads them, so the two share their pages (public-stars.ts).
+  const newest = await readPage(login, 1);
+  if (newest.stars.length === 0) throw new Error(`${login} hasn't starred anything public.`);
+  const more = newest.lastPage > MAX_PAGES;
+  const pages = more
+    ? await Promise.all(Array.from({ length: MAX_PAGES }, (_, i) => readPage(login, i + 1, "oldest")))
+    : [newest, ...(await Promise.all(Array.from({ length: newest.lastPage - 1 }, (_, i) => readPage(login, i + 2))))];
+  const repos = new Map(pages.flatMap((page) => page.stars).map(({ repo }) => [repo.id, repo]));
+  return sortOut([...repos.values()], more);
 }
 
 const reads = new Map<string, Promise<DeadStars>>();

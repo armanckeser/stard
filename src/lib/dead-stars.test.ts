@@ -42,12 +42,14 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-test("an account with 14 pages is read oldest first, 10 pages deep, once per visit", async () => {
+test("an account with 14 pages has its oldest 10 pages read, once per visit", async () => {
   const found = await readDeadStars("abed-nadir");
   await readDeadStars("Abed-Nadir");
   expect(found).toMatchObject({ read: 10, more: true });
-  expect(asked).toHaveLength(10);
-  expect(asked.every((url) => url.includes("direction=asc"))).toBe(true);
+  const oldest = asked.filter((url) => url.includes("direction=asc"));
+  expect(oldest).toHaveLength(10);
+  // The newest page is read first, to learn how many there are.
+  expect(asked).toHaveLength(11);
 });
 
 test("a read GitHub refused is tried again, never kept", async () => {

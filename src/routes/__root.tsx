@@ -5,6 +5,7 @@ import { Panel, PhoneFoot, PhonePanel, PhoneTabs, Rail } from "@/components/navi
 import { PageShape } from "@/components/page-shape";
 import { PageText } from "@/components/page-text";
 import { MARK_VISIT, useDrawn } from "../lib/drawn";
+import { KEEP_EARLY_NAME } from "../lib/visitor";
 import { whereIs } from "../lib/navigation";
 import { FRONT_TAGS } from "../lib/page-heads";
 import "../index.css";
@@ -15,7 +16,7 @@ const SHOW_DISPLAY_FONT = `document.head.append(Object.assign(document.createEle
 
 // The router puts the head's scripts in again when the page changes. By then the address is another one,
 // and MARK_VISIT would hide the page someone just opened.
-const ONCE = `if(!window.stardHead){window.stardHead=1;${MARK_VISIT}${SHOW_DISPLAY_FONT}}`;
+const ONCE = `if(!window.stardHead){window.stardHead=1;${MARK_VISIT}${KEEP_EARLY_NAME}${SHOW_DISPLAY_FONT}}`;
 
 export const Route = createRootRoute({
   // Drawn at build time, so the first paint already has the navigation.

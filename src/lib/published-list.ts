@@ -73,7 +73,7 @@ export const TOP_FOUR = 4;
 // A review travels in its card's address, and GitHub's image proxy has a length limit.
 export const MAX_REVIEW_CHARS = 400;
 const LIST_CARD_REPOS = 6;
-const LOGIN = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
+export const LOGIN = /^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i;
 
 export function validLogin(login: string): boolean {
   return LOGIN.test(login.trim());

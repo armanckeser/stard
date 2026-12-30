@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { DEMO, demoSnapshotUser } from "./demo";
-import { validLogin } from "./published-list";
+import { LOGIN, validLogin } from "./published-list";
 
 // Who is visiting, and whose stars the demo is showing them. Kept apart from the loading
 // (show-user.ts), so Play and Battle can ask for a name without the stars tables.
@@ -25,6 +25,14 @@ export function saveLogin(login: string) {
     // Not kept past this visit; the address still carries the name.
   }
 }
+
+/**
+ * A script for the page's head: keeps a name typed as the visitor's own when the form is sent before the
+ * app has started. The browser then opens ?user=, which can't tell it from a link about someone else.
+ */
+export const KEEP_EARLY_NAME = `document.addEventListener("submit",function(e){try{
+var f=e.target;if(!f.hasAttribute("data-own-name"))return;
+var n=f.elements.user.value.trim().replace(/^@/,"");if(${LOGIN}.test(n))localStorage.setItem(${JSON.stringify(SAVED)},n)}catch(x){}},true);`;
 
 export const sameLogin = (a: string | null | undefined, b: string | null | undefined) => (a ?? "").toLowerCase() === (b ?? "").toLowerCase();
 
