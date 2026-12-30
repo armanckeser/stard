@@ -45,6 +45,7 @@ function DeadPage() {
       </div>
       <form
         action="/dead"
+        data-own-name=""
         className="mx-auto flex w-full max-w-xl gap-2"
         onSubmit={(event) => {
           event.preventDefault();

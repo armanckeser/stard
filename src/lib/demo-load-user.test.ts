@@ -1,3 +1,4 @@
+// @vitest-environment happy-dom
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 const LIMIT = "GitHub's limit for signed-out requests is 60 an hour. Try again later, or self-host it.";
@@ -23,6 +24,7 @@ let asked: number[];
 let refused: number[];
 
 beforeEach(() => {
+  sessionStorage.clear();
   // The demo's collections are in memory; mode.ts picks them when it loads.
   vi.resetModules();
   vi.stubEnv("VITE_DEMO", "1");
