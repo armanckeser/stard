@@ -7,6 +7,7 @@ import { SITE_ORIGIN } from "../../server/site.ts";
 import { factsFor, gql, readFacts, type FactsStore } from "./battle.ts";
 import { DAY, HOUR, MINUTE, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
 import { healthFor, type HealthStore } from "./repo-health.ts";
+import type { Site } from "./site.ts";
 
 // A page for each public repo, for people who search a repo's stars: its star history,
 // a year of activity, Stard's health score, and the card the repo is in Stard. The build draws the
@@ -34,12 +35,11 @@ const LIST_LIFETIME = { fresh: HOUR, keep: 7 * DAY };
 // A page names the scripts of the build it came from, and the next build has others, so neither the
 // edge nor a browser keeps a finished page for long. Only the numbers are kept.
 const PAGE_HOLD = 5 * MINUTE;
-const FILE_LIFETIME = { fresh: PAGE_HOLD, keep: PAGE_HOLD };
 // Each repo filled in costs 2 subrequests, plus one facts query per 4 repos.
 const FILL_PER_LIST = 4;
 
 /** `site` reads a file from the static site: the frame page and the repo pages built ahead of time. */
-export type RepoPageDeps = CacheDeps & { token: string; facts?: FactsStore; health?: HealthStore; site?: (path: string) => Promise<Response> };
+export type RepoPageDeps = CacheDeps & { token: string; facts?: FactsStore; health?: HealthStore; site?: Site };
 
 /** The page the build drew with places for a repo's tags and content (src/server.ts). */
 export const FRAME_PATH = "/repo/_frame/index.html";
@@ -65,8 +65,8 @@ export async function readTopRepos(token: string): Promise<TopRepo[]> {
   return repos.slice(0, TOP_COUNT);
 }
 
-async function builtTopRepos(deps: RepoPageDeps): Promise<TopRepo[]> {
-  const reply = await deps.site?.(TOP_PATH).catch(() => null);
+async function builtTopRepos(origin: string, deps: RepoPageDeps): Promise<TopRepo[]> {
+  const reply = await deps.site?.(new URL(TOP_PATH, origin)).catch(() => null);
   return reply?.ok ? ((await reply.json().catch(() => [])) as TopRepo[]) : [];
 }
 
@@ -81,7 +81,7 @@ async function topRepos(origin: string, deps: RepoPageDeps): Promise<TopRepo[]> 
     key,
     async () => {
       try {
-        const built = await builtTopRepos(deps);
+        const built = await builtTopRepos(origin, deps);
         return Response.json(built.length > 0 ? built : await readTopRepos(deps.token));
       } catch (error) {
         console.error(error);
@@ -111,9 +111,7 @@ const PAGE_HEADERS = { "Content-Type": "text/html; charset=utf-8", "Cache-Contro
 
 /** A page of the static site, or undefined when it has none at `path`. */
 async function siteFile(path: string, origin: string, deps: RepoPageDeps): Promise<string | undefined> {
-  const { site } = deps;
-  if (!site) return undefined;
-  const file = await readThrough(cacheKeyFor(new URL(path, origin), false), () => site(path), FILE_LIFETIME, deps).catch(() => undefined);
+  const file = await deps.site?.(new URL(path, origin)).catch(() => undefined);
   return file?.ok && (file.headers.get("Content-Type") ?? "").includes("text/html") ? file.text() : undefined;
 }
 

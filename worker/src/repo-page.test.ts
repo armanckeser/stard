@@ -153,7 +153,7 @@ describe("with the static site", () => {
   const frame = `<html data-drawn-at="/repo/stard-owner/stard-name"><head><!--stard:head--></head><body><nav class="side">Guides</nav><main><div data-content=""><!--stard:body--></div></main></body></html>`;
   // Before the repo pages joined the app, a page had none of the code that draws the charts.
   const oldFrame = frame.replace(' data-content=""', "");
-  const site = (files: Record<string, string>) => async (path: string) => (path in files ? new Response(files[path], { headers: { "Content-Type": "text/html" } }) : new Response("404", { status: 404 }));
+  const site = (files: Record<string, string>) => async (address: Request | URL) => ((address as URL).pathname in files ? new Response(files[(address as URL).pathname], { headers: { "Content-Type": "text/html" } }) : new Response("404", { status: 404 }));
   const at = async (path: string, files: Record<string, string>) => (await repoPages(new URL(path, "https://stard.example"), { ...deps(), site: site(files) }))!;
   const FRAME = "/repo/_frame/index.html";
   const CONSTABLES = "/repo/inspector-spacetime/constables";
