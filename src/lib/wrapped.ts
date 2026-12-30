@@ -1,6 +1,7 @@
 import { summaryLine } from "../../server/wrapped";
 import type { SlideId, WrappedYear } from "../../server/wrapped-slides";
 import { CARD_ORIGIN } from "./published-list";
+import { throwOverLimit } from "./worker-reply";
 
 export type { SlideId, WrappedYear };
 
@@ -16,6 +17,7 @@ export const NO_ANSWER = "GitHub didn't answer. Try again in a minute.";
 export async function readPart<T>(part: "stats" | "finds", login: string): Promise<T> {
   const response = await fetch(`${CARD_ORIGIN}/api/wrapped/${part}?user=${encodeURIComponent(login)}`);
   if (response.ok) return (await response.json()) as T;
+  throwOverLimit(response);
   throw new Error(REFUSALS[response.status]?.(login) ?? NO_ANSWER);
 }
 

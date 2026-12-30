@@ -1,6 +1,7 @@
 import { fetchTokenInfo } from "./github-extras";
 import { APP_MODE } from "./mode";
 import { CARD_ORIGIN } from "./published-list";
+import { answerOf } from "./worker-reply";
 import type { GamePlayer, GameState, GameStatus } from "../../server/game";
 import type { Side } from "../../server/battle";
 
@@ -27,12 +28,6 @@ export type MatchSummary = {
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:4000";
 
-async function read<T>(response: Response, fallback: string): Promise<T> {
-  const body = (await response.json().catch(() => ({}))) as T & { error?: string };
-  if (!response.ok) throw new Error(body.error ?? fallback);
-  return body;
-}
-
 /** The GitHub username this install plays as, or null when it can't play. */
 export async function playingAs(): Promise<string | null> {
   if (!CAN_PLAY) return null;
@@ -43,22 +38,22 @@ export async function playingAs(): Promise<string | null> {
 /** `fresh` skips the few seconds of cache, for right after a move of your own. */
 export async function fetchMatch(repo: string, number: number, fresh = false): Promise<Match> {
   const bust = fresh ? `&at=${Date.now()}` : "";
-  return read<Match>(await fetch(`${CARD_ORIGIN}/api/game?repo=${encodeURIComponent(repo)}&n=${number}${bust}`), "Couldn't read that match.");
+  return answerOf<Match>(await fetch(`${CARD_ORIGIN}/api/game?repo=${encodeURIComponent(repo)}&n=${number}${bust}`), "Couldn't read that match.");
 }
 
 export async function fetchMatches(login: string): Promise<MatchSummary[]> {
-  return (await read<{ matches: MatchSummary[] }>(await fetch(`${CARD_ORIGIN}/api/games?user=${encodeURIComponent(login)}`), "Couldn't read your matches.")).matches;
+  return (await answerOf<{ matches: MatchSummary[] }>(await fetch(`${CARD_ORIGIN}/api/games?user=${encodeURIComponent(login)}`), "Couldn't read your matches.")).matches;
 }
 
 async function send<T>(path: string, body: unknown): Promise<T> {
   const url = APP_MODE === "local" ? `/api/local/game/${path}` : `${API_URL}/api/game/${path}`;
   const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-  return read<T>(response, "GitHub didn't take that. Try again.");
+  return answerOf<T>(response, "GitHub didn't take that. Try again.");
 }
 
 /** Challenges someone: the Worker writes the opening post with both teams signed, and this install posts it. */
 export async function challenge(me: string, opponent: string): Promise<{ repo: string; number: number; url: string }> {
-  const opening = await read<{ title: string; body: string }>(
+  const opening = await answerOf<{ title: string; body: string }>(
     await fetch(`${CARD_ORIGIN}/api/game/new?a=${encodeURIComponent(me)}&b=${encodeURIComponent(opponent)}`),
     "Couldn't set up the challenge.",
   );

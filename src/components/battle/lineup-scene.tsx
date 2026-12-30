@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import type { Player } from "@/lib/run";
 import { useDrawn } from "@/lib/drawn";
 import type { Read } from "@/lib/use-read";
+import { OverLimit } from "@/lib/worker-reply";
 import { defaultLook } from "../../../server/character";
 
 const Lineup3D = lazy(() => import("@/components/battle/lineup3d"));
@@ -17,7 +18,7 @@ export function LineupScene({ login, player, aside, className }: { login: string
         <Lineup3D look={player.state === "ok" ? player.value.character.look : defaultLook(login)} cards={strongestOf(player)} aside={aside} />
       </Suspense>}
       {player.state === "reading" && <p className="absolute inset-x-0 bottom-2 text-center text-xs text-white/70">Dealing your cards…</p>}
-      {player.state === "failed" && <p className="absolute inset-x-0 bottom-2 text-center text-xs text-white/70">Your cards couldn't be read. Play still works.</p>}
+      {player.state === "failed" && <p className="absolute inset-x-0 bottom-2 text-center text-xs text-white/70">{player.cause instanceof OverLimit ? player.cause.message : "Your cards couldn't be read. Play still works."}</p>}
     </div>
   );
 }
