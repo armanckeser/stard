@@ -20,11 +20,11 @@ function repo(nameWithOwner: string, stars: number): Repo {
       weeks: Array.from({ length: 30 }, (_, i) => i + 1), weekStart: Date.parse("2026-05-17T00:00:00Z") / 1000, months: MONTHS,
       commits: MONTHS.map((_, i) => 10 + i), merged: MONTHS.map(() => 4), issues: MONTHS.map(() => 3), releases: MONTHS.map(() => 1),
       license: { id: "MIT", name: "MIT License" }, lastCommit: "2026-12-14T00:00:00Z", latestRelease: "2026-12-01T00:00:00Z",
-      related: [{ name: "greendale/dreamatorium", stars: 90_000, description: "A room for any story" }],
+      related: [{ name: "greendale/study-room.js", stars: 90_000, description: "Room F, by the hour" }],
     },
   };
 }
 
-const built = [repo("greendale/paintball", 100_000), repo("greendale/dreamatorium", 90_000), repo("greendale/study-room-f", 80_000)];
+const built = [repo("greendale/paintball", 100_000), repo("greendale/study-room.js", 90_000), repo("greendale/enrollment.json", 80_000)];
 export const UNBUILT = repo("greendale/air-conditioning-annex", 1_100);
 export const REPOS: RepoPagesData = { builtAt: NOW, top: built.map(({ node }) => ({ name: node.nameWithOwner, stars: node.stargazerCount })), repos: built };

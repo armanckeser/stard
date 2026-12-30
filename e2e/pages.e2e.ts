@@ -125,9 +125,12 @@ for (const [visitor, width] of [["new", 390], ["new", 1280], ["returning", 390],
     await expect(starHistory).toBeVisible();
     // Regression guarded: the blog's chart styles reaching this one, which made it twice as tall.
     expect((await starHistory.boundingBox())!.height).toBe(120);
-    await press("greendale/dreamatorium");
-    await shows("greendale/dreamatorium");
-    await page.goBack();
+    // Names that end like a file's are pages all the same.
+    for (const name of ["greendale/study-room.js", "greendale/enrollment.json"]) {
+      await press(name);
+      await shows(name);
+      await page.goBack();
+    }
     await shows("greendale/paintball");
     await press("Alternatives");
     await shows("Open-source alternatives, ranked by health");
@@ -154,6 +157,16 @@ for (const width of [390, 1280]) {
     expect(errors).toEqual([]);
   });
 }
+
+// Regression guarded: an alternative's screenshot opening "No page at this address".
+test("a screenshot of an alternative opens as the picture it is @smoke", async ({ page }) => {
+  await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+  await page.goto("/alternatives/datadog/");
+  await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+  const loaded = page.waitForRequest((request) => request.isNavigationRequest() && request.url().endsWith(".webp"));
+  await page.getByRole("main").locator('a[href$=".webp"]').first().click();
+  await loaded;
+});
 
 // Regression guarded: a post's link to a repo, or a bar of its chart, loading a whole new document or opening "No page at this address".
 for (const press of ['a[href^="/repo/"]', '#slow svg [role="button"], #slow svg [tabindex="0"]']) {
