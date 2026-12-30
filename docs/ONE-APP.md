@@ -49,6 +49,7 @@ The profiler leaves out time outside JavaScript. The whole workerd process, sock
 | When a first visit sees and can use a page | The table below. |
 | First paint of a guide, post or alternative, slow phone, HTTP/2, 5 runs | Guide: Astro 0.49 s, app 0.38 s. Post: Astro 0.47 s, app 0.37 s. Alternative: Astro 0.49 s, app 0.39 s. They carry their styles in the page; the app's screens link to theirs, because carrying them made `/organize` work 0.25 s later. |
 | First paint of a repo's page, same phone | Built: before 0.44 s, now 0.34 s. Filled in by the Worker: before 0.45 s, now 0.39 s with the health score; its charts follow at 2.1 s on that phone, 0.07 s on a fast one. |
+| Press to new page, desktop, 80 ms network, 5 runs | Guides 154 ms before, 81 ms now; Alternatives 129 and 49. The fade adds about 20 ms; reading ahead saves the trip. A slow phone's first press is 25 ms later than before, since a tap gives no time to read ahead. |
 | Build | about 7 s for the public site with 1,000 repo pages, 244 MB (each page carries its styles; 46 KB sent) |
 | Files | about 1,300 with guides, alternatives and 1,000 repo pages; the limit is 20,000 |
 | Does the drawn page match what the browser draws? | Yes on 13 addresses. `/?user=` is redrawn once (React error 418): its file is Home and the page is the stars table. The script in the head hides the file until then, so nothing shows. |
@@ -93,5 +94,6 @@ Cloudflare picks the Worker by path, never by query, so `/finds` runs it with or
 3. Alternatives are pages of the app (`scripts/alternatives/` writes them, `src/content/alternatives.ts` draws them), and Discover opens them. **Done.**
 4. `/repo`: 1,000 built (`src/content/repos.ts`), the rest filled in by the Worker (`worker/src/repo-page.ts`). `site/` is gone. **Done.**
 5. A plain message for 429. **Done.**
-6. Moving between pages: crossfade, focus, scroll, preload. A loading shape in the HTML for returning visitors and links about a person, who see the menu and a blank page until the app starts.
-7. One deploy for files and Worker, then the domain. The domain needs the owner's yes.
+6. Moving between pages (`src/lib/moving.ts`): the page fades in 120 ms and the menu stays; focus goes to the new heading; pointing at a link reads its page. **Done.**
+7. A loading shape in the HTML for returning visitors and links about a person, who see the menu and a blank page until the app starts.
+8. One deploy for files and Worker, then the domain. The domain needs the owner's yes.
