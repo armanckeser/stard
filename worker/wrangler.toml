@@ -7,28 +7,23 @@
 name = "stars-demo-lists"
 main = "src/index.ts"
 compatibility_date = "2026-10-01"
-# /battle and /run are the app's own pages; the Worker passes them through with the
-# link-preview tags of the battle or run in the address (src/share.ts).
+# The Worker has the whole address: the site's files, which it carries itself (below), and what it draws per request.
+# GitHub Pages is still behind it in the DNS and is never asked (docs/MOVE-THE-DOMAIN.md, with the way back).
 routes = [
-  { pattern = "stard.armanckeser.com/api/*", zone_name = "armanckeser.com" },
-  { pattern = "stard.armanckeser.com/battle*", zone_name = "armanckeser.com" },
-  { pattern = "stard.armanckeser.com/run*", zone_name = "armanckeser.com" },
-  # /team is a finished run's team; the Worker adds the team's tags the same way (src/team.ts).
-  { pattern = "stard.armanckeser.com/team*", zone_name = "armanckeser.com" },
-  # A page per repo for people searching a repo's stars, and their sitemap (src/repo-page.ts).
-  { pattern = "stard.armanckeser.com/repo*", zone_name = "armanckeser.com" },
-  # "Your 2026 in stars": a page per username with its card (src/wrapped.ts).
-  { pattern = "stard.armanckeser.com/wrapped*", zone_name = "armanckeser.com" },
-  # Someone's early finds: the app's page with their link preview (src/share.ts).
-  { pattern = "stard.armanckeser.com/finds*", zone_name = "armanckeser.com" },
-  # A shared List's page: the app, answered with a 200 where the static host says 404 (src/index.ts).
-  { pattern = "stard.armanckeser.com/list/*", zone_name = "armanckeser.com" },
+  { pattern = "stard.armanckeser.com/*", zone_name = "armanckeser.com" },
   # The game's first address, kept for the cards in profile READMEs and links already
-  # shared: the Worker serves its /api/* and redirects the rest (server/site.ts).
+  # shared: the Worker serves its /api/*. A redirect rule in the zone moves the rest (server/site.ts).
   { pattern = "stars-demo.armanckeser.com/*", zone_name = "armanckeser.com" },
 ]
 # The font the share picture is drawn with.
 rules = [{ type = "Data", globs = ["**/*.ttf"], fallthrough = true }]
+# The site, as `VITE_DEMO=1 npx vite build` draws it. A file is sent without running the Worker, which the Free plan
+# counts nothing for. An address with no file runs the Worker: a repo or a List the build has no page for, or a wrong one.
+[assets]
+directory = "../dist"
+binding = "ASSETS"
+# Pages with a file whose tags or words depend on the address, and the API. By path only: Cloudflare can't look at ?user=.
+run_worker_first = ["/api/*", "/run", "/battle", "/team", "/finds", "/wrapped", "/wrapped/*"]
 # The counters behind the launch numbers (worker/src/events.ts, read by scripts/stard-counts.mjs).
 # Cloudflare creates the dataset on its first write.
 [[analytics_engine_datasets]]

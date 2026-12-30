@@ -74,7 +74,8 @@ Requests the page's own script makes to `/api/*` stay as they are. "After" was c
 |---|---|---|
 | `/hub`, `/organize`, `/dead`, `/explore`, `/play`, `/compose` | 0 | 0 |
 | `/guides/*`, `/blog/*`, `/alternatives/*` | 0 | 0 |
-| `/repo`, a built `/repo/<owner>/<name>`, `/wrapped` | 1 | 0 |
+| `/repo`, a built `/repo/<owner>/<name>` | 1 | 0 |
+| `/wrapped` | 1 | 1 (it also moves old `?user=` links) |
 | `/repo/<owner>/<name>` not built, `/wrapped/<login>`, `/list/<id>` | 1 | 1 |
 | `/finds`, `/run`, `/battle`, `/team` | 1 | 1 |
 | A wrong address | 0 | 1, or 0 where a folder has its own `404.html` or `_redirects` names it |
@@ -96,4 +97,4 @@ Cloudflare picks the Worker by path, never by query, so `/finds` runs it with or
 5. A plain message for 429. **Done.**
 6. Moving between pages (`src/lib/moving.ts`): the page fades in 120 ms and the menu stays; focus goes to the new heading; pointing at a link reads its page. **Done.**
 7. A loading shape in the HTML (`src/components/page-shape.tsx`) for returning visitors, links about a person and the screens a file can't hold. A shared List has a file of its own, drawn once for all of them (`worker/src/list-page.ts`). **Done.**
-8. One deploy for files and Worker, then the domain. The domain needs the owner's yes.
+8. One deploy for files and Worker, on the same domain with the same DNS: `docs/MOVE-THE-DOMAIN.md`.
