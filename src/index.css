@@ -1464,3 +1464,9 @@ button.hud-chip:hover {
 }
 /* A heading takes focus when its page opens, to be read out and to go on from. It is no control, so it shows no ring. */
 main h1:focus { outline: none; }
+
+/* The loading shape (components/page-shape.tsx) stands in for a page the file doesn't hold, or holds for
+   someone else (lib/drawn.tsx). It waits a moment, so where the app starts at once it never flashes. */
+[data-page-shape] { animation: shape-in 200ms 150ms both; }
+[data-page-shape]:has(+ [data-arriving] > :not(script)), [data-page-shape]:has(+ [data-drawn]) { display: none; }
+@keyframes shape-in { from { opacity: 0; } }

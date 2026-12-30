@@ -95,5 +95,5 @@ Cloudflare picks the Worker by path, never by query, so `/finds` runs it with or
 4. `/repo`: 1,000 built (`src/content/repos.ts`), the rest filled in by the Worker (`worker/src/repo-page.ts`). `site/` is gone. **Done.**
 5. A plain message for 429. **Done.**
 6. Moving between pages (`src/lib/moving.ts`): the page fades in 120 ms and the menu stays; focus goes to the new heading; pointing at a link reads its page. **Done.**
-7. A loading shape in the HTML for returning visitors and links about a person, who see the menu and a blank page until the app starts.
+7. A loading shape in the HTML (`src/components/page-shape.tsx`) for returning visitors, links about a person and the screens a file can't hold. A shared List has a file of its own, drawn once for all of them (`worker/src/list-page.ts`). **Done.**
 8. One deploy for files and Worker, then the domain. The domain needs the owner's yes.

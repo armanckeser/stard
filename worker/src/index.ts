@@ -13,6 +13,7 @@ import { RUN_PATH, runResponse, type RunDeps } from "./run.ts";
 import { FINDS_SHARE_PATH, RUN_PICTURE_PATH, RUN_SHARE_PATH, SHARE_PATH, VERSUS_PATH, findsSharePage, runPictureResponse, runSharePage, sharePage, versusResponse } from "./share.ts";
 import { TEAM_PAGE_PATH, TEAM_PATH, teamPage, teamResponse } from "./team.ts";
 import { TEAM_PICTURE_PATH, teamPictureResponse } from "./team-picture.ts";
+import { LIST_PAGE_PATH, listPage } from "./list-page.ts";
 import { d1FactsStore, d1HealthStore } from "./repo-facts.ts";
 import { repoPages } from "./repo-page.ts";
 import { d1TeamLinks } from "./team-links.ts";
@@ -39,10 +40,8 @@ const CACHE_SECONDS = 3600;
 
 const MOVED_PERMANENTLY = 301;
 
-// A shared List's page, /list/<id>. The static host has no page for each id and answers
-// with its fallback page and a 404; the page is the app, so the Worker makes it a 200.
-const LIST_PAGE_PATH = /^\/list\/[^/]+\/?$/;
-
+// An address of the app the static host has no file for: it answers with its fallback page and a 404.
+// The page is the app, so the Worker makes it a 200.
 async function appShell(request: Request): Promise<Response> {
   const page = await fetch(request);
   if (!(page.headers.get("Content-Type") ?? "").includes("text/html")) return page;
@@ -140,7 +139,8 @@ export default {
       const repoPage = await repoPages(url, { cache: caches.default, now: Date.now(), waitUntil: (work) => context.waitUntil(work), token: env.GITHUB_TOKEN, facts, health: env.DB ? d1HealthStore(env.DB) : undefined, site });
       if (repoPage) return repoPage;
     }
-    if (LIST_PAGE_PATH.test(url.pathname)) return request.method === "GET" ? appShell(request) : fetch(request);
+    const list = LIST_PAGE_PATH.exec(url.pathname);
+    if (list) return request.method === "GET" ? ((await listPage(list[1], (path) => fetch(new URL(path, url.origin)))) ?? appShell(request)) : fetch(request);
     const wrappedDeps = (): WrappedDeps => ({ cache: caches.default, now: Date.now(), waitUntil: (work) => context.waitUntil(work), token: env.GITHUB_TOKEN, blocked, histories: env.DB ? d1HistoryStore(env.DB) : undefined });
     if (url.pathname.startsWith("/wrapped") && request.method === "GET") {
       const page = await wrappedPage(url, wrappedDeps());

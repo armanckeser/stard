@@ -2,6 +2,7 @@ import { createRootRoute, HeadContent, Outlet, Scripts, useRouterState } from "@
 import type { ReactNode } from "react";
 import { Toaster } from "sonner";
 import { Panel, PhoneFoot, PhonePanel, PhoneTabs, Rail } from "@/components/navigation";
+import { PageShape } from "@/components/page-shape";
 import { PageText } from "@/components/page-text";
 import { MARK_VISIT, useDrawn } from "../lib/drawn";
 import { whereIs } from "../lib/navigation";
@@ -42,8 +43,8 @@ const DRAWN = import.meta.env.SSR;
 const withoutSlash = (address: string) => address.replace(/(.)\/$/, "$1");
 
 /**
- * The address to draw the navigation for. One page can be served at several addresses (404.html for every
- * List), so the first render repeats what the page was drawn at, and the real address follows at once.
+ * The address to draw the navigation for. One page can be served at several addresses (404.html for any
+ * wrong one), so the first render repeats what the page was drawn at, and the real address follows at once.
  */
 function useAddress(): string {
   const address = useRouterState({ select: (state) => state.location.pathname });
@@ -53,12 +54,17 @@ function useAddress(): string {
 }
 
 /** The page inside the layout. Until the router has the address's own page, a file drawn for another one still shows that one's. */
-function Screen() {
+function Screen({ shape = false }: { shape?: boolean }) {
   const unresolved = useRouterState({ select: (state) => state.resolvedLocation === undefined });
   // The first render repeats the file's mark: React takes over a page without checking its attributes, so
   // one that was already gone here would stay on the page for good.
   const arriving = useDrawn() || unresolved;
-  return <div className="contents" data-arriving={arriving ? "" : undefined}><Outlet /></div>;
+  return (
+    <>
+      {shape && arriving && <PageShape />}
+      <div className="contents" data-arriving={arriving ? "" : undefined}><Outlet /></div>
+    </>
+  );
 }
 
 function Document({ children }: { children: ReactNode }) {
@@ -99,7 +105,7 @@ function RootLayout() {
       <main data-scroll-restoration-id="page" className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)] md:p-6">
         <PhonePanel at={at} pathname={pathname} />
         <PageText />
-        <Screen />
+        <Screen shape />
         {at?.job.id === "home" && <PhoneFoot />}
       </main>
       <PhoneTabs at={at} />

@@ -25,7 +25,7 @@ async function expectPage(page: Page, title: RegExp) {
 
 for (const visitor of ["new", "returning"]) {
   for (const width of [390, 1280]) {
-    // The last has no file of its own and gets 404.html.
+    // The last has no file of its own; the Worker gives it the one drawn for every List.
     for (const start of ["/hub", "/dead", "/organize", "/list/study-group"]) {
       test(`the whole menu opens from ${start} for a ${visitor} visitor at ${width} @smoke`, async ({ page }) => {
         await page.setViewportSize({ width, height: 844 });
@@ -236,5 +236,70 @@ for (const motion of ["no-preference", "reduce"] as const) {
     await press("Home");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     expect(await page.evaluate(() => (window as unknown as { fades: string[] }).fades)).toEqual(motion === "reduce" ? [] : ["/blog/"]);
+  });
+}
+
+// Regression guarded: the menu beside an empty page until the app starts, where the file holds no page or a stranger's.
+for (const { who, path } of [
+  { who: "a returning visitor", path: "/hub" },
+  { who: "a returning visitor", path: "/organize" },
+  { who: "someone a link is about", path: "/finds?user=abed" },
+  { who: "anyone", path: "/explore" },
+  { who: "anyone", path: "/list/study-group" },
+]) {
+  test(`${path} holds a page's place for ${who} until the app starts @smoke`, async ({ page }) => {
+    if (who === "a returning visitor") await page.addInitScript(() => localStorage.setItem("stard.hub.login", "abed"));
+    let start = () => {};
+    const started = new Promise<void>((resolve) => (start = resolve));
+    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+    await page.route(/\/assets\/.*\.js/, async (route) => { await started; await route.continue(); });
+    await page.goto(path, { waitUntil: "commit" });
+    const shape = page.locator("[data-page-shape]:visible");
+    await expect(shape).toHaveCount(1);
+    await expect(page.getByRole("navigation", { name: "Stard" }).filter({ visible: true }).first()).toBeVisible();
+    await expect(page.locator("main h1:visible")).toHaveCount(0);
+    start();
+    await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+    await expect(page.locator("[data-page-shape]")).toHaveCount(0);
+  });
+}
+
+// Regression guarded: a page opened a second time being written anew when its file had been read again. Focus fell
+// back to the document, as would a table's order or a chart drawn into the page.
+test("a page keeps its focus when Forward opens it again @smoke", async ({ page }) => {
+  await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+  await page.goto("/guides/");
+  await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+  await page.getByRole("link", { name: /^GitHub caps star Lists at 32/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "GitHub caps star Lists at 32" })).toBeFocused();
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1, name: "Guides for GitHub stars" })).toBeFocused();
+  const again = page.waitForResponse((reply) => reply.url().endsWith("/guides/github-star-lists-limit/"));
+  await page.goForward();
+  await (await again).finished();
+  await page.waitForTimeout(300);
+  await expect(page.getByRole("heading", { level: 1, name: "GitHub caps star Lists at 32" })).toBeFocused();
+});
+
+// Regression guarded: the address, the tab and the menu moving on to another page of the same kind while the old
+// one's words stayed.
+for (const { kind, from, to } of [
+  { kind: "guide", from: "/guides/github-star-lists-limit/", to: "/guides/" },
+  { kind: "post", from: "/blog/famous-and-quiet/", to: "/blog/" },
+  { kind: "alternatives page", from: "/alternatives/notion/", to: "/alternatives/" },
+]) {
+  test(`a ${kind} opened from another one shows its own words @smoke`, async ({ page }) => {
+    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+    await page.goto(from);
+    await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+    const before = await page.locator("main h1").textContent();
+    const link = page.locator(`main [data-content] a[href^="${to}"]:not([href="${to}"]):not([href="${from}"]):visible`).first();
+    const address = (await link.getAttribute("href"))!;
+    await link.click();
+    await expect(page).toHaveURL(address);
+    const file = await (await page.request.get(address)).text();
+    const heading = /<h1[^>]*>(.*?)<\/h1>/s.exec(file)![1].replace(/<[^>]+>/g, "").replaceAll("&amp;", "&").replace(/&#(39|x27);/g, "'");
+    await expect(page.locator("main h1")).toHaveText(heading);
+    expect(heading).not.toBe(before);
   });
 }

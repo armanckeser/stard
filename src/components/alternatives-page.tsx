@@ -14,7 +14,7 @@ export function AlternativesPage({ address }: { address: string }) {
     page.addEventListener("click", sort);
     return () => page.removeEventListener("click", sort);
   }, []);
-  return <div ref={root} className="contents"><ContentPage key={address} address={address} className="alternatives" /></div>;
+  return <div ref={root} className="contents"><ContentPage address={address} className="alternatives" /></div>;
 }
 
 /** The rank and the name read from the start; every number is most useful from the top. */
