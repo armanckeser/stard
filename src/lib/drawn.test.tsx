@@ -15,8 +15,8 @@ function open(address: string, drawnAt: string) {
   document.documentElement.dataset.drawnAt = drawnAt;
   // The script reads the page's address; this hands it one.
   new Function("location", MARK_VISIT)(new URL(address, "https://stard.armanckeser.com"));
-  const shown = (id: string) => getComputedStyle(document.getElementById(id)!).display !== "none";
-  return { menu: shown("menu") && shown("layout"), screen: shown("screen") };
+  const shown = (element: Element | null): boolean => !element || (getComputedStyle(element).display !== "none" && shown(element.parentElement));
+  return { menu: shown(document.getElementById("menu")), screen: shown(document.getElementById("screen")) };
 }
 
 it.each([
