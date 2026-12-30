@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { DeadRepoRow } from "@/components/dead-repo-row";
 import { CopyButton } from "@/components/copy-button";
-import { ShareSheet, PostOnX } from "@/components/share-buttons";
+import { ShareButton } from "@/components/share-buttons";
 import { StarStard } from "@/components/star-stard";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -124,8 +124,7 @@ function Results({ login }: { login: string }) {
         </ul>
         {archived.length > 0 && (
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <ShareSheet text={text} url={url} className={buttonVariants({ variant: "outline", size: "sm" })} />
-            <PostOnX text={text} url={url} className={buttonVariants({ variant: "outline", size: "sm" })} />
+            <ShareButton text={text} url={url} className={buttonVariants({ size: "sm" })} />
             <CopyButton text={url} label="Copy link" />
           </div>
         )}

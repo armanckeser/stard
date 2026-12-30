@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Layers, RotateCcw, Send, SkipForward, Swords } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { CopyButton } from "@/components/copy-button";
-import { PostOnX, ShareSheet } from "@/components/share-buttons";
+import { ShareButton } from "@/components/share-buttons";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Help } from "@/components/compose/controls";
 import { ArenaScene, ArenaStage, InspectOverlay, Nameplate, TextBox, repoName, type SideView, type Stance } from "@/components/battle/arena";
@@ -368,8 +368,7 @@ function BattlePage() {
           </div>
           {done && winner && (
             <div className="mt-2 flex flex-wrap items-center gap-2">
-              <PostOnX text={said} url={link} className={buttonVariants({ size: "sm" })} />
-              <ShareSheet text={said} url={link} className={buttonVariants({ variant: "outline", size: "sm" })} />
+              <ShareButton text={said} url={link} className={buttonVariants({ size: "sm" })} />
               <CopyButton text={link} label="Copy link" />
               {!inBattle && (
                 <Button variant="outline" size="sm" onClick={() => takeOn(winner.login)}><Swords /> You vs {winner.login}</Button>
