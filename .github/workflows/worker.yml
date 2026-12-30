@@ -3,8 +3,8 @@ name: Deploy Worker
 # The Cloudflare Worker behind stard.armanckeser.com/api, /run, /battle and /team.
 # It imports server/, so any push to main can change it; deploying unchanged code
 # is harmless. Needs the CLOUDFLARE_WORKERS_TOKEN secret (Workers deploy rights) and the CLOUDFLARE_ACCOUNT_ID
-# variable; CLOUDFLARE_API_TOKEN belongs to fill-repo-facts.yml and cannot deploy. It
-# skips with a notice until the token exists.
+# variable; CLOUDFLARE_API_TOKEN belongs to fill-repo-facts.yml and cannot deploy. Without
+# the token the run fails, so a green check always means the Worker went live.
 
 on:
   push:
@@ -26,16 +26,12 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
     steps:
       - if: env.CLOUDFLARE_API_TOKEN == ''
-        run: echo "::notice::CLOUDFLARE_WORKERS_TOKEN is not set; skipping the Worker deploy."
-      - if: env.CLOUDFLARE_API_TOKEN != ''
-        uses: actions/checkout@v4
-      - if: env.CLOUDFLARE_API_TOKEN != ''
-        uses: actions/setup-node@v4
+        run: echo "::error::CLOUDFLARE_WORKERS_TOKEN is not set, so the Worker was not deployed." && exit 1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: 'npm'
-      - if: env.CLOUDFLARE_API_TOKEN != ''
-        run: npm ci && npm ci --prefix worker
-      - if: env.CLOUDFLARE_API_TOKEN != ''
-        run: npx wrangler deploy
+      - run: npm ci && npm ci --prefix worker
+      - run: npx wrangler deploy
         working-directory: worker
