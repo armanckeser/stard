@@ -36,7 +36,9 @@ function PageLink({ page, active, className, children }: { page: Page; active: b
 
 function JobLink({ job, active, className }: { job: Job; active: boolean; className: string }) {
   const Icon = ICONS[job.id];
-  return <PageLink page={job.pages[0]} active={active} className={className}><Icon className="size-5" />{job.label}</PageLink>;
+  // A page of this app before one of the other site's, which would load a whole new document.
+  const first = job.pages.find((page) => page.onSite !== true) ?? job.pages[0];
+  return <PageLink page={first} active={active} className={className}><Icon className="size-5" />{job.label}</PageLink>;
 }
 
 /** The demo has no token and shows other people's stars, so there the star is a link that always stays. */

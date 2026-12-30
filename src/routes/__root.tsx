@@ -96,7 +96,7 @@ function RootLayout() {
     <div data-layout={layout} className="flex h-dvh flex-col overflow-hidden bg-background text-foreground md:flex-row">
       <Rail at={at} />
       <Panel at={at} pathname={pathname} />
-      <main className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)] md:p-6">
+      <main data-scroll-restoration-id="page" className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)] md:p-6">
         <PhonePanel at={at} pathname={pathname} />
         <PageText />
         <Screen />
