@@ -21,7 +21,7 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npm run build:cli
-      # The content pages: guides, blog and alternatives, as static HTML (site/).
+      # The alternatives and repo pages, as static HTML (site/).
       - run: npm ci --prefix site
       - run: npm run build --prefix site
       # astro build skips TypeScript; this catches a wrong prop type before the live pages show it.

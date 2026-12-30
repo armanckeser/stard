@@ -24,4 +24,4 @@ const TEXTS: Record<string, string> = {
 };
 
 /** The build asks for a page with a slash at its end, which browsers leave out. */
-export const textOf = (address: string): string => TEXTS[address.replace(/\/$/, "")] ?? FRONT;
+export const textOf = (address: string): string => (/^\/(guides|blog)\//.test(address) ? "" : (TEXTS[address.replace(/\/$/, "")] ?? FRONT));

@@ -24,6 +24,10 @@ import { Route as PlayRouteImport } from './routes/play'
 import { Route as RunRouteImport } from './routes/run'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as WrappedRouteImport } from './routes/wrapped'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as GuidesIndexRouteImport } from './routes/guides.index'
+import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as ListListIdRouteImport } from './routes/list.$listId'
 import { Route as WrappedLoginRouteImport } from './routes/wrapped_.$login'
 
@@ -102,6 +106,26 @@ const WrappedRoute = WrappedRouteImport.update({
   path: '/wrapped',
   getParentRoute: () => rootRouteImport,
 } as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesIndexRoute = GuidesIndexRouteImport.update({
+  id: '/guides/',
+  path: '/guides/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuidesSlugRoute = GuidesSlugRouteImport.update({
+  id: '/guides/$slug',
+  path: '/guides/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ListListIdRoute = ListListIdRouteImport.update({
   id: '/list/$listId',
   path: '/list/$listId',
@@ -129,8 +153,12 @@ export interface FileRoutesByFullPath {
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
   '/wrapped': typeof WrappedRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/list/$listId': typeof ListListIdRoute
   '/wrapped/$login': typeof WrappedLoginRoute
+  '/blog/': typeof BlogIndexRoute
+  '/guides/': typeof GuidesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -148,8 +176,12 @@ export interface FileRoutesByTo {
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
   '/wrapped': typeof WrappedRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/list/$listId': typeof ListListIdRoute
   '/wrapped/$login': typeof WrappedLoginRoute
+  '/blog': typeof BlogIndexRoute
+  '/guides': typeof GuidesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -168,8 +200,12 @@ export interface FileRoutesById {
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
   '/wrapped': typeof WrappedRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/guides/$slug': typeof GuidesSlugRoute
   '/list/$listId': typeof ListListIdRoute
   '/wrapped_/$login': typeof WrappedLoginRoute
+  '/blog/': typeof BlogIndexRoute
+  '/guides/': typeof GuidesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -189,8 +225,12 @@ export interface FileRouteTypes {
     | '/run'
     | '/team'
     | '/wrapped'
+    | '/blog/$slug'
+    | '/guides/$slug'
     | '/list/$listId'
     | '/wrapped/$login'
+    | '/blog/'
+    | '/guides/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -208,8 +248,12 @@ export interface FileRouteTypes {
     | '/run'
     | '/team'
     | '/wrapped'
+    | '/blog/$slug'
+    | '/guides/$slug'
     | '/list/$listId'
     | '/wrapped/$login'
+    | '/blog'
+    | '/guides'
   id:
     | '__root__'
     | '/'
@@ -227,8 +271,12 @@ export interface FileRouteTypes {
     | '/run'
     | '/team'
     | '/wrapped'
+    | '/blog/$slug'
+    | '/guides/$slug'
     | '/list/$listId'
     | '/wrapped_/$login'
+    | '/blog/'
+    | '/guides/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -247,8 +295,12 @@ export interface RootRouteChildren {
   RunRoute: typeof RunRoute
   TeamRoute: typeof TeamRoute
   WrappedRoute: typeof WrappedRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  GuidesSlugRoute: typeof GuidesSlugRoute
   ListListIdRoute: typeof ListListIdRoute
   WrappedLoginRoute: typeof WrappedLoginRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  GuidesIndexRoute: typeof GuidesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -358,6 +410,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WrappedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/': {
+      id: '/guides/'
+      path: '/guides'
+      fullPath: '/guides/'
+      preLoaderRoute: typeof GuidesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guides/$slug': {
+      id: '/guides/$slug'
+      path: '/guides/$slug'
+      fullPath: '/guides/$slug'
+      preLoaderRoute: typeof GuidesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/list/$listId': {
       id: '/list/$listId'
       path: '/list/$listId'
@@ -391,8 +471,12 @@ const rootRouteChildren: RootRouteChildren = {
   RunRoute: RunRoute,
   TeamRoute: TeamRoute,
   WrappedRoute: WrappedRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  GuidesSlugRoute: GuidesSlugRoute,
   ListListIdRoute: ListListIdRoute,
   WrappedLoginRoute: WrappedLoginRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  GuidesIndexRoute: GuidesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

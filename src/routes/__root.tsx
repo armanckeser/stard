@@ -6,7 +6,7 @@ import { PageText } from "@/components/page-text";
 import { MARK_VISIT, useDrawn } from "../lib/drawn";
 import { whereIs } from "../lib/navigation";
 import { FRONT_TAGS } from "../lib/page-heads";
-import css from "../index.css?url";
+import "../index.css";
 
 const DISPLAY_FONT = "https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap";
 // Titles wait for no font: the stylesheet is read as a print one, which holds nothing back, then switched on.
@@ -19,16 +19,16 @@ const ONCE = `if(!window.stardHead){window.stardHead=1;${MARK_VISIT}${SHOW_DISPL
 export const Route = createRootRoute({
   // Drawn at build time, so the first paint already has the navigation.
   ssr: true,
-  head: () => ({
+  head: ({ matches }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "color-scheme", content: "dark" },
-      ...FRONT_TAGS,
+      // The page for an address with no file of its own is drawn as this layout alone, so it is named here.
+      ...(matches.some(({ routeId }) => String(routeId) === "/list/$listId") ? FRONT_TAGS : []),
     ],
     links: [
-      { rel: "stylesheet", href: css },
       { rel: "icon", type: "image/svg+xml", href: `${import.meta.env.BASE_URL}favicon.svg` },
       { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
     ],
@@ -96,7 +96,7 @@ function RootLayout() {
     <div data-layout={layout} className="flex h-dvh flex-col overflow-hidden bg-background text-foreground md:flex-row">
       <Rail at={at} />
       <Panel at={at} pathname={pathname} />
-      <main className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)] md:p-6">
+      <main data-scroll-restoration-id="page" className="min-h-0 min-w-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain p-4 pt-[calc(env(safe-area-inset-top,0px)+1rem)] md:p-6">
         <PhonePanel at={at} pathname={pathname} />
         <PageText />
         <Screen />

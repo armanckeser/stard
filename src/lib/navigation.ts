@@ -8,8 +8,8 @@ type Build = "server" | "demo" | "local";
 export type Page = {
   label: string;
   path: string;
-  /** Served by the public site or its Worker, so the app leaves its router to open it. */
-  onSite?: true;
+  /** Only the public site has it: your own copy opens it there. "drawn" is a page of this app; the rest are still another site's (site/). */
+  onSite?: true | "drawn";
   /** The builds that have the page, when not all do. */
   only?: Build;
   /** Other addresses that belong to the page. */
@@ -52,8 +52,8 @@ export const JOBS = [
     pages: [
       { label: "Alternatives", path: "/alternatives/", onSite: true },
       { label: "Most-starred repos", path: "/repo", onSite: true },
-      { label: "Guides", path: "/guides/", onSite: true },
-      { label: "Blog", path: "/blog/", onSite: true },
+      { label: "Guides", path: "/guides/", onSite: "drawn" },
+      { label: "Blog", path: "/blog/", onSite: "drawn" },
     ],
   },
 ] as const satisfies { id: string; label: string; pages: Page[] }[];

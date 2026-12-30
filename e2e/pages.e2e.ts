@@ -47,3 +47,61 @@ for (const visitor of ["new", "returning"]) {
     }
   }
 }
+
+// Regression guarded: Discover, a guide or a post loading a whole new document, so the menu blinks away.
+for (const [visitor, width] of [["new", 390], ["new", 1280], ["returning", 390], ["returning", 1280]] as const) {
+  test(`Discover, a guide and a post open without a page load for a ${visitor} visitor at ${width} @smoke`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+    if (visitor === "returning") await page.addInitScript(() => localStorage.setItem("stard.hub.login", "abed"));
+    await page.goto("/hub");
+    await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+    const documents: string[] = [];
+    page.on("request", (request) => request.isNavigationRequest() && documents.push(request.url()));
+
+    const press = (name: string | RegExp) => page.getByRole("link", { name, exact: typeof name === "string" }).filter({ visible: true }).first().click();
+    const shows = (name: string) => expect(page.getByRole("main").getByRole("heading", { level: 1, name })).toBeVisible();
+
+    // A phone has no Discover in its bar; Home's foot lists the same pages.
+    await press(width === 390 ? "Guides" : "Discover");
+    await shows("Guides for GitHub stars");
+    await press(/^GitHub caps star Lists at 32/);
+    await shows("GitHub caps star Lists at 32");
+
+    // A new page starts at its top, and Back returns to where you were. Stars is in the menu that never scrolls away.
+    const scrolled = () => page.getByRole("main").evaluate((main) => main.scrollTop);
+    await page.getByRole("main").evaluate((main) => main.scrollTo(0, 300));
+    await press("Stars");
+    await shows("All stars");
+    expect(await scrolled()).toBe(0);
+    await page.goBack();
+    await shows("GitHub caps star Lists at 32");
+    await expect.poll(scrolled).toBe(300);
+
+    await press("Blog");
+    await shows("Blog");
+    await press(/Six days: how fast a viral repo cools off/);
+    await shows("Six days: how fast a viral repo cools off");
+    // The charts draw themselves once the post is open.
+    await expect(page.locator("#curve svg")).toBeVisible();
+    await press("Guides");
+    await shows("Guides for GitHub stars");
+    expect(documents).toEqual([]);
+  });
+}
+
+// Regression guarded: a guide's link, or a bar of a post's chart, to a page the app doesn't have opening "No page at this address".
+for (const { from, press, to } of [
+  { from: "/guides/find-alternative-to-archived-github-repo/", press: 'a[href^="/alternatives/"]', to: "/alternatives/" },
+  { from: "/blog/star-half-life/", press: 'a[href^="/repo/"]', to: "/repo/" },
+  { from: "/blog/star-half-life/", press: '#slow svg [role="button"], #slow svg [tabindex="0"]', to: "/repo/" },
+]) {
+  test(`${press} on ${from} leaves for the site that has ${to} @smoke`, async ({ page }) => {
+    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+    await page.goto(from);
+    await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+    const loaded = page.waitForRequest((request) => request.isNavigationRequest() && new URL(request.url()).pathname.startsWith(to));
+    await page.getByRole("main").locator(press).first().click();
+    await loaded;
+  });
+}
