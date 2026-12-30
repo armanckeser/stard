@@ -91,7 +91,10 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ${{ env.IMAGE }}
-          flavor: suffix=-aio,onlatest=false
+          # Without latest=false the version tag also claims `latest`, which belongs to the app image above.
+          flavor: |
+            latest=false
+            suffix=-aio
           tags: |
             type=semver,pattern={{version}},value=${{ env.VERSION }}
             type=raw,value=aio,suffix=
