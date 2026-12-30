@@ -102,9 +102,10 @@ for (const [visitor, width] of [["new", 390], ["new", 1280], ["returning", 390],
   });
 }
 
-// Regression guarded: an alternative's or a post's link, or a bar of a post's chart, to a page the app doesn't have opening "No page at this address".
+// Regression guarded: an alternative's or a post's link, or a bar of a post's chart, to a page the app doesn't have, or an alternative's screenshot, opening "No page at this address".
 for (const { from, press, to } of [
   { from: "/alternatives/spotify/", press: 'a[href^="/repo/"]', to: "/repo/" },
+  { from: "/alternatives/datadog/", press: 'a[href$=".webp"]', to: "/alternatives/datadog/" },
   { from: "/blog/star-half-life/", press: 'a[href^="/repo/"]', to: "/repo/" },
   { from: "/blog/star-half-life/", press: '#slow svg [role="button"], #slow svg [tabindex="0"]', to: "/repo/" },
 ]) {
