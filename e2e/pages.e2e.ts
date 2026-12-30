@@ -48,9 +48,9 @@ for (const visitor of ["new", "returning"]) {
   }
 }
 
-// Regression guarded: Discover, a guide or a post loading a whole new document, so the menu blinks away.
+// Regression guarded: Discover, an alternative, a guide or a post loading a whole new document, so the menu blinks away.
 for (const [visitor, width] of [["new", 390], ["new", 1280], ["returning", 390], ["returning", 1280]] as const) {
-  test(`Discover, a guide and a post open without a page load for a ${visitor} visitor at ${width} @smoke`, async ({ page }) => {
+  test(`Discover, an alternative, a guide and a post open without a page load for a ${visitor} visitor at ${width} @smoke`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
     if (visitor === "returning") await page.addInitScript(() => localStorage.setItem("stard.hub.login", "abed"));
@@ -63,7 +63,19 @@ for (const [visitor, width] of [["new", 390], ["new", 1280], ["returning", 390],
     const shows = (name: string) => expect(page.getByRole("main").getByRole("heading", { level: 1, name })).toBeVisible();
 
     // A phone has no Discover in its bar; Home's foot lists the same pages.
-    await press(width === 390 ? "Guides" : "Discover");
+    await press(width === 390 ? "Alternatives" : "Discover");
+    await shows("Open-source alternatives, ranked by health");
+    await press(/^Open-source alternatives to Spotify/);
+    await shows("Open-source alternatives to Spotify");
+    // The table fills its page. Regression guarded: a class of the same name shrinking it on a desktop and pushing it off a phone.
+    const table = page.getByRole("table");
+    const beside = page.getByRole("main").getByText(/^The healthiest open-source alternative/).locator("..");
+    expect((await table.locator("..").boundingBox())!.width).toBe((await beside.boundingBox())!.width);
+    if (width === 1280) {
+      await table.getByRole("button", { name: "Stars" }).click();
+      await expect(table.getByRole("rowheader").first()).toContainText("jellyfin/jellyfin");
+    }
+    await press("Guides");
     await shows("Guides for GitHub stars");
     await press(/^GitHub caps star Lists at 32/);
     await shows("GitHub caps star Lists at 32");
@@ -90,9 +102,10 @@ for (const [visitor, width] of [["new", 390], ["new", 1280], ["returning", 390],
   });
 }
 
-// Regression guarded: a guide's link, or a bar of a post's chart, to a page the app doesn't have opening "No page at this address".
+// Regression guarded: an alternative's or a post's link, or a bar of a post's chart, to a page the app doesn't have, or an alternative's screenshot, opening "No page at this address".
 for (const { from, press, to } of [
-  { from: "/guides/find-alternative-to-archived-github-repo/", press: 'a[href^="/alternatives/"]', to: "/alternatives/" },
+  { from: "/alternatives/spotify/", press: 'a[href^="/repo/"]', to: "/repo/" },
+  { from: "/alternatives/datadog/", press: 'a[href$=".webp"]', to: "/alternatives/datadog/" },
   { from: "/blog/star-half-life/", press: 'a[href^="/repo/"]', to: "/repo/" },
   { from: "/blog/star-half-life/", press: '#slow svg [role="button"], #slow svg [tabindex="0"]', to: "/repo/" },
 ]) {

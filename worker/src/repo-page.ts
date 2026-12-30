@@ -6,10 +6,11 @@ import { priceOf, type RunFighter } from "../../server/run/rules.ts";
 import { cardFor, type CardFacts } from "../../server/run/stats.ts";
 import { FRAME_BODY, FRAME_HEAD, headTags, type PageHead } from "../../server/page-head.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
-import { factsFor, gql, readFacts, toFacts, type FactsNode, type FactsStore } from "./battle.ts";
+import { factsFor, gql, readFacts, toFacts, type FactsStore } from "./battle.ts";
 import { DAY, HOUR, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
 import { setsOf } from "../../server/run/sets.ts";
-import { activityCharts, count, dateOf, healthFor, recentStars, REPO_HEALTH_CSS, repoHealthEmbed, scoreOf, sparkline, starHistoryChart, stateOf, type HealthStore, type RepoHealth } from "./repo-health.ts";
+import { activityCharts, count, dateOf, recentStars, REPO_HEALTH_CSS, repoHealthEmbed, scoreOf, sparkline, starHistoryChart, stateOf, type FactsNode, type RepoHealth } from "../../server/repo-health.ts";
+import { healthFor, type HealthStore } from "./repo-health.ts";
 
 // A page for each public repo, for people who search a repo's stars: its star history,
 // a year of activity, Stard's health score, and the card the repo is in Stard. The most-starred

@@ -4,7 +4,8 @@
 // players' pools cost only the read of their own profile. The edge cache can't do this:
 // it keeps a whole pool, per account and per data center.
 
-import type { FactsNode, FactsStore } from "./battle.ts";
+import type { FactsNode } from "../../server/repo-health.ts";
+import type { FactsStore } from "./battle.ts";
 
 /** Keeps one repo's facts: its name in lower case, its facts as JSON, and when GitHub gave them. */
 export const KEEP_FACTS = "INSERT INTO repo_facts (name, facts, read_at) VALUES (?, ?, ?) ON CONFLICT (name) DO UPDATE SET facts = excluded.facts, read_at = excluded.read_at";

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { FactsNode, FactsStore, KeptFacts, RunPool } from "./battle.ts";
+import type { FactsNode } from "../../server/repo-health.ts";
+import type { FactsStore, KeptFacts, RunPool } from "./battle.ts";
 import { WRITTEN_AT, readThrough } from "./edge-cache.ts";
 import { GUEST, HOST, RIVAL, fakeGitHub, unreachable } from "./fake-github.test-helper.ts";
 import { RESERVE, askGitHub } from "./github-budget.ts";

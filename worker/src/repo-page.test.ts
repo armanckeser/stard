@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { fakeGitHub, unreachable } from "./fake-github.test-helper.ts";
-import type { HealthStore, RepoHealth } from "./repo-health.ts";
+import type { RepoHealth } from "../../server/repo-health.ts";
+import type { HealthStore } from "./repo-health.ts";
 import { WRITTEN_AT } from "./edge-cache.ts";
 import { clip, repoPages, type RepoPageDeps } from "./repo-page.ts";
 

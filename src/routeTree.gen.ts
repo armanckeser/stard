@@ -24,6 +24,8 @@ import { Route as PlayRouteImport } from './routes/play'
 import { Route as RunRouteImport } from './routes/run'
 import { Route as TeamRouteImport } from './routes/team'
 import { Route as WrappedRouteImport } from './routes/wrapped'
+import { Route as AlternativesIndexRouteImport } from './routes/alternatives.index'
+import { Route as AlternativesSplatRouteImport } from './routes/alternatives.$'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
@@ -106,6 +108,16 @@ const WrappedRoute = WrappedRouteImport.update({
   path: '/wrapped',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AlternativesIndexRoute = AlternativesIndexRouteImport.update({
+  id: '/alternatives/',
+  path: '/alternatives/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlternativesSplatRoute = AlternativesSplatRouteImport.update({
+  id: '/alternatives/$',
+  path: '/alternatives/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/blog/',
   path: '/blog/',
@@ -153,10 +165,12 @@ export interface FileRoutesByFullPath {
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
   '/wrapped': typeof WrappedRoute
+  '/alternatives/$': typeof AlternativesSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/list/$listId': typeof ListListIdRoute
   '/wrapped/$login': typeof WrappedLoginRoute
+  '/alternatives/': typeof AlternativesIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/guides/': typeof GuidesIndexRoute
 }
@@ -176,10 +190,12 @@ export interface FileRoutesByTo {
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
   '/wrapped': typeof WrappedRoute
+  '/alternatives/$': typeof AlternativesSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/list/$listId': typeof ListListIdRoute
   '/wrapped/$login': typeof WrappedLoginRoute
+  '/alternatives': typeof AlternativesIndexRoute
   '/blog': typeof BlogIndexRoute
   '/guides': typeof GuidesIndexRoute
 }
@@ -200,10 +216,12 @@ export interface FileRoutesById {
   '/run': typeof RunRoute
   '/team': typeof TeamRoute
   '/wrapped': typeof WrappedRoute
+  '/alternatives/$': typeof AlternativesSplatRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/guides/$slug': typeof GuidesSlugRoute
   '/list/$listId': typeof ListListIdRoute
   '/wrapped_/$login': typeof WrappedLoginRoute
+  '/alternatives/': typeof AlternativesIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/guides/': typeof GuidesIndexRoute
 }
@@ -225,10 +243,12 @@ export interface FileRouteTypes {
     | '/run'
     | '/team'
     | '/wrapped'
+    | '/alternatives/$'
     | '/blog/$slug'
     | '/guides/$slug'
     | '/list/$listId'
     | '/wrapped/$login'
+    | '/alternatives/'
     | '/blog/'
     | '/guides/'
   fileRoutesByTo: FileRoutesByTo
@@ -248,10 +268,12 @@ export interface FileRouteTypes {
     | '/run'
     | '/team'
     | '/wrapped'
+    | '/alternatives/$'
     | '/blog/$slug'
     | '/guides/$slug'
     | '/list/$listId'
     | '/wrapped/$login'
+    | '/alternatives'
     | '/blog'
     | '/guides'
   id:
@@ -271,10 +293,12 @@ export interface FileRouteTypes {
     | '/run'
     | '/team'
     | '/wrapped'
+    | '/alternatives/$'
     | '/blog/$slug'
     | '/guides/$slug'
     | '/list/$listId'
     | '/wrapped_/$login'
+    | '/alternatives/'
     | '/blog/'
     | '/guides/'
   fileRoutesById: FileRoutesById
@@ -295,10 +319,12 @@ export interface RootRouteChildren {
   RunRoute: typeof RunRoute
   TeamRoute: typeof TeamRoute
   WrappedRoute: typeof WrappedRoute
+  AlternativesSplatRoute: typeof AlternativesSplatRoute
   BlogSlugRoute: typeof BlogSlugRoute
   GuidesSlugRoute: typeof GuidesSlugRoute
   ListListIdRoute: typeof ListListIdRoute
   WrappedLoginRoute: typeof WrappedLoginRoute
+  AlternativesIndexRoute: typeof AlternativesIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
 }
@@ -410,6 +436,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WrappedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/alternatives/': {
+      id: '/alternatives/'
+      path: '/alternatives'
+      fullPath: '/alternatives/'
+      preLoaderRoute: typeof AlternativesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alternatives/$': {
+      id: '/alternatives/$'
+      path: '/alternatives/$'
+      fullPath: '/alternatives/$'
+      preLoaderRoute: typeof AlternativesSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/blog/': {
       id: '/blog/'
       path: '/blog'
@@ -471,10 +511,12 @@ const rootRouteChildren: RootRouteChildren = {
   RunRoute: RunRoute,
   TeamRoute: TeamRoute,
   WrappedRoute: WrappedRoute,
+  AlternativesSplatRoute: AlternativesSplatRoute,
   BlogSlugRoute: BlogSlugRoute,
   GuidesSlugRoute: GuidesSlugRoute,
   ListListIdRoute: ListListIdRoute,
   WrappedLoginRoute: WrappedLoginRoute,
+  AlternativesIndexRoute: AlternativesIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
 }
