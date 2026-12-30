@@ -216,28 +216,28 @@ test("a page opened by keyboard goes on from its heading, and pointing at a link
   await expect(page.getByRole("main").getByRole("link").first()).toBeFocused();
 });
 
-for (const motion of ["no-preference", "reduce"] as const) {
-  test(`pages ${motion === "reduce" ? "change at once" : "fade"} when motion is ${motion}, and never the game or a filter @smoke`, async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: motion });
-    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
-    await page.addInitScript(() => {
-      const fades: string[] = [];
-      Object.assign(window, { fades });
-      const start = document.startViewTransition.bind(document);
-      document.startViewTransition = (update) => (fades.push(location.pathname), start(update));
-    });
-    await page.goto("/guides/");
-    await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
-    const press = (name: string) => page.getByRole("link", { name, exact: true }).filter({ visible: true }).first().click();
-    await press("Blog");
-    await expect(page.getByRole("heading", { level: 1, name: "Blog" })).toBeVisible();
-    await press("Play");
-    await expect(page.getByRole("heading", { level: 1, name: "Play your stars" })).toBeVisible();
-    await press("Home");
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    expect(await page.evaluate(() => (window as unknown as { fades: string[] }).fades)).toEqual(motion === "reduce" ? [] : ["/blog/"]);
+// Regression guarded: a fade between pages that showed the new page, then the old one over it again, then the new one.
+test("a page once left never shows again while the next one opens @smoke", async ({ page }) => {
+  await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+  await page.addInitScript(() => {
+    const pictures: string[] = [];
+    Object.assign(window, { pictures });
+    const start = document.startViewTransition.bind(document);
+    document.startViewTransition = (update) => (pictures.push(location.pathname), start(update));
   });
-}
+  await page.goto("/guides/");
+  await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+  for (const { press, heading } of [
+    { press: "Blog", heading: "Blog" },
+    { press: "Guides", heading: "Guides for GitHub stars" },
+    { press: "Play", heading: "Play your stars" },
+  ]) {
+    await page.getByRole("link", { name: press, exact: true }).filter({ visible: true }).first().click();
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+  }
+  // Only a picture of the page left behind can bring it back, and the browser takes one for a view transition alone.
+  expect(await page.evaluate(() => (window as unknown as { pictures: string[] }).pictures)).toEqual([]);
+});
 
 // Regression guarded: the menu beside an empty page until the app starts, where the file holds no page or a stranger's.
 for (const { who, path } of [
