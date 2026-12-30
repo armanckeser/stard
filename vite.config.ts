@@ -1,12 +1,13 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import { readdirSync } from "node:fs";
+import { readdirSync, rmSync } from "node:fs";
 import path from "path";
 import cliPackage from "./cli/package.json" with { type: "json" };
-import { articlesIn, screensIn } from "./scripts/built-pages";
+import { alternativesPages } from "./scripts/alternatives/pages";
+import { articlesIn, screensIn, sitemapOf } from "./scripts/built-pages";
 import { thirdPartyLicenses } from "./scripts/third-party-licenses";
 
 const LOCAL_BUILD = process.env.VITE_LOCAL === "1";
@@ -21,7 +22,24 @@ const licenses = thirdPartyLicenses({
   ],
 });
 
-const drawnPages = () => [...screensIn(readdirSync("src/routes")), ...["guides", "blog"].flatMap((section) => articlesIn(section, readdirSync(`content/${section}`)))];
+const listed = alternativesPages();
+const drawnPages = () => [...screensIn(readdirSync("src/routes")), ...["guides", "blog"].flatMap((section) => articlesIn(section, readdirSync(`content/${section}`))), ...listed.pages.map((page) => page.path)];
+
+// What only the public site serves: the pictures and data of its guides, posts and alternatives, and their sitemaps.
+const SITE_FILES = ["guides", "blog", "alternatives", "sitemap.xml", "sitemap-pages.xml"];
+const siteFiles: Plugin = {
+  name: "site-files",
+  apply: "build",
+  applyToEnvironment: (environment) => environment.name === "client",
+  generateBundle() {
+    if (!PUBLIC_SITE) return;
+    this.emitFile({ type: "asset", fileName: "sitemap-alternatives.xml", source: sitemapOf(listed.sitemap) });
+    this.emitFile({ type: "asset", fileName: "sitemap-top.xml", source: sitemapOf(listed.top) });
+  },
+  writeBundle({ dir }) {
+    if (!PUBLIC_SITE && dir) for (const name of SITE_FILES) rmSync(path.join(dir, name), { recursive: true, force: true });
+  },
+};
 
 export default defineConfig({
   // "/" everywhere except the GitHub Pages demo, which sets VITE_BASE=/<repo>/.
@@ -40,6 +58,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
     licenses,
+    siteFiles,
   ],
   environments: {
     client: { build: { outDir: process.env.OUT_DIR ?? "dist", emptyOutDir: true } },

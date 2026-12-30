@@ -23,8 +23,8 @@ jsonLd:
 Right-click the broken card on your profile, copy the image address and open the address in a new tab. What you see there tells you which fix to use:
 
 - <b>"This Deployment is paused by the owner" (503):</b> the public host is off. Use fix 1 or 2.
-- <b>A card with an error message:</b> the host works but your request failed. See [the error messages](#errors).
-- <b>A correct card, but your profile shows an old one:</b> a cache. See [old numbers](#stale).
+- <b>A card with an error message:</b> the host works but your request failed. See [the error messages](#the-error-messages-decoded).
+- <b>A correct card, but your profile shows an old one:</b> a cache. See [old numbers](#old-numbers-on-the-card).
 
 ## What happened to the public instance
 

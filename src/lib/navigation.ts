@@ -50,7 +50,7 @@ export const JOBS = [
     id: "discover",
     label: "Discover",
     pages: [
-      { label: "Alternatives", path: "/alternatives/", onSite: true },
+      { label: "Alternatives", path: "/alternatives/", onSite: "drawn" },
       { label: "Most-starred repos", path: "/repo", onSite: true },
       { label: "Guides", path: "/guides/", onSite: "drawn" },
       { label: "Blog", path: "/blog/", onSite: "drawn" },

@@ -1,6 +1,7 @@
-/* The pages people read (guides, blog): article type and the blog's charts. Everything is inside .content,
+/* The pages people read (guides, blog, alternatives): article type and the blog's charts. Everything is inside .content,
    so none of it reaches the app's screens. Drawn by src/components/content-page.tsx. */
 .content {
+  --bg: var(--background);
   --panel: oklch(.17 .005 163);
   --raise: oklch(.22 .01 163);
   --ink: var(--foreground);

@@ -45,7 +45,7 @@ function cell(tool: TestedTool, i: number, label: string, tools: TestedTool[]): 
 function comparison(page: Tested): string {
   const rows = page.tools.map((tool) => `<tr><th scope="row"><a href="#${anchor(tool.name)}">${tool.name}</a><small>${tool.version}</small></th>` +
     page.columns.map((label, i) => cell(tool, i, label, page.tools)).join("") + `</tr>`);
-  return `<div class="table tested"><table><thead><tr>${["Tool", ...page.columns].map((label) => `<th scope="col">${label}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  return `<div class="compared tested"><table><thead><tr>${["Tool", ...page.columns].map((label) => `<th scope="col">${label}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 
 const section = (tool: TestedTool) => `<article class="run" id="${anchor(tool.name)}"><h3>${tool.name}</h3><p class="verdict">${tool.verdict}</p>` +

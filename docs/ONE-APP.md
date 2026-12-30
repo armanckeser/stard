@@ -42,7 +42,7 @@ The profiler leaves out time outside JavaScript. The whole workerd process, sock
 |---|---|
 | Does the route tree boot under Start? | Yes, in workerd and in Node, with the screens at `ssr: false`. `src/routes/index.tsx` and `src/lib/session.ts` read `window` on import; both are fixed. |
 | When a first visit sees and can use a page | The table below. |
-| First paint of a guide or post, slow phone, HTTP/2, 5 runs | Guide: Astro 0.49 s, app 0.38 s. Post: Astro 0.47 s, app 0.37 s. They carry their styles in the page; the app's screens link to theirs, because carrying them made `/organize` work 0.25 s later. |
+| First paint of a guide, post or alternative, slow phone, HTTP/2, 5 runs | Guide: Astro 0.49 s, app 0.38 s. Post: Astro 0.47 s, app 0.37 s. Alternative: Astro 0.49 s, app 0.39 s. They carry their styles in the page; the app's screens link to theirs, because carrying them made `/organize` work 0.25 s later. |
 | Build | about 4 s for the public site's app |
 | Files | about 1,300 expected with guides, alternatives and 1,000 repo pages; the limit is 20,000 |
 | Does the drawn page match what the browser draws? | Yes on 13 addresses. `/?user=` is redrawn once (React error 418): its file is Home and the page is the stars table. The script in the head hides the file until then, so nothing shows. |
@@ -83,8 +83,8 @@ Cloudflare picks the Worker by path, never by query, so `/finds` runs it with or
 ## Steps
 
 1. The app is built with Start, one file per address. Home, `/dead`, `/finds`, `/organize`, `/wrapped` and `/play` hold their real screen; the rest hold the menu. **Done.**
-2. Guides and blog are pages of the app (`content/`, `src/content/`). **Done.** Discover opens Guides, so it no longer reloads.
-3. Alternatives.
+2. Guides and blog are pages of the app (`content/`, `src/content/`). **Done.**
+3. Alternatives are pages of the app (`scripts/alternatives/` writes them, `src/content/alternatives.ts` draws them), and Discover opens them. **Done.**
 4. `/repo`: 1,000 built, the rest filled in by the Worker.
 5. Remaining preview words, and a plain message for 429.
 6. Moving between pages: crossfade, focus, scroll, preload. A loading shape in the HTML for returning visitors and links about a person, who see the menu and a blank page until the app starts.

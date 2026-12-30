@@ -1,15 +1,15 @@
 // The /alternatives/ pages, from catalog.ts (which repo replaces what) and facts.json
-// (GitHub's numbers, from refresh.ts). site/src/pages/alternatives/ draws each one in the
-// site's layout; this file decides what each page says and ranks the picks.
+// (GitHub's numbers, from refresh.ts). src/content/alternatives.ts puts each one in
+// the app's layout; this file decides what each page says and ranks the picks.
 
 import { DEAD, LICENSE_LABELS, LICENSE_WHY, LICENSED, PRODUCTS, type Pick as CatalogPick } from "./catalog.ts";
-import type { Facts } from "./refresh.ts";
+import type { Facts } from "./facts.ts";
 import FACTS from "./facts.json" with { type: "json" };
 import { testedHtml, type Tested } from "./tested/render.ts";
 import { datadog } from "./tested/datadog.ts";
 import { minio } from "./tested/minio.ts";
 import { escapeXml as esc } from "../../server/cards.ts";
-import { sparkline } from "../../worker/src/repo-health.ts";
+import { sparkline } from "../../server/repo-health.ts";
 import { SITE_ORIGIN as SITE } from "../../server/site.ts";
 
 /** The pages whose picks were installed and measured by hand, by product slug or dead repo. */
@@ -52,7 +52,7 @@ const day = (iso: string | null) => (iso ? new Date(iso).toLocaleDateString("en-
 const slug = (repo: string) => repo.toLowerCase();
 
 /** A repo still worth moving to: not archived, and pushed within the year before the data was read. */
-export function isLive(facts: Facts | undefined, fetchedAt: string): facts is Facts {
+export function isLive(facts: Facts | undefined, fetchedAt: string): boolean {
   return Boolean(facts && !facts.archived && facts.pushedAt && Date.parse(fetchedAt) - Date.parse(facts.pushedAt) < YEAR);
 }
 
@@ -103,13 +103,11 @@ function table(rows: Row[]): string {
       `<td class="meta" data-v="${selfHost(row.platforms)}">${selfHost(row.platforms)}</td></tr>`;
   });
   const ths = head.map(([label, wide], i) => `<th scope="col"${wide ? ` class="wide"` : ""}${i === 0 ? ` aria-sort="ascending"` : ""}><button type="button" data-col="${i}"${i === 0 ? ` data-dir="asc"` : ""}>${label}</button></th>`).join("");
-  return `<div class="table"><table data-sort><thead><tr>${ths}</tr></thead><tbody>${body.join("")}</tbody></table></div>`;
+  return `<div class="compared"><table data-sort><thead><tr>${ths}</tr></thead><tbody>${body.join("")}</tbody></table></div>`;
 }
 
-// Sorts a table by the column whose header was clicked, on the cells' data-v values.
-const SORT = `<script>document.querySelectorAll("table[data-sort]").forEach(function(t){var b=t.tBodies[0],h=t.querySelectorAll("thead button");h.forEach(function(btn){btn.addEventListener("click",function(){var i=+btn.dataset.col,dir=btn.dataset.dir==="desc"?"asc":btn.dataset.dir==="asc"?"desc":(i<2?"asc":"desc");h.forEach(function(x){delete x.dataset.dir;x.parentNode.removeAttribute("aria-sort")});btn.dataset.dir=dir;btn.parentNode.setAttribute("aria-sort",dir==="asc"?"ascending":"descending");var cell=function(r){return r.children[i].dataset.v};Array.from(b.rows).sort(function(x,y){var a=cell(x),c=cell(y),n=a!==""&&c!==""&&!isNaN(a)&&!isNaN(c)?a-c:a.localeCompare(c);return dir==="asc"?n:-n}).forEach(function(r){b.appendChild(r)})})})})</script>`;
 
-/** The picks as cards, under a heading per job when the catalog groups them. */
+/** The picks one by one, under a heading per job when the catalog groups them. */
 function grouped(rows: Row[], fetchedAt: string): string {
   const groups = [...new Set(rows.map((row) => row.group ?? ""))];
   if (groups.length < 2) return cards(rows, rows, fetchedAt);
@@ -221,7 +219,7 @@ function untested(rows: Row[], notes: Record<string, string>): string {
   return `<ul class="untested">${rows.map(({ facts }) => `<li><a href="/repo/${esc(facts.name)}">${esc(facts.name)}</a><span>${esc(notes[facts.name])}</span><small>${licText(license(facts))} · ★ ${count(facts.stars)} · last push ${day(facts.pushedAt)}</small></li>`).join("")}</ul>`;
 }
 
-const stard = (heading: string, scores: string) => `<aside class="stard panel"><div><h2>${heading}</h2><p>Stard scores ${scores}, marks archived repos, and suggests live replacements. Free and open source.</p></div><div class="actions"><a class="btn main" href="/organize">Check your stars</a><a class="btn star" href="https://github.com/armanckeser/stard">★ Star stard on GitHub</a></div></aside>`;
+const stard = (heading: string) => `<aside class="stard panel"><div><h2>${heading}</h2></div><div class="actions"><a class="btn main" href="/organize">Check your stars</a><a class="btn star" href="https://github.com/armanckeser/stard">★ Star stard on GitHub</a></div></aside>`;
 const topPick = (page: Page | TestedPage) => ("tested" in page ? `${page.tested.tools.length} tools installed and measured` : `Top pick ${esc(page.rows[0].facts.name)} · ${page.rows[0].facts.health.toFixed(1)}`);
 const more = (related: (Page | TestedPage)[]) => `<h2>More alternatives</h2>
 <ul class="related">${related.map((other) => `<li><a href="${other.path}">${esc(other.h1)}<small>${topPick(other)}</small></a></li>`).join("")}</ul>`;
@@ -234,7 +232,7 @@ function renderTested(page: TestedPage, related: (Page | TestedPage)[]): Alterna
   const names = [...tested.tools.map((tool) => tool.repo), ...rest.map((row) => row.facts.name)];
   const list = { "@context": "https://schema.org", "@type": "ItemList", name: page.h1, numberOfItems: names.length,
     itemListElement: names.map((name, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "SoftwareSourceCode", name, codeRepository: `https://github.com/${name}`, url: `${SITE}/repo/${name}` } })) };
-  return { path: page.path, title: tested.title, description: tested.description, h1: page.h1, ogTitle: page.h1, group: page.group, jsonLd: JSON.stringify(list), html: `${testedHtml(tested, untested(rest, tested.untested))}\n${stard("Check the repos you already starred", "the health of every repo you starred on GitHub")}\n${more(related)}` };
+  return { path: page.path, title: tested.title, description: tested.description, h1: page.h1, ogTitle: page.h1, group: page.group, jsonLd: JSON.stringify(list), html: `${testedHtml(tested, untested(rest, tested.untested))}\n${stard("Check the repos you already starred")}\n${more(related)}` };
 }
 
 function render(page: Page | TestedPage, related: (Page | TestedPage)[], fetchedAt: string): AlternativesPage {
@@ -247,24 +245,18 @@ ${page.body ? `<div class="prose">${page.body}</div>` : ""}
 ${tiles(page.rows)}
 <h2>Compared</h2>
 ${table(page.rows)}
-<p class="muted">Health is Stard's score from 0 to 10: recent commits (30%), share of issues closed (20%), contributors (20%), star pace (15%) and recent releases (15%). Archived repos score 0, and repos with no push in a year stay off these lists. GitHub data read on ${day(fetchedAt)}.</p>
+<p class="muted">GitHub data read on ${day(fetchedAt)}</p>
 <h2>Each pick</h2>
 ${grouped(page.rows, fetchedAt)}
-${stard("Keep your stars this healthy", "every repo you starred on GitHub the same way")}
-${more(related)}
-${SORT}`;
+${stard("Keep your stars this healthy")}
+${more(related)}`;
   return { path: page.path, title: page.title, description: page.description, h1: page.h1, ogTitle: page.h1, group: page.group, jsonLd: JSON.stringify(list), html };
 }
 
 function index(pages: (Page | TestedPage)[], fetchedAt: string): AlternativesPage {
   const groups = [...new Set(pages.map((page) => page.group))];
-  const intros: Record<string, string> = {
-    "Paid products": "Open-source software that does the job of a paid app or service.",
-    "Dead or archived repos": "Popular repos that are archived or quiet for a year, and the live repos people moved to.",
-    "Permissive-license alternatives": "Popular repos under licenses such as BSL, SSPL or AGPL, and alternatives under MIT, Apache, BSD or MPL.",
-  };
-  const html = `<div class="banner"><p>Every list here comes from GitHub data: stars, license, last push and Stard's health score. Each pick was checked by hand to do the same job. GitHub data read on ${day(fetchedAt)}.</p></div>
-${groups.map((group) => `<h2>${group}</h2><p class="muted">${intros[group]}</p><ul class="related">${pages.filter((page) => page.group === group).map((page) => `<li><a href="${page.path}">${esc(page.h1)}<small>${topPick(page)}</small></a></li>`).join("")}</ul>`).join("\n")}`;
+  const html = `<p class="muted">GitHub data read on ${day(fetchedAt)}</p>
+${groups.map((group) => `<h2>${group}</h2><ul class="related">${pages.filter((page) => page.group === group).map((page) => `<li><a href="${page.path}">${esc(page.h1)}<small>${topPick(page)}</small></a></li>`).join("")}</ul>`).join("\n")}`;
   const list = { "@context": "https://schema.org", "@type": "ItemList", name: "Open-source alternatives", itemListElement: pages.map((page, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}${page.path}`, name: page.h1 })) };
   return { path: "/alternatives/", title: "Open-source alternatives, ranked by repo health · Stard", description: `${pages.length} lists of open-source alternatives to paid apps, dead repos and restrictive licenses, ranked by GitHub health score.`, h1: "Open-source alternatives, ranked by health", ogTitle: "Open-source alternatives", group: null, jsonLd: JSON.stringify(list), html };
 }

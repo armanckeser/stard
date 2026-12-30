@@ -8,14 +8,14 @@ import { SITE } from "../site";
 import { jobsFor } from "../../../src/lib/navigation.ts";
 import { FRAME_BODY, FRAME_HEAD, headTags, type PageHead } from "../../../server/page-head.ts";
 
-type Section = "alternatives" | "repos";
+type Section = "repos";
 type Props = Partial<PageHead> & { section?: Section; frame?: boolean };
 const { section, frame, ...head } = Astro.props;
 
 // The content pages are the Discover job, so its pages fill the panel.
 const jobs = jobsFor("demo");
 const discover = jobs.find((job) => job.id === "discover")!;
-const PATHS: Record<Section, string> = { alternatives: "/alternatives/", repos: "/repo" };
+const PATHS: Record<Section, string> = { repos: "/repo" };
 const current = section && PATHS[section];
 ---
 <!doctype html>

@@ -4,6 +4,7 @@ import { characterFrom, characterLevel, chosenCharacter, defaultCharacter, liste
 import { SELF_REPO } from "../../server/self-repo.ts";
 import { NO_PLAY_FILE } from "./no-play.ts";
 import type { FrozenRepo, SideFacts, TeamSource } from "../../server/game.ts";
+import type { FactsNode } from "../../server/repo-health.ts";
 import type { RunFighter } from "../../server/run/rules.ts";
 import { cardFor } from "../../server/run/stats.ts";
 import { avatarData, svg, LOGIN, REPO } from "./cards.ts";
@@ -41,24 +42,6 @@ const FACTS = `nameWithOwner description stargazerCount forkCount isArchived cre
   openIssues: issues(states: OPEN) { totalCount } closedIssues: issues(states: CLOSED) { totalCount }
   releases { totalCount } mentionableUsers { totalCount }
   defaultBranchRef { target { ... on Commit { history { totalCount } } } }`;
-
-export type FactsNode = {
-  nameWithOwner: string;
-  description: string | null;
-  stargazerCount: number;
-  forkCount: number;
-  isArchived: boolean;
-  createdAt: string | null;
-  pushedAt: string | null;
-  mentionableUsers: { totalCount: number };
-  defaultBranchRef: { target: { history?: { totalCount: number } } | null } | null;
-  primaryLanguage: { name: string; color: string | null } | null;
-  owner: { avatarUrl: string };
-  openIssues: { totalCount: number };
-  closedIssues: { totalCount: number };
-  releases: { totalCount: number };
-  repositoryTopics: { nodes: { topic: { name: string } }[] };
-};
 
 /** A repo's facts and when GitHub gave them (epoch ms). */
 export type KeptFacts = { node: FactsNode; readAt: number };

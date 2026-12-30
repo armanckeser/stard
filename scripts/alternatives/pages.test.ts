@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { alternativesPages, isLive, rank } from "./pages.ts";
-import type { Facts } from "./refresh.ts";
+import type { Facts } from "./facts.ts";
 
 const at = "2026-12-01T00:00:00Z";
 const repo = (name: string, over: Partial<Facts>): Facts => ({ name, description: null, stars: 100, archived: false, pushedAt: "2026-11-01T00:00:00Z", license: null, spdx: "MIT", health: 5, signals: {}, ...over });

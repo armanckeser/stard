@@ -10,8 +10,8 @@
 
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
-import { FACTS_KEPT_FOR, type FactsNode } from "../worker/src/battle.ts";
-import type { RepoHealth } from "../worker/src/repo-health.ts";
+import { FACTS_KEPT_FOR } from "../worker/src/battle.ts";
+import type { FactsNode, RepoHealth } from "../server/repo-health.ts";
 import { readTopRepos, type TopRepo } from "../worker/src/repo-page.ts";
 
 /** How many repo pages the site builds. */
