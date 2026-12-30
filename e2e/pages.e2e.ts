@@ -194,3 +194,47 @@ test("a repo asked for past the day's limit says when Stard works again @smoke",
   await expect(page.getByRole("heading", { level: 1, name: "Stard is over today's limit" })).toBeVisible();
   await expect(page.getByText(/^Works again at \d/)).toBeVisible();
 });
+
+// Regression guarded: a keyboard or a screen reader left at the top of the document after a page opened, with nothing said about it.
+test("a page opened by keyboard goes on from its heading, and pointing at a link reads its page but not a repo's @smoke", async ({ page }) => {
+  await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+  await page.goto("/alternatives/");
+  await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+  expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+  const read: string[] = [];
+  page.on("request", (request) => read.push(new URL(request.url()).pathname));
+
+  await page.getByRole("link", { name: "Most-starred repos", exact: true }).first().hover();
+  await page.getByRole("link", { name: /^Open-source alternatives to Spotify/ }).hover();
+  await expect.poll(() => read).toContain("/alternatives/spotify/");
+  expect(read).not.toContain("/repo");
+
+  await page.getByRole("link", { name: "Guides", exact: true }).first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("heading", { level: 1, name: "Guides for GitHub stars" })).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("main").getByRole("link").first()).toBeFocused();
+});
+
+for (const motion of ["no-preference", "reduce"] as const) {
+  test(`pages ${motion === "reduce" ? "change at once" : "fade"} when motion is ${motion}, and never the game or a filter @smoke`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+    await page.addInitScript(() => {
+      const fades: string[] = [];
+      Object.assign(window, { fades });
+      const start = document.startViewTransition.bind(document);
+      document.startViewTransition = (update) => (fades.push(location.pathname), start(update));
+    });
+    await page.goto("/guides/");
+    await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+    const press = (name: string) => page.getByRole("link", { name, exact: true }).filter({ visible: true }).first().click();
+    await press("Blog");
+    await expect(page.getByRole("heading", { level: 1, name: "Blog" })).toBeVisible();
+    await press("Play");
+    await expect(page.getByRole("heading", { level: 1, name: "Play your stars" })).toBeVisible();
+    await press("Home");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    expect(await page.evaluate(() => (window as unknown as { fades: string[] }).fades)).toEqual(motion === "reduce" ? [] : ["/blog/"]);
+  });
+}

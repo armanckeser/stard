@@ -15,6 +15,9 @@ export function hasPage(router: AnyRouter, pathname: string): boolean {
   return route.id === REPO || !FILE.test(pathname);
 }
 
+/** Whether pointing at a link to a page may read it. The Worker answers for a repo's, and it can answer only so often a day. */
+export const readAhead = (pathname: string): "intent" | false => (/^\/repo(\/|$)/.test(pathname) ? false : "intent");
+
 /** Opens an address of this site: in place when the app has the page, as an ordinary page load when not. */
 export function openAddress(router: AnyRouter, address: string): void {
   const { pathname } = new URL(address, window.location.href);

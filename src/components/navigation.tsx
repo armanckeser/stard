@@ -7,6 +7,7 @@ import { PANEL_LINK } from "@/components/panel-link";
 import { DEMO } from "@/lib/demo";
 import { APP_MODE } from "@/lib/mode";
 import { jobsFor, type Job, type Page } from "@/lib/navigation";
+import { readAhead } from "@/lib/open-address";
 import { CARD_ORIGIN, REPO_URL } from "@/lib/published-list";
 
 // The navigation, laid out as Slack's: a rail of the things people come to do, then a panel
@@ -30,7 +31,7 @@ const RAIL_ITEM =
 
 function PageLink({ page, active, className, children }: { page: Page; active: boolean; className: string; children: ReactNode }) {
   const shared = { className: `${className} ${active ? "active" : ""}`, "aria-current": active ? ("page" as const) : undefined };
-  if (!page.onSite || DEMO) return <Link to={page.path} activeProps={{}} {...shared}>{children}</Link>;
+  if (!page.onSite || DEMO) return <Link to={page.path} preload={readAhead(page.path)} activeProps={{}} {...shared}>{children}</Link>;
   return <a href={`${CARD_ORIGIN}${page.path}`} target="_blank" rel="noopener" {...shared}>{children}</a>;
 }
 
