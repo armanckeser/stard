@@ -33,6 +33,8 @@ export default defineConfig({
       pages: PUBLIC_SITE ? drawnPages().map((path) => ({ path })) : [],
       // The page for an address with no file of its own: a List's (/list/<id>), and any wrong one.
       spa: { enabled: true, maskPath: "/no-such-page", prerender: { outputPath: PUBLIC_SITE ? "/404" : "/index" } },
+      // Styles go in the page: a phone on a slow line paints without a second trip for them.
+      server: { build: { inlineCss: true } },
       prerender: { autoStaticPathsDiscovery: false, autoSubfolderIndex: false, crawlLinks: false },
     }),
     react(),

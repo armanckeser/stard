@@ -6,7 +6,7 @@ import { PageText } from "@/components/page-text";
 import { MARK_VISIT, useDrawn } from "../lib/drawn";
 import { whereIs } from "../lib/navigation";
 import { FRONT_TAGS } from "../lib/page-heads";
-import css from "../index.css?url";
+import "../index.css";
 
 const DISPLAY_FONT = "https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&display=swap";
 // Titles wait for no font: the stylesheet is read as a print one, which holds nothing back, then switched on.
@@ -25,7 +25,6 @@ export const Route = createRootRoute({
       ...(matches.some(({ routeId }) => String(routeId) === "/list/$listId") ? FRONT_TAGS : []),
     ],
     links: [
-      { rel: "stylesheet", href: css },
       { rel: "icon", type: "image/svg+xml", href: `${import.meta.env.BASE_URL}favicon.svg` },
       { rel: "apple-touch-icon", href: `${import.meta.env.BASE_URL}apple-touch-icon.png` },
     ],
