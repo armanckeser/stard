@@ -263,3 +263,20 @@ for (const { who, path } of [
     await expect(page.locator("[data-page-shape]")).toHaveCount(0);
   });
 }
+
+// Regression guarded: a page opened a second time being written anew when its file had been read again. Focus fell
+// back to the document, as would a table's order or a chart drawn into the page.
+test("a page keeps its focus when Forward opens it again @smoke", async ({ page }) => {
+  await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
+  await page.goto("/guides/");
+  await expect(page.locator("[data-layout=drawn]")).toHaveCount(0);
+  await page.getByRole("link", { name: /^GitHub caps star Lists at 32/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "GitHub caps star Lists at 32" })).toBeFocused();
+  await page.goBack();
+  await expect(page.getByRole("heading", { level: 1, name: "Guides for GitHub stars" })).toBeFocused();
+  const again = page.waitForResponse((reply) => reply.url().endsWith("/guides/github-star-lists-limit/"));
+  await page.goForward();
+  await (await again).finished();
+  await page.waitForTimeout(300);
+  await expect(page.getByRole("heading", { level: 1, name: "GitHub caps star Lists at 32" })).toBeFocused();
+});
