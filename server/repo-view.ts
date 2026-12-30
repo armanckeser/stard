@@ -1,7 +1,7 @@
 import { fighterFor } from "./battle.ts";
 import { cardPicture, escapeXml } from "./cards.ts";
 import { creatureRecipe } from "./creature-recipe.ts";
-import type { PageHead } from "./page-head.ts";
+import { REPO_DATA, type PageHead } from "./page-head.ts";
 import { activityCharts, count, dateOf, recentStars, REPO_HEALTH_CSS, repoHealthEmbed, scoreOf, sparkline, starHistoryChart, stateOf, toFacts, type FactsNode, type RepoHealth } from "./repo-health.ts";
 import { ABILITIES } from "./run/abilities.ts";
 import { priceOf, type RunFighter } from "./run/rules.ts";
@@ -171,6 +171,12 @@ export function repoIntro({ node, rank }: RepoPageData): string {
   );
 }
 
+const layout = (main: string, side: string) => `<div class="layout"><div>${main}</div><aside>${side}</aside></div>`;
+
+/** What the Worker sends in place of `repoNumbers`: the health, which costs it little, and the numbers for the browser to draw the rest from. */
+export const repoNumbersToDraw = (data: RepoPageData): string =>
+  `<div ${REPO_DATA}>${layout(repoHealthEmbed(data), "")}<script type="application/json">${JSON.stringify(data).replace(/</g, "\\u003c")}</script></div>`;
+
 /** The rest of a repo's page: health, star history, a year of activity, repos like it, and its card. */
 export function repoNumbers({ node, health, now, others, linked }: RepoPageData): string {
   const name = node.nameWithOwner.split("/")[1];
@@ -180,11 +186,13 @@ export function repoNumbers({ node, health, now, others, linked }: RepoPageData)
       `<li>${linked.includes(repo.name) ? repoLink(repo.name) : `<a href="https://github.com/${escapeXml(repo.name)}" rel="nofollow">${escapeXml(repo.name)}</a>`} <span class="muted">★ ${count(repo.stars)}</span>${repo.description ? `<p>${escapeXml(repo.description.slice(0, 140))}</p>` : ""}</li>`,
   );
   return (
-    `<div class="layout"><div>${repoHealthEmbed({ node, health, now })}` +
-    `<h2>Star history</h2><div class="panel">${starHistoryChart(health)}</div>` +
-    `<h2>The past year</h2><div class="panel">${activityCharts(health)}</div>` +
-    (like.length ? `<h2>Repos like ${escapeXml(name)}${topic ? ` on ${escapeXml(topic)}` : ""}</h2><ul class="alike">${like.join("")}</ul>` : "") +
-    `</div><aside>${cardPanel(node, now)}</aside></div>` +
+    layout(
+      repoHealthEmbed({ node, health, now }) +
+        `<h2>Star history</h2><div class="panel">${starHistoryChart(health)}</div>` +
+        `<h2>The past year</h2><div class="panel">${activityCharts(health)}</div>` +
+        (like.length ? `<h2>Repos like ${escapeXml(name)}${topic ? ` on ${escapeXml(topic)}` : ""}</h2><ul class="alike">${like.join("")}</ul>` : ""),
+      cardPanel(node, now),
+    ) +
     (others.length ? `<h2>More of the most-starred repos</h2>${topList(others)}` : "")
   );
 }

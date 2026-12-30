@@ -185,8 +185,10 @@ describe("with the static site", () => {
     expect(page).toContain("<h1>inspector-spacetime/constables</h1>");
     expect(page).toContain('data-drawn-at="/repo/inspector-spacetime/constables"');
     expect(page).not.toMatch(/<!--stard:|stard-owner|stard-name/);
-    const numbers = JSON.parse(/<script type="application\/json" data-repo-numbers>(.*?)<\/script>/s.exec(page)![1]);
+    const numbers = JSON.parse(/<script type="application\/json">(.*?)<\/script>/s.exec(page)![1]);
     expect(numbers.health.weeks.slice(-4)).toEqual([27, 28, 29, 30]);
+    // Its health is there from the start.
+    expect(page).toContain('<span class="badge alive">Alive</span>');
     // Drawing them here takes more time than the Worker may use.
     expect(page).not.toContain("<svg");
   });

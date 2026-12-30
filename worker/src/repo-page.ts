@@ -1,8 +1,8 @@
 import { escapeXml } from "../../server/cards.ts";
-import { FRAME_BODY, FRAME_HEAD, FRAME_NAME, FRAME_OWNER, REPO_DATA, headTags, type PageHead } from "../../server/page-head.ts";
+import { FRAME_BODY, FRAME_HEAD, FRAME_NAME, FRAME_OWNER, headTags, type PageHead } from "../../server/page-head.ts";
 import { CONTENT } from "../../server/previews.ts";
 import type { FactsNode } from "../../server/repo-health.ts";
-import { REPO_PAGE_CSS, listView, repoHead, repoIntro, repoNumbers, repoPageData, type RepoPageData, type Row, type TopRepo } from "../../server/repo-view.ts";
+import { REPO_PAGE_CSS, listView, repoHead, repoIntro, repoNumbers, repoNumbersToDraw, repoPageData, type RepoPageData, type Row, type TopRepo } from "../../server/repo-view.ts";
 import { SITE_ORIGIN } from "../../server/site.ts";
 import { factsFor, gql, readFacts, type FactsStore } from "./battle.ts";
 import { DAY, HOUR, MINUTE, cacheKeyFor, readThrough, type CacheDeps } from "./edge-cache.ts";
@@ -195,7 +195,7 @@ const missingRepo = (asked: string): Drawing => ({
 
 const repoDrawing = (data: RepoPageData, browserDraws: boolean): Drawing => ({
   head: repoHead(data),
-  body: repoIntro(data) + (browserDraws ? `<script type="application/json" ${REPO_DATA}>${JSON.stringify(data).replace(/</g, "\\u003c")}</script>` : repoNumbers(data)),
+  body: repoIntro(data) + (browserDraws ? repoNumbersToDraw(data) : repoNumbers(data)),
 });
 
 async function repoPage(asked: string, origin: string, deps: RepoPageDeps): Promise<Response> {
