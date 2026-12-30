@@ -3,12 +3,14 @@ import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import { readdirSync, rmSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import path from "path";
 import cliPackage from "./cli/package.json" with { type: "json" };
 import { alternativesPages } from "./scripts/alternatives/pages";
 import { articlesIn, screensIn, sitemapOf } from "./scripts/built-pages";
 import { thirdPartyLicenses } from "./scripts/third-party-licenses";
+import { FRAME_NAME, FRAME_OWNER } from "./server/page-head";
+import type { RepoPagesData } from "./server/repo-view";
 
 const LOCAL_BUILD = process.env.VITE_LOCAL === "1";
 const PUBLIC_SITE = process.env.VITE_DEMO === "1";
@@ -23,7 +25,21 @@ const licenses = thirdPartyLicenses({
 });
 
 const listed = alternativesPages();
-const drawnPages = () => [...screensIn(readdirSync("src/routes")), ...["guides", "blog"].flatMap((section) => articlesIn(section, readdirSync(`content/${section}`))), ...listed.pages.map((page) => page.path)];
+
+// The repos built ahead of time, as scripts/repo-pages-data.ts read them. Without that file the build
+// draws none, and the Worker fills in every repo's page.
+const REPO_PAGES = process.env.REPO_PAGES ?? "content/repos.json";
+const built: RepoPagesData = PUBLIC_SITE && existsSync(REPO_PAGES) ? (JSON.parse(readFileSync(REPO_PAGES, "utf8")) as RepoPagesData) : { builtAt: 0, top: [], repos: [] };
+const repoAddresses = built.repos.map(({ node }) => `/repo/${node.nameWithOwner}`);
+const repoPages: Plugin = {
+  name: "repo-pages",
+  resolveId: (id) => (id === "virtual:repo-pages" ? "\0repo-pages" : undefined),
+  load: (id) => (id === "\0repo-pages" ? { code: `export default JSON.parse(${JSON.stringify(JSON.stringify(built))})`, moduleType: "js" } : undefined),
+};
+// Its file has a name no repo can have; the page is drawn for the names the Worker replaces.
+const repoFrame = { path: `/repo/${FRAME_OWNER}/${FRAME_NAME}`, prerender: { outputPath: "/repo/_frame/" } };
+
+const drawnPages = () => [...screensIn(readdirSync("src/routes")), ...["guides", "blog"].flatMap((section) => articlesIn(section, readdirSync(`content/${section}`))), ...listed.pages.map((page) => page.path), "/repo", ...repoAddresses];
 
 // What only the public site serves: the pictures and data of its guides, posts and alternatives, and their sitemaps.
 const SITE_FILES = ["guides", "blog", "alternatives", "sitemap.xml", "sitemap-pages.xml"];
@@ -35,6 +51,8 @@ const siteFiles: Plugin = {
     if (!PUBLIC_SITE) return;
     this.emitFile({ type: "asset", fileName: "sitemap-alternatives.xml", source: sitemapOf(listed.sitemap) });
     this.emitFile({ type: "asset", fileName: "sitemap-top.xml", source: sitemapOf(listed.top) });
+    this.emitFile({ type: "asset", fileName: "sitemap-repos.xml", source: sitemapOf(repoAddresses) });
+    this.emitFile({ type: "asset", fileName: "repo/top.json", source: JSON.stringify(built.top) });
   },
   writeBundle({ dir }) {
     if (!PUBLIC_SITE && dir) for (const name of SITE_FILES) rmSync(path.join(dir, name), { recursive: true, force: true });
@@ -48,7 +66,7 @@ export default defineConfig({
     // Draws the pages to files at build time (docs/ONE-APP.md): the public site has one per address, and
     // the page any other address gets. Your own copy has only that page, which its server answers with.
     tanstackStart({
-      pages: PUBLIC_SITE ? drawnPages().map((path) => ({ path })) : [],
+      pages: PUBLIC_SITE ? [...drawnPages().map((path) => ({ path })), repoFrame] : [],
       // The page for an address with no file of its own: a List's (/list/<id>), and any wrong one.
       spa: { enabled: true, maskPath: "/no-such-page", prerender: { outputPath: PUBLIC_SITE ? "/404" : "/index" } },
       // Which pages carry their styles is in src/server.ts.
@@ -59,6 +77,7 @@ export default defineConfig({
     tailwindcss(),
     licenses,
     siteFiles,
+    repoPages,
   ],
   environments: {
     client: { build: { outDir: process.env.OUT_DIR ?? "dist", emptyOutDir: true } },

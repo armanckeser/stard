@@ -10,5 +10,11 @@ interface ImportMetaEnv {
   readonly VITE_PERF?: string;
 }
 
+/** The numbers the public site's repo pages are drawn from; none in any other build. Set by vite.config.ts. */
+declare module "virtual:repo-pages" {
+  const data: import("../server/repo-view").RepoPagesData;
+  export default data;
+}
+
 /** cli/package.json's version, set by vite.config.ts. */
 declare const __APP_VERSION__: string;

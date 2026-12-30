@@ -8,7 +8,7 @@ const labels = (build: "server" | "demo" | "local") => Object.fromEntries(jobsFo
 
 describe("the navigation", () => {
   it("reaches every page of the app", () => {
-    const routes = Object.keys(import.meta.glob("../routes/*.tsx")).map((file) => file.replace("../routes", "").replace(/_?(\.\$\w*|\.index)?\.tsx$/, "")).filter((route) => !["/__root", "/index", "/$"].includes(route));
+    const routes = Object.keys(import.meta.glob("../routes/*.tsx")).map((file) => file.replace("../routes", "").replace(/_?((\.\$\w*)+|\.index)?\.tsx$/, "")).filter((route) => !["/__root", "/index", "/$"].includes(route));
     expect(routes.length).toBeGreaterThan(10);
     expect(routes.filter((route) => !whereIs(route))).toEqual([]);
   });

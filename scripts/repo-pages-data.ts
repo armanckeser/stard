@@ -1,4 +1,4 @@
-// The data for the /repo pages the site builds ahead of time (site/src/pages/repo/): the facts and
+// The data for the /repo pages the site builds ahead of time (src/content/repos.ts): the facts and
 // health the Worker keeps in D1 for the most-starred repos, read once per Pages build. Repos
 // outside the file, or read from GitHub over a week ago, are drawn by the Worker on request.
 //
@@ -6,18 +6,17 @@
 //
 // The ranks ("number 3 of the most-starred repos") come from the GitHub search the Worker's list uses.
 //
-// Writes site/src/data/repos.json; without D1 access it writes no repos, and the Worker draws them all.
+// Writes content/repos.json; without D1 access it writes no repos, and the Worker draws them all.
 
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { writeFileSync } from "node:fs";
 import { FACTS_KEPT_FOR } from "../worker/src/battle.ts";
 import type { FactsNode, RepoHealth } from "../server/repo-health.ts";
-import { readTopRepos, type TopRepo } from "../worker/src/repo-page.ts";
+import type { RepoPagesData } from "../server/repo-view.ts";
+import { readTopRepos } from "../worker/src/repo-page.ts";
 
 /** How many repo pages the site builds. */
 const BUILT = 1000;
-
-export type RepoPagesData = { builtAt: number; top: TopRepo[]; repos: { node: FactsNode; health: RepoHealth }[] };
 
 function d1<T>(sql: string): T[] {
   // Wrangler from worker/ (npm ci --prefix worker), run without a shell so the SQL arrives whole.
@@ -40,6 +39,5 @@ try {
 } catch (error) {
   console.error(`No D1 or GitHub access, so the Worker draws every repo page: ${error instanceof Error ? error.message.split("\n")[0] : error}`);
 }
-mkdirSync("site/src/data", { recursive: true });
-writeFileSync("site/src/data/repos.json", JSON.stringify(data));
+writeFileSync("content/repos.json", JSON.stringify(data));
 console.log(`${data.repos.length} repo pages to build, ${data.top.length} in the most-starred list.`);

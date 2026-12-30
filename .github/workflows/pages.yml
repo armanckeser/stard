@@ -45,6 +45,16 @@ jobs:
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # The numbers of the most-starred repos' pages, from the Worker's D1. Without them the build draws
+      # none, and the Worker fills in every /repo page itself.
+      - run: npm ci --prefix worker
+      - name: Read the repo pages' data
+        run: npx --yes tsx scripts/repo-pages-data.ts
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       # base_path is "/<repo>" on github.io and empty on a custom domain, so the
       # same build works at either address.
       - id: pages
@@ -56,19 +66,6 @@ jobs:
           VITE_DEMO: '1'
           VITE_API_URL: ''
           VITE_BASE: ${{ steps.pages.outputs.base_path }}/
-      # The most-starred repos' pages are an Astro build in site/, laid over the app. They come from
-      # the Worker's D1; without it the site builds none, and the Worker draws every /repo page itself.
-      - run: npm ci --prefix worker
-      - name: Read the repo pages' data
-        run: npx --yes tsx scripts/repo-pages-data.ts
-        continue-on-error: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
-      - run: npm ci --prefix site
-      - run: npm run build --prefix site
-      - run: cp -r site/dist/. dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

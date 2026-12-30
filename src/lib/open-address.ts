@@ -3,8 +3,8 @@ import type { AnyRouter } from "@tanstack/react-router";
 const NO_SUCH_PAGE = "/$";
 
 /**
- * Whether the app itself has the page at an address. Alternatives and repo pages are still another site's
- * (site/): only the catch-all matches those, and the browser has to load them.
+ * Whether the app has a page at an address. Only the catch-all matches a file's (a post's data, a
+ * picture), and the browser has to load those.
  */
 export function hasPage(router: AnyRouter, pathname: string): boolean {
   const route = router.getMatchedRoutes(pathname)[2];

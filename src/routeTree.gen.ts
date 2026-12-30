@@ -31,7 +31,9 @@ import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesSlugRouteImport } from './routes/guides.$slug'
 import { Route as ListListIdRouteImport } from './routes/list.$listId'
+import { Route as RepoIndexRouteImport } from './routes/repo.index'
 import { Route as WrappedLoginRouteImport } from './routes/wrapped_.$login'
+import { Route as RepoOwnerNameRouteImport } from './routes/repo.$owner.$name'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -143,9 +145,19 @@ const ListListIdRoute = ListListIdRouteImport.update({
   path: '/list/$listId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RepoIndexRoute = RepoIndexRouteImport.update({
+  id: '/repo/',
+  path: '/repo/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WrappedLoginRoute = WrappedLoginRouteImport.update({
   id: '/wrapped_/$login',
   path: '/wrapped/$login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RepoOwnerNameRoute = RepoOwnerNameRouteImport.update({
+  id: '/repo/$owner/$name',
+  path: '/repo/$owner/$name',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -173,6 +185,8 @@ export interface FileRoutesByFullPath {
   '/alternatives/': typeof AlternativesIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/guides/': typeof GuidesIndexRoute
+  '/repo/': typeof RepoIndexRoute
+  '/repo/$owner/$name': typeof RepoOwnerNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -198,6 +212,8 @@ export interface FileRoutesByTo {
   '/alternatives': typeof AlternativesIndexRoute
   '/blog': typeof BlogIndexRoute
   '/guides': typeof GuidesIndexRoute
+  '/repo': typeof RepoIndexRoute
+  '/repo/$owner/$name': typeof RepoOwnerNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -224,6 +240,8 @@ export interface FileRoutesById {
   '/alternatives/': typeof AlternativesIndexRoute
   '/blog/': typeof BlogIndexRoute
   '/guides/': typeof GuidesIndexRoute
+  '/repo/': typeof RepoIndexRoute
+  '/repo/$owner/$name': typeof RepoOwnerNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -251,6 +269,8 @@ export interface FileRouteTypes {
     | '/alternatives/'
     | '/blog/'
     | '/guides/'
+    | '/repo/'
+    | '/repo/$owner/$name'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -276,6 +296,8 @@ export interface FileRouteTypes {
     | '/alternatives'
     | '/blog'
     | '/guides'
+    | '/repo'
+    | '/repo/$owner/$name'
   id:
     | '__root__'
     | '/'
@@ -301,6 +323,8 @@ export interface FileRouteTypes {
     | '/alternatives/'
     | '/blog/'
     | '/guides/'
+    | '/repo/'
+    | '/repo/$owner/$name'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -327,6 +351,8 @@ export interface RootRouteChildren {
   AlternativesIndexRoute: typeof AlternativesIndexRoute
   BlogIndexRoute: typeof BlogIndexRoute
   GuidesIndexRoute: typeof GuidesIndexRoute
+  RepoIndexRoute: typeof RepoIndexRoute
+  RepoOwnerNameRoute: typeof RepoOwnerNameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -485,11 +511,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ListListIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/repo/': {
+      id: '/repo/'
+      path: '/repo'
+      fullPath: '/repo/'
+      preLoaderRoute: typeof RepoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/wrapped_/$login': {
       id: '/wrapped_/$login'
       path: '/wrapped/$login'
       fullPath: '/wrapped/$login'
       preLoaderRoute: typeof WrappedLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/repo/$owner/$name': {
+      id: '/repo/$owner/$name'
+      path: '/repo/$owner/$name'
+      fullPath: '/repo/$owner/$name'
+      preLoaderRoute: typeof RepoOwnerNameRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -519,6 +559,8 @@ const rootRouteChildren: RootRouteChildren = {
   AlternativesIndexRoute: AlternativesIndexRoute,
   BlogIndexRoute: BlogIndexRoute,
   GuidesIndexRoute: GuidesIndexRoute,
+  RepoIndexRoute: RepoIndexRoute,
+  RepoOwnerNameRoute: RepoOwnerNameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

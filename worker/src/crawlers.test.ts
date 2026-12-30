@@ -31,6 +31,6 @@ test.each([
   "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot",
   "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
 ])("a search crawler or link preview still reaches the page: %s", async (userAgent) => {
-  vi.stubGlobal("caches", { default: { match: async () => new Response("<h1>kept</h1>", { headers: { "X-Stard-Written-At": String(Date.now()) } }), put: async () => {} } });
+  vi.stubGlobal("caches", { default: { match: async () => new Response("<h1>kept</h1>", { headers: { "Content-Type": "text/html", "X-Stard-Written-At": String(Date.now()) } }), put: async () => {} } });
   expect((await visit(userAgent)).status).toBe(200);
 });

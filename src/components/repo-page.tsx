@@ -1,0 +1,24 @@
+import { useLayoutEffect, useRef } from "react";
+import { ContentPage } from "@/components/content-page";
+import { keepWords } from "@/content/page";
+import type { RepoPageData } from "../../server/repo-view";
+import { CONTENT } from "../../server/previews";
+import { REPO_DATA } from "../../server/page-head";
+
+/** A public repo's page. Where the Worker sent its numbers alone, their charts and its card are drawn here. */
+export function RepoPage({ address }: { address: string }) {
+  const root = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const numbers = root.current!.querySelector(`[${REPO_DATA}]`);
+    if (!numbers) return;
+    let left = false;
+    void import("../../server/repo-view").then(({ repoNumbers }) => {
+      if (left) return;
+      numbers.outerHTML = repoNumbers(JSON.parse(numbers.textContent) as RepoPageData);
+      // Coming back finds the page whole, so it is as tall as it was left.
+      keepWords(address, root.current!.querySelector(`[${CONTENT}]`)!.innerHTML);
+    });
+    return () => void (left = true);
+  }, [address]);
+  return <div ref={root} className="contents"><ContentPage key={address} address={address} className="repo" /></div>;
+}

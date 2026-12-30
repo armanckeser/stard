@@ -1,3 +1,4 @@
+import type { RepoFacts } from "./battle.ts";
 import { escapeXml } from "./cards.ts";
 import { computeHealthScore } from "./health.ts";
 
@@ -23,6 +24,26 @@ export type FactsNode = {
   releases: { totalCount: number };
   repositoryTopics: { nodes: { topic: { name: string } }[] };
 };
+
+export function toFacts(node: FactsNode): RepoFacts {
+  return {
+    fullName: node.nameWithOwner,
+    description: node.description,
+    stars: node.stargazerCount,
+    forks: node.forkCount,
+    createdAt: node.createdAt,
+    contributors: node.mentionableUsers.totalCount,
+    commits: node.defaultBranchRef?.target?.history?.totalCount ?? 0,
+    language: node.primaryLanguage?.name ?? null,
+    color: node.primaryLanguage?.color ?? null,
+    avatarUrl: node.owner.avatarUrl,
+    isArchived: node.isArchived,
+    pushedAt: node.pushedAt,
+    openIssues: node.openIssues.totalCount,
+    closedIssues: node.closedIssues.totalCount,
+    releases: node.releases.totalCount,
+  };
+}
 
 export type Related = { name: string; stars: number; description: string | null };
 

@@ -3,7 +3,8 @@ import { fakeGitHub, unreachable } from "./fake-github.test-helper.ts";
 import type { RepoHealth } from "../../server/repo-health.ts";
 import type { HealthStore } from "./repo-health.ts";
 import { WRITTEN_AT } from "./edge-cache.ts";
-import { clip, repoPages, type RepoPageDeps } from "./repo-page.ts";
+import { clip } from "../../server/repo-view.ts";
+import { repoPages, type RepoPageDeps } from "./repo-page.ts";
 
 // A page per repo, for people who search a repo's stars (worker/src/repo-page.ts).
 // GitHub is faked at fetch with invented Greendale repos.
@@ -148,13 +149,19 @@ test("the sitemap names the list and every repo on it, at the site's address", a
 });
 
 describe("with the static site", () => {
-  const frame = `<html><head><!--stard:head--><link rel="stylesheet" href="/site.css"></head><body><nav class="side">Guides</nav><main><!--stard:body--></main></body></html>`;
+  // The frame as the build draws it: for made-up names, with a place for the tags and one for the words.
+  const frame = `<html data-drawn-at="/repo/stard-owner/stard-name"><head><!--stard:head--></head><body><nav class="side">Guides</nav><main><div data-content=""><!--stard:body--></div></main></body></html>`;
+  // Before the repo pages joined the app, a page had none of the code that draws the charts.
+  const oldFrame = frame.replace(' data-content=""', "");
   const site = (files: Record<string, string>) => async (path: string) => (path in files ? new Response(files[path], { headers: { "Content-Type": "text/html" } }) : new Response("404", { status: 404 }));
+  const at = async (path: string, files: Record<string, string>) => (await repoPages(new URL(path, "https://stard.example"), { ...deps(), site: site(files) }))!;
+  const FRAME = "/repo/_frame/index.html";
+  const CONSTABLES = "/repo/inspector-spacetime/constables";
 
   test("a repo built with the site is served as built, without asking GitHub", async () => {
     const asked = vi.fn(fakeGitHub);
     vi.stubGlobal("fetch", asked);
-    const reply = (await repoPages(new URL("https://stard.example/repo/inspector-spacetime/constables"), { ...deps(), site: site({ "/repo/inspector-spacetime/constables/index.html": "<h1>built</h1>" }) }))!;
+    const reply = await at(CONSTABLES, { [`${CONSTABLES}.html`]: "<h1>built</h1>" });
     expect(await reply.text()).toBe("<h1>built</h1>");
     expect(asked).not.toHaveBeenCalled();
   });
@@ -163,22 +170,48 @@ describe("with the static site", () => {
     const asked = vi.fn(fakeGitHub);
     vi.stubGlobal("fetch", asked);
     const top = JSON.stringify([{ name: "honda-dealership/sponsor-11", stars: 200011 }]);
-    const reply = (await repoPages(new URL("https://stard.example/repo/inspector-spacetime/constables"), { ...deps(), site: site({ "/repo/top.json": top }) }))!;
-    expect(await reply.text()).toContain('<li><a href="/repo/honda-dealership/sponsor-11">');
+    expect(await (await at(CONSTABLES, { "/repo/top.json": top })).text()).toContain('<li><a href="/repo/honda-dealership/sponsor-11">');
     expect(asked.mock.calls.some(([, init]) => String(init?.body).includes("stars:>=10000"))).toBe(false);
   });
 
   test.each(["[]", "not JSON"])("the most-starred list is read from GitHub when the build's is %s", async (top) => {
-    const reply = (await repoPages(new URL("https://stard.example/repo/honda-dealership/sponsor-11"), { ...deps(), site: site({ "/repo/top.json": top }) }))!;
-    expect(await reply.text()).toContain("number 1 of the most-starred repos");
+    expect(await (await at("/repo/honda-dealership/sponsor-11", { "/repo/top.json": top })).text()).toContain("number 1 of the most-starred repos");
   });
 
-  test("a repo drawn here sits in the site's frame, with its own head tags", async () => {
-    const reply = (await repoPages(new URL("https://stard.example/repo/inspector-spacetime/constables"), { ...deps(), site: site({ "/repo/_frame/index.html": frame }) }))!;
-    const page = await reply.text();
+  test("a repo the build has no page for fills the frame: its tags, its words, its names, and its numbers for the browser", async () => {
+    const page = await (await at(CONSTABLES, { [FRAME]: frame })).text();
     expect(page).toContain('<nav class="side">Guides</nav>');
     expect(page).toContain("<title>constables star history, health score and similar repos</title>");
+    expect(page).toContain("<h1>inspector-spacetime/constables</h1>");
+    expect(page).toContain('data-drawn-at="/repo/inspector-spacetime/constables"');
+    expect(page).not.toMatch(/<!--stard:|stard-owner|stard-name/);
+    const numbers = JSON.parse(/<script type="application\/json" data-repo-numbers>(.*?)<\/script>/s.exec(page)![1]);
+    expect(numbers.health.weeks.slice(-4)).toEqual([27, 28, 29, 30]);
+    // Drawing them here takes more time than the Worker may use.
+    expect(page).not.toContain("<svg");
+  });
+
+  test("a frame without the app gets the whole page, charts and all", async () => {
+    const page = await (await at(CONSTABLES, { [FRAME]: oldFrame })).text();
     expect(page).toContain("+114 stars in the last 4 weeks");
+    expect(page).not.toContain("data-repo-numbers");
+  });
+
+  test("a repo's kept numbers go into the site's newest frame, since each build names other scripts", async () => {
+    await at(CONSTABLES, { [FRAME]: frame });
+    await Promise.all(pending);
+    const anHourLater = { ...deps(), now: deps().now + 3600_000, site: site({ [FRAME]: frame.replace("Guides", "Guides, newer build") }) };
+    vi.stubGlobal("fetch", unreachable);
+    const page = await (await repoPages(new URL(CONSTABLES, "https://stard.example"), anHourLater))!.text();
+    expect(page).toContain("Guides, newer build");
+    expect(page).toContain("<h1>inspector-spacetime/constables</h1>");
+  });
+
+  test("the list is served as built, and filled in where the build had no numbers for it", async () => {
+    expect(await (await at("/repo", { "/repo.html": "<h1>built list</h1>" })).text()).toBe("<h1>built list</h1>");
+    cache = new MemoryCache();
+    const page = await (await at("/repo", { "/repo.html": frame })).text();
+    expect(page).toContain("<h1>The most-starred repos on GitHub</h1>");
     expect(page).not.toContain("<!--stard:");
   });
 });

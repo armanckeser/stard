@@ -30,6 +30,6 @@ export default defineConfig({
   ],
   webServer: [
     { command: `npx vite --port ${PORT} --strictPort`, url: `http://localhost:${PORT}/run`, reuseExistingServer: !process.env.CI },
-    { command: `VITE_DEMO=1 VITE_API_URL= OUT_DIR=dist-e2e npx vite build --logLevel error && node scripts/serve-pages.mjs dist-e2e ${BUILT_PORT}`, url: `${BUILT_SITE}/hub`, reuseExistingServer: !process.env.CI },
+    { command: `node e2e/public-site.ts dist-e2e ${BUILT_PORT}`, url: `${BUILT_SITE}/hub`, reuseExistingServer: !process.env.CI },
   ],
 });
