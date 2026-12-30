@@ -5,8 +5,9 @@ import { HomeAbout } from "@/components/home-about";
 import { buttonVariants } from "@/components/ui/button";
 import { UsernameForm } from "@/components/username-form";
 import { EXAMPLE } from "@/data/example-visit";
-import { readDeadStars, type DeadStars } from "@/lib/dead-stars";
+import type { DeadStars } from "@/lib/dead-stars";
 import { readFinds, type Finds } from "@/lib/finds";
+import { drawnScreen, useOnceLive, useSavedLogin } from "@/lib/drawn";
 import { pageHead } from "@/lib/page-heads";
 import { validLogin } from "@/lib/published-list";
 import { fetchPlayer, type Player } from "@/lib/run";
@@ -23,8 +24,9 @@ import { WRAPPED_YEAR } from "../../server/wrapped";
 // others, and every link works before anything has loaded.
 
 export const Route = createFileRoute("/hub")({
+  ssr: true,
   head: () => pageHead("/"),
-  component: HubPage,
+  component: drawnScreen(HubPage),
   validateSearch: (search: Record<string, unknown>): { user?: string } => ({
     user: typeof search.user === "string" && validLogin(search.user) ? search.user.trim() : undefined,
   }),
@@ -32,10 +34,11 @@ export const Route = createFileRoute("/hub")({
 
 const NUMBER = new Intl.NumberFormat("en-US");
 
-function HubPage() {
-  const search = Route.useSearch();
+function HubPage(): ReactNode {
+  const search = useOnceLive(Route.useSearch(), {});
+  const saved = useSavedLogin();
   const navigate = useNavigate();
-  const login = search.user ?? savedLogin();
+  const login = search.user ?? saved;
   const go = (name: string) => void navigate({ to: "/hub", search: { user: name }, viewTransition: true });
 
   return login ? <Hub key={login.toLowerCase()} login={login} onPick={go} /> : <FirstVisit onPick={go} />;
@@ -48,7 +51,7 @@ function FirstVisit({ onPick }: { onPick: (login: string) => void }) {
       <Stage login={login} player={{ state: "ok", value: EXAMPLE.player }} more>
         <div className="space-y-5">
           <h1 className="font-display text-4xl leading-[1.05] font-bold tracking-tight text-balance lg:text-6xl">Find the dead repos in your GitHub stars</h1>
-          <div className="max-w-[26rem]"><UsernameForm action="Go" examples onPick={onPick} /></div>
+          <div className="max-w-[26rem]"><UsernameForm page="/hub" action="Go" examples onPick={onPick} /></div>
         </div>
         <div className="space-y-5">
           <h2 className="font-semibold md:text-lg">Report for @{login}</h2>
@@ -77,7 +80,7 @@ function Stage({ login, player, more = false, children }: { login: string; playe
 
 function Hub({ login, onPick }: { login: string; onPick: (login: string) => void }) {
   const player = useRead<Player>(() => fetchPlayer(login));
-  const dead = useRead<DeadStars>(() => readDeadStars(login));
+  const dead = useRead<DeadStars>(async () => (await import("@/lib/dead-stars")).readDeadStars(login));
   const early = useRead<Finds>(() => readFinds(login));
   const year = useRead<WrappedYear>(() => readYear(login));
   const mine = sameLogin(savedLogin(), login);
@@ -101,7 +104,7 @@ function Hub({ login, onPick }: { login: string; onPick: (login: string) => void
         <Link to="/run" search={{ me: login }} className={`${buttonVariants()} h-13 px-9 text-base`}>Play</Link>
         <Link to="/compose" search={{ user: login }} className={`${buttonVariants({ variant: "outline" })} h-13 bg-[#080b0f]/80! px-6 text-base`}>Make README cards</Link>
       </div>
-      <div className="max-w-sm pt-2"><UsernameForm action="Look up" other={savedLogin() !== undefined} onPick={onPick} /></div>
+      <div className="max-w-sm pt-2"><UsernameForm page="/hub" action="Look up" other={savedLogin() !== undefined} onPick={onPick} /></div>
     </Stage>
   );
 }

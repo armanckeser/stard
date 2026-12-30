@@ -1,20 +1,19 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { useLiveQuery } from "@tanstack/react-db";
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { lazy, Suspense, useState, useMemo, useCallback, useEffect } from "react";
 import { ChevronDown, Download } from "lucide-react";
 import { DEMO } from "@/lib/demo";
+import { useOnceLive } from "@/lib/drawn";
 import { MAX_STARS } from "@/lib/demo-load-user";
 import { sameLogin, savedLogin, useShownUser } from "@/lib/visitor";
 import { APP_MODE } from "@/lib/mode";
-import { importFromGitHub } from "@/lib/local-sync";
 import { scoreHealth, useScoringHealth } from "@/lib/score-health";
 import { DemoUserForm } from "@/components/demo-user-form";
 import { PlayFirst } from "@/components/play-first";
-import { AstralImportDialog } from "@/components/astral-import-dialog";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { RepoActions } from "@/components/repo-actions";
-import { RepoDetailSheet } from "@/components/repo-detail-sheet";
+import { RepoSheet } from "@/components/repo-sheet";
 import {
   repoCollection,
   listCollection,
@@ -26,6 +25,8 @@ import { AgentTip, TokenTip } from "@/components/header-tips";
 import { RepoTable } from "@/components/repo-table/repo-table";
 
 const API_URL = import.meta.env.VITE_API_URL ?? "http://localhost:4000";
+
+const AstralImportDialog = lazy(async () => ({ default: (await import("@/components/astral-import-dialog")).AstralImportDialog }));
 
 let launchImportStarted = false;
 
@@ -56,7 +57,7 @@ async function importFromServer(setProgress: (text: string) => void) {
 
 async function importLocal(setProgress: (text: string) => void) {
   setProgress("Reading your stars and Lists from GitHub...");
-  const { stars, lists } = await importFromGitHub();
+  const { stars, lists } = await (await import("@/lib/local-sync")).importFromGitHub();
   setProgress(`Read ${stars} stars and ${lists} lists.`);
 }
 
@@ -76,7 +77,7 @@ function StarsLine({ repos }: { repos: Repo[] }) {
 /** The stars table, at "/" and at /organize (routes/organize.tsx). */
 export function AllStarsPage() {
   const navigate = useNavigate();
-  const searchParams = useSearch({ strict: false });
+  const searchParams = useOnceLive(useSearch({ strict: false }), {});
 
   const { data: repos } = useLiveQuery((q) =>
     q.from({ repoCollection }).select(({ repoCollection }) => repoCollection),
@@ -210,10 +211,10 @@ export function AllStarsPage() {
               </DropdownMenuContent>
             </DropdownMenu>
             {astralOpen && (
-              <AstralImportDialog
+              <Suspense fallback={null}><AstralImportDialog
                 stored={{ repos: allRepos, lists: lists ?? [], list_items: listItems ?? [] }}
                 onClose={() => setAstralOpen(false)}
-              />
+              /></Suspense>
             )}
           </div>
         )}
@@ -236,7 +237,7 @@ export function AllStarsPage() {
         )}
       />
 
-      <RepoDetailSheet
+      <RepoSheet
         repo={detailRepo}
         lists={lists ?? []}
         listItems={listItems ?? []}

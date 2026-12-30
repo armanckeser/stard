@@ -7,6 +7,7 @@ import { PostOnX, ShareSheet } from "@/components/share-buttons";
 import { buttonVariants } from "@/components/ui/button";
 import { UsernameForm } from "@/components/username-form";
 import { DEMO } from "@/lib/demo";
+import { drawnScreen, useOnceLive, useSavedLogin } from "@/lib/drawn";
 import { findsLink, readFinds, type Finds } from "@/lib/finds";
 import { validLogin } from "@/lib/published-list";
 import { sameLogin, savedLogin } from "@/lib/visitor";
@@ -17,8 +18,9 @@ import { pageHead } from "@/lib/page-heads";
 // Early finds: the young repos someone starred before most people did, lined up on the day of the star.
 
 export const Route = createFileRoute("/finds")({
+  ssr: true,
   head: ({ match }) => pageHead("/finds", match.search.user && findsWords(match.search.user).title),
-  component: FindsPage,
+  component: drawnScreen(FindsPage),
   validateSearch: (search: Record<string, unknown>): { user?: string } => ({
     user: typeof search.user === "string" && validLogin(search.user) ? search.user.trim() : undefined,
   }),
@@ -27,17 +29,18 @@ export const Route = createFileRoute("/finds")({
 const NUMBER = new Intl.NumberFormat("en-US");
 
 function FindsPage() {
-  const { user } = Route.useSearch();
+  const { user } = useOnceLive(Route.useSearch(), {});
+  const saved = useSavedLogin();
   const navigate = useNavigate();
   const pick = (login: string) => void navigate({ to: "/finds", search: { user: login } });
   // Only the demo reads at once: from your own copy, a username leaves for the public site when you ask for it.
-  const login = user ?? (DEMO ? savedLogin() : undefined);
+  const login = user ?? (DEMO ? saved : undefined);
 
   if (login) return <Results key={login.toLowerCase()} login={login} onPick={pick} />;
   return (
     <div className="mx-auto flex min-h-[70dvh] max-w-xl flex-col justify-center gap-6">
       <h1 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">Repos you starred before they took off</h1>
-      <UsernameForm action="Show me" examples onPick={pick} />
+      <UsernameForm page="/finds" action="Show me" examples onPick={pick} />
     </div>
   );
 }
@@ -68,7 +71,7 @@ function Results({ login, onPick }: { login: string; onPick: (login: string) => 
     return (
       <div className="mx-auto flex min-h-[70dvh] max-w-xl flex-col justify-center gap-6">
         <h1 className="font-display text-3xl font-bold tracking-tight text-balance">{typeof result === "string" ? result : `${login} starred no young repo that took off in ${result.year}.`}</h1>
-        <UsernameForm action="Show me" examples onPick={onPick} />
+        <UsernameForm page="/finds" action="Show me" examples onPick={onPick} />
       </div>
     );
   }
@@ -100,7 +103,7 @@ function Results({ login, onPick }: { login: string; onPick: (login: string) => 
       <Crowd finds={finds} who={who} picked={picked} onPick={setPicked} />
       <section className="max-w-xl space-y-3 border-t pt-6">
         <h2 className="font-display text-2xl font-bold">{mine ? "Look up someone else" : "See your early finds"}</h2>
-        <UsernameForm action="Show me" other={savedLogin() !== undefined} onPick={onPick} />
+        <UsernameForm page="/finds" action="Show me" other={savedLogin() !== undefined} onPick={onPick} />
       </section>
     </div>
   );

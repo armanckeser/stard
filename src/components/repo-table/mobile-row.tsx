@@ -12,7 +12,7 @@ export interface MobileRowState {
   selecting: boolean;
 }
 
-const compact = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
+const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
 
 // One repo on a phone: the name and what it is first, the numbers in one quiet line under it.
 export function RepoMobileRow({

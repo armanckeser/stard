@@ -6,7 +6,7 @@ import { BigRepos } from "@/components/explore/big-repos";
 import { Health } from "@/components/explore/health";
 import { Headline, StarDots, starredWords, ViewSwitch } from "@/components/explore/star-dots";
 import { Years } from "@/components/explore/years";
-import { RepoDetailSheet } from "@/components/repo-detail-sheet";
+import { RepoSheet } from "@/components/repo-sheet";
 import { PostOnX, ShareSheet } from "@/components/share-buttons";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { UsernameForm } from "@/components/username-form";
@@ -77,7 +77,7 @@ function Ask({ title, onPick }: { title: string; onPick: (login: string) => void
   return (
     <div className="mx-auto flex min-h-[70dvh] max-w-xl flex-col justify-center gap-6">
       <h1 className="font-display text-3xl font-bold tracking-tight text-balance sm:text-4xl">{title}</h1>
-      <UsernameForm action="Show me" examples other={savedLogin() !== undefined} onPick={onPick} />
+      <UsernameForm page="/explore" action="Show me" examples other={savedLogin() !== undefined} onPick={onPick} />
     </div>
   );
 }
@@ -142,7 +142,7 @@ function Taste({ repos, lists, listItems, missed, onPick }: TasteProps) {
             </p>
             {savedLogin()
               ? <Button variant="outline" onClick={() => onPick(savedLogin()!)}>Back to your stars</Button>
-              : <div className="w-full sm:w-96"><UsernameForm action="Show me" onPick={onPick} /></div>}
+              : <div className="w-full sm:w-96"><UsernameForm page="/explore" action="Show me" onPick={onPick} /></div>}
           </div>
         )}
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
@@ -184,11 +184,11 @@ function Taste({ repos, lists, listItems, missed, onPick }: TasteProps) {
       {DEMO && mine && (
         <section className="max-w-xl space-y-3 border-t pt-6">
           <h2 className="font-display text-2xl font-bold">Look up someone else</h2>
-          <UsernameForm action="Show me" other onPick={onPick} />
+          <UsernameForm page="/explore" action="Show me" other onPick={onPick} />
         </section>
       )}
 
-      <RepoDetailSheet repo={repos.find((repo) => repo.id === openId) ?? null} lists={lists} listItems={listItems} open={openId !== null} onOpenChange={(open) => !open && setOpenId(null)} />
+      <RepoSheet repo={repos.find((repo) => repo.id === openId) ?? null} lists={lists} listItems={listItems} open={openId !== null} onOpenChange={(open) => !open && setOpenId(null)} />
     </div>
   );
 }
@@ -199,7 +199,7 @@ function Share({ text, login: known, view }: { text: string; login: string | und
   const [asking, setAsking] = useState(false);
   if (!login) {
     return asking
-      ? <div className="w-full space-y-2 sm:w-96"><UsernameForm action="Make the link" onPick={setLogin} /></div>
+      ? <div className="w-full space-y-2 sm:w-96"><UsernameForm page="/explore" action="Make the link" onPick={setLogin} /></div>
       : <Button variant="outline" size="sm" onClick={() => setAsking(true)}>Share</Button>;
   }
   const url = tasteLink(login, view);

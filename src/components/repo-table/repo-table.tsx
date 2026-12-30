@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { useIsDesktop } from "@/hooks/use-media-query";
 import type { Repo } from "@/lib/collections";
+import { useDrawn, useOnceLive } from "@/lib/drawn";
 import { CAN_SCORE_HEALTH, scoreHealth, useScoringHealth } from "@/lib/score-health";
 import { useTags } from "@/lib/tags";
 import { cn } from "@/lib/utils";
@@ -84,7 +85,9 @@ export function RepoTable({ repos, listContext, params, onParamsChange, onOpen, 
   const tags = useTags();
   const view = useMemo(() => repoView(listContext, { scored: !noScores, tags }), [listContext, noScores, tags]);
   const startGroup = useStartGroup(repos);
-  const [hidden, setHidden] = useState(keptHidden);
+  const [keptColumns, setHidden] = useState(keptHidden);
+  const hidden = useOnceLive(keptColumns, HIDDEN_AT_FIRST);
+  const drawn = useDrawn();
   const base = useMemo<ViewState>(() => ({
     ...view.defaults,
     group: view.field(HEALTH)?.group ? startGroup : null,
@@ -182,9 +185,13 @@ export function RepoTable({ repos, listContext, params, onParamsChange, onOpen, 
         </div>
         {dv.result.rows.length === 0
           ? <NoRows noun={NOUN} empty={repos.length > 0 ? <AllArchived archived={archived} onChange={setArchived} /> : undefined} />
-          : isDesktop
-            ? <DesktopTable key={dv.state.group} columns={dv.columns} scoring={progress} menuFor={menuFor} noScores={noScores} {...body} />
-            : <PhoneList key={dv.state.group} {...body} />}
+          : (
+            // A drawn page doesn't know its screen yet, so it holds both and the width picks one.
+            <>
+              <div className="hidden md:contents">{(drawn || isDesktop) && <DesktopTable key={dv.state.group} columns={dv.columns} scoring={progress} menuFor={menuFor} noScores={noScores} {...body} />}</div>
+              <div className="md:hidden">{(drawn || !isDesktop) && <PhoneList key={dv.state.group} {...body} />}</div>
+            </>
+          )}
         {selection.count > 0 && <div className="h-20 shrink-0" />}
         <SelectionBar selection={selection} total={new Set(order).size} label="Selected repos" className="selection-bar md:left-64">
           {selection.count > 0 && renderBulkActions(ticked, selection.clear)}

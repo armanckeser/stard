@@ -92,7 +92,7 @@ function Told({ year, onPick }: { year: WrappedYear; onPick: (login: string) => 
         {(mine || visitor) && (
           <section className="max-w-xl space-y-3">
             <h2 className="font-display text-2xl font-bold">Look up someone else</h2>
-            <UsernameForm action="See their year" other onPick={onPick} />
+            <UsernameForm page="/wrapped" action="See their year" other onPick={onPick} />
           </section>
         )}
       </div>
@@ -121,7 +121,7 @@ function MakeYours({ visitor, onPick }: { visitor: string | undefined; onPick: (
   return (
     <section className="max-w-md space-y-3">
       <h2 className="font-display text-2xl font-bold">Make yours</h2>
-      <UsernameForm action="See my year" onPick={onPick} />
+      <UsernameForm page="/wrapped" action="See my year" onPick={onPick} />
     </section>
   );
 }
@@ -144,7 +144,7 @@ function Instead({ says, onPick }: { says: string; onPick: (login: string) => vo
   return (
     <div className="mx-auto flex min-h-[70dvh] max-w-xl flex-col justify-center gap-6">
       <h1 className="font-display text-3xl font-bold tracking-tight text-balance">{says}</h1>
-      <UsernameForm action="See my year" examples other={savedLogin() !== undefined} onPick={onPick} />
+      <UsernameForm page="/wrapped" action="See my year" examples other={savedLogin() !== undefined} onPick={onPick} />
     </div>
   );
 }
