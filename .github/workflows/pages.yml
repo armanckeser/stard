@@ -1,5 +1,8 @@
 name: Deploy demo to Pages
 
+# Not what visitors see: the Worker carries the site (worker.yml). Kept as the way back until docs/MOVE-THE-DOMAIN.md
+# says to delete it.
+
 # The public demo: the real app built with VITE_DEMO=1, which swaps the synced
 # collections for in-memory ones seeded from a snapshot of one user's public
 # stars, Lists and health scores (scripts/build-demo-data.ts). No server and no

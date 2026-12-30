@@ -46,7 +46,7 @@ const frames = [
 const drawnPages = () => [...screensIn(readdirSync("src/routes")), ...["guides", "blog"].flatMap((section) => articlesIn(section, readdirSync(`content/${section}`))), ...listed.pages.map((page) => page.path), "/repo", ...repoAddresses];
 
 // What only the public site serves: the pictures and data of its guides, posts and alternatives, and their sitemaps.
-const SITE_FILES = ["guides", "blog", "alternatives", "sitemap.xml", "sitemap-pages.xml"];
+const SITE_FILES = ["_headers", "guides", "blog", "alternatives", "sitemap.xml", "sitemap-pages.xml"];
 const siteFiles: Plugin = {
   name: "site-files",
   apply: "build",

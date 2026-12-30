@@ -1,14 +1,18 @@
-name: Deploy Worker
+name: Deploy the site and its Worker
 
-# The Cloudflare Worker behind stard.armanckeser.com/api, /run, /battle and /team.
-# It imports server/, so any push to main can change it; deploying unchanged code
-# is harmless. Needs the CLOUDFLARE_WORKERS_TOKEN secret (Workers deploy rights) and the CLOUDFLARE_ACCOUNT_ID
-# variable; CLOUDFLARE_API_TOKEN belongs to fill-repo-facts.yml and cannot deploy. It
-# skips with a notice until the token exists.
+# stard.armanckeser.com: the public site's files, as the build draws them, and the Worker that carries them,
+# answers /api and fills in the pages that depend on their address (worker/wrangler.toml). One deploy, so
+# neither is ever live without the other. The daily run keeps the numbers current: the demo's stars, the
+# alternatives and the most-starred repos' pages.
+#
+# Needs the CLOUDFLARE_WORKERS_TOKEN secret (Workers deploy rights) and the CLOUDFLARE_ACCOUNT_ID variable.
+# CLOUDFLARE_API_TOKEN reads D1 and cannot deploy. It skips with a notice until the first exists.
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -19,23 +23,56 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  token:
     runs-on: ubuntu-latest
-    env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+    outputs:
+      present: ${{ steps.check.outputs.present }}
     steps:
-      - if: env.CLOUDFLARE_API_TOKEN == ''
-        run: echo "::notice::CLOUDFLARE_WORKERS_TOKEN is not set; skipping the Worker deploy."
-      - if: env.CLOUDFLARE_API_TOKEN != ''
-        uses: actions/checkout@v4
-      - if: env.CLOUDFLARE_API_TOKEN != ''
-        uses: actions/setup-node@v4
+      - id: check
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}
+        run: |
+          echo "present=${TOKEN:+yes}" >> "$GITHUB_OUTPUT"
+          [ -n "$TOKEN" ] || echo "::notice::CLOUDFLARE_WORKERS_TOKEN is not set; skipping the deploy."
+
+  deploy:
+    needs: token
+    if: needs.token.outputs.present == 'yes'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: 'npm'
-      - if: env.CLOUDFLARE_API_TOKEN != ''
-        run: npm ci && npm ci --prefix worker
-      - if: env.CLOUDFLARE_API_TOKEN != ''
-        run: npx wrangler deploy
+      - run: npm ci
+      - run: npm ci --prefix worker
+      - name: Snapshot public stars
+        run: npx --yes tsx scripts/build-demo-data.ts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEMO_USER: ${{ github.repository_owner }}
+      # On a GitHub error the committed facts.json keeps the last good data.
+      - name: Refresh alternatives data
+        run: npx --yes tsx scripts/alternatives/refresh.ts
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Without these the build draws no repo pages, and the Worker fills in every one.
+      - name: Read the repo pages' data
+        run: npx --yes tsx scripts/repo-pages-data.ts
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Build the site
+        run: npx vite build
+        env:
+          VITE_DEMO: '1'
+          VITE_API_URL: ''
+      - run: npx wrangler deploy
         working-directory: worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_WORKERS_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}

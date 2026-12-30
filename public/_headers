@@ -1,0 +1,6 @@
+# Read by Cloudflare when the Worker carries these files (worker/wrangler.toml). A page is asked for again on
+# every visit and costs nothing when it hasn't changed; what is under /assets has its contents in its name.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/*/_frame/
+  X-Robots-Tag: noindex
