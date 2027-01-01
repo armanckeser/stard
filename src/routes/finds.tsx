@@ -4,6 +4,7 @@ import { CopyButton } from "@/components/copy-button";
 import { Crowd } from "@/components/finds/crowd";
 import { Curves } from "@/components/finds/curves";
 import { ShareButton } from "@/components/share-buttons";
+import { StarStard } from "@/components/star-stard";
 import { buttonVariants } from "@/components/ui/button";
 import { UsernameForm } from "@/components/username-form";
 import { DEMO } from "@/lib/demo";
@@ -95,6 +96,7 @@ function Results({ login, onPick }: { login: string; onPick: (login: string) => 
           <div className="flex flex-wrap items-center gap-2">
             <ShareButton text={text} url={url} className={buttonVariants({ size: "sm" })} />
             <CopyButton text={url} label="Copy link" />
+            <StarStard />
           </div>
         </div>
         <Curves finds={finds} mine={mine} picked={picked} onPick={setPicked} />
