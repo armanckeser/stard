@@ -21,6 +21,9 @@ let github: FakeGitHub;
 let pointsLeft = 5000;
 
 beforeEach(() => {
+  // Inside the year Wrapped counts, so the words are the same whenever the tests run.
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-12-10T12:00:00Z"));
   pointsLeft = 5000;
   github = fakeGitHubWhere({ noPlay: [] });
   vi.stubGlobal("caches", memoryCaches());
@@ -40,7 +43,10 @@ beforeEach(() => {
   });
 });
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.unstubAllGlobals();
+});
 
 /** What is read without JavaScript, which the app replaces. */
 const mainOf = (html: string) => /<noscript data-page-text[^>]*>([\s\S]*?)<\/noscript>/.exec(html)?.[1] ?? "";

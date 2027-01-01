@@ -55,6 +55,8 @@ it("tells the visitor their own finds after they type their name, and says when 
   await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Show me" })); });
   await heading("Your 2 early finds");
   expect(screen.getByText("19 repos still being read")).toBeTruthy();
+  // The menu that carries this link is hidden on a phone, so the page has one of its own.
+  expect(screen.getByRole("link", { name: "Star Stard on GitHub" })).toBeTruthy();
 }, 60_000);
 
 it("keeps the visitor's own name when they look up someone else", async () => {
