@@ -35,7 +35,7 @@ const LIST_LIFETIME = { fresh: HOUR, keep: 7 * DAY };
 // A page names the scripts of the build it came from, and the next build has others, so neither the
 // edge nor a browser keeps a finished page for long. Only the numbers are kept.
 const PAGE_HOLD = 5 * MINUTE;
-// Each repo filled in costs 2 subrequests, plus one facts query per 4 repos.
+// Each repo filled in costs 3 subrequests, plus one facts query per 4 repos.
 const FILL_PER_LIST = 4;
 
 /** `site` reads a file from the static site: the frame page and the repo pages built ahead of time. */
