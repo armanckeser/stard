@@ -198,7 +198,7 @@ export async function fakeGitHub(input: RequestInfo | URL, init?: RequestInit): 
   if (list) return Response.json({ data: { node: listNode(list[1]) } });
   const data: Record<string, unknown> = {};
   for (const found of query.matchAll(/(b\d+): search\(query: "([^"]+)", type: REPOSITORY, first: (\d+)\)/g)) {
-    data[found[1]] = { nodes: foundBy(found[2]).slice(0, Number(found[3])).map((nameWithOwner) => ({ nameWithOwner, stargazerCount: REPOS[nameWithOwner].stars })) };
+    data[found[1]] = { nodes: foundBy(found[2]).slice(0, Number(found[3])).map(repoNode) };
   }
   const health = /h: repository\(owner: "([^"]+)", name: "([^"]+)"\)/.exec(query);
   if (health) {
