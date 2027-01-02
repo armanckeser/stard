@@ -4,7 +4,7 @@ import { askGitHub } from "./github-budget.ts";
 
 // Reads a repo's health as its /repo page shows it: stars gained per week, a year of commits,
 // merged pull requests, new issues and releases, its license, and repos like it
-// (server/similar.ts picks them). Two reads from GitHub (one REST, one GraphQL query of one point), kept in D1
+// (server/similar.ts picks them). Three reads from GitHub (one REST, two GraphQL queries of a point each), kept in D1
 // for a day so a page, and the list of top repos, can draw it within the Worker's
 // subrequest budget. server/repo-health.ts draws it.
 
@@ -75,7 +75,7 @@ const searchItems = (found: unknown): QueryResult["items"] =>
     }];
   });
 
-/** Reads `node`'s health from GitHub: two requests. */
+/** Reads `node`'s health from GitHub: three requests. */
 export async function readHealth(token: string, node: FactsNode, now: number): Promise<RepoHealth> {
   const full = node.nameWithOwner;
   const [owner, name] = full.split("/");
@@ -92,19 +92,24 @@ export async function readHealth(token: string, node: FactsNode, now: number): P
       return ` p${i}: search(query: ${JSON.stringify(`repo:${full} is:pr is:merged merged:${range}`)}, type: ISSUE, first: 0) { issueCount } i${i}: search(query: ${JSON.stringify(`repo:${full} is:issue created:${range}`)}, type: ISSUE, first: 0) { issueCount }`;
     })
     .join("");
+  // A request of its own: GitHub runs the searches of one query in turn, and a visitor waits for them.
   const related = asks
     .map(({ q, sort }, i) => ` b${i}: search(query: ${JSON.stringify(sort === "stars" ? `${q} sort:stars-desc` : q)}, type: REPOSITORY, first: ${FOUND_PER_SEARCH}) { nodes { ... on Repository { ${FOUND_FIELDS} } } }`)
     .join("");
-  const query = `query { h: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) { licenseInfo { spdxId name } releases(first: 100, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { createdAt } } defaultBranchRef { target { ... on Commit { committedDate ${history} } } } }${searches}${related} }`;
+  const query = `query { h: repository(owner: ${JSON.stringify(owner)}, name: ${JSON.stringify(name)}) { licenseInfo { spdxId name } releases(first: 100, orderBy: { field: CREATED_AT, direction: DESC }) { nodes { createdAt } } defaultBranchRef { target { ... on Commit { committedDate ${history} } } } }${searches} }`;
 
-  const [weeksReply, activityReply] = await Promise.all([
+  const [weeksReply, activityReply, relatedReply] = await Promise.all([
     fetch(`https://api.github.com/repos/${full}/stargazers/history`, { headers: HEADERS(token) }),
     askGitHub(token, { query }),
+    askGitHub(token, { query: `query {${related} }` }),
   ]);
   const weeks = weeksReply.ok ? ((await weeksReply.json()) as Week[]).filter((week) => typeof week.total === "number").sort((a, b) => a.week - b.week) : [];
   const json = (await activityReply.json().catch(() => ({}))) as { data?: ActivityData };
   if (!json.data) throw new Error(`GitHub returned ${activityReply.status}`);
   const data = json.data;
+  const found = ((await relatedReply.json().catch(() => ({}))) as { data?: Record<string, unknown> }).data;
+  // Thrown, not drawn without its list: the page would be kept that way for a day.
+  if (!found) throw new Error(`GitHub returned ${relatedReply.status} for similar repos`);
   const target = data.h?.defaultBranchRef?.target ?? {};
   const countOf = (value: unknown) => (value as { totalCount?: number; issueCount?: number } | undefined)?.totalCount ?? (value as { issueCount?: number } | undefined)?.issueCount ?? 0;
   const releaseDates = data.h?.releases.nodes.map((release) => release.createdAt) ?? [];
@@ -120,7 +125,7 @@ export async function readHealth(token: string, node: FactsNode, now: number): P
     license: license ? { id: license.spdxId ?? "OTHER", name: license.name } : null,
     lastCommit: typeof target.committedDate === "string" ? target.committedDate : node.pushedAt,
     latestRelease: releaseDates[0] ?? null,
-    related: rankSimilar(source, asks.map(({ kind }, i) => ({ kind, items: searchItems(data[`b${i}`]) })), now)
+    related: rankSimilar(source, asks.map(({ kind }, i) => ({ kind, items: searchItems(found[`b${i}`]) })), now)
       .filter((repo) => repo.score >= MIN_RELATED_SCORE)
       .slice(0, MAX_RELATED)
       .map((repo) => ({ name: repo.full_name, stars: repo.stars, description: repo.description })),

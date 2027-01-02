@@ -23,7 +23,7 @@ async function relatedTo(node: FactsNode, answer: unknown[]): Promise<{ related:
   let query = "";
   vi.stubGlobal("fetch", async (_url: string, init?: RequestInit) => {
     if (!init?.body) return Response.json([]);
-    query = (JSON.parse(String(init.body)) as { query: string }).query;
+    query += (JSON.parse(String(init.body)) as { query: string }).query;
     return Response.json({ data: { h: null, b0: { nodes: answer } } });
   });
   const health = await readHealth("token", node, Date.parse("2026-11-22T12:00:00Z"));
