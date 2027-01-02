@@ -180,7 +180,6 @@ export const repoNumbersToDraw = (data: RepoPageData): string =>
 /** The rest of a repo's page: health, star history, a year of activity, repos like it, and its card. */
 export function repoNumbers({ node, health, now, others, linked }: RepoPageData): string {
   const name = node.nameWithOwner.split("/")[1];
-  const topic = node.repositoryTopics.nodes[0]?.topic.name;
   const like = health.related.map(
     (repo) =>
       `<li>${linked.includes(repo.name) ? repoLink(repo.name) : `<a href="https://github.com/${escapeXml(repo.name)}" rel="nofollow">${escapeXml(repo.name)}</a>`} <span class="muted">★ ${count(repo.stars)}</span>${repo.description ? `<p>${escapeXml(repo.description.slice(0, 140))}</p>` : ""}</li>`,
@@ -190,7 +189,7 @@ export function repoNumbers({ node, health, now, others, linked }: RepoPageData)
       repoHealthEmbed({ node, health, now }) +
         `<h2>Star history</h2><div class="panel">${starHistoryChart(health)}</div>` +
         `<h2>The past year</h2><div class="panel">${activityCharts(health)}</div>` +
-        (like.length ? `<h2>Repos like ${escapeXml(name)}${topic ? ` on ${escapeXml(topic)}` : ""}</h2><ul class="alike">${like.join("")}</ul>` : ""),
+        (like.length ? `<h2>Repos like ${escapeXml(name)}</h2><ul class="alike">${like.join("")}</ul>` : ""),
       cardPanel(node, now),
     ) +
     (others.length ? `<h2>More of the most-starred repos</h2>${topList(others)}` : "")
